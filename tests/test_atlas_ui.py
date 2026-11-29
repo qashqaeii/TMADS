@@ -202,3 +202,18 @@ def test_atlas_operations_subnavigation(client, route):
         assert response.context["filter_status"] == "all"
         response = client.get(reverse("operations:funding_transfers"), {"status": "invalid"})
         assert response.context["filter_status"] == "uncertain"
+
+@pytest.mark.django_db
+def test_atlas_final_assets_precede_icon_reset(client, customer_user):
+    from django.templatetags.static import static
+    from django.urls import reverse
+    for route in ("public:home", "accounts:login"):
+        html = client.get(reverse(route)).content.decode()
+        assert static("css/gramads-atlas-final.css") in html
+        assert html.index(static("css/gramads-atlas-final.css")) < html.index(static("css/gramads-icon-system.css"))
+    client.force_login(customer_user)
+    html = client.get(reverse("dashboard:home")).content.decode()
+    assert 'data-atlas-motion="split"' in html
+    assert 'data-atlas-motion="progressive"' in html
+    assert 'data-atlas-motion="cta"' in html
+    assert 'id="ui-confirmation"' in html

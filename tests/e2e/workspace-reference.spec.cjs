@@ -434,11 +434,11 @@ test('Atlas access — form guidance, password visibility and recovery on compac
     await expect(password).toHaveAttribute('type','text');
     await toggle.click();
     await expect(password).toHaveAttribute('type','password');
-    await expect(page.locator('form button[type="submit"]')).toBeVisible();
+    await expect(page.locator('main .atlas-auth-form button[type="submit"]')).toBeVisible();
     await page.goto('/accounts/register/');
     await expect(page.locator('#id_username_helptext')).toBeVisible();
     await expect(page.locator('#id_password1_helptext')).toBeVisible();
-    const submit=page.locator('form button[type="submit"]');
+    const submit=page.locator('main .atlas-auth-form button[type="submit"]');
     await submit.scrollIntoViewIfNeeded();
     await expect(submit).toBeInViewport();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'register @ '+size.width).toBe(true);
@@ -452,4 +452,52 @@ test('Atlas access — form guidance, password visibility and recovery on compac
     await expect(page.locator('.atlas-recovery-card a.btn-primary')).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'recovery @ '+size.width).toBe(true);
   }
+});
+
+test('Atlas final polish — one-shot motion, accessible confirmation and passive data refresh', async ({page},testInfo) => {
+  test.skip(!users.customer.every(Boolean),'Requires disposable local customer credentials');
+  test.setTimeout(120000);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  // Intercept only the disposable server's existing refresh endpoints.
+  // Simulate a slow rate request without contacting a provider.
+  let releaseRate;
+  const rateGate=new Promise(resolve=>{releaseRate=resolve;});
+  await page.route('**/app/live/gram-rate/',async route=>{await rateGate;await route.fulfill({status:200,contentType:'text/html',body:'<span>نرخ نمونه تست</span>'});});
+  await page.route('**/campaigns/live-stats/',route=>route.fulfill({status:200,contentType:'application/json',body:'{"refreshed":0}'}));
+  try {
+    await login(page,users.customer);
+    await expect(page.locator('body')).toHaveAttribute('data-atlas-motion-ready','true');
+    const overlay=page.locator('#ga-live-overlay');
+    await expect(overlay).toHaveClass(/ga-live-overlay--passive/);
+    await expect(overlay).toHaveClass(/is-active/);
+    expect(await overlay.evaluate(el=>getComputedStyle(el).pointerEvents)).toBe('none');
+    await expect(page.locator('[data-ga-live-panel][aria-busy="true"]').first()).toBeVisible();
+    await expect(page.locator('.ga-home-cta')).toBeVisible();
+    releaseRate();
+    await expect(overlay).not.toHaveClass(/is-active/);
+    await expect(page.locator('[data-ga-live-panel][aria-busy="true"]')).toHaveCount(0);
+    const title=page.locator('.ga-atlas-masthead-copy');
+    await expect(title).toHaveAttribute('data-atlas-motion-seen','true');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto('/accounts/telegram-connections/');
+    await expect(page.locator('.ga-atlas-path-card').first()).toHaveAttribute('data-atlas-motion-seen','true');
+    expect(await page.locator('.ga-atlas-path-card').first().evaluate(el=>el.getAnimations().length)).toBe(0);
+    // Build an inert local form to exercise confirmation cancellation; no submission.
+    await page.evaluate(()=>{
+      const form=document.createElement('form');
+      form.id='atlas-confirm-test';form.dataset.confirmMessage='آزمایش محلی';
+      form.innerHTML='<button id="atlas-confirm-trigger" type="submit">آزمایش</button>';
+      form.addEventListener('submit',e=>e.preventDefault());
+      document.querySelector('#main-content').prepend(form);
+    });
+    const trigger=page.locator('#atlas-confirm-trigger');
+    await trigger.click();
+    const dialog=page.locator('#ui-confirmation');
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+    await expect(trigger).toBeFocused();
+    await page.evaluate(()=>document.querySelector('#atlas-confirm-test').remove());
+    if(process.env.TMADS_E2E_CAPTURE==='1')await page.screenshot({path:testInfo.outputPath('atlas-final-account.png'),fullPage:true,animations:'disabled'});
+  } finally {releaseRate();}
 });
