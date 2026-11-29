@@ -164,3 +164,41 @@ def test_atlas_ticket_conversation_retains_owner_and_reply(client, customer_user
     assert "ga-atlas-ticket-detail" in html
     assert "First message" in html
     assert 'id="ticket-reply"' in html
+
+@pytest.mark.django_db
+def test_atlas_operations_navigation_respects_role(client, customer_user):
+    from django.urls import reverse
+    from apps.accounts.models import User
+    from unittest.mock import patch
+    manager = User.objects.create_superuser(username="atlas_operator", email="atlas@example.invalid", password="Atlas-ci-only-123", role=User.Role.ADMIN)
+    client.force_login(manager)
+    with patch("apps.operations.views._telegram_ads_treasury", return_value={"ok": False}):
+        response = client.get(reverse("operations:overview"))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-atlas-ops" in html
+    assert "ga-atlas-ops-sidebar" in html
+    for route in ("funding_transfers", "platform_api_token", "campaigns", "audit"):
+        assert reverse("operations:" + route) in html
+    client.force_login(customer_user)
+    for route in ("overview", "platform_api_token", "funding_transfers"):
+        assert client.get(reverse("operations:" + route)).status_code == 403
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("route", ["campaigns", "refunds", "funding_transfers", "remote_operations", "related_accounts", "platform_api_token", "audit"])
+def test_atlas_operations_subnavigation(client, route):
+    from django.urls import reverse
+    from apps.accounts.models import User
+    manager = User.objects.create_superuser(username="atlas_ops", email="atlas@example.invalid", password="Atlas-ci-only-123", role=User.Role.ADMIN)
+    client.force_login(manager)
+    response = client.get(reverse("operations:" + route))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-atlas-ops" in html
+    assert 'aria-label="ناوبری مرکز عملیات"' in html
+    assert reverse("operations:overview") in html
+    if route == "funding_transfers":
+        response = client.get(reverse("operations:funding_transfers"), {"status": "all"})
+        assert response.context["filter_status"] == "all"
+        response = client.get(reverse("operations:funding_transfers"), {"status": "invalid"})
+        assert response.context["filter_status"] == "uncertain"

@@ -27,3 +27,5 @@ The avatar dialog heading was intentionally rewritten in the formal Atlas microc
 Phase 9A: command centre overview and grouped operator sidebar, decision queues before central treasury, direct links to funding and central credentials. Preserve IRR liabilities, permissions and provider operations. Prior phase 637 pytest and 8 browser tests passed. New HEAD verification pending.
 
 Phase 9B: apply Atlas scope and section-specific navigation to the 13 operations subpages (campaign queue/review, remote operations, funding, refunds, related accounts, report, API credentials, rates, SMS, API health, release and audit). Keep all existing form names, state guards, table and filter structure, status labels and confirmation actions. No live provider or financial mutation.
+
+Phase 9C: correct the read-only funding list 'all' filter (previously reset to uncertain) and expose pagination already provided by the view. Test manager access, customer denial and section navigation. Browser sweep now includes funding and credential pages at all viewport sizes. No changes to transfer execution, reconciliation or financial services.

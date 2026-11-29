@@ -14,7 +14,7 @@ from apps.finance.models import AccountFundingTransfer
 @require_http_methods(["GET", "POST"])
 def funding_transfers_ops(request):
     status = (request.GET.get("status") or AccountFundingTransfer.Status.UNCERTAIN).strip()
-    if status not in AccountFundingTransfer.Status.values:
+    if status != "all" and status not in AccountFundingTransfer.Status.values:
         status = AccountFundingTransfer.Status.UNCERTAIN
     qs = AccountFundingTransfer.objects.select_related(
         "connection__customer", "order", "operation__advertisement__campaign",

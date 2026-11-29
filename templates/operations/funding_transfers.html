@@ -58,5 +58,6 @@
 {% else %}
 <div class="ui-empty"><h2>انتقالی یافت نشد</h2><p>با فیلتر انتخابی موردی برای نمایش وجود ندارد.</p></div>
 {% endif %}
+{% if page_obj.has_other_pages %}<nav class="ops-pager" aria-label="صفحه‌بندی انتقال اعتبار">{% if page_obj.has_previous %}<a class="btn btn-ghost btn-sm" href="?status={{ filter_status|urlencode }}&amp;page={{ page_obj.previous_page_number }}">قبلی</a>{% endif %}<span>صفحه {{ page_obj.number|persian_digits }} از {{ page_obj.paginator.num_pages|persian_digits }}</span>{% if page_obj.has_next %}<a class="btn btn-ghost btn-sm" href="?status={{ filter_status|urlencode }}&amp;page={{ page_obj.next_page_number }}">بعدی</a>{% endif %}</nav>{% endif %}
 </div>
 {% endblock %}
