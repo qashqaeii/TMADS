@@ -11,7 +11,7 @@
         <nav class="fx-crumb" aria-label="مسیر صفحه"><a href="{% url 'public:home' %}">صفحه اصلی</a>{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}<span aria-current="page">امکانات</span></nav>
         <p class="fx-kicker">{% include "includes/lucide_icon.html" with name="layers" size="sm" %} فضای کاری تبلیغ‌دهنده</p>
         <h1 id="fx-title">امکانات پنل تبلیغات تلگرام،<br><em>از ایده تا تحلیل.</em></h1>
-        <p class="fx-lead">ابزارهای طراحی، مدیریت و ارزیابی کمپین در یک داشبورد فارسی.</p>
+        <p class="fx-lead">استودیو طراحی کمپین، مدیریت حساب‌های تبلیغاتی، بررسی بودجه و گزارش عملکرد در یک داشبورد فارسی.</p>
         <div class="fx-actions">{% if user.is_authenticated %}<a class="btn btn-primary btn-lg" href="{% url 'campaigns:wizard_new' %}">ساخت کمپین {% include "includes/lucide_icon.html" with name="arrow-left" size="btn" %}</a>{% else %}<a class="btn btn-primary btn-lg" href="{% url 'accounts:register' %}">ایجاد حساب {% include "includes/lucide_icon.html" with name="arrow-left" size="btn" %}</a>{% endif %}<a class="btn btn-ghost btn-lg" href="#features-core">کشف امکانات {% include "includes/lucide_icon.html" with name="arrow-down" size="btn" %}</a></div>
         <div class="fx-proof"><span>{% include "includes/lucide_icon.html" with name="target" size="sm" %} طراحی هدفمند</span><span>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} کنترل بودجه</span><span>{% include "includes/lucide_icon.html" with name="line-chart" size="sm" %} گزارش عملکرد</span></div>
       </div>

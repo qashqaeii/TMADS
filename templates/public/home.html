@@ -10,10 +10,10 @@
     <div class="container orbit-hero-inner">
       <div class="orbit-hero-copy">
         <p class="orbit-kicker"><span class="orbit-kicker-icon">{% include "includes/lucide_icon.html" with name="zap" size="sm" %}</span> پلتفرم مدیریت تبلیغات تلگرام</p>
-        <h1 id="orbit-hero-title">تبلیغات تلگرام،<br><em>با دیدی روشن‌تر.</em></h1>
-        <p class="orbit-hero-description">از انتخاب مخاطب تا بررسی بودجه و تحلیل عملکرد؛ کمپین‌های <bdi>Telegram Ads</bdi> را در یک فضای کاری فارسی مدیریت کنید.</p>
+        <h1 id="orbit-hero-title">تبلیغات تلگرام،<br><em>در یک فضای کاری حرفه‌ای.</em></h1>
+        <p class="orbit-hero-description">کمپین‌های <bdi>Telegram Ads</bdi> را طراحی کنید، هزینه‌ها را پیش از سفارش بشناسید و عملکرد تبلیغات را در داشبورد فارسی گرام‌ادز دنبال کنید.</p>
         <div class="orbit-actions">
-          {% if user.is_authenticated %}<a class="btn btn-primary btn-lg" href="{% url 'dashboard:home' %}">ورود به داشبورد {% include "includes/lucide_icon.html" with name="arrow-left" size="btn" %}</a>{% else %}<a class="btn btn-primary btn-lg" href="{% url 'accounts:register' %}">ساخت اولین کمپین {% include "includes/lucide_icon.html" with name="arrow-left" size="btn" %}</a>{% endif %}
+          {% if user.is_authenticated %}<a class="btn btn-primary btn-lg" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'dashboard:home' %}{% endif %}">ورود به داشبورد {% include "includes/lucide_icon.html" with name="arrow-left" size="btn" %}</a>{% else %}<a class="btn btn-primary btn-lg" href="{% url 'accounts:register' %}">ساخت اولین کمپین {% include "includes/lucide_icon.html" with name="arrow-left" size="btn" %}</a>{% endif %}
           <a class="btn btn-ghost btn-lg" href="{% url 'public:how_it_works' %}">{% include "includes/lucide_icon.html" with name="play-circle" size="btn" %} آشنایی با گرام‌ادز</a>
         </div>
         <div class="orbit-proof">
@@ -30,6 +30,20 @@
     <div class="orbit-hero-wave" aria-hidden="true"></div>
   </section>
 
+  <section id="atlas-account-pathways" class="container orbit-section atlas-pathways" aria-labelledby="atlas-account-title">
+  <header class="orbit-centered"><p class="orbit-kicker">مسیر شروع</p><h2 id="atlas-account-title">حساب خودتان یا <em>حساب مدیریت‌شده؟</em></h2><p>روش مناسب را با توجه به حساب تبلیغاتی و دسترسی‌های خود انتخاب کنید.</p></header>
+  <div class="atlas-path-grid">
+    <article class="atlas-path-card"><span class="atlas-path-tag">۰۱ · حساب شخصی</span><div>{% include "includes/lucide_icon.html" with name="plug-zap" size="lg" %}<h3>حساب Telegram Ads دارید؟</h3></div><p>در صورت فعال بودن امکان اتصال، از حساب خودتان استفاده کنید و کمپین‌های آن را در محیط گرام‌ادز مدیریت کنید.</p><ul><li>اتصال با توکن API</li><li>مشاهده حساب و اعتبار آن</li><li>انتخاب حساب پیش‌فرض برای کمپین جدید</li></ul><a class="btn btn-ghost" href="{% if user.is_authenticated and not user.is_platform_manager %}{% url 'accounts:telegram_connection' %}{% elif user.is_authenticated %}{% url 'operations:overview' %}{% else %}{% url 'accounts:register' %}{% endif %}">شروع با حساب شخصی</a></article>
+    <article class="atlas-path-card atlas-path-card--managed"><span class="atlas-path-tag">۰۲ · حساب مدیریت‌شده</span><div>{% include "includes/lucide_icon.html" with name="building-2" size="lg" %}<h3>هنوز حساب تبلیغاتی ندارید؟</h3></div><p>درخواست ایجاد حساب مرتبط را ثبت کنید. ایجاد و استفاده از حساب به بررسی، مجوز تلگرام و وضعیت قابلیت‌های سرویس وابسته است.</p><ul><li>بررسی درخواست حساب</li><li>پیش‌فاکتور و کیف پول در صورت فعال بودن پرداخت</li><li>پیگیری وضعیت سفارش و گزارش</li></ul><a class="btn btn-primary" href="{% if user.is_authenticated and not user.is_platform_manager %}{% url 'accounts:related_account' %}{% elif user.is_authenticated %}{% url 'operations:overview' %}{% else %}{% url 'accounts:register' %}{% endif %}">شروع با حساب مدیریت‌شده</a></article>
+  </div>
+</section>
+  <section class="container orbit-section atlas-product-preview" id="atlas-workspace-preview" aria-labelledby="atlas-preview-title">
+  <header class="orbit-centered"><p class="orbit-kicker">فضای کاری یکپارچه</p><h2 id="atlas-preview-title">همه تصمیم‌ها، <em>در یک داشبورد</em></h2><p>پیش‌نمایش مفهومی محیط مدیریت کمپین و گردش کار گرام‌ادز.</p></header>
+  <div class="atlas-preview-frame">
+    <div class="atlas-preview-chrome"><span>گرام‌ادز / نمای کلی</span><span class="atlas-demo-label">نمای نمونه · بدون داده واقعی</span></div>
+    <div class="atlas-preview-layout"><div class="atlas-preview-sidebar" aria-hidden="true"><strong>GramAds</strong><span class="is-selected">نمای کلی</span><span>کمپین‌ها</span><span>حساب تبلیغاتی</span><span>کیف پول</span><span>پشتیبانی</span></div><div class="atlas-preview-main"><div class="atlas-preview-top"><div><small>فضای کاری تبلیغ‌دهنده</small><h3>مدیریت کمپین‌ها</h3></div><span class="atlas-preview-action">ساخت پیش‌نویس</span></div><div class="atlas-preview-metrics"><div><small>وضعیت کمپین</small><strong>پیش‌نویس</strong></div><div><small>بودجه سفارش</small><strong>پیش‌فاکتور</strong></div><div><small>شاخص‌های عملکرد</small><strong>پس از همگام‌سازی</strong></div></div><div class="atlas-preview-panels"><div class="atlas-preview-chart"><h3>تحلیل عملکرد</h3><svg viewBox="0 0 320 110" role="img" aria-label="نمودار شماتیک بدون داده واقعی"><path d="M12 20H308M12 45H308M12 70H308M12 95H308" stroke="#dce5ef" stroke-dasharray="4 4" fill="none"/><path d="M12 87C38 88 42 70 65 70S106 82 126 55 166 66 188 42 226 60 250 28 287 36 308 12V100H12Z" fill="#e4efff"/><path d="M12 87C38 88 42 70 65 70S106 82 126 55 166 66 188 42 226 60 250 28 287 36 308 12" fill="none" stroke="#1269c2" stroke-width="3"/></svg><small>نمودار نمونه؛ نتیجه واقعی به داده تلگرام وابسته است.</small></div><div class="atlas-preview-checklist"><h3>مسیر کمپین</h3><span>۰۱ · طراحی تبلیغ</span><span>۰۲ · بررسی هزینه</span><span>۰۳ · بررسی و ارسال</span><span>۰۴ · گزارش عملکرد</span></div></div></div></div>
+  </div><div class="atlas-preview-links"><a href="{% url 'public:features' %}" class="btn btn-primary">مشاهده امکانات</a><a href="{% url 'public:pricing' %}" class="btn btn-ghost">بررسی هزینه‌ها</a></div>
+</section>
   <section id="home-targeting" class="container orbit-section orbit-target-section">
     <header class="orbit-centered">
       <p class="orbit-kicker">{% include "includes/lucide_icon.html" with name="target" size="sm" %} هدف‌گیری دقیق مخاطب</p>
