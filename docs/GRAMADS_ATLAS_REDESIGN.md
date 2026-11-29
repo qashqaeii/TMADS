@@ -3,3 +3,5 @@
 Phase 1: authenticated shell and shared tokens. Preserve the existing brand, Persian RTL, URL/role gates, mobile drawer, glyph-only icon contract and all provider/finance logic. A quiet ink sidebar, clear navigation groups, lighter canvas and white utility bar replace the visual noise. No external dependencies.
 
 Next phases: dashboard composition; campaigns and studio; accounts and financial journeys; operations; public/auth. Each phase must preserve real data, existing controls and error states. Verify at 375/768/1440px, keyboard and reduced motion. Do not claim visual verification until browser runs are inspected. Keep live writes disabled during QA.
+
+Phase 2: dashboard rebuilt with an editorial masthead, clearer metric section, balanced chart/wallet layout, improved empty state, and responsive compact cards. Existing live panels, data availability indicators, campaign links and financial values retained. No fabricated metrics.

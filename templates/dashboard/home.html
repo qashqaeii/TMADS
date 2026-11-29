@@ -8,7 +8,7 @@
 {% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
-<div class="dash-home--premium gramads-overview ga-command ga-workspace-system">
+<div class="dash-home--premium gramads-overview ga-command ga-workspace-system ga-atlas-dashboard">
   {% include "dashboard/includes/overview_header.html" %}
 
   <div class="ga-live-panel" data-ga-live-panel>
@@ -18,7 +18,7 @@
   <section class="ga-home-workspace" aria-label="تحلیل و کیف پول">
     <article class="ga-home-panel ga-home-chart">
       <header class="ga-home-panel-head">
-        <h2 class="ga-home-panel-title">{% include "includes/gramads_workspace_icon.html" with name="chart-no-axes-combined" %} روند نمایش و کلیک</h2>
+        <div class="ga-atlas-panel-copy"><h2 class="ga-home-panel-title">{% include "includes/gramads_workspace_icon.html" with name="chart-no-axes-combined" %} روند نمایش و کلیک</h2><p>عملکرد ثبت‌شده کمپین‌ها در طول زمان</p></div>
         {% if has_chart %}<p class="ga-home-period">{% include "includes/gramads_workspace_icon.html" with name="calendar-days" size="sm" %} ۳۰ روز اخیر</p>{% endif %}
       </header>
       <div class="ga-home-chart-body">
@@ -94,10 +94,10 @@
       {% else %}
       <div class="ga-home-campaign-empty">
         <span class="ui-empty__icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="megaphone" size="md" %}</span><p class="ga-home-empty-title">اولین کمپین را بسازید</p>
-        <p class="muted">۵ مرحله · پیش‌نویس خودکار</p>
+        <p class="muted">هدف‌گیری، محتوا و بودجه تبلیغ را مرحله‌به‌مرحله تنظیم کنید.</p>
         <a class="btn btn-primary btn-sm" href="{% url 'campaigns:wizard_new' %}">
           {% include "includes/gramads_workspace_icon.html" with name="plus" size="btn" %}
-          <span>شروع</span>
+          <span>ساخت اولین کمپین</span>
         </a>
       </div>
       {% endif %}

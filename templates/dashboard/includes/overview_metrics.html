@@ -1,6 +1,6 @@
 {% load core_filters %}
 <section class="ga-home-metrics" aria-label="عملکرد تبلیغات">
-  <h2 class="sr-only">عملکرد تبلیغات</h2>
+  <div class="ga-atlas-section-head"><h2>عملکرد تبلیغات</h2><span>آمار کمپین‌های متصل</span></div>
   <div class="ga-home-metric-grid" role="list">
     <article class="ga-home-metric ga-home-metric--primary" role="listitem">
       <div class="ga-home-metric-label"><span>نمایش تبلیغات</span><span class="ga-home-metric-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="eye" size="sm" %}</span></div>
@@ -19,5 +19,5 @@
       <div class="ga-home-metric-value ga-home-metric-active-value tabnums">{{ active_count|format_count }} <small>از {{ total_campaigns|format_count }} کمپین</small></div>
     </article>
   </div>
-  <p class="ga-home-coverage" role="status">{% include "includes/gramads_workspace_icon.html" with name="info" size="sm" %}<span>آمار {{ portfolio.stats_count|format_count }} از {{ portfolio.linked_count|format_count }} کمپین متصل · خط تیره: داده ناموجود · همگام‌سازی خودکار در هر بار بارگذاری</span></p>
+  <p class="ga-home-coverage" role="status">{% include "includes/gramads_workspace_icon.html" with name="info" size="sm" %}<span>آمار {{ portfolio.stats_count|format_count }} از {{ portfolio.linked_count|format_count }} کمپین متصل · خط تیره یعنی داده هنوز در دسترس نیست.</span></p>
 </section>
