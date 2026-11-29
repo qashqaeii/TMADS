@@ -347,3 +347,36 @@ test('Atlas finance — amount selection and seeded invoice across viewports', a
     }
   }
 });
+
+test('Atlas personal workspace — avatar dialog and support conversation', async ({page}, testInfo) => {
+  test.skip(!users.customer.every(Boolean), 'Requires disposable local customer credentials');
+  test.setTimeout(120000);
+  await login(page, users.customer);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for (const width of [375,768,1440]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto('/accounts/profile/');
+    const trigger=page.locator('[data-avatar-open]');
+    await trigger.click();
+    const dialog=page.locator('#profile-avatar-dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('input[name="avatar"]').first()).toBeAttached();
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'profile @ '+width).toBe(true);
+    if (process.env.TMADS_E2E_CAPTURE==='1') {
+      await page.screenshot({path:testInfo.outputPath('atlas-profile-'+width+'.png'),fullPage:true,animations:'disabled'});
+    }
+    await page.goto('/support/');
+    const ticket=page.locator('.record-list__item').first();
+    await expect(ticket).toBeVisible();
+    await ticket.click();
+    await expect(page.locator('.ga-atlas-ticket-detail')).toBeVisible();
+    await expect(page.locator('.chat-thread .msg-bubble').first()).toBeVisible();
+    await expect(page.locator('#ticket-reply')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'ticket @ '+width).toBe(true);
+    if (process.env.TMADS_E2E_CAPTURE==='1') {
+      await page.screenshot({path:testInfo.outputPath('atlas-ticket-'+width+'.png'),fullPage:true,animations:'disabled'});
+    }
+  }
+});
