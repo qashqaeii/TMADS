@@ -217,3 +217,34 @@ def test_atlas_final_assets_precede_icon_reset(client, customer_user):
     assert 'data-atlas-motion="progressive"' in html
     assert 'data-atlas-motion="cta"' in html
     assert 'id="ui-confirmation"' in html
+
+@pytest.mark.django_db
+def test_atlas_sidebar_v2_customer_static_glyphs(client, customer_user):
+    import re
+    from django.urls import reverse
+    client.force_login(customer_user)
+    response = client.get(reverse("dashboard:home"))
+    assert response.status_code == 200
+    sidebar = response.content.decode().split('id="app-sidebar"', 1)[1].split("</aside>", 1)[0]
+    glyphs = re.findall(r'data-atlas-nav-glyph="([^"]+)"', sidebar)
+    assert glyphs == ["dashboard", "campaigns", "account", "audience", "wallet", "invoice", "refund", "policy", "support", "profile"]
+    assert sidebar.count('aria-current="page"') == 1
+    assert 'id="atlas-nav-work"' in sidebar
+    assert 'operations:overview' not in sidebar
+    assert reverse("operations:overview") not in sidebar
+
+@pytest.mark.django_db
+def test_atlas_sidebar_v2_operator_static_glyphs(client):
+    import re
+    from django.urls import reverse
+    from apps.accounts.models import User
+    manager = User.objects.create_superuser(username="atlas_nav_operator", email="atlas-nav@example.invalid", password="Atlas-ci-only-123", role=User.Role.ADMIN)
+    client.force_login(manager)
+    response = client.get(reverse("operations:remote_operations"))
+    assert response.status_code == 200
+    sidebar = response.content.decode().split('id="app-sidebar"', 1)[1].split("</aside>", 1)[0]
+    glyphs = re.findall(r'data-atlas-nav-glyph="([^"]+)"', sidebar)
+    assert glyphs == ["ops", "review", "remote", "related", "report", "transfer", "refund", "key", "sms", "api", "release", "audit"]
+    assert 'ga-gram-icon' in sidebar
+    assert sidebar.count('aria-current="page"') == 1
+    assert 'id="atlas-nav-work"' not in sidebar

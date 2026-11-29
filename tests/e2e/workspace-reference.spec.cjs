@@ -501,3 +501,56 @@ test('Atlas final polish — one-shot motion, accessible confirmation and passiv
     if(process.env.TMADS_E2E_CAPTURE==='1')await page.screenshot({path:testInfo.outputPath('atlas-final-account.png'),fullPage:true,animations:'disabled'});
   } finally {releaseRate();}
 });
+
+test('Atlas sidebar V2 — static glyph geometry, active route and mobile drawer', async ({page},testInfo) => {
+  test.skip(!users.customer.every(Boolean)||!users.ops.every(Boolean),'Requires disposable local credentials');
+  test.setTimeout(120000);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const role of ['customer','ops']){
+    // Use a new anonymous session for each role.
+    await page.context().clearCookies();
+    await page.setViewportSize({width:1440,height:900});
+    await login(page,users[role]);
+    const route=role==='customer'?'/finance/wallet/':'/ops/remote-operations/';
+    for(const width of [1440,375,320]){
+      await page.setViewportSize({width,height:width===1440?900:667});
+      const response=await page.goto(route);
+      expect(response.status()).toBe(200);
+      const sidebar=page.locator('#app-sidebar.atlas-sidebar-v2');
+      const trigger=page.locator('.topbar-menu[aria-controls="app-sidebar"]');
+      if(width<900){
+        await trigger.click();
+        await expect(sidebar).toHaveClass(/is-open/);
+        await expect(sidebar.locator('.sidebar-close')).toBeFocused();
+      }
+      await expect(sidebar.locator('.sidebar-link[aria-current="page"]')).toHaveCount(1);
+      await expect(sidebar.locator('.sidebar-link.active')).toHaveCount(1);
+      const metrics=await sidebar.evaluate(el=>{
+        const links=[...el.querySelectorAll('.sidebar-link')];
+        return {count:links.length,items:links.map(link=>{
+          const glyph=link.querySelector('.atlas-nav-glyph,.ga-gram-icon');
+          const box=glyph.getBoundingClientRect();
+          const label=link.querySelector('.nav-label');
+          const r=label.getBoundingClientRect();
+          const row=link.getBoundingClientRect();
+          return {width:box.width,height:box.height,rowHeight:row.height,contained:r.left>=row.left-1&&r.right<=row.right+1,hidden:label.scrollWidth>label.clientWidth+1};
+        })};
+      });
+      expect(metrics.count).toBe(role==='customer'?10:13);
+      for(const item of metrics.items){
+        expect(item.width).toBeCloseTo(20,0);
+        expect(item.height).toBeCloseTo(20,0);
+        expect(item.rowHeight).toBeGreaterThanOrEqual(width<900?44:38);
+        expect(item.contained).toBe(true);
+        expect(item.hidden).toBe(false);
+      }
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+      if(process.env.TMADS_E2E_CAPTURE==='1')await sidebar.screenshot({path:testInfo.outputPath('atlas-sidebar-'+role+'-'+width+'.png'),animations:'disabled'});
+      if(width<900){
+        await page.keyboard.press('Escape');
+        await expect(sidebar).not.toHaveClass(/is-open/);
+        await expect(trigger).toBeFocused();
+      }
+    }
+  }
+});
