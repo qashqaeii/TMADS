@@ -309,3 +309,41 @@ test('Atlas campaign dossier and guided studio — mobile to desktop', async ({p
     }
   }
 });
+
+test('Atlas finance — amount selection and seeded invoice across viewports', async ({page}, testInfo) => {
+  test.skip(!users.customer.every(Boolean), 'Requires disposable local customer credentials');
+  test.setTimeout(120000);
+  await login(page, users.customer);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for (const width of [375,768,1440]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto('/finance/wallet/topup/');
+    const form=page.locator('[data-topup-form]');
+    await expect(form).toBeVisible();
+    const quick=form.locator('[data-amount="100000"]');
+    await quick.click();
+    await expect(quick).toHaveAttribute('aria-pressed','true');
+    await expect(form.locator('#topup-amount')).toHaveValue('۱۰۰٬۰۰۰');
+    await expect(form.locator('[data-topup-value]')).toHaveText('۱۰۰٬۰۰۰ تومان');
+    await form.locator('#topup-amount').fill('۲۵۰۰۰۰');
+    await expect(form.locator('[data-topup-value]')).toHaveText('۲۵۰٬۰۰۰ تومان');
+    await expect(quick).toHaveAttribute('aria-pressed','false');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'checkout @ '+width).toBe(true);
+    if (process.env.TMADS_E2E_CAPTURE==='1') {
+      await page.screenshot({path:testInfo.outputPath('atlas-checkout-'+width+'.png'),fullPage:true,animations:'disabled'});
+    }
+    // Never submit the topup form or contact any payment provider.
+    await page.goto('/finance/invoices/');
+    const invoice=page.getByRole('link',{name:'VISUAL-001',exact:true});
+    const url=await invoice.getAttribute('href');
+    expect(url).toBeTruthy();
+    const response=await page.goto(url);
+    expect(response.status()).toBe(200);
+    await expect(page.locator('.ga-atlas-invoice-detail')).toBeVisible();
+    await expect(page.locator('.ui-invoice-total')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'invoice @ '+width).toBe(true);
+    if (process.env.TMADS_E2E_CAPTURE==='1') {
+      await page.screenshot({path:testInfo.outputPath('atlas-invoice-'+width+'.png'),fullPage:true,animations:'disabled'});
+    }
+  }
+});
