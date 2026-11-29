@@ -3,8 +3,9 @@
 {% block container_class %}container-wide{% endblock %}
 {% block page_title %}ممیزی{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-ops-premium ga-ops-workspace ops-audit-page">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ops-audit-page">
 {% include "includes/dash_header.html" with page_icon="file-text" eyebrow="امنیت" title="ممیزی عملیات" subtitle="ردیابی تصمیم‌های مدیریتی بدون افشای اطلاعات حساس" %}
+{% include "operations/includes/atlas_ops_nav.html" with section_group="health" %}
 <div class="ops-context-strip"><div><strong>{{ page_obj.paginator.count|format_count }} رویداد</strong><span>در محدوده جستجوی فعلی</span></div><a href="{% url 'operations:overview' %}">مرکز عملیات</a></div>
 <form method="get" class="ga-panel ga-panel-body ops-audit-filter" aria-label="جستجو و فیلتر رویدادها">
   <div class="field"><label for="audit-search">جستجوی کاربر یا اقدام</label><input id="audit-search" type="search" name="q" value="{{ query }}" maxlength="100" placeholder="نام کاربری یا عنوان عملیات"></div>

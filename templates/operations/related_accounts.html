@@ -2,8 +2,9 @@
 {% load core_filters %}
 {% block page_title %}حساب‌های زیرمجموعه{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-ops-premium ga-ops-workspace ga-operations-queue ops-accounts-page">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ga-operations-queue ops-accounts-page">
 {% include "includes/dash_header.html" with page_icon="building-2" title="حساب‌های زیرمجموعه" subtitle="تأیید اطلاعات کسب‌وکار، رضایت مالک و نتیجه ایجاد حساب" with_sub=1 %}
+{% include "operations/includes/atlas_ops_nav.html" with section_group="decisions" %}
 <div class="ops-context-strip"><div><strong>{{ page_obj.paginator.count|format_count }} درخواست</strong><span>در وضعیت انتخاب‌شده</span></div><a href="{% url 'operations:overview' %}">مرکز عملیات</a></div>
 <form method="get" class="ga-panel ga-panel-body ops-filter-bar ops-accounts-filter" aria-label="جستجو و فیلتر حساب‌ها">
   <div class="field"><label for="ops-account-status">وضعیت درخواست</label><select id="ops-account-status" name="status"><option value="all" {% if filter_status == 'all' %}selected{% endif %}>همه وضعیت‌ها</option>{% for value,label in status_choices %}<option value="{{ value }}" {% if filter_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>

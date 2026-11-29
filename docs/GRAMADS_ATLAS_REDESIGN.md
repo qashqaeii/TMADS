@@ -25,3 +25,5 @@ Phase 8 browser regression: open and close avatar dialog with Escape, navigate s
 The avatar dialog heading was intentionally rewritten in the formal Atlas microcopy. Update the old exact-copy test to assert the new heading and its accessible ID; retain every avatar choice, default, save, and ownership assertion.
 
 Phase 9A: command centre overview and grouped operator sidebar, decision queues before central treasury, direct links to funding and central credentials. Preserve IRR liabilities, permissions and provider operations. Prior phase 637 pytest and 8 browser tests passed. New HEAD verification pending.
+
+Phase 9B: apply Atlas scope and section-specific navigation to the 13 operations subpages (campaign queue/review, remote operations, funding, refunds, related accounts, report, API credentials, rates, SMS, API health, release and audit). Keep all existing form names, state guards, table and filter structure, status labels and confirmation actions. No live provider or financial mutation.

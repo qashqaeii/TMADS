@@ -2,8 +2,9 @@
 {% load core_filters %}
 {% block page_title %}عملیات تبلیغات{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-ops-premium ga-ops-workspace ga-operations-queue ops-remote-page">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ga-operations-queue ops-remote-page">
 {% include "includes/dash_header.html" with page_icon="settings" title="عملیات تبلیغات" subtitle="درخواست‌های تغییر، تطبیق و بررسی بدون اجرای تکراری" with_sub=1 %}
+{% include "operations/includes/atlas_ops_nav.html" with section_group="decisions" %}
 <div class="ops-context-strip"><div><strong>{{ page_obj.paginator.count|format_count }} درخواست</strong><span>بر اساس وضعیت انتخابی</span></div><a href="{% url 'operations:overview' %}">مرکز عملیات</a></div>
 <p class="ga-inline-note">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}<span>اجرای زنده به مجوز اپراتور، گیت‌های امنیتی و شرایط مالی وابسته است. درخواست نامطمئن هرگز دوباره اجرا نمی‌شود.</span></p>
 <form method="get" class="ga-panel ga-panel-body filter-row ops-queue-filter ops-remote-filter"><div class="field"><label for="remote-status">وضعیت</label><select id="remote-status" name="status"><option value="all" {% if filter_status == "all" %}selected{% endif %}>همه وضعیت‌ها</option>{% for value,label in statuses %}<option value="{{ value }}" {% if value == filter_status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><button class="btn btn-primary" type="submit">اعمال فیلتر</button></form>

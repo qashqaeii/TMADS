@@ -3,7 +3,7 @@
 {% block page_title %}بررسی کمپین{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-ops-premium ga-review-workspace">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-review-workspace">
   <nav class="ui-breadcrumb" aria-label="مسیر صفحه">
     <a href="{% url 'operations:campaigns' %}">صف کمپین‌ها</a>
     {% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}
@@ -24,6 +24,7 @@
       <a class="btn btn-ghost btn-sm" href="{% url 'operations:remote_operations' %}">عملیات تبلیغات</a>
     </div>
   </header>
+{% include "operations/includes/atlas_ops_nav.html" with section_group="decisions" %}
 
   <section class="ops-review-journey" aria-label="وضعیت بررسی و ارسال">
     <div class="ops-review-stage {% if review_block %}ops-review-stage--blocked{% else %}ops-review-stage--ready{% endif %}">

@@ -2,8 +2,9 @@
 {% load core_filters %}
 {% block page_title %}اتصال API حساب مرکزی{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-ops-workspace">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace">
   {% include "includes/dash_header.html" with page_icon="key-round" title="اتصال API حساب مرکزی" subtitle="اتصال امن Telegram Ads برای تبلیغات مشتریان بدون پنل شخصی" %}
+{% include "operations/includes/atlas_ops_nav.html" with section_group="health" %}
   <div class="ops-context-strip"><div><strong>فقط مدیر پلتفرم</strong><span>توکن هرگز در صفحه و گزارش‌ها نمایش داده نمی‌شود.</span></div><a href="{% url 'operations:telegram_account' %}">گزارش حساب مرکزی</a></div>
   <section class="ga-panel">
     <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}</span><div><h2>اتصال حساب مرکزی</h2><p>پس از ثبت موفق، توکن رمزنگاری‌شده دیتابیس جایگزین تنظیم قدیمی سرور می‌شود.</p></div></div></header>

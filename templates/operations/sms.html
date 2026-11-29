@@ -3,8 +3,9 @@
 {% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/ui-sms.css' %}">{% endblock %}
 {% block page_title %}مدیریت پیامک{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-ops-premium sms-workspace ga-sms-workspace ops-sms-page">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium sms-workspace ga-sms-workspace ops-sms-page">
 {% include "includes/dash_header.html" with page_icon="message-square" eyebrow="ارتباطات" title="مدیریت پیامک" subtitle="پایش اتصال، وضعیت ارسال و کیفیت اعلان‌های مشتریان" with_sub=1 %}
+{% include "operations/includes/atlas_ops_nav.html" with section_group="health" %}
 <div class="ops-context-strip"><div><strong>{% if enabled %}ارسال پیامک فعال است{% else %}ارسال پیامک غیرفعال است{% endif %}</strong><span>ارسال نامطمئن بدون تطبیق مجدد تکرار نمی‌شود.</span></div><a href="{% url 'operations:overview' %}">مرکز عملیات</a></div>
 <section class="sms-kpis ops-sms-metrics" aria-label="خلاصه ارسال">
   <article class="sms-kpi sms-kpi--primary"><div class="sms-kpi__head"><span>شماره‌های فعال</span><span class="sms-kpi__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="users" size="sm" %}</span></div><strong>{{ contacts|format_count }}</strong><small>موبایل تأییدشده با اعلان فعال</small></article>

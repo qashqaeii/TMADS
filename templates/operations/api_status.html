@@ -3,9 +3,10 @@
 {% block container_class %}container-wide{% endblock %}
 {% block page_title %}وضعیت اتصال تلگرام{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-ops-premium ga-ops-workspace ga-api-workspace ops-api-page">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ga-api-workspace ops-api-page">
 {% url 'operations:telegram_account' as report_url %}
 {% include "includes/dash_header.html" with page_icon="activity" eyebrow="عملیات" title="وضعیت اتصال تلگرام" action_url=report_url action_label="گزارش حساب تلگرام" %}
+{% include "operations/includes/atlas_ops_nav.html" with section_group="health" %}
 <section class="ops-api-pulse" aria-label="وضعیت سرویس">
   <article class="ops-api-signal {% if account %}ops-api-signal--ok{% else %}ops-api-signal--warn{% endif %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="activity" %}</span><div><span>وضعیت حساب مرکزی</span><strong>{% if account %}اطلاعات دریافت شد{% else %}ارتباط قابل تأیید نیست{% endif %}</strong></div></article>
   <article class="ops-api-signal"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="check-circle" %}</span><div><span>قابلیت‌های تأییدشده</span><strong>{{ supported_count|format_count }} از {{ capability_count|format_count }}</strong></div></article>

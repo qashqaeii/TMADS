@@ -2,8 +2,9 @@
 {% load core_filters %}
 {% block page_title %}آمادگی انتشار{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-ops-premium ui-release ga-release-workspace ops-release-page">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ui-release ga-release-workspace ops-release-page">
 {% include "includes/dash_header.html" with page_icon="shield-check" title="آمادگی انتشار" subtitle="چک‌لیست پیش‌شرط‌های محیط اصلی، با تفکیک موارد مسدود و نیازمند تأیید" with_sub=1 %}
+{% include "operations/includes/atlas_ops_nav.html" with section_group="health" %}
 <div class="ops-context-strip"><div><strong>پایش بدون تغییر تنظیمات</strong><span>این گزارش فقط وضعیت فعلی را نمایش می‌دهد.</span></div><a href="{% url 'operations:overview' %}">مرکز عملیات</a></div>
 <section class="ga-panel ga-release-status ui-release-summary ops-release-summary {% if can_launch %}ga-release-ready{% else %}ga-release-blocked{% endif %}">
   <div><span class="ui-target-symbol">{% include "includes/lucide_icon.html" with name="shield-check" size="md" %}</span>
