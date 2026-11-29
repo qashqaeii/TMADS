@@ -8,13 +8,14 @@
 {% block extra_head %}{{ block.super }}{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
-<div class="app-stack campaign-detail campaign-detail--luxe ui-campaign-detail ga-campaign-detail-workspace">
+<div class="app-stack campaign-detail campaign-detail--luxe ui-campaign-detail ga-campaign-detail-workspace ga-atlas-detail">
   <nav class="ui-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'campaigns:list' %}">کمپین‌ها</a>{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}<span aria-current="page">جزئیات کمپین</span></nav>
   <article class="campaign-detail__brief campaign-detail__hero campaign-detail__hero--exec campaign-detail__hero--luxe campaign-detail__hero--ref campaign-detail__hero--minimal" aria-label="خلاصه کمپین">
 
 
     <div class="campaign-detail__hero-body campaign-detail__hero-body--ref campaign-detail__hero-body--minimal">
       <header class="campaign-detail__masthead campaign-detail__masthead--luxe campaign-detail__masthead--minimal">
+        <span class="ga-atlas-eyebrow"><span aria-hidden="true"></span> پرونده تبلیغاتی</span>
         <div class="campaign-detail__title-row">
           <span class="ga-symbol ga-campaign-detail-avatar">{% include "includes/gramads_workspace_icon.html" with name="megaphone" size="md" %}</span><h1 class="campaign-detail__title">{{ campaign.name|default:"بدون نام" }}</h1>
           <span class="status status--pill status--compact {{ campaign.status|campaign_status_class }}" role="status">{{ campaign.get_status_display }}</span>
@@ -281,6 +282,7 @@
     </div>
 
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-analytics" aria-labelledby="campaign-tab-analytics" x-show="tab === 'analytics'" x-cloak>
+      <div class="ga-atlas-analysis-intro"><div><h2>تحلیل عملکرد تبلیغ</h2><p>روند نمایش، نرخ تبدیل و مصرف بودجه بر اساس آمار دریافتی از تلگرام.</p></div><span class="ga-atlas-source-note">خط تیره: داده در دسترس نیست</span></div>
       <div class="campaign-analytics-suite">
         <section class="campaign-analytics-trend motion-reveal" aria-labelledby="campaign-analytics-trend-title">
           <header class="campaign-analytics-trend__head">
@@ -349,7 +351,7 @@
                 <span class="campaign-analytics-funnel__glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="filter" size="sm" %}</span>
                 <div class="campaign-analytics-funnel__titles">
                   <h2 id="campaign-analytics-funnel-title" class="campaign-analytics-funnel__title">قیف تبدیل</h2>
-                  <p class="campaign-analytics-funnel__caption muted">نمایش، کلیک و اقدام ثبت‌شده</p>
+                  <p class="campaign-analytics-funnel__caption muted">آمار کلی کمپین؛ مستقل از بازه نمودار روزانه</p>
                 </div>
               </div>
             </header>

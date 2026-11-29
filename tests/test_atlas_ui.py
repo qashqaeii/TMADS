@@ -52,3 +52,22 @@ def test_atlas_campaign_inventory_and_studio_keep_controls(client, customer_user
     assert 'id="studio-preview-panel"' in html
     assert 'name="draft_revision"' in html
     assert html.count('aria-current="step"') == 1
+
+@pytest.mark.django_db
+def test_atlas_campaign_dossier_retains_tabs_and_controls(client, customer_user):
+    from apps.campaigns.models import Campaign
+    from django.urls import reverse
+    campaign = Campaign.objects.create(customer=customer_user.customer_profile, name="Atlas dossier")
+    client.force_login(customer_user)
+    response = client.get(reverse("campaigns:detail", args=[campaign.id]))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-atlas-detail" in html
+    assert "Atlas dossier" in html
+    for tab in ("overview", "analytics", "creative", "targeting", "finance", "history"):
+        assert html.count(f'id="campaign-tab-{tab}"') == 1
+        assert html.count(f'id="campaign-panel-{tab}"') == 1
+    assert 'data-ga-live-panel' in html
+    assert 'class="app-layout ui-shell"' in html
+    assert 'data-ga-atlas-shell' in html
+    assert "خط تیره: داده در دسترس نیست" in html

@@ -19,72 +19,72 @@ body.ui-final.is-app {
   --gw-radius: var(--atlas-radius);
   --gw-shadow: var(--atlas-shadow);
 }
-body.ui-final.is-app .ga-atlas-shell > .app-main > main.app-content {
+body.ui-final.is-app [data-ga-atlas-shell] > .app-main > main.app-content {
   background: var(--atlas-canvas);
   background-image: radial-gradient(ellipse at 92% 0%, #e6f1ff 0, transparent 420px);
   background-attachment: scroll;
 }
-body.ui-final.is-app .ga-atlas-shell > .app-main {min-inline-size:0}
-body.ui-final.is-app .ga-atlas-shell .page-frame {min-inline-size:0}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium {
+body.ui-final.is-app [data-ga-atlas-shell] > .app-main {min-inline-size:0}
+body.ui-final.is-app [data-ga-atlas-shell] .page-frame {min-inline-size:0}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium {
   background: #101f34 !important;
   border-inline-end: 1px solid #22364d !important;
   box-shadow: none !important;
 }
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium::before,
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium::after {content:none!important}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-head {
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium::before,
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium::after {content:none!important}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-head {
   min-height:74px; margin-inline:16px; padding-inline:2px;
   border-bottom-color:#2a3b50!important;
 }
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-brand-text strong {font-size:1.08rem}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-brand-text small {
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-brand-text strong {font-size:1.08rem}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-brand-text small {
   color:#a7b9cd;font-size:.68rem;letter-spacing:0;font-weight:450;white-space:normal
 }
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-scroll {padding:13px 12px 16px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-scroll {padding:13px 12px 16px}
 .ga-atlas-nav-section {display:grid;gap:3px;min-inline-size:0}
 .ga-atlas-nav-section + .ga-atlas-nav-section {margin-block-start:14px;padding-block-start:12px;border-block-start:1px solid #28394e}
 .ga-atlas-nav-label {font-size:.68rem;font-weight:650;color:#a7b9cd;margin:0 9px 5px;line-height:1.6}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link {
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium a.sidebar-link {
   border-radius:9px;min-height:41px;padding:5px 10px;gap:10px;color:#cbd7e5!important;
   border:1px solid transparent;box-shadow:none;font-size:.83rem;
 }
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-link .nav-icon {color:#9fb5cb;flex-basis:24px;width:24px;height:24px}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link:hover {background:#20344d;color:white!important;border-color:transparent}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link.active {
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-link .nav-icon {color:#9fb5cb;flex-basis:24px;width:24px;height:24px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium a.sidebar-link:hover {background:#20344d;color:white!important;border-color:transparent}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium a.sidebar-link.active {
   background:#213f60;color:#fff!important;border-color:#375b81;box-shadow:none
 }
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link.active::before {background:#70c3ff;box-shadow:none;inset-block:10px;border-radius:3px}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link.active .nav-icon {color:#95d3ff}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-admin-group {background:transparent;border-color:#30445b;margin-block-start:4px}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-admin-group[open] > summary {background:#1b3048}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-foot--compact {background:#101f34!important;border-top-color:#2a3b50!important;padding-inline:12px}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-foot__row {background:#192f48;border-color:#354c65;border-radius:12px}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-foot__balance-label,
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-foot__role {color:#a7b9cd}
-body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-foot__topup {background:#244d75;color:#c7e7ff;min-width:40px;min-height:40px}
-body.ui-final.is-app .ga-atlas-shell .topbar--premium {
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium a.sidebar-link.active::before {background:#70c3ff;box-shadow:none;inset-block:10px;border-radius:3px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium a.sidebar-link.active .nav-icon {color:#95d3ff}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-admin-group {background:transparent;border-color:#30445b;margin-block-start:4px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-admin-group[open] > summary {background:#1b3048}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-foot--compact {background:#101f34!important;border-top-color:#2a3b50!important;padding-inline:12px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-foot__row {background:#192f48;border-color:#354c65;border-radius:12px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-foot__balance-label,
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-foot__role {color:#a7b9cd}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium .sidebar-foot__topup {background:#244d75;color:#c7e7ff;min-width:40px;min-height:40px}
+body.ui-final.is-app [data-ga-atlas-shell] .topbar--premium {
   background:#fff!important;border-bottom:1px solid var(--atlas-line)!important;box-shadow:none!important;
 }
-body.ui-final.is-app .ga-atlas-shell .topbar-title {color:var(--atlas-ink);font-weight:700}
+body.ui-final.is-app [data-ga-atlas-shell] .topbar-title {color:var(--atlas-ink);font-weight:700}
 .ga-atlas-breadcrumb-separator {color:#8b9bb0;font-size:.9rem;user-select:none}
-body.ui-final.is-app .ga-atlas-shell .topbar--premium .topbar-cta {
+body.ui-final.is-app [data-ga-atlas-shell] .topbar--premium .topbar-cta {
   background:var(--atlas-accent);color:white;border-radius:var(--atlas-control);box-shadow:none
 }
-body.ui-final.is-app .ga-atlas-shell .topbar--premium .topbar-cta:hover {background:#0d58a8}
-body.ui-final.is-app .ga-atlas-shell :is(a,button,summary,input,select,textarea):focus-visible {outline:2px solid #1681df;outline-offset:3px}
-body.ui-final.is-app .ga-atlas-shell :is(.sidebar-link,summary,.sidebar-foot__topup,.sidebar-foot__user):focus-visible {outline-color:#9ed7ff}
+body.ui-final.is-app [data-ga-atlas-shell] .topbar--premium .topbar-cta:hover {background:#0d58a8}
+body.ui-final.is-app [data-ga-atlas-shell] :is(a,button,summary,input,select,textarea):focus-visible {outline:2px solid #1681df;outline-offset:3px}
+body.ui-final.is-app [data-ga-atlas-shell] :is(.sidebar-link,summary,.sidebar-foot__topup,.sidebar-foot__user):focus-visible {outline-color:#9ed7ff}
 @media(max-width:900px){
- body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link {min-height:44px}
- body.ui-final.is-app .ga-atlas-shell .topbar-menu {min-width:44px;min-height:44px}
+ body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .sidebar--premium a.sidebar-link {min-height:44px}
+ body.ui-final.is-app [data-ga-atlas-shell] .topbar-menu {min-width:44px;min-height:44px}
  .ga-atlas-breadcrumb-separator {display:none}
 }
 @media(prefers-reduced-motion:reduce){
- body.ui-final.is-app .ga-atlas-shell :is(.sidebar-link,.topbar-action,.sidebar-foot__topup){transition:none!important;animation:none!important}
+ body.ui-final.is-app [data-ga-atlas-shell] :is(.sidebar-link,.topbar-action,.sidebar-foot__topup){transition:none!important;animation:none!important}
 }
 @media(forced-colors:active){
- body.ui-final.is-app .ga-atlas-shell > .app-main > main.app-content{background-image:none}
- body.ui-final.is-app .ga-atlas-shell .sidebar-link.active{outline:2px solid Highlight}
+ body.ui-final.is-app [data-ga-atlas-shell] > .app-main > main.app-content{background-image:none}
+ body.ui-final.is-app [data-ga-atlas-shell] .sidebar-link.active{outline:2px solid Highlight}
 }
 
 /* Atlas phase 2 — overview. Real data contracts and live fragment selectors stay intact. */
@@ -215,4 +215,69 @@ body.ui-final.is-app .ga-atlas-campaigns .campaigns-mobile-card__kpis {backgroun
  #campaign-studio.ga-atlas-studio .studio-masthead {padding:14px;gap:12px}
  #campaign-studio.ga-atlas-studio .studio-form {padding:12px;gap:13px}
  #campaign-studio.ga-atlas-studio .studio-progress-panel {padding:10px}
+}
+
+/* Atlas phase 4 — campaign dossier, analytics and operational requests. */
+body.ui-final.is-app .ga-atlas-detail {gap:16px;min-width:0}
+body.ui-final.is-app .ga-atlas-detail .campaign-detail__hero--minimal {
+ background:linear-gradient(115deg,#fff 45%,#eaf4ff);border-color:#d4e3f3;border-radius:var(--atlas-radius);box-shadow:none
+}
+body.ui-final.is-app .ga-atlas-detail .campaign-detail__masthead .ga-atlas-eyebrow {margin-block-end:9px}
+body.ui-final.is-app .ga-atlas-detail .campaign-detail__title {font-size:clamp(1.25rem,2.5vw,1.85rem);overflow-wrap:anywhere;color:var(--atlas-ink)}
+body.ui-final.is-app .ga-atlas-detail .campaign-detail__title-row {flex-wrap:wrap}
+body.ui-final.is-app .ga-atlas-detail .campaign-detail__hero-toolbar {background:#fff;border-top:1px solid var(--atlas-line);border-radius:0 0 var(--atlas-radius) var(--atlas-radius)}
+body.ui-final.is-app .ga-atlas-detail .campaign-detail__toolbar-track {gap:7px}
+body.ui-final.is-app .ga-atlas-detail .campaign-detail__toolbar-item {min-height:42px;border-radius:9px}
+body.ui-final.is-app .ga-atlas-detail .campaign-detail__action--primary {background:var(--atlas-accent);color:white}
+body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon {padding:14px;border-color:var(--atlas-line);border-radius:var(--atlas-radius);box-shadow:var(--atlas-shadow)}
+body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon__track {gap:8px}
+body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon__cell,
+body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon__cell:not(:first-child) {
+ background:#f6f9fc;color:var(--atlas-ink);min-height:94px;padding:12px;border:1px solid #e5ecf4;border-radius:11px;box-shadow:none;
+}
+body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon__cell--lead {background:#edf5ff;border-color:#c9dff5}
+body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon__value {color:var(--atlas-ink);font-size:clamp(1.15rem,2vw,1.65rem);overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon__name {color:var(--atlas-muted)}
+body.ui-final.is-app .ga-atlas-detail .tab-bar--ref {gap:5px;padding:6px;border-color:var(--atlas-line);border-radius:12px}
+body.ui-final.is-app .ga-atlas-detail .tab-bar--ref button {min-height:44px;color:var(--atlas-muted);border:1px solid transparent}
+body.ui-final.is-app .ga-atlas-detail .tab-bar--ref button.is-active {background:#edf5ff;color:#0d58a8;border-color:#c9dff5}
+body.ui-final.is-app .ga-atlas-detail :is(.campaign-overview-card,.campaign-detail-panel,.campaign-trend-card,.campaign-analytics-trend,.campaign-analytics-funnel,.campaign-analytics-spend) {
+ background:#fff;border-color:var(--atlas-line);border-radius:var(--atlas-radius);box-shadow:var(--atlas-shadow);padding:18px;min-width:0;
+}
+.ga-atlas-analysis-intro {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-block:0 12px}
+.ga-atlas-analysis-intro h2 {font-size:1.05rem;margin:0 0 4px;color:var(--atlas-ink)}
+.ga-atlas-analysis-intro p {margin:0;color:var(--atlas-muted);font-size:.78rem;line-height:1.8}
+.ga-atlas-source-note {display:inline-flex;align-items:center;padding:5px 9px;border-radius:7px;border:1px solid #dce5ef;background:#f6f9fc;color:#52657a;font-size:.7rem;line-height:1.5}
+body.ui-final.is-app .ga-atlas-detail :is(.campaign-analytics-trend__stats,.campaign-trend-card__stats) {gap:8px}
+body.ui-final.is-app .ga-atlas-detail :is(.campaign-analytics-trend__stat,.campaign-trend-card__stat) {background:#f4f7fb;border-radius:9px;border-color:#e5ecf4}
+body.ui-final.is-app .ga-atlas-detail :is(.campaign-analytics-trend__canvas,.campaign-trend-card__canvas,.campaign-analytics-spend__canvas) {min-width:0}
+body.ui-final.is-app .ga-atlas-detail #campaign-chart {min-height:300px}
+body.ui-final.is-app .ga-atlas-detail #campaign-chart-mini {min-height:210px}
+body.ui-final.is-app :is(.ga-atlas-remote,.ga-atlas-report,.ga-atlas-budget) {gap:16px;min-width:0}
+body.ui-final.is-app :is(.ga-atlas-remote,.ga-atlas-report,.ga-atlas-budget) .card {
+ background:#fff;border-color:var(--atlas-line);border-radius:var(--atlas-radius);box-shadow:var(--atlas-shadow)
+}
+body.ui-final.is-app .ga-atlas-remote .ga-remote-identity {background:linear-gradient(115deg,#fff,#eaf4ff);padding:18px}
+body.ui-final.is-app .ga-atlas-remote .ui-remote-grid {gap:14px}
+body.ui-final.is-app .ga-atlas-remote .ui-remote-grid>article {display:flex;flex-direction:column;min-width:0;padding:18px}
+body.ui-final.is-app .ga-atlas-remote .ui-remote-grid>article>form {margin-block-start:auto}
+body.ui-final.is-app .ga-atlas-operation-note {padding:13px 15px;border-radius:10px;line-height:1.9}
+body.ui-final.is-app .ga-atlas-operation-note strong {font-weight:750}
+body.ui-final.is-app .ga-atlas-remote .ui-remote-history {gap:10px}
+body.ui-final.is-app .ga-atlas-remote .ui-remote-grid :is(input,button) {min-height:44px}
+body.ui-final.is-app .ga-atlas-report .ga-atlas-report-filter {padding:16px}
+body.ui-final.is-app .ga-atlas-report .ui-section-tabs a {min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+body.ui-final.is-app .ga-atlas-report .ui-report-fact {background:#edf5ff;border:1px solid #d6e6f7;border-radius:11px;padding:14px}
+body.ui-final.is-app .ga-atlas-report .ui-report-result td {padding-block:13px}
+body.ui-final.is-app .ga-atlas-budget .ui-invoice-total {background:#edf5ff;border-radius:12px;border-color:#d6e6f7;padding:16px}
+body.ui-final.is-app .ga-atlas-budget .hero-actions .btn {min-height:44px}
+@media(max-width:650px){
+ body.ui-final.is-app .ga-atlas-detail :is(.campaign-overview-card,.campaign-detail-panel,.campaign-trend-card,.campaign-analytics-trend,.campaign-analytics-funnel,.campaign-analytics-spend) {padding:12px}
+ body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon {padding:10px}
+ body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon__track {grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon__cell {min-height:82px;padding:10px}
+ body.ui-final.is-app .ga-atlas-detail .campaign-kpi-ribbon__cell:last-child {grid-column:1/-1}
+ body.ui-final.is-app .ga-atlas-detail #campaign-chart {min-height:240px}
+ body.ui-final.is-app .ga-atlas-remote .ui-remote-grid>article {padding:13px}
+ body.ui-final.is-app .ga-atlas-report .ga-atlas-report-filter {padding:12px}
 }
