@@ -380,3 +380,42 @@ test('Atlas personal workspace — avatar dialog and support conversation', asyn
     }
   }
 });
+
+test('Atlas public experience — all pages and interactive tools on three viewports', async ({page}, testInfo) => {
+  test.setTimeout(180000);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const publicRoutes=['/','/features/','/how-it-works/','/pricing/','/faq/','/about/','/contact/','/legal/terms/','/legal/privacy/','/legal/refund/','/legal/content-policy/'];
+  for (const width of [375,768,1440]) {
+    await page.setViewportSize({width,height:900});
+    for (const route of publicRoutes) {
+      const response=await page.goto(route,{waitUntil:'domcontentloaded'});
+      expect(response.status(),route).toBe(200);
+      await expect(page.locator('body')).toHaveClass(/atlas-public/);
+      await expect(page.locator('main h1')).toHaveCount(1);
+      await expect(page.locator('.atlas-footer-intro')).toBeVisible();
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' @ '+width).toBe(true);
+      if(route==='/'){
+        await expect(page.locator('.atlas-path-card')).toHaveCount(2);
+        await expect(page.locator('.atlas-preview-frame')).toBeVisible();
+      }
+      if(route==='/pricing/'){
+        await expect(page.locator('[data-pr-calculator]')).toBeVisible();
+        await page.locator('#pr-budget').fill('۴۰');
+        await page.locator('#pr-cpm').fill('۲');
+        await expect(page.locator('#pr-view-result')).toHaveText('۲۰٬۰۰۰');
+      }
+      if(route==='/faq/'){
+        const input=page.locator('#pp-faq-query');
+        await expect(input).toBeVisible();
+        await input.fill('zz-no-match-atlas');
+        await expect(page.locator('[data-fq-empty]')).toBeVisible();
+        await page.locator('[data-fq-reset]').click();
+        await expect(page.locator('[data-fq-empty]')).not.toBeVisible();
+      }
+      if(process.env.TMADS_E2E_CAPTURE==='1'&&['/','/pricing/','/faq/','/features/'].includes(route)){
+        const name=route==='/'?'home':route.replaceAll('/','');
+        await page.screenshot({path:testInfo.outputPath('atlas-public-'+name+'-'+width+'.png'),fullPage:true,animations:'disabled'});
+      }
+    }
+  }
+});
