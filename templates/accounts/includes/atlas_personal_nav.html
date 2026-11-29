@@ -1,0 +1,6 @@
+<nav class="ga-atlas-personal-nav" aria-label="بخش‌های حساب و پشتیبانی">
+  <a href="{% url 'accounts:profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="user" size="sm" %} پروفایل و امنیت</a>
+  <a href="{% url 'accounts:mobile_settings' %}" {% if request.resolver_match.url_name == 'mobile_settings' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="smartphone" size="sm" %} تنظیمات پیامک</a>
+  <a href="{% url 'dashboard:notifications' %}" {% if request.resolver_match.url_name == 'notifications' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="bell" size="sm" %} اعلان‌ها</a>
+  <a href="{% url 'support:list' %}" {% if request.resolver_match.namespace == 'support' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="headphones" size="sm" %} پشتیبانی</a>
+</nav>

@@ -3,7 +3,7 @@
 {% block page_title %}اعلان‌ها{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack ui-notifications ga-notifications ga-notifications--minimal">
+<div class="app-stack ui-notifications ga-notifications ga-notifications--minimal ga-atlas-personal ga-atlas-notifications">
   <header class="ga-notifications__hero">
     <div class="ga-notifications__lead">
       <span class="ga-notifications__symbol" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="bell" size="md" %}</span>
@@ -17,16 +17,17 @@
       {% csrf_token %}
       <button class="btn btn-ghost btn-sm" type="submit">
         {% include "includes/lucide_icon.html" with name="check-check" size="sm" %}
-        خواندن همه
+        علامت‌گذاری همه به‌عنوان خوانده‌شده
       </button>
     </form>
     {% endif %}
   </header>
 
+  {% include "accounts/includes/atlas_personal_nav.html" %}
   <section class="ga-notifications__stream" aria-label="فهرست اعلان‌ها">
     <div class="ga-notifications__meta">
-      <h2>صندوق پیام</h2>
-      <span class="tabnums">{{ notifications|length|format_count }} مورد</span>
+      <h2>صندوق اعلان‌ها</h2>
+      <span class="tabnums">{{ notifications|length|format_count }} اعلان اخیر</span>
     </div>
 
     {% if notifications %}

@@ -123,3 +123,44 @@ def test_atlas_finance_navigation(client, customer_user, route, marker):
     if route == "refunds":
         assert 'name="order_id"' in html
         assert "واریز وجه به حساب بانکی نیست" in html
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("route,marker", [
+    ("accounts:profile", "ga-atlas-profile"),
+    ("accounts:mobile_settings", "ga-atlas-sms"),
+    ("dashboard:notifications", "ga-atlas-notifications"),
+    ("support:list", "ga-atlas-help"),
+    ("support:create", "ga-atlas-ticket-create"),
+])
+def test_atlas_personal_workspace_routes(client, customer_user, route, marker):
+    from django.urls import reverse
+    client.force_login(customer_user)
+    response = client.get(reverse(route))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert marker in html
+    assert 'aria-label="بخش‌های حساب و پشتیبانی"' in html
+    for name in ("accounts:profile", "accounts:mobile_settings", "dashboard:notifications", "support:list"):
+        assert reverse(name) in html
+    if route == "accounts:profile":
+        assert 'data-avatar-open' in html
+        assert 'name="action" value="password"' in html
+    elif route == "accounts:mobile_settings":
+        assert 'name="action" value="send"' in html
+    elif route == "support:create":
+        assert 'name="subject"' in html
+        assert 'name="body"' in html
+
+@pytest.mark.django_db
+def test_atlas_ticket_conversation_retains_owner_and_reply(client, customer_user):
+    from apps.support.models import SupportTicket, SupportMessage
+    from django.urls import reverse
+    ticket = SupportTicket.objects.create(customer=customer_user.customer_profile, subject="Atlas conversation")
+    SupportMessage.objects.create(ticket=ticket, author=customer_user, body="First message")
+    client.force_login(customer_user)
+    response = client.get(reverse("support:detail", args=[ticket.id]))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-atlas-ticket-detail" in html
+    assert "First message" in html
+    assert 'id="ticket-reply"' in html

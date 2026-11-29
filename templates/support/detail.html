@@ -3,9 +3,9 @@
 {% block page_title %}{{ ticket.subject }}{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack ui-support ga-help-workspace">
+<div class="app-stack ui-support ga-help-workspace ga-atlas-personal ga-atlas-ticket-detail">
 {% url 'support:list' as list_url %}
-<header class="dash-header ui-page-heading dash-header--luxe dash-header--rich">
+<header class="dash-header ui-page-heading dash-header--luxe dash-header--rich ga-page-head">
   <div class="dash-header__main">
     <div class="dash-header__title-row">
       <span class="dash-header__kicker">تیکت</span>
@@ -17,6 +17,7 @@
   </div>
   <a class="btn btn-ghost btn-sm" href="{{ list_url }}">بازگشت</a>
 </header>
+{% include "accounts/includes/atlas_personal_nav.html" %}
 <div class="ga-split ga-ticket-detail"><section class="card ui-conversation"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="message-square" %}</span><h2>گفتگو با پشتیبانی</h2></div></header>
   <div class="chat-thread" aria-label="تاریخچه گفتگو">
     {% for m in ticket.messages.all %}

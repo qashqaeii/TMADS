@@ -2,8 +2,9 @@
 {% block page_title %}تیکت جدید{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack ui-support ga-help-workspace">
-{% include "includes/dash_header.html" with page_icon="message-square" eyebrow="پشتیبانی" title="تیکت جدید" %}
+<div class="app-stack ui-support ga-help-workspace ga-atlas-personal ga-atlas-ticket-create">
+{% include "includes/dash_header.html" with page_icon="message-square" eyebrow="پشتیبانی" title="تیکت جدید" subtitle="جزئیات درخواست خود را برای بررسی ارسال کنید." with_sub=1 %}
+{% include "accounts/includes/atlas_personal_nav.html" %}
 <div class="ga-split"><form method="post" class="ga-panel" aria-label="ثبت درخواست پشتیبانی">
   <header class="ga-panel-head"><div class="ga-panel-title"><span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="message-circle" size="md" %}</span><div><h2>درخواست پشتیبانی</h2><p>موضوع و جزئیات را وارد کنید.</p></div></div></header><div class="ga-panel-body form-stack">
   {% csrf_token %}
@@ -13,6 +14,6 @@
   <div class="field"><label for="ticket-body">شرح درخواست</label><textarea id="ticket-body" aria-describedby="ticket-help" name="body" rows="5" maxlength="5000" required placeholder="جزئیات را بنویسید…">{{ body }}</textarea></div>
   <p class="section-description" id="ticket-help">مراحل بروز مشکل را بنویسید؛ رمز عبور و اطلاعات کارت بانکی را ارسال نکنید.</p>
   </div><footer class="ga-panel-foot"><a class="btn btn-ghost" href="{% url 'support:list' %}">بازگشت</a><button class="btn btn-primary" type="submit">ثبت تیکت</button></footer>
-</form><aside class="ga-panel"><header class="ga-panel-head"><h2>راهنمای ثبت درخواست</h2></header><div class="ga-panel-body"><ul class="ui-support-tips"><li>نام کمپین یا شماره فاکتور مربوط را ذکر کنید.</li><li>خطا یا رفتاری را که مشاهده کردید توضیح دهید.</li><li>اطلاعات محرمانه، رمز عبور یا شماره کارت را ننویسید.</li></ul><a href="{% url 'support:list' %}">پیگیری درخواست‌های قبلی</a></div></aside></div>
+</form><aside class="ga-panel"><header class="ga-panel-head"><h2>راهنمای ثبت درخواست</h2></header><div class="ga-panel-body"><ol class="ui-support-tips"><li>نام کمپین یا شماره فاکتور مربوط را ذکر کنید.</li><li>خطا یا رفتاری را که مشاهده کردید توضیح دهید.</li><li>اطلاعات محرمانه، رمز عبور یا شماره کارت را ننویسید.</li></ol><a href="{% url 'support:list' %}">پیگیری درخواست‌های قبلی</a></div></aside></div>
 </div>
 {% endblock %}
