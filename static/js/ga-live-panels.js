@@ -36,12 +36,13 @@
     return el;
   }
 
-  function showLoader(title, text) {
+  function showLoader(title, text, passive) {
     var el = ensureOverlay();
     var t = el.querySelector("[data-ga-live-title]");
     var d = el.querySelector("[data-ga-live-text]");
     if (t && title) t.textContent = title;
     if (d && text) d.textContent = text;
+    el.classList.toggle("ga-live-overlay--passive", !!passive);
     el.classList.add("is-active");
     el.setAttribute("aria-hidden", "false");
   }
@@ -57,23 +58,25 @@
     return "ga-live-reloaded:" + location.pathname + location.search;
   }
 
-  async function fetchRate(url) {
+  async function fetchRate(url, signal) {
     if (!url) return null;
     var res = await fetch(url, {
       credentials: "same-origin",
+      signal: signal,
       headers: { Accept: "text/html", "X-Requested-With": "XMLHttpRequest" },
     });
     if (!res.ok) return null;
     return res.text();
   }
 
-  async function fetchStats(url, campaignId) {
+  async function fetchStats(url, campaignId, signal) {
     if (!url) return null;
     var body = new URLSearchParams();
     if (campaignId) body.set("campaign_id", campaignId);
     var res = await fetch(url, {
       method: "POST",
       credentials: "same-origin",
+      signal: signal,
       headers: {
         Accept: "application/json",
         "X-Requested-With": "XMLHttpRequest",
@@ -100,6 +103,8 @@
   function markPanelsSyncing(on) {
     document.querySelectorAll("[data-ga-live-panel]").forEach(function (node) {
       node.classList.toggle("is-syncing", !!on);
+      if (on) node.setAttribute("aria-busy", "true");
+      else node.removeAttribute("aria-busy");
     });
   }
 
@@ -111,18 +116,22 @@
     var statsUrl = root.getAttribute("data-ga-live-stats-url") || "";
     var campaignId = root.getAttribute("data-ga-live-campaign-id") || "";
     var needsStats = !!statsUrl;
-    var justReloaded = sessionStorage.getItem(reloadKey()) === "1";
+    var justReloaded = false;
+    try { justReloaded = sessionStorage.getItem(reloadKey()) === "1"; } catch (e) { /* storage unavailable */ }
+    var controller = new AbortController();
+    var deadline = setTimeout(function () { controller.abort(); }, 15000);
 
     if (justReloaded) {
-      sessionStorage.removeItem(reloadKey());
+      try { sessionStorage.removeItem(reloadKey()); } catch (e) { /* storage unavailable */ }
       if (rateUrl) {
         try {
-          var htmlOnly = await fetchRate(rateUrl);
+          var htmlOnly = await fetchRate(rateUrl, controller.signal);
           applyRateHtml(htmlOnly);
         } catch (e) {
           /* keep server-rendered rate */
         }
       }
+      clearTimeout(deadline);
       return;
     }
 
@@ -133,29 +142,41 @@
       ? "نرخ گرام و آمار کمپین در حال همگام‌سازی است"
       : "نرخ لحظه‌ای گرام از بازار در حال به‌روزرسانی است";
 
-    showLoader(title, text);
+    showLoader(title, text, true);
+    // Do not reload while the user is interacting with the current page.
+    var interacted = false;
+    function noteInteraction() { interacted = true; }
+    document.addEventListener("pointerdown", noteInteraction, true);
+    document.addEventListener("keydown", noteInteraction, true);
+    document.addEventListener("input", noteInteraction, true);
     markPanelsSyncing(true);
 
     var statsPayload = null;
     try {
       var tasks = [];
-      if (rateUrl) tasks.push(fetchRate(rateUrl));
+      if (rateUrl) tasks.push(fetchRate(rateUrl, controller.signal));
       else tasks.push(Promise.resolve(null));
-      if (needsStats) tasks.push(fetchStats(statsUrl, campaignId));
+      if (needsStats) tasks.push(fetchStats(statsUrl, campaignId, controller.signal));
       else tasks.push(Promise.resolve(null));
 
-      var results = await Promise.all(tasks);
-      applyRateHtml(results[0]);
-      statsPayload = results[1];
+      var results = await Promise.allSettled(tasks);
+      if (results[0].status === "fulfilled") applyRateHtml(results[0].value);
+      statsPayload = results[1].status === "fulfilled" ? results[1].value : null;
 
-      if (statsPayload && Number(statsPayload.refreshed) > 0) {
-        sessionStorage.setItem(reloadKey(), "1");
-        location.reload();
-        return;
+      if (statsPayload && Number(statsPayload.refreshed) > 0 && !interacted && !document.querySelector("dialog[open]")) {
+        try {
+          sessionStorage.setItem(reloadKey(), "1");
+          location.reload();
+          return;
+        } catch (e) { /* keep current page if storage is unavailable */ }
       }
     } catch (err) {
       /* keep cached UI */
     } finally {
+      clearTimeout(deadline);
+      document.removeEventListener("pointerdown", noteInteraction, true);
+      document.removeEventListener("keydown", noteInteraction, true);
+      document.removeEventListener("input", noteInteraction, true);
       markPanelsSyncing(false);
       hideLoader();
     }
