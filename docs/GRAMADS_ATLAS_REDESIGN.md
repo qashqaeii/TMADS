@@ -23,3 +23,5 @@ Phase 8: profile and avatar dialog, login security, SMS enrollment/preferences, 
 Phase 8 browser regression: open and close avatar dialog with Escape, navigate seeded support conversation, inspect reply form and document overflow at 375/768/1440px. No profile mutation, message submission or OTP request. Capture profile and conversation screenshots in disposable CI.
 
 The avatar dialog heading was intentionally rewritten in the formal Atlas microcopy. Update the old exact-copy test to assert the new heading and its accessible ID; retain every avatar choice, default, save, and ownership assertion.
+
+Phase 9A: command centre overview and grouped operator sidebar, decision queues before central treasury, direct links to funding and central credentials. Preserve IRR liabilities, permissions and provider operations. Prior phase 637 pytest and 8 browser tests passed. New HEAD verification pending.

@@ -451,3 +451,44 @@ body.ui-final.is-app .ga-atlas-ticket-detail .ga-facts strong {overflow-wrap:any
  body.ui-final.is-app .ga-atlas-ticket-detail .msg-bubble {max-width:100%}
  body.ui-final.is-app .ga-atlas-ticket-detail .chat-compose {padding:12px}
 }
+
+/* Atlas phase 9 — operations command centre. */
+body.ui-final.is-app .ga-atlas-ops{--ops-ink:var(--atlas-ink);--ops-muted:var(--atlas-muted);--ops-line:var(--atlas-line);--ops-accent:var(--atlas-accent);gap:15px}
+body.ui-final.is-app .ga-atlas-ops .ga-page-head{background:linear-gradient(115deg,#fff 45%,#eaf4ff);border:1px solid #d4e3f3;border-radius:var(--atlas-radius);padding:16px 18px;box-shadow:none}
+body.ui-final.is-app .ga-atlas-ops .ga-page-head h1{font-size:clamp(1.25rem,2.2vw,1.8rem);color:var(--atlas-ink);overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-ops .ga-panel{border-color:var(--atlas-line);border-radius:var(--atlas-radius);box-shadow:var(--atlas-shadow)}
+body.ui-final.is-app .ga-atlas-ops .ops-lead{background:#101f34;border:1px solid #293e55;border-radius:var(--atlas-radius);min-height:136px}
+body.ui-final.is-app .ga-atlas-ops .ops-lead__actions{flex-shrink:1;min-width:0}
+body.ui-final.is-app .ga-atlas-ops .ops-lead__actions .btn{white-space:normal}
+body.ui-final.is-app .ga-atlas-ops .ops-lead::after{display:none}
+body.ui-final.is-app .ga-atlas-ops .ops-lead__meta{color:#bbcee2}
+body.ui-final.is-app .ga-atlas-ops .ga-ops-liabilities{background:#101f34;border-radius:var(--atlas-radius)}
+body.ui-final.is-app .ga-atlas-ops .ga-ops-liabilities .ga-amount{overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-ops .ops-section-heading h2{color:var(--atlas-ink)}
+body.ui-final.is-app .ga-atlas-ops .ops-section-heading p{color:var(--atlas-muted)}
+body.ui-final.is-app .ga-atlas-ops .ops-section-heading__count{border-radius:8px}
+body.ui-final.is-app .ga-atlas-ops .ga-ops-queue .ga-queue-item{border:1px solid #e5edf5;background:#fff;margin-block-end:5px}
+body.ui-final.is-app .ga-atlas-ops .ga-ops-queue .ga-queue-item:hover{background:#edf5ff;border-color:#c9dff5}
+body.ui-final.is-app .ga-atlas-ops .ga-ops-queue .ga-queue-item>div{min-width:0}
+body.ui-final.is-app .ga-atlas-ops .ga-ops-queue .ga-queue-number{background:#edf5ff;border:1px solid #d6e6f7}
+.ga-atlas-ops-nav{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:6px;background:#fff;border:1px solid var(--atlas-line);border-radius:12px;min-width:0}
+.ga-atlas-ops-nav>a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;min-width:0;border:1px solid transparent;border-radius:8px;padding:6px 10px;color:#52657a;text-decoration:none;font-size:.75rem}
+.ga-atlas-ops-nav>a:hover{background:#f4f7fb}
+.ga-atlas-ops-nav>a[aria-current="page"]{background:#edf5ff;border-color:#c9dff5;color:#0d58a8;font-weight:750}
+.ga-atlas-ops-nav .ga-atlas-ops-home{font-weight:700;color:#1269c2}
+.ga-atlas-ops-nav-label{font-size:.7rem;color:#52657a;padding-inline:7px;border-inline-start:1px solid var(--atlas-line)}
+.ga-atlas-ops-sidebar .ga-atlas-ops-nav-heading{padding-block-start:8px;margin-block:6px 3px;border-top:1px solid #30445b;font-size:.67rem;color:#a7b9cd}
+body.ui-final.is-app .ga-atlas-ops :is(.ops-review-journey,.ops-context-strip,.ops-api-signal,.sms-kpi,.ops-ads-treasury){border-radius:var(--atlas-radius)}
+body.ui-final.is-app .ga-atlas-ops .ops-review-decisions{border-color:#c9dff5}
+body.ui-final.is-app .ga-atlas-ops .ops-review-fact{min-width:0;overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-ops .ga-queue-card .ga-queue-decision{background:#f6f9fc;border:1px solid #e5edf5;border-radius:10px;padding:12px}
+body.ui-final.is-app .ga-atlas-ops .data-table th{background:#f4f7fb;color:var(--atlas-muted)}
+body.ui-final.is-app .ga-atlas-ops .data-table tbody tr:hover{background:#f6faff}
+body.ui-final.is-app .ga-atlas-ops .ops-report-results .table-wrap{min-width:0}
+body.ui-final.is-app .ga-atlas-ops .ops-pager{flex-wrap:wrap}
+@media(max-width:650px){
+ body.ui-final.is-app .ga-atlas-ops .ga-page-head{padding:12px}
+ body.ui-final.is-app .ga-atlas-ops .ops-lead{padding:16px;min-height:0}
+ .ga-atlas-ops-nav-label{width:100%;padding:4px 7px;border-inline-start:0;border-top:1px solid var(--atlas-line)}
+ .ga-atlas-ops-nav>a{flex:1 1 40%;min-height:42px}
+}

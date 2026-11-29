@@ -71,18 +71,21 @@
             <span>مدیریت پلتفرم</span>
             <span class="sidebar-admin-chevron" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chevron-down" size="sm" %}</span>
           </summary>
-          <div class="sidebar-admin-block">
+          <div class="sidebar-admin-block ga-atlas-ops-sidebar">
           <a href="{% url 'operations:overview' %}" class="sidebar-link {% if request.path == '/ops/' or request.path == '/ops' %}active{% endif %}"{% if request.path == '/ops/' or request.path == '/ops' %} aria-current="page"{% endif %}>
             <span class="nav-icon">{% include "includes/nav_icon.html" with icon="ops" %}</span>
             <span class="nav-label">نمای کلی</span>
           </a>
+          <h2 class="ga-atlas-nav-label ga-atlas-ops-nav-heading">تبلیغات و حساب‌ها</h2>
           <a href="{% url 'operations:campaigns' %}" class="sidebar-link {% if '/ops/campaigns' in request.path %}active{% endif %}"{% if '/ops/campaigns' in request.path %} aria-current="page"{% endif %}>
             <span class="nav-icon">{% include "includes/nav_icon.html" with icon="check" %}</span>
             <span class="nav-label">بررسی کمپین</span>
           </a>
           <a href="{% url 'operations:remote_operations' %}" class="sidebar-link {% if '/ops/remote-operations' in request.path %}active{% endif %}"><span class="nav-icon">{% include "includes/lucide_icon.html" with name="sliders-horizontal" size="sm" %}</span><span class="nav-label">عملیات تبلیغات</span></a>
           <a href="{% url 'operations:related_accounts' %}" class="sidebar-link {% if '/ops/related-accounts' in request.path %}active{% endif %}"><span class="nav-icon">{% include "includes/lucide_icon.html" with name="network" size="sm" %}</span><span class="nav-label">حساب‌های زیرمجموعه</span></a>
-          <a href="{% url 'operations:telegram_account' %}" class="sidebar-link {% if '/ops/telegram-account' in request.path %}active{% endif %}"><span class="nav-icon">{% include "includes/lucide_icon.html" with name="chart-no-axes-combined" size="sm" %}</span><span class="nav-label">گزارش حساب تلگرام</span></a>
+          <a href="{% url 'operations:telegram_account' %}" class="sidebar-link {% if request.resolver_match.url_name == 'telegram_account' %}active{% endif %}"><span class="nav-icon">{% include "includes/lucide_icon.html" with name="chart-no-axes-combined" size="sm" %}</span><span class="nav-label">گزارش حساب تلگرام</span></a>
+          <h2 class="ga-atlas-nav-label ga-atlas-ops-nav-heading">مالی و تطبیق</h2>
+          <a href="{% url 'operations:funding_transfers' %}" class="sidebar-link {% if '/ops/funding-transfers' in request.path %}active{% endif %}"{% if '/ops/funding-transfers' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="repeat" size="sm" %}</span><span class="nav-label">تطبیق انتقال اعتبار</span></a>
           <a href="{% url 'operations:refunds' %}" class="sidebar-link {% if '/ops/refunds' in request.path %}active{% endif %}"{% if '/ops/refunds' in request.path %} aria-current="page"{% endif %}>
             <span class="nav-icon">{% include "includes/nav_icon.html" with icon="refund" %}</span>
             <span class="nav-label">بازپرداخت‌ها</span>
@@ -91,6 +94,8 @@
             <span class="nav-icon nav-icon--gram">{% include "includes/gram_icon.html" with size="sm" decorative=1 %}</span>
             <span class="nav-label">نرخ گرام</span>
           </a>
+          <h2 class="ga-atlas-nav-label ga-atlas-ops-nav-heading">پایش و امنیت</h2>
+          <a href="{% url 'operations:platform_api_token' %}" class="sidebar-link {% if request.resolver_match.url_name == 'platform_api_token' %}active{% endif %}"{% if request.resolver_match.url_name == 'platform_api_token' %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="key-round" size="sm" %}</span><span class="nav-label">اتصال API مرکزی</span></a>
           <a href="{% url 'operations:sms' %}" class="sidebar-link {% if '/ops/sms/' in request.path %}active{% endif %}"{% if '/ops/sms/' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="message-square" size="sm" %}</span><span class="nav-label">مدیریت پیامک</span></a>
           <a href="{% url 'operations:api_status' %}" class="sidebar-link {% if '/ops/api-status' in request.path %}active{% endif %}"{% if '/ops/api-status' in request.path %} aria-current="page"{% endif %}>
             <span class="nav-icon">{% include "includes/nav_icon.html" with icon="api" %}</span>
