@@ -1,0 +1,56 @@
+/* Atlas access — a single, accessible authentication language. */
+.ui-final.atlas-auth{--ao-ink:#15283e;--ao-muted:#52657a;--ao-blue:#1269c2;--ao-border:#dce5ef;min-height:100vh;min-height:100dvh;max-height:none;height:auto;overflow:visible;display:flex;flex-direction:column;background:#f4f7fb;color:#15283e}
+.ui-final.atlas-auth .studio-auth-header{padding:12px 0 0;background:transparent;border:0;box-shadow:none;flex:none}
+.ui-final.atlas-auth .studio-auth-nav{width:min(1060px,calc(100% - 32px));min-height:56px;padding:8px 14px;border:1px solid #dce5ef;border-radius:12px;background:#fff;box-shadow:none;backdrop-filter:none}
+.ui-final.atlas-auth .studio-back{color:#52657a;font-size:.8rem}
+.ui-final.atlas-auth .site-main--public{display:grid;align-items:center;flex:1 0 auto;min-height:0;width:100%;max-width:none;overflow:visible;padding:0}
+.ui-final.atlas-auth :is(.ao-screen,.pp-auth-recovery){height:auto;min-height:0!important;display:grid;place-items:center;padding:clamp(16px,3vw,36px) 16px!important;background:transparent!important;width:100%}
+.ui-final.atlas-auth .ao-layout{width:min(100%,960px);max-width:960px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);height:auto;min-height:0;max-height:none;padding:8px;gap:8px;border:1px solid #dce5ef;border-radius:18px;background:#fff;box-shadow:0 16px 44px #1029430d;overflow:visible}
+.ui-final.atlas-auth .ao-layout .ao-form-card{height:auto;min-height:0;max-height:none;gap:18px;padding:clamp(18px,3vw,32px)!important;overflow:visible;border:0;border-radius:12px;box-shadow:none;background:white}
+.ui-final.atlas-auth .ao-form-head{gap:20px}
+.ui-final.atlas-auth .ao-form-switch{max-width:none;gap:4px;background:#f4f7fb;border-color:#dce5ef;padding:4px;border-radius:10px}
+.ui-final.atlas-auth .ao-form-switch a{min-height:38px}
+.ui-final.atlas-auth .ao-form-switch a[aria-current=page]{color:#1269c2;background:#fff;box-shadow:0 1px 5px #10294313}
+.ui-final.atlas-auth .ao-heading h1{font-size:clamp(1.35rem,2.3vw,1.85rem)!important;line-height:1.5!important}
+.ui-final.atlas-auth .ao-heading p{font-size:.8rem;line-height:1.85;color:#52657a}
+.ui-final.atlas-auth .ao-form-card .form-stack{gap:12px;min-height:0;flex:0 0 auto}
+.ui-final.atlas-auth .ui-auth-card .field{display:grid;gap:5px;min-width:0}
+.ui-final.atlas-auth .ui-auth-card .field label{font-size:.82rem;font-weight:700;color:#15283e}
+.ui-final.atlas-auth .ui-auth-card .field input:not([type=hidden]):not([type=checkbox]):not([type=radio]){min-height:46px!important;height:auto!important;padding-block:10px;border-radius:10px;border:1px solid #dce5ef;background:#f8fafc;color:#15283e;font-size:.9rem}
+.ui-final.atlas-auth .ui-auth-card .field input:focus-visible{border-color:#1269c2!important;background:#fff!important;box-shadow:0 0 0 3px #1269c21a!important}
+.ui-final.atlas-auth .ui-auth-card .field input[aria-invalid=true]{border-color:#b93f50!important}
+.ui-final.atlas-auth .ao-form-card .field-help,.ui-final.atlas-auth .atlas-recovery-card .field-help{display:block;color:#52657a;font-size:.72rem;line-height:1.65}
+.ui-final.atlas-auth .field-help ul{margin-block:4px;padding-inline-start:18px}
+.ui-final.atlas-auth .ui-auth-card .form-error{font-size:.79rem;line-height:1.75;overflow-wrap:anywhere;border-radius:8px}
+.ui-final.atlas-auth .ui-auth-card .form-error ul{margin:0;padding-inline-start:18px}
+.ui-final.atlas-auth .ui-auth-card .btn-primary{min-height:46px!important;height:auto;margin-top:4px;background:#1269c2;border:1px solid #1269c2;color:white;border-radius:10px;box-shadow:none;white-space:normal}
+.ui-final.atlas-auth .ui-auth-card .btn-primary:hover{background:#0d58a8;border-color:#0d58a8;transform:none}
+.ui-final.atlas-auth .studio-login-recovery{font-size:.8rem}
+.ui-final.atlas-auth .ao-form-card .pp-register-terms{font-size:.75rem;line-height:1.85}
+.atlas-auth-help{border-top:1px solid #e5edf5;padding-top:12px;margin:0;text-align:center;font-size:.8rem;color:#52657a;line-height:1.8}
+.atlas-auth-help a{color:#1269c2;font-weight:700}
+.ui-final.atlas-auth .ao-layout .ao-aside{min-height:100%;height:auto;padding:clamp(20px,3vw,32px);background:radial-gradient(ellipse at 15% 20%,#254b71,transparent 65%),#101f34;border:1px solid #293e55;border-radius:12px;box-shadow:none;gap:16px;justify-content:space-between}
+.atlas-auth-overline{font-size:.7rem;letter-spacing:.09em;color:#b5c9de;direction:ltr;align-self:flex-start}
+.atlas-auth-overline span{color:#8fd6ff}
+.ui-final.atlas-auth .ao-art{width:min(100%,340px);height:auto;max-height:240px}
+.ui-final.atlas-auth .ao-aside-copy h2{font-size:clamp(1.35rem,2.4vw,1.95rem);line-height:1.5}
+.ui-final.atlas-auth .ao-aside-copy>p:not(.ao-overline){display:block;font-size:.85rem;line-height:1.85}
+.ui-final.atlas-auth .ao-benefits{display:flex}
+.atlas-auth-onboarding{list-style:none;display:grid;gap:8px;margin:6px 0;padding:0}
+.atlas-auth-onboarding li{display:flex;gap:8px;align-items:center;color:#d2dfed;font-size:.77rem}
+.atlas-auth-onboarding li span{color:#a7d4ff;font-size:.7rem;font-weight:700;border-inline-end:1px solid #405771;padding-inline-end:8px}
+.ui-final.atlas-auth .studio-auth-footer{width:min(1060px,calc(100% - 32px));margin-inline:auto;padding:8px 0 16px;flex:none;color:#52657a;font-size:.75rem}
+.ui-final.atlas-auth .atlas-recovery-card{width:min(100%,480px);max-width:480px;display:grid;gap:16px;padding:clamp(20px,4vw,32px);border:1px solid #dce5ef;border-radius:18px;background:#fff;box-shadow:0 16px 44px #1029430d;min-width:0}
+.ui-final.atlas-auth .atlas-recovery-card h1{font-size:clamp(1.4rem,2.5vw,1.9rem);margin:0;line-height:1.55}
+.ui-final.atlas-auth .atlas-recovery-card p{line-height:1.95;overflow-wrap:anywhere;margin:0}
+.atlas-recovery-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0 0 14px;border-bottom:1px solid #dce5ef}
+.atlas-recovery-steps li{display:grid;justify-items:center;gap:5px;color:#52657a;font-size:.72rem;min-width:0;text-align:center}
+.atlas-recovery-steps li span{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#f4f7fb;border:1px solid #dce5ef}
+.atlas-recovery-steps li[aria-current=step]{color:#1269c2;font-weight:750}
+.atlas-recovery-steps li[aria-current=step] span{background:#1269c2;color:#fff;border-color:#1269c2}
+.atlas-auth-invalid{display:grid;gap:6px;padding:12px;border:1px solid #ecc8cf;background:#fff5f6;color:#9a3042;border-radius:10px;font-size:.82rem}
+.ui-final.atlas-auth .atlas-recovery-card .pp-auth-context{font-size:.78rem;background:#f4f7fb;border:1px solid #dce5ef;border-radius:10px;padding:12px}
+.ui-final.atlas-auth :is(a,button):focus-visible{outline:2px solid #1269c2;outline-offset:3px}
+@media(max-width:760px){.ui-final.atlas-auth .ao-layout{grid-template-columns:minmax(0,1fr);max-width:440px;padding:4px}.ui-final.atlas-auth .ao-layout .ao-aside{display:none}.ui-final.atlas-auth .ao-layout .ao-form-card{padding:18px!important;gap:15px}.ui-final.atlas-auth .ao-form-head{gap:12px}.ui-final.atlas-auth .studio-auth-footer{justify-content:center;text-align:center;flex-wrap:wrap}}
+@media(max-width:365px){.ui-final.atlas-auth .ao-layout .ao-form-card{padding:12px!important}}
+@media(prefers-reduced-motion:reduce){.ui-final.atlas-auth *,.ui-final.atlas-auth *::before,.ui-final.atlas-auth *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

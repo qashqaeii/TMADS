@@ -5,16 +5,18 @@
 {% block content %}
 <section class="auth-screen ui-auth-screen ao-screen"><div class="pp-auth-layout ao-layout">
   <div class="auth-card auth-card--exec ui-auth-card ao-form-card">
-    <div class="ao-form-head"><div class="ao-form-switch" aria-label="دسترسی به حساب"><a href="{% url 'accounts:login' %}">ورود</a><a href="{% url 'accounts:register' %}" aria-current="page">ثبت‌نام</a></div><div class="ao-heading"><span class="ui-auth-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="user-plus" size="md" %}</span><div><h1>ساخت حساب کاربری</h1><p>بدون پرداخت یا انتشار تبلیغ.</p></div></div></div>
-    <form method="post" class="form-stack">
+    <div class="ao-form-head"><div class="ao-form-switch" aria-label="دسترسی به حساب"><a href="{% url 'accounts:login' %}">ورود</a><a href="{% url 'accounts:register' %}" aria-current="page">ثبت‌نام</a></div><div class="ao-heading"><span class="ui-auth-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="user-plus" size="md" %}</span><div><h1>ساخت حساب کاربری</h1><p>برای شروع، نام کاربری، شماره تماس و رمز عبور خود را وارد کنید.</p></div></div></div>
+    <form method="post" class="form-stack atlas-auth-form">
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
       {% for field in form %}{% include "includes/auth_field.html" with field=field %}{% endfor %}
-      <p class="auth-links pp-register-terms"><a href="{% url 'public:terms' %}">شرایط استفاده</a> و <a href="{% url 'public:privacy' %}">حریم خصوصی</a></p>
+      <p class="auth-links pp-register-terms">پیش از ایجاد حساب، <a href="{% url 'public:terms' %}">شرایط استفاده</a> و <a href="{% url 'public:privacy' %}">حریم خصوصی</a> را مطالعه کنید.</p>
       <button class="btn btn-primary btn-lg" type="submit">ایجاد حساب {% include "includes/lucide_icon.html" with name="arrow-left" size="btn" %}</button>
     </form>
+    <p class="atlas-auth-help">قبلاً ثبت‌نام کرده‌اید؟ <a href="{% url 'accounts:login' %}">ورود به حساب</a></p>
   </div>
 <aside class="pp-auth-aside ao-aside" aria-labelledby="ao-aside-title">
+  <div class="atlas-auth-overline">GRAMADS <span>·</span> GET STARTED</div>
   <figure class="ao-scene" aria-hidden="true">
     <span class="ao-halo"></span><span class="ao-ring"></span>
     <img class="ao-art" src="{% static 'img/workflow/tmads_workflow_hero.webp' %}" width="480" height="360" alt="" decoding="async" fetchpriority="high">
@@ -22,7 +24,7 @@
   <div class="ao-aside-copy">
   <h2 id="ao-aside-title">از ایده تا <em>اولین کمپین.</em></h2>
   <p>هدف و پیام را آماده کنید؛ جزئیات را پیش از سفارش مرور کنید.</p>
-  <div class="ao-benefits"><span>{% include "includes/lucide_icon.html" with name="target" size="sm" %}مخاطب</span><span>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %}بودجه</span><span>{% include "includes/lucide_icon.html" with name="clipboard-check" size="sm" %}پیش‌نویس</span></div>
+  <ol class="atlas-auth-onboarding" aria-label="مسیر شروع پس از ثبت‌نام"><li><span>۰۱</span> انتخاب مسیر حساب تبلیغاتی</li><li><span>۰۲</span> آماده‌سازی پیش‌نویس کمپین</li><li><span>۰۳</span> بررسی هزینه و شرایط ارسال</li></ol><div class="ao-benefits"><span>{% include "includes/lucide_icon.html" with name="target" size="sm" %}مخاطب</span><span>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %}بودجه</span><span>{% include "includes/lucide_icon.html" with name="clipboard-check" size="sm" %}پیش‌نویس</span></div>
   </div>
  </aside>
 </div></section>
