@@ -1,0 +1,88 @@
+/* Atlas / GramAds — authenticated design system, phase 1.
+   Keep public pages, route permissions, form semantics and the final glyph reset intact. */
+body.ui-final.is-app {
+  --atlas-ink: #15283e;
+  --atlas-muted: #52657a;
+  --atlas-accent: #1269c2;
+  --atlas-canvas: #f4f7fb;
+  --atlas-surface: #fff;
+  --atlas-line: #dce5ef;
+  --atlas-radius: 16px;
+  --atlas-control: 10px;
+  --atlas-gap: 16px;
+  --atlas-shadow: 0 1px 2px #10294308, 0 7px 20px #10294305;
+  --gw-ink: var(--atlas-ink);
+  --gw-muted: var(--atlas-muted);
+  --gw-accent: var(--atlas-accent);
+  --gw-canvas: var(--atlas-canvas);
+  --gw-stroke: var(--atlas-line);
+  --gw-radius: var(--atlas-radius);
+  --gw-shadow: var(--atlas-shadow);
+}
+body.ui-final.is-app .ga-atlas-shell > .app-main > main.app-content {
+  background: var(--atlas-canvas);
+  background-image: radial-gradient(ellipse at 92% 0%, #e6f1ff 0, transparent 420px);
+  background-attachment: scroll;
+}
+body.ui-final.is-app .ga-atlas-shell > .app-main {min-inline-size:0}
+body.ui-final.is-app .ga-atlas-shell .page-frame {min-inline-size:0}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium {
+  background: #101f34 !important;
+  border-inline-end: 1px solid #22364d !important;
+  box-shadow: none !important;
+}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium::before,
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium::after {content:none!important}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-head {
+  min-height:74px; margin-inline:16px; padding-inline:2px;
+  border-bottom-color:#2a3b50!important;
+}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-brand-text strong {font-size:1.08rem}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-brand-text small {
+  color:#a7b9cd;font-size:.68rem;letter-spacing:0;font-weight:450;white-space:normal
+}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-scroll {padding:13px 12px 16px}
+.ga-atlas-nav-section {display:grid;gap:3px;min-inline-size:0}
+.ga-atlas-nav-section + .ga-atlas-nav-section {margin-block-start:14px;padding-block-start:12px;border-block-start:1px solid #28394e}
+.ga-atlas-nav-label {font-size:.68rem;font-weight:650;color:#a7b9cd;margin:0 9px 5px;line-height:1.6}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link {
+  border-radius:9px;min-height:41px;padding:5px 10px;gap:10px;color:#cbd7e5!important;
+  border:1px solid transparent;box-shadow:none;font-size:.83rem;
+}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-link .nav-icon {color:#9fb5cb;flex-basis:24px;width:24px;height:24px}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link:hover {background:#20344d;color:white!important;border-color:transparent}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link.active {
+  background:#213f60;color:#fff!important;border-color:#375b81;box-shadow:none
+}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link.active::before {background:#70c3ff;box-shadow:none;inset-block:10px;border-radius:3px}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link.active .nav-icon {color:#95d3ff}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-admin-group {background:transparent;border-color:#30445b;margin-block-start:4px}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-admin-group[open] > summary {background:#1b3048}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-foot--compact {background:#101f34!important;border-top-color:#2a3b50!important;padding-inline:12px}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-foot__row {background:#192f48;border-color:#354c65;border-radius:12px}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-foot__balance-label,
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-foot__role {color:#a7b9cd}
+body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium .sidebar-foot__topup {background:#244d75;color:#c7e7ff;min-width:40px;min-height:40px}
+body.ui-final.is-app .ga-atlas-shell .topbar--premium {
+  background:#fff!important;border-bottom:1px solid var(--atlas-line)!important;box-shadow:none!important;
+}
+body.ui-final.is-app .ga-atlas-shell .topbar-title {color:var(--atlas-ink);font-weight:700}
+.ga-atlas-breadcrumb-separator {color:#8b9bb0;font-size:.9rem;user-select:none}
+body.ui-final.is-app .ga-atlas-shell .topbar--premium .topbar-cta {
+  background:var(--atlas-accent);color:white;border-radius:var(--atlas-control);box-shadow:none
+}
+body.ui-final.is-app .ga-atlas-shell .topbar--premium .topbar-cta:hover {background:#0d58a8}
+body.ui-final.is-app .ga-atlas-shell :is(a,button,summary,input,select,textarea):focus-visible {outline:2px solid #1681df;outline-offset:3px}
+body.ui-final.is-app .ga-atlas-shell :is(.sidebar-link,summary,.sidebar-foot__topup,.sidebar-foot__user):focus-visible {outline-color:#9ed7ff}
+@media(max-width:900px){
+ body.ui-final.is-app .ui-shell.ga-atlas-shell .sidebar--premium a.sidebar-link {min-height:44px}
+ body.ui-final.is-app .ga-atlas-shell .topbar-menu {min-width:44px;min-height:44px}
+ .ga-atlas-breadcrumb-separator {display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body.ui-final.is-app .ga-atlas-shell :is(.sidebar-link,.topbar-action,.sidebar-foot__topup){transition:none!important;animation:none!important}
+}
+@media(forced-colors:active){
+ body.ui-final.is-app .ga-atlas-shell > .app-main > main.app-content{background-image:none}
+ body.ui-final.is-app .ga-atlas-shell .sidebar-link.active{outline:2px solid Highlight}
+}

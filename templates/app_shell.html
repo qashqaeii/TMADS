@@ -3,7 +3,7 @@
 {% block page_styles %}{{ block.super }}{% if user.is_platform_manager %}<link rel="stylesheet" href="{% static 'css/gramads-ops-premium.css' %}">{% endif %}{% endblock %}
 {% block body_class %}is-app ga-workspace-system{% endblock %}
 {% block body %}
-<div class="app-layout ui-shell" x-data="{ open: false, accountOpen: false }" @keydown.escape.window="open = false; accountOpen = false">
+<div class="app-layout ui-shell ga-atlas-shell" x-data="{ open: false, accountOpen: false }" @keydown.escape.window="open = false; accountOpen = false">
   <div class="sidebar-backdrop mobile-only" x-show="open" x-transition.opacity @click="open = false" x-cloak aria-hidden="true"></div>
   <aside class="sidebar sidebar--premium" :class="{ 'is-open': open }" id="app-sidebar" aria-label="ناوبری پنل" data-mobile-drawer>
     <header class="sidebar-head">
@@ -11,7 +11,7 @@
         {% include "includes/brand_mark.html" %}
         <span class="sidebar-brand-text">
           <strong>{{ PRODUCT_NAME }}</strong>
-          <small lang="en" dir="ltr">فضای کار</small>
+          <small>{% if user.is_platform_manager %}مرکز عملیات{% else %}مدیریت تبلیغات تلگرام{% endif %}</small>
         </span>
       </a>
       <button type="button" class="sidebar-close mobile-only" @click="open = false" aria-label="بستن منو">{% include "includes/lucide_icon.html" with name="x" size="btn" %}</button>
@@ -20,6 +20,7 @@
     <div class="sidebar-scroll">
       <nav class="sidebar-nav" aria-label="منوی اصلی">
         {% if user.role == "customer" %}
+        <div class="ga-atlas-nav-section" role="group" aria-labelledby="atlas-nav-work"><h2 id="atlas-nav-work" class="ga-atlas-nav-label">فضای کار</h2>
         <a href="{% url 'dashboard:home' %}" class="sidebar-link {% if request.path == '/app/' or request.path == '/app' %}active{% endif %}"{% if request.path == '/app/' or request.path == '/app' %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/nav_icon.html" with icon="dashboard" %}</span>
           <span class="nav-label">داشبورد</span>
@@ -31,6 +32,8 @@
 
         <a href="{% url 'accounts:related_account' %}" class="sidebar-link {% if '/accounts/advertiser-account' in request.path %}active{% endif %}"><span class="nav-icon">{% include "includes/lucide_icon.html" with name="building-2" size="sm" %}</span><span class="nav-label">حساب تبلیغاتی</span></a>
         <a href="{% url 'accounts:advertiser_assets' %}" class="sidebar-link {% if '/accounts/advertiser-assets' in request.path %}active{% endif %}"{% if '/accounts/advertiser-assets' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="users" size="sm" %}</span><span class="nav-label">مخاطبان و تبدیل</span></a>
+        </div>
+        <div class="ga-atlas-nav-section" role="group" aria-labelledby="atlas-nav-finance"><h2 id="atlas-nav-finance" class="ga-atlas-nav-label">امور مالی</h2>
         <a href="{% url 'finance:wallet' %}" class="sidebar-link {% if '/finance/wallet' in request.path or '/finance/topup' in request.path or '/finance/transactions' in request.path %}active{% endif %}"{% if '/finance/wallet' in request.path or '/finance/topup' in request.path or '/finance/transactions' in request.path %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/nav_icon.html" with icon="wallet" %}</span>
           <span class="nav-label">کیف پول</span>
@@ -44,6 +47,8 @@
           <span class="nav-label">بازپرداخت</span>
         </a>
 
+        </div>
+        <div class="ga-atlas-nav-section" role="group" aria-labelledby="atlas-nav-help"><h2 id="atlas-nav-help" class="ga-atlas-nav-label">حساب و راهنما</h2>
         <a href="{% url 'policies:ad_policies' %}" class="sidebar-link {% if '/app/ad-policies' in request.path %}active{% endif %}"{% if '/app/ad-policies' in request.path %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/nav_icon.html" with icon="check" %}</span>
           <span class="nav-label">قوانین تبلیغ</span>
@@ -57,6 +62,7 @@
           <span class="nav-label">پروفایل</span>
         </a>
 
+        </div>
         {% endif %}
 
         {% if user.is_platform_manager %}
@@ -132,7 +138,7 @@
           <span class="topbar-menu__bars" aria-hidden="true"></span>
         </button>
         <span class="ui-workspace-label">{% include "includes/lucide_icon.html" with name="layout-grid" size="sm" %}<span>{% if user.is_platform_manager %}مرکز عملیات گرام‌ادز{% else %}فضای کار گرام‌ادز{% endif %}</span></span>
-        <span class="topbar-title">{% block page_title %}داشبورد{% endblock %}</span>
+        <span class="ga-atlas-breadcrumb-separator" aria-hidden="true">/</span><span class="topbar-title">{% block page_title %}داشبورد{% endblock %}</span>
       </div>
       <div class="topbar__cluster topbar__cluster--end topbar-actions" role="group" aria-label="میانبرهای حساب">
         {% if user.role == "customer" %}
