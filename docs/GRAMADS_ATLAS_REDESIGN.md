@@ -5,3 +5,5 @@ Phase 1: authenticated shell and shared tokens. Preserve the existing brand, Per
 Next phases: dashboard composition; campaigns and studio; accounts and financial journeys; operations; public/auth. Each phase must preserve real data, existing controls and error states. Verify at 375/768/1440px, keyboard and reduced motion. Do not claim visual verification until browser runs are inspected. Keep live writes disabled during QA.
 
 Phase 2: dashboard rebuilt with an editorial masthead, clearer metric section, balanced chart/wallet layout, improved empty state, and responsive compact cards. Existing live panels, data availability indicators, campaign links and financial values retained. No fabricated metrics.
+
+Phase 3: campaign inventory and guided studio. Search and filters, sorting, columns, mobile cards, stepper, draft revision, preview, provider gates and original form names retained. Browser run 46264357198 caught a shared radius mismatch (15px contract vs 16px); restored the 15px shared token rather than weakening the test. Browser and backend verification for the new HEAD remain required.

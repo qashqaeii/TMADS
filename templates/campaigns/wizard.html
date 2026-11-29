@@ -5,7 +5,7 @@
 {% block extra_head %}{{ block.super }}{% if ai_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
 {% block page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-studio-premium.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-studio-refinements.css' %}">{% endblock %}
 {% block content %}
-<div id="campaign-studio" class="wizard-shell studio-shell ui-studio ga-studio-workspace">
+<div id="campaign-studio" class="wizard-shell studio-shell ui-studio ga-studio-workspace ga-atlas-studio">
   <header class="studio-masthead">
     <div class="studio-masthead__top">
       <a class="studio-masthead__back" href="{% url 'campaigns:list' %}">
@@ -20,13 +20,13 @@
     <div class="studio-masthead__body">
       <div class="studio-masthead__copy">
         <span class="studio-masthead__eyebrow">ساخت تبلیغ</span>
-        <h1>بیا با هم تبلیغ بسازیم</h1>
-        <p>چند سؤال ساده؛ بعدش تبلیغت آماده ثبت می‌شه.</p>
+        <h1>استودیو ساخت تبلیغ</h1>
+        <p>مخاطب، محتوای تبلیغ و بودجه را تنظیم کنید و قبل از ثبت، همه جزئیات را بررسی کنید.</p>
       </div>
       <div class="studio-masthead__draft">
-        <span class="studio-masthead__draft-label"><i></i> در حال نوشتن</span>
+        <span class="studio-masthead__draft-label"><i></i> پیش‌نویس کمپین</span>
         <strong dir="auto">{{ campaign.name|default:"کمپین جدید" }}</strong>
-        <small>هر تغییری خودکار ذخیره می‌شه.</small>
+        <small>وضعیت ذخیره در بالای فرم نمایش داده می‌شود.</small>
       </div>
     </div>
     <span class="studio-masthead__orb studio-masthead__orb--one" aria-hidden="true"></span>
@@ -40,10 +40,10 @@
       </div>
       <div class="studio-progress-panel__count">
         <strong>{{ step|persian_digits }}</strong><span>/ {{ steps|length|persian_digits }}</span>
-        <small>{% widthratio step steps|length 100 %}٪ انجام‌شده</small>
+        <small>{% widthratio step steps|length 100 %}٪ از مسیر مراحل</small>
       </div>
     </div>
-    <div class="studio-progress-track" role="progressbar" aria-label="میزان پیشرفت ساخت تبلیغ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{% widthratio step steps|length 100 %}">
+    <div class="studio-progress-track" role="progressbar" aria-label="موقعیت مرحله فعلی در مسیر ساخت تبلیغ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{% widthratio step steps|length 100 %}">
       <span style="width:{% widthratio step steps|length 100 %}%"></span>
     </div>
     <nav class="studio-stepper" aria-label="مراحل ساخت تبلیغ">

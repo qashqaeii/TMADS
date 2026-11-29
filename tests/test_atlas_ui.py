@@ -30,3 +30,25 @@ def test_atlas_dashboard_uses_existing_data_contract(client, customer_user):
     assert "ga-home-coverage" in html
     assert "ga-home-wallet-available" in html
     assert "data-ga-live-rate" in html
+
+@pytest.mark.django_db
+def test_atlas_campaign_inventory_and_studio_keep_controls(client, customer_user):
+    from apps.campaigns.models import Campaign
+    from django.urls import reverse
+    campaign = Campaign.objects.create(customer=customer_user.customer_profile, name="Atlas regression")
+    client.force_login(customer_user)
+    inventory = client.get(reverse("campaigns:list"))
+    assert inventory.status_code == 200
+    html = inventory.content.decode()
+    assert "ga-atlas-campaigns" in html
+    assert 'id="campaign-filter-q"' in html
+    assert 'id="campaign-advanced-cols"' in html
+    assert "Atlas regression" in html
+    studio = client.get(reverse("campaigns:wizard", args=[campaign.id]))
+    assert studio.status_code == 200
+    html = studio.content.decode()
+    assert "ga-atlas-studio" in html
+    assert 'id="campaign-studio-form"' in html
+    assert 'id="studio-preview-panel"' in html
+    assert 'name="draft_revision"' in html
+    assert html.count('aria-current="step"') == 1
