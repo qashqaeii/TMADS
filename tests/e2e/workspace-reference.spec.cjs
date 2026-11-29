@@ -267,3 +267,45 @@ test('public pages inherit the global glyph-only icon system', async ({page}) =>
     await assertGlobalIconSystem(page,route,false);
   }
 });
+
+test('Atlas campaign dossier and guided studio — mobile to desktop', async ({page}, testInfo) => {
+  test.skip(!users.customer.every(Boolean), 'Requires disposable local customer credentials');
+  test.setTimeout(120000);
+  await login(page, users.customer);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/campaigns/');
+  const draft=page.locator('.campaign-title').filter({hasText:'کمپین معرفی محصول'}).first();
+  await expect(draft).toBeVisible();
+  const detailUrl=await draft.getAttribute('href');
+  expect(detailUrl).toBeTruthy();
+  for (const width of [375,768,1440]) {
+    await page.setViewportSize({width,height:900});
+    const response=await page.goto(detailUrl);
+    expect(response.status()).toBe(200);
+    await expect(page.locator('.ga-atlas-detail')).toBeVisible();
+    await expect(page.locator('#campaign-panel-overview')).toBeVisible();
+    for (const tab of ['analytics','creative','targeting','finance','history','overview']) {
+      const button=page.locator('#campaign-tab-'+tab);
+      await button.click();
+      await expect(button).toHaveAttribute('aria-selected','true');
+      await expect(page.locator('#campaign-panel-'+tab)).toBeVisible();
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),tab+' @ '+width).toBe(true);
+      if (tab==='analytics' && process.env.TMADS_E2E_CAPTURE==='1') {
+        await page.screenshot({path:testInfo.outputPath('atlas-analysis-'+width+'.png'),fullPage:true,animations:'disabled'});
+      }
+    }
+    const edit=page.locator('.campaign-detail__toolbar-item').filter({hasText:'ویرایش'}).first();
+    await expect(edit).toBeVisible();
+    const studioUrl=await edit.getAttribute('href');
+    const studio=await page.goto(studioUrl);
+    expect(studio.status()).toBe(200);
+    await expect(page.locator('.ga-atlas-studio')).toBeVisible();
+    await expect(page.locator('#campaign-studio-form')).toBeVisible();
+    await expect(page.locator('[aria-current="step"]')).toHaveCount(1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'studio @ '+width).toBe(true);
+    if (process.env.TMADS_E2E_CAPTURE==='1') {
+      await page.screenshot({path:testInfo.outputPath('atlas-studio-'+width+'.png'),fullPage:true,animations:'disabled'});
+    }
+  }
+});
