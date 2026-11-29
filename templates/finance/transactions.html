@@ -3,19 +3,20 @@
 {% block page_title %}تراکنش‌ها{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack finance-page ui-finance ga-transactions-workspace">
+<div class="app-stack finance-page ui-finance ga-transactions-workspace ga-atlas-finance ga-atlas-ledger">
 {% url 'finance:wallet' as wallet_url %}
-{% include "includes/dash_header.html" with page_icon="credit-card" eyebrow="مالی" title="تراکنش‌ها" action_url=wallet_url action_label="کیف پول" %}
-<article class="ga-panel ga-data-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="activity" %}</span><div><h2>گردش اعتبار</h2><p>تغییرات ثبت‌شده موجودی حساب</p></div></div><small class="muted">{{ entries|length|format_count }} تراکنش</small></header>
+{% include "includes/dash_header.html" with page_icon="credit-card" eyebrow="مالی" title="تراکنش‌ها" subtitle="سوابق تغییر موجودی کیف پول" with_sub=1 %}
+{% include "finance/includes/atlas_finance_nav.html" %}
+<article class="ga-panel ga-data-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="activity" %}</span><div><h2>گردش اعتبار</h2><p>تغییرات ثبت‌شده موجودی حساب</p></div></div><small class="muted">{{ entries|length|format_count }} ردیف اخیر</small></header>
   <div class="table-wrap" tabindex="0" role="region" aria-label="تاریخچه تراکنش‌ها">
     <table class="data-table ui-finance-table">
       <caption class="sr-only">تاریخچه تراکنش‌ها</caption>
-      <thead><tr><th scope="col">نوع</th><th scope="col">مبلغ (تومان)</th><th scope="col">موجودی پس از (تومان)</th><th scope="col">تاریخ</th></tr></thead>
+      <thead><tr><th scope="col">نوع</th><th scope="col">مبلغ (تومان)</th><th scope="col">موجودی قابل استفاده پس از تراکنش (تومان)</th><th scope="col">تاریخ</th></tr></thead>
       <tbody>
       {% for e in entries %}
       <tr>
         <td><span class="ui-ledger-kind">{% include "includes/lucide_icon.html" with name="arrow-down-up" size="sm" %}{{ e.get_entry_type_display }}</span></td>
-        <td class="tabnums" dir="ltr">{{ e.amount_irr|irr_to_toman|format_irr }}</td>
+        <td class="tabnums ga-atlas-ledger-amount" dir="ltr">{{ e.amount_irr|irr_to_toman|format_irr }}</td>
         <td class="tabnums" dir="ltr">{{ e.balance_after_available|irr_to_toman|format_irr }}</td>
         <td><time datetime="{{ e.created_at|date:'c' }}">{{ e.created_at|jalali_datetime }}</time></td>
       </tr>

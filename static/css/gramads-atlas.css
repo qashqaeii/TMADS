@@ -334,3 +334,59 @@ body.ui-final.is-app .ga-atlas-account-ads .ui-report-result td {padding-block:1
  body.ui-final.is-app .ga-atlas-account :is(.ga-page-head,.ga-panel-head,.ga-panel-body,.ga-panel-foot) {padding:12px}
  body.ui-final.is-app .ga-atlas-managed .ga-feature {padding:16px}
 }
+
+/* Atlas phase 7 — finance centre and checkout; no ledger or payment logic. */
+body.ui-final.is-app .ga-atlas-finance {gap:16px;min-width:0}
+body.ui-final.is-app .ga-atlas-finance .ga-page-head {padding:18px 20px;background:linear-gradient(115deg,#fff 40%,#eaf4ff);border:1px solid #d4e3f3;border-radius:var(--atlas-radius);box-shadow:none}
+body.ui-final.is-app .ga-atlas-finance .ga-page-head h1 {font-size:clamp(1.35rem,2.3vw,1.85rem);color:var(--atlas-ink);overflow-wrap:anywhere}
+.ga-atlas-finance-nav {display:flex;gap:6px;flex-wrap:wrap;padding:6px;background:#fff;border:1px solid var(--atlas-line);border-radius:12px}
+.ga-atlas-finance-nav>a {display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 auto;min-width:0;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid transparent;color:#52657a;font-size:.8rem;text-decoration:none}
+.ga-atlas-finance-nav>a:hover {background:#f4f7fb}
+.ga-atlas-finance-nav>a[aria-current="page"] {background:#edf5ff;color:#0d58a8;border-color:#c9dff5;font-weight:750}
+.ga-atlas-finance-section {display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ga-atlas-finance-section h2 {font-size:1rem;color:var(--atlas-ink);margin:0}
+.ga-atlas-finance-section>span {font-size:.72rem;color:var(--atlas-muted)}
+body.ui-final.is-app .ga-atlas-finance :is(.ga-panel,.card) {background:#fff;border-color:var(--atlas-line);border-radius:var(--atlas-radius);box-shadow:var(--atlas-shadow);min-width:0}
+body.ui-final.is-app .ga-atlas-finance .ga-panel-head {padding:15px 18px;min-height:54px}
+body.ui-final.is-app .ga-atlas-finance .ga-panel-body {padding:16px 18px}
+body.ui-final.is-app .ga-atlas-finance .ga-panel-foot {padding:14px 18px}
+body.ui-final.is-app .ga-atlas-wallet .ga-wallet-summary {gap:14px}
+body.ui-final.is-app .ga-atlas-wallet .ga-wallet-balance {background:#101f34;border:1px solid #22364d;border-radius:var(--atlas-radius);padding:22px;gap:13px}
+body.ui-final.is-app .ga-atlas-wallet .ga-wallet-balance .ga-amount {font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.4;overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-wallet .ga-wallet-reserved-value {color:var(--atlas-ink);overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-wallet .ga-wallet-nav .ga-link-tile {min-height:44px}
+body.ui-final.is-app .ga-atlas-wallet .ga-wallet-ledgers {gap:14px}
+body.ui-final.is-app .ga-atlas-wallet .pay-history {padding:16px}
+body.ui-final.is-app .ga-atlas-wallet .wallet-ledger .finance-line>strong {flex-shrink:1;overflow-wrap:anywhere;text-align:end}
+body.ui-final.is-app .ga-atlas-finance .ui-finance-table thead th {background:#f4f7fb;color:var(--atlas-muted)}
+body.ui-final.is-app .ga-atlas-finance .ui-finance-table tbody td {padding-block:14px}
+body.ui-final.is-app .ga-atlas-finance .ui-finance-table tbody tr:hover {background:#f7faff}
+body.ui-final.is-app .ga-atlas-finance .ga-atlas-ledger-amount {font-weight:700;color:var(--atlas-ink)}
+body.ui-final.is-app .ga-atlas-finance :is(.ga-panel,.card) .btn {min-height:44px}
+.ga-atlas-refund-notice {display:flex;align-items:flex-start;gap:10px;padding:14px 16px;background:#edf5ff;border:1px solid #d6e6f7;border-radius:12px;color:#204d7b;line-height:1.8}
+.ga-atlas-refund-notice>.icon-shell {flex:none}
+.ga-atlas-refund-notice strong {font-size:.88rem}
+.ga-atlas-refund-notice p {font-size:.78rem;margin:3px 0 0;color:#385c7e}
+body.ui-final.is-app .ga-atlas-refunds .finance-form :is(select,textarea) {border-color:#cfdce9;border-radius:10px}
+body.ui-final.is-app .ga-atlas-refunds .finance-form select {min-height:44px}
+body.ui-final.is-app .ga-atlas-refunds .ga-steps {gap:14px}
+body.ui-final.is-app .ga-atlas-invoice-detail .finance-invoice {width:100%;max-width:820px;padding:22px}
+body.ui-final.is-app .ga-atlas-invoice-detail .ui-invoice-total {background:#edf5ff;border:1px solid #d6e6f7;border-radius:12px;padding:18px}
+body.ui-final.is-app .ga-atlas-invoice-detail .finance-invoice__reference {overflow-wrap:anywhere;white-space:normal}
+body.ui-final.is-app .ga-atlas-checkout {--pay-ink:var(--atlas-ink);--pay-muted:var(--atlas-muted);--pay-line:var(--atlas-line);--pay-brand:var(--atlas-accent)}
+body.ui-final.is-app .ga-atlas-checkout :is(.pay-checkout-form,.pay-summary-card,.pay-result-card,.pay-receipt,.pay-rail) {border-color:var(--atlas-line);border-radius:var(--atlas-radius);box-shadow:var(--atlas-shadow)}
+body.ui-final.is-app .ga-atlas-checkout .pay-rail li[aria-current=step] .pay-step-number {background:var(--atlas-accent);box-shadow:none}
+body.ui-final.is-app .ga-atlas-checkout .pay-input-wrap {background:#f4f7fb;border-radius:12px}
+body.ui-final.is-app .ga-atlas-checkout .ui-quick-amounts .btn[aria-pressed=true] {background:#edf5ff;border-color:var(--atlas-accent)}
+body.ui-final.is-app .ga-atlas-checkout .pay-balance {background:#101f34;border-color:#22364d;border-radius:12px}
+body.ui-final.is-app .ga-atlas-checkout .pay-main-action {border-radius:10px;min-height:48px}
+body.ui-final.is-app .ga-atlas-checkout .pay-receipt dd {min-width:0;overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-checkout .pay-amount {border-color:#dce5ef;border-radius:12px}
+@media(max-width:650px){
+ .ga-atlas-finance-nav>a {flex:1 1 30%;font-size:.75rem;padding:7px}
+ body.ui-final.is-app .ga-atlas-finance :is(.ga-page-head,.ga-panel-head,.ga-panel-body,.ga-panel-foot) {padding:12px}
+ body.ui-final.is-app .ga-atlas-wallet .ga-wallet-balance {padding:16px}
+ body.ui-final.is-app .ga-atlas-wallet .wallet-ledger .finance-line {flex-wrap:wrap}
+ body.ui-final.is-app .ga-atlas-invoice-detail .finance-invoice {padding:14px}
+ body.ui-final.is-app .ga-atlas-checkout :is(.pay-checkout-form,.pay-summary-card,.pay-result-card,.pay-receipt) {padding:15px}
+}

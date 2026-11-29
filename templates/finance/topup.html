@@ -4,8 +4,9 @@
 {% block container_class %}container-wide{% endblock %}
 {% block page_title %}شارژ کیف پول{% endblock %}
 {% block content %}
-<div class="app-stack finance-page ui-finance pay-flow pay-flow--checkout ga-payment-workspace">
+<div class="app-stack finance-page ui-finance pay-flow pay-flow--checkout ga-payment-workspace ga-atlas-finance ga-atlas-checkout">
   {% include "includes/dash_header.html" with page_icon="wallet" eyebrow="مالی" title="شارژ کیف پول" subtitle="به اندازه نیاز کمپین‌هایتان اعتبار اضافه کنید." with_sub=1 %}
+  {% include "finance/includes/atlas_finance_nav.html" %}
   {% include "finance/includes/payment_rail.html" with stage=1 %}
   <div class="pay-checkout-grid">
     <form method="post" class="pay-checkout-form" data-topup-form>

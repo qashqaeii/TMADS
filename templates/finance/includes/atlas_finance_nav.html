@@ -1,0 +1,7 @@
+<nav class="ga-atlas-finance-nav" aria-label="بخش‌های مرکز مالی">
+  <a href="{% url 'finance:wallet' %}" {% if request.resolver_match.url_name == 'wallet' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} کیف پول</a>
+  <a href="{% url 'finance:topup' %}" {% if request.resolver_match.url_name == 'topup' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ اعتبار</a>
+  <a href="{% url 'finance:transactions' %}" {% if request.resolver_match.url_name == 'transactions' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="arrow-down-up" size="sm" %} تراکنش‌ها</a>
+  <a href="{% url 'finance:invoices' %}" {% if request.resolver_match.url_name == 'invoices' or request.resolver_match.url_name == 'invoice_detail' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="file-text" size="sm" %} فاکتورها</a>
+  <a href="{% url 'finance:refunds' %}" {% if request.resolver_match.url_name == 'refunds' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="rotate-ccw" size="sm" %} بازپرداخت</a>
+</nav>

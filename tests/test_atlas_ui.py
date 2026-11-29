@@ -97,3 +97,29 @@ def test_atlas_personal_connection_gate_remains_closed(client, customer_user, se
     html = client.get("/accounts/telegram-connections/").content.decode()
     assert 'id="telegram-api-token"' not in html
     assert "غیرفعال در تنظیمات سرور" in html
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("route,marker", [
+    ("wallet", "ga-atlas-wallet"),
+    ("topup", "ga-atlas-checkout"),
+    ("transactions", "ga-atlas-ledger"),
+    ("invoices", "ga-atlas-invoices"),
+    ("refunds", "ga-atlas-refunds"),
+])
+def test_atlas_finance_navigation(client, customer_user, route, marker):
+    from django.urls import reverse
+    client.force_login(customer_user)
+    response = client.get(reverse("finance:" + route))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert marker in html
+    assert 'aria-label="بخش‌های مرکز مالی"' in html
+    for name in ("wallet", "topup", "transactions", "invoices", "refunds"):
+        assert reverse("finance:" + name) in html
+    if route == "topup":
+        assert 'name="payment_nonce"' in html
+        assert 'name="amount_toman"' in html
+        assert 'data-topup-amount' in html
+    if route == "refunds":
+        assert 'name="order_id"' in html
+        assert "واریز وجه به حساب بانکی نیست" in html

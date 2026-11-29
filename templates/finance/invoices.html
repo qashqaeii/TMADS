@@ -3,10 +3,11 @@
 {% block page_title %}فاکتورها{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack finance-page ui-finance ga-invoices-workspace">
+<div class="app-stack finance-page ui-finance ga-invoices-workspace ga-atlas-finance ga-atlas-invoices">
 {% url 'finance:wallet' as wallet_url %}
-{% include "includes/dash_header.html" with page_icon="file-text" eyebrow="مالی" title="فاکتورها" action_url=wallet_url action_label="کیف پول" %}
-<article class="ga-panel ga-data-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" %}</span><div><h2>فاکتورهای حساب</h2><p>سوابق مالی و رسیدهای قابل پیگیری</p></div></div><small class="muted">{{ invoices|length|format_count }} فاکتور</small></header>
+{% include "includes/dash_header.html" with page_icon="file-text" eyebrow="مالی" title="فاکتورها" subtitle="سوابق مالی و جزئیات فاکتورهای صادرشده" with_sub=1 %}
+{% include "finance/includes/atlas_finance_nav.html" %}
+<article class="ga-panel ga-data-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" %}</span><div><h2>فاکتورهای حساب</h2><p>سوابق مالی و رسیدهای قابل پیگیری</p></div></div><small class="muted">{{ invoices|length|format_count }} فاکتور اخیر</small></header>
 {% if invoices %}
   <div class="table-wrap" tabindex="0" role="region" aria-label="فاکتورهای حساب">
     <table class="data-table ui-finance-table">
