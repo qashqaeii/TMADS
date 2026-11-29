@@ -16,7 +16,7 @@ def test_profile_default_avatar_is_male(client, customer_user):
     assert 'id="profile-avatar-dialog"' in html
     assert 'data-avatar-open' in html
     assert "ga-avatar-picker" not in html
-    assert "آواتار خودت رو انتخاب کن" in html
+    assert '<h2 id="profile-avatar-title">انتخاب آواتار</h2>' in html
     assert 'name="avatar" value="male"' in html
     assert 'name="avatar" value="female"' in html
     assert 'name="avatar" value="male_formal"' in html

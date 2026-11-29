@@ -21,3 +21,5 @@ Phase 7 browser regression: test preset selection, Persian numeric formatting, u
 Phase 8: profile and avatar dialog, login security, SMS enrollment/preferences, notification inbox, support queue/create/conversation. Shared personal navigation and consistent Persian microcopy. SMS contact status is based on verified SmsContact, not merely user.mobile. Preserve password form, avatar controls, all CSRF/POST operations, notification semantics, OTP gates and support ownership. No live SMS, bot link creation, or support submission performed by this change. Prior phase verified 631 pytest and 7 browser tests. New HEAD verification pending.
 
 Phase 8 browser regression: open and close avatar dialog with Escape, navigate seeded support conversation, inspect reply form and document overflow at 375/768/1440px. No profile mutation, message submission or OTP request. Capture profile and conversation screenshots in disposable CI.
+
+The avatar dialog heading was intentionally rewritten in the formal Atlas microcopy. Update the old exact-copy test to assert the new heading and its accessible ID; retain every avatar choice, default, save, and ownership assertion.
