@@ -64,3 +64,36 @@ def test_auth_validation_keeps_errors_and_masks_passwords(client):
     assert b'role="alert"' in response.content
     assert b'Distinct-test-value-234!' not in response.content
     assert b'name="email"' not in response.content
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("route,args,stage", [
+    ("login", [], None),
+    ("register", [], None),
+    ("password_reset", [], 1),
+    ("password_reset_done", [], 2),
+    ("password_reset_confirm", ["invalid", "bad-token"], 3),
+    ("password_reset_complete", [], 4),
+])
+def test_atlas_authentication_shell(client, route, args, stage):
+    response = client.get(reverse("accounts:" + route, args=args))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "atlas-auth" in html
+    assert static("css/gramads-atlas-auth.css") in html
+    assert 'class="studio-auth-header"' in html
+    assert 'class="studio-auth-footer container"' in html
+    assert "atlas-footer-intro" not in html
+    assert html.count("<h1") == 1
+    if stage:
+        assert 'aria-label="مراحل بازیابی رمز عبور"' in html
+        assert f'aria-current="step"><span>{str(stage).translate(str.maketrans("1234", "۱۲۳۴"))}</span>' in html
+    if route == "register":
+        assert 'id="id_username_helptext"' in html
+        assert 'id="id_password1_helptext"' in html
+        assert 'aria-describedby="id_username_helptext"' in html
+        assert "atlas-auth-onboarding" in html
+    elif route == "password_reset":
+        assert "بازیابی آنلاین فقط از طریق ایمیل" in html
+    elif route == "password_reset_confirm":
+        assert "atlas-auth-invalid" in html
+        assert 'name="new_password1"' not in html

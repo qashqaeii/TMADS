@@ -419,3 +419,37 @@ test('Atlas public experience — all pages and interactive tools on three viewp
     }
   }
 });
+
+test('Atlas access — form guidance, password visibility and recovery on compact screens', async ({page}, testInfo) => {
+  test.setTimeout(120000);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const sizes=[{width:375,height:667},{width:768,height:650},{width:1440,height:900},{width:1280,height:540}];
+  for(const size of sizes){
+    await page.setViewportSize(size);
+    await page.goto('/accounts/login/');
+    const password=page.locator('#id_password');
+    const toggle=page.locator('[data-pp-password-toggle]');
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(password).toHaveAttribute('type','text');
+    await toggle.click();
+    await expect(password).toHaveAttribute('type','password');
+    await expect(page.locator('form button[type="submit"]')).toBeVisible();
+    await page.goto('/accounts/register/');
+    await expect(page.locator('#id_username_helptext')).toBeVisible();
+    await expect(page.locator('#id_password1_helptext')).toBeVisible();
+    const submit=page.locator('form button[type="submit"]');
+    await submit.scrollIntoViewIfNeeded();
+    await expect(submit).toBeInViewport();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'register @ '+size.width).toBe(true);
+    if(process.env.TMADS_E2E_CAPTURE==='1')await page.screenshot({path:testInfo.outputPath('atlas-register-'+size.width+'-'+size.height+'.png'),fullPage:true,animations:'disabled'});
+    // No actual account creation or reset email.
+    await page.goto('/accounts/password-reset/');
+    await expect(page.locator('.atlas-recovery-steps [aria-current="step"]')).toContainText('ایمیل');
+    await expect(page.locator('#id_email')).toBeVisible();
+    await page.goto('/accounts/reset/invalid/bad-token/');
+    await expect(page.locator('.atlas-auth-invalid')).toBeVisible();
+    await expect(page.locator('.atlas-recovery-card a.btn-primary')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'recovery @ '+size.width).toBe(true);
+  }
+});
