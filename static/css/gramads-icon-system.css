@@ -293,3 +293,9 @@ html.motion-reduced body.ui-final :is(.icon-shell,.ga-ws-icon,svg.lucide-svg) {
   transform: none !important;
   filter: none !important;
 }
+
+/* Sidebar V2 optical alignment: one 20px glyph, one stroke, no tile or glow. */
+body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link .nav-icon{inline-size:26px!important;block-size:26px!important;min-inline-size:26px;min-block-size:26px;flex:0 0 26px!important}
+body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link .atlas-nav-glyph{display:block;inline-size:20px!important;block-size:20px!important;flex:none;fill:none;stroke:currentColor;stroke-width:1.75!important;stroke-linecap:round;stroke-linejoin:round;transform:none!important;filter:none!important}
+body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link .ga-gram-icon{inline-size:20px!important;block-size:20px!important;object-fit:contain;transform:none!important;filter:none!important}
+body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link :is(.icon-shell,.ga-ws-icon,svg.lucide-svg){transform:none!important;filter:none!important;animation:none!important}

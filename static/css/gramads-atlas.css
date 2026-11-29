@@ -492,3 +492,50 @@ body.ui-final.is-app .ga-atlas-ops .ops-pager{flex-wrap:wrap}
  .ga-atlas-ops-nav-label{width:100%;padding:4px 7px;border-inline-start:0;border-top:1px solid var(--atlas-line)}
  .ga-atlas-ops-nav>a{flex:1 1 40%;min-height:42px}
 }
+
+/* Atlas sidebar V2 — quiet navigation, static optical glyphs, flat surfaces. */
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2{
+ --atlas-nav-ink:#d7e1ec;--atlas-nav-muted:#a7b8ca;--atlas-nav-line:#293b50;
+ --atlas-nav-active:#213a55;--atlas-nav-accent:#9dd8ff;
+ background:#101f34!important;background-image:none!important;border-inline-end:1px solid #26384d!important;
+}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-head{min-height:72px;margin-inline:16px;padding:10px 0 12px;gap:8px;border-bottom:1px solid var(--atlas-nav-line)!important}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-brand .gramads-mark{width:36px;height:36px;flex-basis:36px;filter:none}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-brand-text strong{font-size:1.04rem;letter-spacing:0}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-brand-text small{color:var(--atlas-nav-muted);font-size:.69rem;font-weight:500;letter-spacing:0}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-scroll{padding:12px 12px 16px;scrollbar-width:thin;scrollbar-color:#40546b transparent}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-nav{gap:0}
+.atlas-sidebar-v2 .ga-atlas-nav-section{gap:2px}
+.atlas-sidebar-v2 .ga-atlas-nav-section+.ga-atlas-nav-section{margin-block-start:16px;padding-block-start:0;border:0}
+.atlas-sidebar-v2 .ga-atlas-nav-label{color:var(--atlas-nav-muted);font-size:.7rem;font-weight:600;margin:0 10px 5px;line-height:1.6}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link{min-height:40px;padding:6px 10px;gap:9px;font-size:.84rem;font-weight:500;line-height:1.5;border:1px solid transparent;border-radius:8px;background:none;color:var(--atlas-nav-ink)!important;box-shadow:none;transform:none;transition:background-color 150ms ease,color 150ms ease}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link .nav-label{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link .nav-icon{color:var(--atlas-nav-muted);opacity:1}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link:hover{color:#fff!important;background:#1a2e45;border-color:transparent}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link:hover .nav-icon{color:#e5f2ff}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link.active{color:#fff!important;background:var(--atlas-nav-active);border:1px solid transparent;font-weight:700;box-shadow:none}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link.active::before{width:3px;inset-inline-start:0;inset-block:10px;background:var(--atlas-nav-accent);border-radius:0 3px 3px 0;box-shadow:none}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link.active .nav-icon{color:var(--atlas-nav-accent)}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-admin-group{margin:0;border:0;border-radius:0;background:transparent;overflow:visible}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-admin-group>summary{padding:6px 10px;margin:0 0 6px;border:0;border-radius:8px;min-height:36px;color:var(--atlas-nav-muted);font-size:.72rem;font-weight:650;background:transparent}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-admin-group>summary:hover{background:#1a2e45;color:white}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-admin-block{padding:0;gap:2px}
+.atlas-sidebar-v2 .ga-atlas-ops-nav-heading{border:0;padding:0;margin:12px 10px 4px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-admin-block a.sidebar-link{min-height:38px;font-size:.8rem;padding:5px 10px;gap:9px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot--compact{padding:10px 12px max(12px,env(safe-area-inset-bottom,0px));gap:7px;border-top-color:var(--atlas-nav-line)!important}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot__row{padding:7px 8px;background:#172b42;border-color:#30445b;border-radius:10px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot__balance-label{font-size:.69rem;color:var(--atlas-nav-muted)}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot__balance-value{font-size:.93rem;overflow-wrap:anywhere}
+.atlas-sidebar-v2 .sidebar-foot__balance-value small{font-size:.68rem;font-weight:500;color:var(--atlas-nav-muted)}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot__topup{border:0;background:#254867;color:#d4ecff;border-radius:8px;box-shadow:none;transform:none;min-width:38px;min-height:38px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot__topup:hover{background:#315b80}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot__avatar{border-radius:50%;border-color:#405771;background:#25435f}
+.atlas-sidebar-v2 .sidebar-foot__user-meta{flex:1;min-width:0}
+.atlas-sidebar-v2 .sidebar-foot__name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atlas-sidebar-user-arrow{display:inline-flex;flex:none;color:var(--atlas-nav-muted)}
+@media(max-width:900px){
+ body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2{width:min(300px,88vw)}
+ body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 :is(a.sidebar-link,.sidebar-admin-block a.sidebar-link,.sidebar-admin-group>summary){min-height:44px}
+ body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-close{min-width:44px;min-height:44px}
+}
+@media(forced-colors:active){body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link.active{outline:2px solid Highlight}}

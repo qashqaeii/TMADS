@@ -5,7 +5,7 @@
 {% block body %}
 <div class="app-layout ui-shell" data-ga-atlas-shell x-data="{ open: false, accountOpen: false }" @keydown.escape.window="open = false; accountOpen = false">
   <div class="sidebar-backdrop mobile-only" x-show="open" x-transition.opacity @click="open = false" x-cloak aria-hidden="true"></div>
-  <aside class="sidebar sidebar--premium" :class="{ 'is-open': open }" id="app-sidebar" aria-label="ناوبری پنل" data-mobile-drawer>
+  <aside class="sidebar sidebar--premium atlas-sidebar-v2" :class="{ 'is-open': open }" id="app-sidebar" aria-label="ناوبری پنل" data-mobile-drawer>
     <header class="sidebar-head">
       <a class="sidebar-brand brand-lockup" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'dashboard:home' %}{% endif %}">
         {% include "includes/brand_mark.html" %}
@@ -22,43 +22,43 @@
         {% if user.role == "customer" %}
         <div class="ga-atlas-nav-section" role="group" aria-labelledby="atlas-nav-work"><h2 id="atlas-nav-work" class="ga-atlas-nav-label">فضای کار</h2>
         <a href="{% url 'dashboard:home' %}" class="sidebar-link {% if request.path == '/app/' or request.path == '/app' %}active{% endif %}"{% if request.path == '/app/' or request.path == '/app' %} aria-current="page"{% endif %}>
-          <span class="nav-icon">{% include "includes/nav_icon.html" with icon="dashboard" %}</span>
+          <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="dashboard" %}</span>
           <span class="nav-label">داشبورد</span>
         </a>
         <a href="{% url 'campaigns:list' %}" class="sidebar-link {% if '/campaigns' in request.path and '/ops/' not in request.path %}active{% endif %}"{% if '/campaigns' in request.path and '/ops/' not in request.path %} aria-current="page"{% endif %}>
-          <span class="nav-icon">{% include "includes/nav_icon.html" with icon="campaigns" %}</span>
+          <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="campaigns" %}</span>
           <span class="nav-label">کمپین‌ها</span>
         </a>
 
-        <a href="{% url 'accounts:telegram_connection' %}" class="sidebar-link {% if '/accounts/advertiser-account' in request.path or '/accounts/telegram-connections' in request.path %}active{% endif %}"{% if '/accounts/advertiser-account' in request.path or '/accounts/telegram-connections' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="building-2" size="sm" %}</span><span class="nav-label">حساب تبلیغاتی</span></a>
-        <a href="{% url 'accounts:advertiser_assets' %}" class="sidebar-link {% if '/accounts/advertiser-assets' in request.path %}active{% endif %}"{% if '/accounts/advertiser-assets' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="users" size="sm" %}</span><span class="nav-label">مخاطبان و تبدیل</span></a>
+        <a href="{% url 'accounts:telegram_connection' %}" class="sidebar-link {% if '/accounts/advertiser-account' in request.path or '/accounts/telegram-connections' in request.path %}active{% endif %}"{% if '/accounts/advertiser-account' in request.path or '/accounts/telegram-connections' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="account" %}</span><span class="nav-label">حساب تبلیغاتی</span></a>
+        <a href="{% url 'accounts:advertiser_assets' %}" class="sidebar-link {% if '/accounts/advertiser-assets' in request.path %}active{% endif %}"{% if '/accounts/advertiser-assets' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="audience" %}</span><span class="nav-label">مخاطبان و تبدیل</span></a>
         </div>
         <div class="ga-atlas-nav-section" role="group" aria-labelledby="atlas-nav-finance"><h2 id="atlas-nav-finance" class="ga-atlas-nav-label">امور مالی</h2>
         <a href="{% url 'finance:wallet' %}" class="sidebar-link {% if '/finance/wallet' in request.path or '/finance/topup' in request.path or '/finance/transactions' in request.path %}active{% endif %}"{% if '/finance/wallet' in request.path or '/finance/topup' in request.path or '/finance/transactions' in request.path %} aria-current="page"{% endif %}>
-          <span class="nav-icon">{% include "includes/nav_icon.html" with icon="wallet" %}</span>
+          <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="wallet" %}</span>
           <span class="nav-label">کیف پول</span>
         </a>
         <a href="{% url 'finance:invoices' %}" class="sidebar-link {% if '/finance/invoices' in request.path %}active{% endif %}"{% if '/finance/invoices' in request.path %} aria-current="page"{% endif %}>
-          <span class="nav-icon">{% include "includes/nav_icon.html" with icon="invoice" %}</span>
+          <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="invoice" %}</span>
           <span class="nav-label">فاکتورها</span>
         </a>
         <a href="{% url 'finance:refunds' %}" class="sidebar-link {% if '/finance/refunds' in request.path %}active{% endif %}"{% if '/finance/refunds' in request.path %} aria-current="page"{% endif %}>
-          <span class="nav-icon">{% include "includes/nav_icon.html" with icon="refund" %}</span>
+          <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="refund" %}</span>
           <span class="nav-label">بازپرداخت</span>
         </a>
 
         </div>
         <div class="ga-atlas-nav-section" role="group" aria-labelledby="atlas-nav-help"><h2 id="atlas-nav-help" class="ga-atlas-nav-label">حساب و راهنما</h2>
         <a href="{% url 'policies:ad_policies' %}" class="sidebar-link {% if '/app/ad-policies' in request.path %}active{% endif %}"{% if '/app/ad-policies' in request.path %} aria-current="page"{% endif %}>
-          <span class="nav-icon">{% include "includes/nav_icon.html" with icon="check" %}</span>
+          <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="policy" %}</span>
           <span class="nav-label">قوانین تبلیغ</span>
         </a>
         <a href="{% url 'support:list' %}" class="sidebar-link {% if '/support' in request.path %}active{% endif %}"{% if '/support' in request.path %} aria-current="page"{% endif %}>
-          <span class="nav-icon">{% include "includes/nav_icon.html" with icon="support" %}</span>
+          <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="support" %}</span>
           <span class="nav-label">پشتیبانی</span>
         </a>
         <a href="{% url 'accounts:profile' %}" class="sidebar-link {% if '/accounts/profile' in request.path %}active{% endif %}"{% if '/accounts/profile' in request.path %} aria-current="page"{% endif %}>
-          <span class="nav-icon">{% include "includes/nav_icon.html" with icon="profile" %}</span>
+          <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="profile" %}</span>
           <span class="nav-label">پروفایل</span>
         </a>
 
@@ -73,21 +73,21 @@
           </summary>
           <div class="sidebar-admin-block ga-atlas-ops-sidebar">
           <a href="{% url 'operations:overview' %}" class="sidebar-link {% if request.path == '/ops/' or request.path == '/ops' %}active{% endif %}"{% if request.path == '/ops/' or request.path == '/ops' %} aria-current="page"{% endif %}>
-            <span class="nav-icon">{% include "includes/nav_icon.html" with icon="ops" %}</span>
+            <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="ops" %}</span>
             <span class="nav-label">نمای کلی</span>
           </a>
           <h2 class="ga-atlas-nav-label ga-atlas-ops-nav-heading">تبلیغات و حساب‌ها</h2>
           <a href="{% url 'operations:campaigns' %}" class="sidebar-link {% if '/ops/campaigns' in request.path %}active{% endif %}"{% if '/ops/campaigns' in request.path %} aria-current="page"{% endif %}>
-            <span class="nav-icon">{% include "includes/nav_icon.html" with icon="check" %}</span>
+            <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="review" %}</span>
             <span class="nav-label">بررسی کمپین</span>
           </a>
-          <a href="{% url 'operations:remote_operations' %}" class="sidebar-link {% if '/ops/remote-operations' in request.path %}active{% endif %}"><span class="nav-icon">{% include "includes/lucide_icon.html" with name="sliders-horizontal" size="sm" %}</span><span class="nav-label">عملیات تبلیغات</span></a>
-          <a href="{% url 'operations:related_accounts' %}" class="sidebar-link {% if '/ops/related-accounts' in request.path %}active{% endif %}"><span class="nav-icon">{% include "includes/lucide_icon.html" with name="network" size="sm" %}</span><span class="nav-label">حساب‌های زیرمجموعه</span></a>
-          <a href="{% url 'operations:telegram_account' %}" class="sidebar-link {% if request.resolver_match.url_name == 'telegram_account' %}active{% endif %}"><span class="nav-icon">{% include "includes/lucide_icon.html" with name="chart-no-axes-combined" size="sm" %}</span><span class="nav-label">گزارش حساب تلگرام</span></a>
+          <a href="{% url 'operations:remote_operations' %}" class="sidebar-link {% if '/ops/remote-operations' in request.path %}active{% endif %}"{% if '/ops/remote-operations' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="remote" %}</span><span class="nav-label">عملیات تبلیغات</span></a>
+          <a href="{% url 'operations:related_accounts' %}" class="sidebar-link {% if '/ops/related-accounts' in request.path %}active{% endif %}"{% if '/ops/related-accounts' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="related" %}</span><span class="nav-label">حساب‌های زیرمجموعه</span></a>
+          <a href="{% url 'operations:telegram_account' %}" class="sidebar-link {% if request.resolver_match.url_name == 'telegram_account' %}active{% endif %}"{% if request.resolver_match.url_name == 'telegram_account' %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="report" %}</span><span class="nav-label">گزارش حساب تلگرام</span></a>
           <h2 class="ga-atlas-nav-label ga-atlas-ops-nav-heading">مالی و تطبیق</h2>
-          <a href="{% url 'operations:funding_transfers' %}" class="sidebar-link {% if '/ops/funding-transfers' in request.path %}active{% endif %}"{% if '/ops/funding-transfers' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="repeat" size="sm" %}</span><span class="nav-label">تطبیق انتقال اعتبار</span></a>
+          <a href="{% url 'operations:funding_transfers' %}" class="sidebar-link {% if '/ops/funding-transfers' in request.path %}active{% endif %}"{% if '/ops/funding-transfers' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="transfer" %}</span><span class="nav-label">تطبیق انتقال اعتبار</span></a>
           <a href="{% url 'operations:refunds' %}" class="sidebar-link {% if '/ops/refunds' in request.path %}active{% endif %}"{% if '/ops/refunds' in request.path %} aria-current="page"{% endif %}>
-            <span class="nav-icon">{% include "includes/nav_icon.html" with icon="refund" %}</span>
+            <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="refund" %}</span>
             <span class="nav-label">بازپرداخت‌ها</span>
           </a>
           <a href="{% url 'operations:exchange_rates' %}" class="sidebar-link {% if '/ops/exchange-rates' in request.path %}active{% endif %}"{% if '/ops/exchange-rates' in request.path %} aria-current="page"{% endif %}>
@@ -95,15 +95,15 @@
             <span class="nav-label">نرخ گرام</span>
           </a>
           <h2 class="ga-atlas-nav-label ga-atlas-ops-nav-heading">پایش و امنیت</h2>
-          <a href="{% url 'operations:platform_api_token' %}" class="sidebar-link {% if request.resolver_match.url_name == 'platform_api_token' %}active{% endif %}"{% if request.resolver_match.url_name == 'platform_api_token' %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="key-round" size="sm" %}</span><span class="nav-label">اتصال API مرکزی</span></a>
-          <a href="{% url 'operations:sms' %}" class="sidebar-link {% if '/ops/sms/' in request.path %}active{% endif %}"{% if '/ops/sms/' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="message-square" size="sm" %}</span><span class="nav-label">مدیریت پیامک</span></a>
+          <a href="{% url 'operations:platform_api_token' %}" class="sidebar-link {% if request.resolver_match.url_name == 'platform_api_token' %}active{% endif %}"{% if request.resolver_match.url_name == 'platform_api_token' %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="key" %}</span><span class="nav-label">اتصال API مرکزی</span></a>
+          <a href="{% url 'operations:sms' %}" class="sidebar-link {% if '/ops/sms/' in request.path %}active{% endif %}"{% if '/ops/sms/' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="sms" %}</span><span class="nav-label">مدیریت پیامک</span></a>
           <a href="{% url 'operations:api_status' %}" class="sidebar-link {% if '/ops/api-status' in request.path %}active{% endif %}"{% if '/ops/api-status' in request.path %} aria-current="page"{% endif %}>
-            <span class="nav-icon">{% include "includes/nav_icon.html" with icon="api" %}</span>
+            <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="api" %}</span>
             <span class="nav-label">وضعیت اتصال تلگرام</span>
           </a>
-          <a href="{% url 'operations:release_readiness' %}" class="sidebar-link {% if '/ops/release-readiness' in request.path %}active{% endif %}"{% if '/ops/release-readiness' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="shield-check" size="sm" %}</span><span class="nav-label">آمادگی انتشار</span></a>
+          <a href="{% url 'operations:release_readiness' %}" class="sidebar-link {% if '/ops/release-readiness' in request.path %}active{% endif %}"{% if '/ops/release-readiness' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="release" %}</span><span class="nav-label">آمادگی انتشار</span></a>
           <a href="{% url 'operations:audit' %}" class="sidebar-link {% if '/ops/audit' in request.path %}active{% endif %}"{% if '/ops/audit' in request.path %} aria-current="page"{% endif %}>
-            <span class="nav-icon">{% include "includes/nav_icon.html" with icon="audit" %}</span>
+            <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="audit" %}</span>
             <span class="nav-label">ممیزی</span>
           </a>
           </div>
@@ -117,7 +117,7 @@
       <div class="sidebar-foot__row">
         <a class="sidebar-foot__balance" href="{% url 'finance:wallet' %}">
           <span class="sidebar-foot__balance-label">موجودی قابل استفاده</span>
-          <span class="sidebar-foot__balance-value tabnums">{{ wallet_hint.available_toman|format_count }} ت</span>
+          <span class="sidebar-foot__balance-value tabnums"><bdi>{{ wallet_hint.available_toman|format_count }}</bdi> <small>تومان</small></span>
         </a>
         <a class="sidebar-foot__topup" href="{% url 'finance:topup' %}" title="شارژ کیف پول" aria-label="شارژ کیف پول">{% include "includes/lucide_icon.html" with name="plus" size="sm" %}</a>
       </div>
@@ -132,6 +132,7 @@
           <span class="sidebar-foot__name">{% if customer_profile and customer_profile.display_name %}{{ customer_profile.display_name }}{% else %}{{ user.get_full_name|default:user.get_username }}{% endif %}</span>
           <span class="sidebar-foot__role">{% if user.is_superuser %}مدیر{% else %}{{ user.get_role_display }}{% endif %}</span>
         </span>
+        <span class="atlas-sidebar-user-arrow" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}</span>
       </a>
     </footer>
   </aside>
