@@ -1,0 +1,5 @@
+<nav class="ga-atlas-account-nav" aria-label="بخش‌های حساب تبلیغاتی">
+  <a href="{% url 'accounts:telegram_connection' %}" {% if request.resolver_match.url_name == 'telegram_connection' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="plug-zap" size="sm" %}<span>حساب‌های متصل</span></a>
+  <a href="{% url 'accounts:related_account' %}" {% if request.resolver_match.url_name == 'related_account' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="building-2" size="sm" %}<span>حساب مدیریت‌شده</span></a>
+  <a href="{% url 'accounts:advertiser_assets' %}" {% if request.resolver_match.url_name == 'advertiser_assets' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="users" size="sm" %}<span>مخاطبان و تبدیل</span></a>
+</nav>

@@ -2,11 +2,12 @@
 {% load core_filters %}
 {% block page_title %}حساب تبلیغاتی{% endblock %}
 {% block content %}
-<div class="app-stack ui-account-page ga-account-workspace">
-  {% include "includes/dash_header.html" with page_icon="building-2" title="حساب تبلیغاتی" subtitle="مدیریت حساب اختصاصی تلگرام" %}
+<div class="app-stack ui-account-page ga-account-workspace ga-atlas-account ga-atlas-managed">
+  {% include "includes/dash_header.html" with page_icon="building-2" title="حساب مدیریت‌شده" subtitle="درخواست و پیگیری ایجاد حساب مرتبط با پلتفرم" with_sub=1 %}
+  {% include "accounts/includes/atlas_account_nav.html" %}
   <div class="ga-account-top">
-    <section class="ga-feature" aria-label="وضعیت حساب اختصاصی">
-      <div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}</span><span class="ga-account-label">حساب اختصاصی</span></div>
+    <section class="ga-feature" aria-label="وضعیت حساب مدیریت‌شده">
+      <div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}</span><span class="ga-account-label">حساب مدیریت‌شده</span></div>
       <div><small>وضعیت درخواست</small><h2>{% if row %}{{ row.get_status_display }}{% else %}هنوز ایجاد نشده{% endif %}</h2></div>
       {% if row %}<div class="ga-account-facts"><span>نام حساب <strong>{{ row.title }}</strong></span>{% if row.remote_account_id %}<span>شناسه حساب <strong><bdi>{{ row.remote_account_id }}</bdi></strong></span>{% endif %}</div>{% else %}<p>برای دریافت حساب مرتبط، مشخصات کسب‌وکار خود را ثبت کنید.</p>{% endif %}
       {% if row and row.note %}<p class="ga-account-note">{{ row.note }}</p>{% endif %}
@@ -14,7 +15,7 @@
     <section class="ga-panel">
       <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="shield-check" size="md" %}</span><h2>دسترسی و قابلیت‌ها</h2></div></header>
       <div class="ga-panel-body">
-        <ul class="ga-facts"><li><span>حساب اختصاصی</span>{% if row and row.status == 'provisioned' %}<span class="status status-active">فعال</span>{% else %}<span class="status status-draft">نیازمند تأیید</span>{% endif %}</li><li><span>مخاطبان و تبدیل</span>{% if row and row.status == 'provisioned' %}<a href="{% url 'accounts:advertiser_assets' %}">مشاهده</a>{% else %}<span class="muted">پس از تأیید</span>{% endif %}</li><li><span>انتقال اعتبار و مسیردهی کمپین</span><span class="status status-draft">غیرفعال</span></li></ul>
+        <ul class="ga-facts"><li><span>حساب مرتبط</span>{% if row and row.status == 'provisioned' %}<span class="status status-active">فعال</span>{% else %}<span class="status status-draft">نیازمند تأیید</span>{% endif %}</li><li><span>مخاطبان و تبدیل</span>{% if row and row.status == 'provisioned' %}<a href="{% url 'accounts:advertiser_assets' %}">مشاهده</a>{% else %}<span class="muted">پس از تأیید</span>{% endif %}</li><li><span>انتقال اعتبار و مسیردهی کمپین</span><span class="status status-draft">غیرفعال</span></li></ul>
       </div>
     </section>
   </div>
@@ -28,7 +29,7 @@
       </div>
       <footer class="ga-panel-foot"><small class="muted">ثبت درخواست به معنی ایجاد فوری حساب نیست.</small><button class="btn btn-primary" type="submit">{% include "includes/gramads_workspace_icon.html" with name="arrow-left" size="sm" %} ثبت درخواست</button></footer>
     </form>
-    <aside class="ga-panel"><header class="ga-panel-head"><h2>مسیر ایجاد حساب</h2></header><div class="ga-panel-body"><ol class="ga-steps">
+    <aside class="ga-panel"><header class="ga-panel-head"><h2>از درخواست تا تأیید حساب</h2></header><div class="ga-panel-body"><ol class="ga-steps">
       <li><span>۱</span><div><strong>ثبت مشخصات</strong><p>اطلاعات کسب‌وکار برای بررسی آماده می‌شود.</p></div></li>
       <li><span>۲</span><div><strong>بررسی درخواست</strong><p>ایجاد حساب منوط به مجوز تلگرام و بررسی اپراتور است.</p></div></li>
       <li><span>۳</span><div><strong>دسترسی به منابع</strong><p>پس از ایجاد حساب می‌توانید منابع اختصاصی را مشاهده کنید.</p></div></li>

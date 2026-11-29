@@ -71,3 +71,29 @@ def test_atlas_campaign_dossier_retains_tabs_and_controls(client, customer_user)
     assert 'class="app-layout ui-shell"' in html
     assert 'data-ga-atlas-shell' in html
     assert "خط تیره: داده در دسترس نیست" in html
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("route,marker", [
+    ("accounts:telegram_connection", "ga-atlas-connections"),
+    ("accounts:related_account", "ga-atlas-managed"),
+    ("accounts:advertiser_assets", "ga-atlas-assets"),
+    ("accounts:related_ads", "ga-atlas-account-ads"),
+])
+def test_atlas_account_centre_routes(client, customer_user, route, marker):
+    from django.urls import reverse
+    client.force_login(customer_user)
+    response = client.get(reverse(route))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert marker in html
+    assert 'aria-label="بخش‌های حساب تبلیغاتی"' in html
+    for name in ("telegram_connection", "related_account", "advertiser_assets"):
+        assert reverse("accounts:" + name) in html
+
+@pytest.mark.django_db
+def test_atlas_personal_connection_gate_remains_closed(client, customer_user, settings):
+    settings.TELEGRAM_ADS_CUSTOMER_OWNED_ENABLED = False
+    client.force_login(customer_user)
+    html = client.get("/accounts/telegram-connections/").content.decode()
+    assert 'id="telegram-api-token"' not in html
+    assert "غیرفعال در تنظیمات سرور" in html

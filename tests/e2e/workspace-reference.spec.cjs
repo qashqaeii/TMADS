@@ -4,7 +4,7 @@ const users = {
   ops: [process.env.TMADS_E2E_OPS_USERNAME, process.env.TMADS_E2E_OPS_PASSWORD],
 };
 const routes = {
-  customer: ['/app/','/campaigns/','/accounts/advertiser-account/','/accounts/advertiser-assets/','/finance/wallet/','/finance/invoices/','/finance/refunds/','/finance/transactions/','/finance/wallet/topup/','/app/ad-policies/','/support/','/support/new/','/accounts/profile/','/accounts/profile/sms/','/app/notifications/'],
+  customer: ['/app/','/campaigns/','/accounts/telegram-connections/','/accounts/advertiser-account/','/accounts/advertiser-account/ads/','/accounts/advertiser-assets/','/finance/wallet/','/finance/invoices/','/finance/refunds/','/finance/transactions/','/finance/wallet/topup/','/app/ad-policies/','/support/','/support/new/','/accounts/profile/','/accounts/profile/sms/','/app/notifications/'],
   ops: ['/ops/','/ops/campaigns/','/ops/remote-operations/','/ops/related-accounts/','/ops/telegram-account/','/ops/refunds/','/ops/exchange-rates/','/ops/sms/','/ops/api-status/','/ops/release-readiness/','/ops/audit/'],
 };
 async function login(page, credentials) {

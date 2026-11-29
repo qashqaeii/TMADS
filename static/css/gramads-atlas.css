@@ -281,3 +281,56 @@ body.ui-final.is-app .ga-atlas-budget .hero-actions .btn {min-height:44px}
  body.ui-final.is-app .ga-atlas-remote .ui-remote-grid>article {padding:13px}
  body.ui-final.is-app .ga-atlas-report .ga-atlas-report-filter {padding:12px}
 }
+
+/* Atlas phase 6 — account centre and advertising assets. */
+body.ui-final.is-app .ga-atlas-account {gap:16px;min-width:0}
+body.ui-final.is-app .ga-atlas-account .ga-page-head {padding:18px 20px;background:linear-gradient(115deg,#fff 40%,#eaf4ff);border:1px solid #d4e3f3;border-radius:var(--atlas-radius);box-shadow:none}
+body.ui-final.is-app .ga-atlas-account .ga-page-head h1 {font-size:clamp(1.35rem,2.3vw,1.85rem);color:var(--atlas-ink)}
+.ga-atlas-account-nav {display:flex;gap:6px;flex-wrap:wrap;padding:6px;background:#fff;border:1px solid var(--atlas-line);border-radius:12px}
+.ga-atlas-account-nav>a {display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 auto;min-width:0;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid transparent;color:#52657a;font-size:.8rem;text-decoration:none}
+.ga-atlas-account-nav>a:hover {background:#f4f7fb}
+.ga-atlas-account-nav>a[aria-current="page"] {background:#edf5ff;color:#0d58a8;border-color:#c9dff5;font-weight:750}
+.ga-atlas-account-paths {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ga-atlas-path-card {display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:20px;min-width:0;border:1px solid var(--atlas-line);border-radius:var(--atlas-radius);background:#fff;box-shadow:var(--atlas-shadow)}
+.ga-atlas-path-card--primary {background:linear-gradient(135deg,#fff,#edf5ff);border-color:#c9dff5}
+.ga-atlas-path-card h2 {color:var(--atlas-ink);font-size:1.1rem;margin:0;line-height:1.65}
+.ga-atlas-path-card p {font-size:.8rem;color:var(--atlas-muted);line-height:1.85;margin:0 0 5px}
+.ga-atlas-path-card .btn {margin-block-start:auto;min-height:44px}
+body.ui-final.is-app .ga-atlas-account :is(.ga-panel,.card) {background:#fff;border-color:var(--atlas-line);border-radius:var(--atlas-radius);box-shadow:var(--atlas-shadow);min-width:0}
+body.ui-final.is-app .ga-atlas-account .ga-panel-head {padding:16px 18px;min-height:56px}
+body.ui-final.is-app .ga-atlas-account .ga-panel-body {padding:16px 18px}
+body.ui-final.is-app .ga-atlas-account .ga-panel-foot {padding:14px 18px}
+body.ui-final.is-app .ga-atlas-managed .ga-feature {background:#101f34;border-radius:var(--atlas-radius);padding:22px}
+body.ui-final.is-app .ga-atlas-managed .ga-account-facts strong {overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-managed .ga-steps {gap:14px}
+body.ui-final.is-app .ga-atlas-account :is(.ga-link-tile,.ga-facts>li) {min-width:0}
+body.ui-final.is-app .ga-atlas-account :is(.ga-panel,.card) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,.btn) {min-height:44px}
+body.ui-final.is-app .ga-atlas-account .field-help {line-height:1.8;color:var(--atlas-muted)}
+body.ui-final.is-app .ga-atlas-account .ga-atlas-connect-panel {scroll-margin-top:90px}
+body.ui-final.is-app .ga-atlas-connections .ga-atlas-connect-panel form {max-width:720px}
+body.ui-final.is-app .ga-atlas-connections .ga-atlas-connected-panel .ga-panel-body {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.ui-final.is-app .ga-atlas-connections .ga-atlas-connected-panel .ui-empty {grid-column:1/-1}
+body.ui-final.is-app .ga-atlas-connections .ga-atlas-connection-card {padding:16px;box-shadow:none;min-width:0}
+body.ui-final.is-app .ga-atlas-connections .ga-atlas-connection-card--default {border-color:#95c1ed}
+body.ui-final.is-app .ga-atlas-connections .ga-atlas-connection-card :is(h3,bdi,p,strong) {overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-connections .ga-atlas-account-balance {display:grid;gap:7px;background:#edf5ff;border:1px solid #d6e6f7;border-radius:10px;padding:13px;text-align:start}
+body.ui-final.is-app .ga-atlas-connections .ga-atlas-account-balance strong {font-size:1.25rem;color:var(--atlas-ink);text-align:start}
+body.ui-final.is-app .ga-atlas-assets .ga-asset-top {grid-template-columns:minmax(0,1.7fr) minmax(235px,1fr);gap:14px}
+body.ui-final.is-app .ga-atlas-assets .ui-section-tabs a {min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.ga-atlas-asset-placeholder {display:grid;gap:6px;padding:18px;background:#f4f7fb;border:1px dashed #c8d8e8;border-radius:11px}
+.ga-atlas-asset-placeholder h3 {font-size:.95rem;color:var(--atlas-ink);margin:0}
+.ga-atlas-asset-placeholder p {font-size:.78rem;line-height:1.8;color:var(--atlas-muted);margin:0}
+body.ui-final.is-app .ga-atlas-assets .ui-sensitive-panel {border-color:#e9c8d0;box-shadow:none}
+body.ui-final.is-app .ga-atlas-assets .ui-sensitive-panel>summary {min-height:44px}
+body.ui-final.is-app .ga-atlas-account-ads .ui-report-result td {padding-block:14px}
+@media(max-width:1050px){
+ body.ui-final.is-app .ga-atlas-connections .ga-atlas-connected-panel .ga-panel-body,
+ body.ui-final.is-app .ga-atlas-assets .ga-asset-top {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:650px){
+ .ga-atlas-account-paths {grid-template-columns:minmax(0,1fr);gap:10px}
+ .ga-atlas-path-card {padding:14px}
+ .ga-atlas-account-nav>a {flex:1 1 100%;justify-content:flex-start;padding-inline:10px}
+ body.ui-final.is-app .ga-atlas-account :is(.ga-page-head,.ga-panel-head,.ga-panel-body,.ga-panel-foot) {padding:12px}
+ body.ui-final.is-app .ga-atlas-managed .ga-feature {padding:16px}
+}

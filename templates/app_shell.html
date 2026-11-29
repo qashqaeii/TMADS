@@ -30,7 +30,7 @@
           <span class="nav-label">کمپین‌ها</span>
         </a>
 
-        <a href="{% url 'accounts:related_account' %}" class="sidebar-link {% if '/accounts/advertiser-account' in request.path %}active{% endif %}"><span class="nav-icon">{% include "includes/lucide_icon.html" with name="building-2" size="sm" %}</span><span class="nav-label">حساب تبلیغاتی</span></a>
+        <a href="{% url 'accounts:telegram_connection' %}" class="sidebar-link {% if '/accounts/advertiser-account' in request.path or '/accounts/telegram-connections' in request.path %}active{% endif %}"{% if '/accounts/advertiser-account' in request.path or '/accounts/telegram-connections' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="building-2" size="sm" %}</span><span class="nav-label">حساب تبلیغاتی</span></a>
         <a href="{% url 'accounts:advertiser_assets' %}" class="sidebar-link {% if '/accounts/advertiser-assets' in request.path %}active{% endif %}"{% if '/accounts/advertiser-assets' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="users" size="sm" %}</span><span class="nav-label">مخاطبان و تبدیل</span></a>
         </div>
         <div class="ga-atlas-nav-section" role="group" aria-labelledby="atlas-nav-finance"><h2 id="atlas-nav-finance" class="ga-atlas-nav-label">امور مالی</h2>
