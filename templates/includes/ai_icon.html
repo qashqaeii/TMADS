@@ -1,4 +1,7 @@
-{% load static %}
+{% load static gramads_prism %}
+{% prism_body "magic-wand" "workspace" as prism %}
+{% if prism %}<svg class="ga-ai-icon ga-ai-icon--{{ size|default:'md' }} ga-prism{% if class %} {{ class }}{% endif %}" data-prism-icon="magic-wand" viewBox="0 0 48 48" width="{% if size == 'lg' %}28{% elif size == 'sm' %}16{% elif size == 'xs' %}14{% else %}22{% endif %}" height="{% if size == 'lg' %}28{% elif size == 'sm' %}16{% elif size == 'xs' %}14{% else %}22{% endif %}" aria-hidden="true" focusable="false">{{ prism }}</svg>
+{% else %}
 {# Magic wand mark for AI assistant surfaces. #}
 <img
   class="ga-ai-icon ga-ai-icon--{{ size|default:'md' }}{% if class %} {{ class }}{% endif %}"
@@ -9,3 +12,4 @@
   decoding="async"
   aria-hidden="true"
 >
+{% endif %}

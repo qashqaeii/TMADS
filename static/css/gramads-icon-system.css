@@ -299,3 +299,79 @@ body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link .nav-icon{inline-size:26px!
 body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link .atlas-nav-glyph{display:block;inline-size:20px!important;block-size:20px!important;flex:none;fill:none;stroke:currentColor;stroke-width:1.75!important;stroke-linecap:round;stroke-linejoin:round;transform:none!important;filter:none!important}
 body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link .ga-gram-icon{inline-size:20px!important;block-size:20px!important;object-fit:contain;transform:none!important;filter:none!important}
 body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link :is(.icon-shell,.ga-ws-icon,svg.lucide-svg){transform:none!important;filter:none!important;animation:none!important}
+
+/* Prism — only three optical roles. No tiles, shadows, filters or gradients.
+   Shapes are server-rendered SVG; theme adaptation is entirely CSS. */
+body.ui-final {
+  --ga-prism-ink: #183854;
+  --ga-prism-blue: #176DB5;
+  --ga-prism-ice: #D5EBFA;
+}
+body.ui-final :is(.sidebar, .atlas-sidebar-v2, .ga-home-metric--primary, .kpi-exec--focus, .btn-primary, .topbar-action--primary, .ga-feature, .sms-kpi--primary),
+html[data-theme="dark"] body.ui-final,
+body.ui-final[data-theme="dark"],
+body.ui-final.theme-dark {
+  --ga-prism-ink: #B6D3EE;
+  --ga-prism-blue: #438FD6;
+  --ga-prism-ice: #E5F3FF;
+}
+body.ui-final .ga-prism {
+  display: block;
+  flex: 0 0 auto;
+  overflow: visible;
+  fill: none;
+  stroke: none;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+body.ui-final .icon-shell > svg.ga-prism {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+body.ui-final .ga-ws-icon.ga-prism {
+  stroke: none;
+  inline-size: 20px !important;
+  block-size: 20px !important;
+}
+body.ui-final .ga-ws-icon--md.ga-prism {
+  inline-size: 24px !important;
+  block-size: 24px !important;
+}
+body.ui-final .ga-ws-icon--btn.ga-prism {
+  inline-size: 18px !important;
+  block-size: 18px !important;
+}
+body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link .atlas-nav-glyph.ga-prism {
+  inline-size: 22px !important;
+  block-size: 22px !important;
+  stroke: none;
+  filter: none !important;
+  transform: none !important;
+}
+body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link:not(.active) .ga-prism {
+  opacity: .86;
+}
+body.ui-final.is-app .atlas-sidebar-v2 .sidebar-link:is(.active,:hover,:focus-visible) .ga-prism {
+  opacity: 1;
+}
+body.ui-final :is(.ga-home-metric-icon,.campaign-kpi-ribbon__glyph,.dash-kpi-tile__glyph,.kpi-exec__icon,.ga-page-heading-icon) .ga-prism {
+  inline-size: 24px !important;
+  block-size: 24px !important;
+}
+body.ui-final :is(.ga-home-metric-icon,.campaign-kpi-ribbon__glyph,.dash-kpi-tile__glyph,.kpi-exec__icon,.ga-page-heading-icon) .icon-shell:has(.ga-prism) {
+  inline-size: 24px !important;
+  block-size: 24px !important;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+}
+body.ui-final .icon-shell:has(.ga-prism) {
+  filter: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ui-final .ga-prism { transition: none !important; animation: none !important; transform: none !important; }
+}

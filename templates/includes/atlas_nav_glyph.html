@@ -1,3 +1,7 @@
+{% load gramads_prism %}
+{% prism_body glyph "sidebar" as prism %}
+{% if prism %}<svg class="atlas-nav-glyph ga-prism" data-atlas-nav-glyph="{{ glyph }}" data-prism-icon="{{ glyph }}" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false">{{ prism }}</svg>
+{% else %}
 {# Atlas sidebar: static outline glyphs, no JavaScript required. #}
 <svg class="atlas-nav-glyph" data-atlas-nav-glyph="{{ glyph }}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 {% if glyph == "dashboard" %}<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
@@ -23,3 +27,4 @@
 {% elif glyph == "audit" %}<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/>
 {% endif %}
 </svg>
+{% endif %}

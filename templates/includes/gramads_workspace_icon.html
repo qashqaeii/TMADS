@@ -1,3 +1,7 @@
+{% load gramads_prism %}
+{% prism_body name "workspace" size as prism %}
+{% if prism %}<svg class="ga-ws-icon ga-ws-icon--{{ size|default:'sm' }} ga-prism" data-prism-icon="{{ name }}" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{{ prism }}</svg>
+{% else %}
 {# Workspace outline icons: local, decorative and independent of external JS. #}
 <svg class="ga-ws-icon ga-ws-icon--{{ size|default:'sm' }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 {% if name == "eye" %}<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
@@ -32,3 +36,4 @@
 {% else %}<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8m-4-4v8"/>
 {% endif %}
 </svg>
+{% endif %}
