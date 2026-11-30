@@ -14,9 +14,33 @@ body.ui-final.is-app {
   --refined-tint:#edf5fd;
   --refined-pad:clamp(12px,1.35vw,18px);
 }
+/* Glasswave: original GramAds artwork, local optimized WebP.
+   Wash only the canvas, never the content cards or the fixed navigation. */
 body.ui-final.is-app [data-ga-atlas-shell] > .app-main > main.app-content {
-  background:var(--atlas-canvas);
-  background-image:none;
+  background-color:var(--atlas-canvas);
+  background-image:
+    linear-gradient(180deg, rgba(243,246,250,.42) 0%, rgba(243,246,250,.56) 100%),
+    url("../img/backgrounds/gramads-glasswave.webp");
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:cover;
+  background-attachment:fixed;
+}
+@media(max-width:900px) {
+  body.ui-final.is-app [data-ga-atlas-shell] > .app-main > main.app-content {
+    background-image:
+      linear-gradient(180deg, rgba(243,246,250,.48) 0%, rgba(243,246,250,.68) 55%, #f3f6fa 100%),
+      url("../img/backgrounds/gramads-glasswave.webp");
+    background-position:center top;
+    background-size:100% 640px, auto 640px;
+    background-attachment:scroll;
+  }
+}
+@media(forced-colors:active) {
+  body.ui-final.is-app [data-ga-atlas-shell] > .app-main > main.app-content {
+    background-image:none;
+    background-color:Canvas;
+  }
 }
 body.ui-final.is-app [data-ga-atlas-shell] .page-frame {min-width:0;max-inline-size:1480px}
 body.ui-final.is-app [data-ga-atlas-shell] .page-frame > :is(.app-stack,.ga-atlas-dashboard,.wizard-shell) {gap:12px;min-inline-size:0}

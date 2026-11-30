@@ -43,3 +43,16 @@ def test_profile_and_campaign_controls_retained(client, customer_user):
     assert 'id="campaign-filter-q"' in campaign
     assert 'id="campaign-advanced-cols"' in campaign
     assert "ga-refined-coverage" in campaign
+
+
+def test_glasswave_canvas_uses_local_optimized_webp():
+    from pathlib import Path
+    asset = finders.find("img/backgrounds/gramads-glasswave.webp")
+    assert asset
+    data = Path(asset).read_bytes()
+    assert data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+    assert len(data) < 50_000
+    css = Path(finders.find("css/gramads-workspace-refined.css")).read_text(encoding="utf-8")
+    assert 'url("../img/backgrounds/gramads-glasswave.webp")' in css
+    assert "main.app-content" in css
+    assert "background-attachment:scroll" in css
