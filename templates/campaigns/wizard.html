@@ -6,7 +6,7 @@
 {% block page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-studio-premium.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-studio-refinements.css' %}">{% endblock %}
 {% block content %}
 <div id="campaign-studio" class="wizard-shell studio-shell ui-studio ga-studio-workspace ga-atlas-studio">
-  <header class="studio-masthead">
+  <header class="studio-masthead ga-signature-studio-header">
     <div class="studio-masthead__top">
       <a class="studio-masthead__back" href="{% url 'campaigns:list' %}">
         {% include "includes/lucide_icon.html" with name="arrow-right" size="sm" %}
@@ -19,7 +19,7 @@
     </div>
     <div class="studio-masthead__body">
       <div class="studio-masthead__copy">
-        <span class="studio-masthead__eyebrow">ساخت تبلیغ</span>
+        
         <h1>استودیو ساخت تبلیغ</h1>
         <p>مخاطب، محتوای تبلیغ و بودجه را تنظیم کنید و قبل از ثبت، همه جزئیات را بررسی کنید.</p>
       </div>
@@ -32,7 +32,7 @@
     <span class="studio-masthead__orb studio-masthead__orb--one" aria-hidden="true"></span>
     <span class="studio-masthead__orb studio-masthead__orb--two" aria-hidden="true"></span>
   </header>
-  <section class="studio-progress-panel" aria-label="پیشرفت ساخت تبلیغ">
+  <section class="studio-progress-panel ga-signature-studio-progress" aria-label="پیشرفت ساخت تبلیغ">
     <div class="studio-progress-panel__top">
       <div class="studio-progress-panel__title">
         <span class="studio-progress-panel__eyebrow">مسیر ساخت</span>
@@ -55,7 +55,7 @@
             <span class="studio-stepper__number">{{ forloop.counter|persian_digits }}</span>
             <span class="studio-stepper__copy">
               <strong>{{ label }}</strong>
-              <small>{% if key == "goal" %}جای نشون دادن{% elif key == "audience" %}کی می‌بینه{% elif key == "creative" %}چی بنویسی{% elif key == "budget" %}چقدر هزینه{% else %}چک آخر{% endif %}</small>
+              <small>{% if key == "goal" %}جایگاه نمایش{% elif key == "audience" %}مخاطب هدف{% elif key == "creative" %}محتوای تبلیغ{% elif key == "budget" %}بودجه{% else %}بررسی نهایی{% endif %}</small>
             </span>
           </span>
         </li>
@@ -65,7 +65,7 @@
             <span class="studio-stepper__number">{% include "includes/lucide_icon.html" with name="check" size="sm" %}</span>
             <span class="studio-stepper__copy">
               <strong>{{ label }}</strong>
-              <small>{% if key == "goal" %}جای نشون دادن{% elif key == "audience" %}کی می‌بینه{% elif key == "creative" %}چی بنویسی{% elif key == "budget" %}چقدر هزینه{% else %}چک آخر{% endif %}</small>
+              <small>{% if key == "goal" %}جایگاه نمایش{% elif key == "audience" %}مخاطب هدف{% elif key == "creative" %}محتوای تبلیغ{% elif key == "budget" %}بودجه{% else %}بررسی نهایی{% endif %}</small>
             </span>
           </button>
         </li>
@@ -75,7 +75,7 @@
             <span class="studio-stepper__number">{{ forloop.counter|persian_digits }}</span>
             <span class="studio-stepper__copy">
               <strong>{{ label }}</strong>
-              <small>{% if key == "goal" %}جای نشون دادن{% elif key == "audience" %}کی می‌بینه{% elif key == "creative" %}چی بنویسی{% elif key == "budget" %}چقدر هزینه{% else %}چک آخر{% endif %}</small>
+              <small>{% if key == "goal" %}جایگاه نمایش{% elif key == "audience" %}مخاطب هدف{% elif key == "creative" %}محتوای تبلیغ{% elif key == "budget" %}بودجه{% else %}بررسی نهایی{% endif %}</small>
             </span>
           </span>
         </li>

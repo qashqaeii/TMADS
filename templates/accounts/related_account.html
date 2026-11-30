@@ -5,8 +5,8 @@
 <div class="app-stack ui-account-page ga-account-workspace ga-atlas-account ga-atlas-managed">
   {% include "includes/dash_header.html" with page_icon="building-2" title="حساب مدیریت‌شده" subtitle="درخواست و پیگیری ایجاد حساب مرتبط با پلتفرم" with_sub=1 %}
   {% include "accounts/includes/atlas_account_nav.html" %}
-  <div class="ga-account-top">
-    <section class="ga-feature" aria-label="وضعیت حساب مدیریت‌شده">
+  <div class="ga-account-top ga-signature-managed-layout">
+    <section class="ga-feature ga-signature-managed-status" aria-label="وضعیت حساب مدیریت‌شده">
       <div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}</span><span class="ga-account-label">حساب مدیریت‌شده</span></div>
       <div><small>وضعیت درخواست</small><h2>{% if row %}{{ row.get_status_display }}{% else %}هنوز ایجاد نشده{% endif %}</h2></div>
       {% if row %}<div class="ga-account-facts"><span>نام حساب <strong>{{ row.title }}</strong></span>{% if row.remote_account_id %}<span>شناسه حساب <strong><bdi>{{ row.remote_account_id }}</bdi></strong></span>{% endif %}</div>{% else %}<p>برای دریافت حساب مرتبط، مشخصات کسب‌وکار خود را ثبت کنید.</p>{% endif %}

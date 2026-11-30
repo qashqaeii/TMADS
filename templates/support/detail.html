@@ -5,10 +5,9 @@
 {% block content %}
 <div class="app-stack ui-support ga-help-workspace ga-atlas-personal ga-atlas-ticket-detail">
 {% url 'support:list' as list_url %}
-<header class="dash-header ui-page-heading dash-header--luxe dash-header--rich ga-page-head">
-  <div class="dash-header__main">
+<header class="dash-header ui-page-heading dash-header--luxe dash-header--rich ga-page-head ga-signature-heading">
+  <div class="dash-header__main ga-signature-heading__copy">
     <div class="dash-header__title-row">
-      <span class="dash-header__kicker">تیکت</span>
       <span class="ga-page-heading-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="message-square" size="md" %}</span><h1>{{ ticket.subject }}</h1>
     </div>
     <div class="dash-header__meta">
@@ -18,8 +17,8 @@
   <a class="btn btn-ghost btn-sm" href="{{ list_url }}">بازگشت</a>
 </header>
 {% include "accounts/includes/atlas_personal_nav.html" %}
-<div class="ga-split ga-ticket-detail"><section class="card ui-conversation"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="message-square" %}</span><h2>گفتگو با پشتیبانی</h2></div></header>
-  <div class="chat-thread" aria-label="تاریخچه گفتگو">
+<div class="ga-split ga-ticket-detail ga-signature-conversation"><section class="card ui-conversation"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="message-square" %}</span><h2>گفتگو با پشتیبانی</h2></div></header>
+  <div class="chat-thread" role="region" tabindex="0" aria-label="تاریخچه گفتگو">
     {% for m in ticket.messages.all %}
     <article class="msg-bubble {% if m.author.is_staff_ops %}is-staff{% endif %}">
       <div class="ui-message-author"><span class="ui-message-avatar" aria-hidden="true">{% if m.author.is_staff_ops %}{% include "includes/lucide_icon.html" with name="headphones" size="sm" %}{% else %}{% include "includes/lucide_icon.html" with name="user" size="sm" %}{% endif %}</span><strong>{% if m.author.is_staff_ops %}پشتیبانی{% else %}{{ m.author.get_username }}{% endif %}</strong><time datetime="{{ m.created_at|date:'c' }}">{{ m.created_at|jalali_datetime }}</time></div>

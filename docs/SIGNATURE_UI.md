@@ -31,3 +31,15 @@ Regression: pytest tests/test_workspace_refined.py tests/test_atlas_ui.py
 - Support labels required fields while retaining max lengths and sensitive-data warning.
 - Confirmation dialog remains native and preserves existing action tone, cancel default, and guarded resubmission.
 - No new dependencies or assets. Full browser QA is still required; run workspace, payment and Atlas regression suites.
+
+
+## Phase 7 — customer page composition
+
+- Dashboard recent campaigns, activity, quick links and chart/wallet alignment.
+- Campaign detail and studio: compact identity, action and tab rails, studio heading and stepper copy. Existing submission, targeting and chart hooks retained.
+- Remote management and intraday reports: distinct sections, native tables and removal of repeated report actions.
+- Accounts: managed status artwork, connected-account cards, resource library and SMS status/verification.
+- Notification inbox: compact header and explicit unread label.
+- Finance: history, receipt and payment surfaces; existing state handling and payment backend unchanged.
+- Support conversation and policy reading: message readability, keyboard access and compact content.
+- Existing profile, campaign inventory, refunds and top-up keep prior phase improvements. No new asset or dependency. Browser QA remains required.

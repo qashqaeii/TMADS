@@ -209,3 +209,28 @@ def test_signature_support_required_fields_and_security_notice(client, customer_
     assert 'name="body"' in html
     assert 'aria-describedby="ticket-help"' in html
     assert "رمز عبور و اطلاعات کارت بانکی را ارسال نکنید" in html
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("url, marker", [
+    ("/app/", "ga-signature-home-workspace"),
+    ("/app/ad-policies/", "ga-signature-policy-layout"),
+])
+def test_signature_customer_page_composition(client, customer_user, url, marker):
+    client.force_login(customer_user)
+    response = client.get(url)
+    assert response.status_code == 200
+    assert marker in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_signature_customer_inbox_and_sms_layout(client, customer_user):
+    client.force_login(customer_user)
+    for route, marker in [
+        ("dashboard:notifications", "ga-signature-inbox"),
+        ("accounts:mobile_settings", "ga-signature-sms-layout"),
+        ("accounts:related_account", "ga-signature-managed-status"),
+    ]:
+        response = client.get(reverse(route))
+        assert response.status_code == 200
+        assert marker in response.content.decode()

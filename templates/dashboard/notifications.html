@@ -4,7 +4,7 @@
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
 <div class="app-stack ui-notifications ga-notifications ga-notifications--minimal ga-atlas-personal ga-atlas-notifications">
-  <header class="ga-notifications__hero">
+  <header class="ga-notifications__hero ga-signature-heading ga-page-head">
     <div class="ga-notifications__lead">
       <span class="ga-notifications__symbol" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="bell" size="md" %}</span>
       <div>
@@ -24,7 +24,7 @@
   </header>
 
   {% include "accounts/includes/atlas_personal_nav.html" %}
-  <section class="ga-notifications__stream" aria-label="فهرست اعلان‌ها">
+  <section class="ga-notifications__stream ga-signature-inbox" aria-label="فهرست اعلان‌ها">
     <div class="ga-notifications__meta">
       <h2>صندوق اعلان‌ها</h2>
       <span class="tabnums">{{ notifications|length|format_count }} اعلان اخیر</span>
@@ -47,7 +47,7 @@
         <div class="ga-notify-item__body">
           <div class="ga-notify-item__top">
             <strong>{{ n.title }}</strong>
-            {% if not n.is_read %}<span class="ga-notify-item__badge">جدید</span>{% endif %}
+            {% if not n.is_read %}<span class="ga-notify-item__badge">خوانده‌نشده</span>{% endif %}
           </div>
           {% if n.body %}<p>{{ n.body }}</p>{% endif %}
           <time datetime="{{ n.created_at|date:'c' }}">{{ n.created_at|jalali_datetime }}</time>

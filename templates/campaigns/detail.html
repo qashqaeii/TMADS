@@ -10,12 +10,12 @@
 {% include "includes/ga_live_boot.html" %}
 <div class="app-stack campaign-detail campaign-detail--luxe ui-campaign-detail ga-campaign-detail-workspace ga-atlas-detail">
   <nav class="ui-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'campaigns:list' %}">کمپین‌ها</a>{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}<span aria-current="page">جزئیات کمپین</span></nav>
-  <article class="campaign-detail__brief campaign-detail__hero campaign-detail__hero--exec campaign-detail__hero--luxe campaign-detail__hero--ref campaign-detail__hero--minimal" aria-label="خلاصه کمپین">
+  <article class="campaign-detail__brief campaign-detail__hero campaign-detail__hero--exec campaign-detail__hero--luxe campaign-detail__hero--ref campaign-detail__hero--minimal ga-signature-campaign-brief" aria-label="خلاصه کمپین">
 
 
     <div class="campaign-detail__hero-body campaign-detail__hero-body--ref campaign-detail__hero-body--minimal">
       <header class="campaign-detail__masthead campaign-detail__masthead--luxe campaign-detail__masthead--minimal">
-        <span class="ga-atlas-eyebrow"><span aria-hidden="true"></span> پرونده تبلیغاتی</span>
+        
         <div class="campaign-detail__title-row">
           <span class="ga-symbol ga-campaign-detail-avatar">{% include "includes/gramads_workspace_icon.html" with name="megaphone" size="md" %}</span><h1 class="campaign-detail__title">{{ campaign.name|default:"بدون نام" }}</h1>
           <span class="status status--pill status--compact {{ campaign.status|campaign_status_class }}" role="status">{{ campaign.get_status_display }}</span>
@@ -111,7 +111,7 @@
   {% include "campaigns/includes/performance_badges.html" %}
 
   <div class="detail-tabs campaign-detail__tabs" x-data="{ tab: 'overview' }">
-    <div class="tab-bar tab-bar--exec tab-bar--ref" role="tablist" aria-label="بخش‌های کمپین" data-ga-keyboard-tabs>
+    <div class="tab-bar tab-bar--exec tab-bar--ref ga-signature-detail-tabs" role="tablist" aria-label="بخش‌های کمپین" data-ga-keyboard-tabs>
       <button type="button" role="tab" id="campaign-tab-overview" aria-controls="campaign-panel-overview" :aria-selected="tab === 'overview'" :tabindex="tab === 'overview' ? 0 : -1" :class="{ 'is-active': tab === 'overview' }" @click="tab = 'overview'; $nextTick(() => { window.tmadsRevealIn && window.tmadsRevealIn(document.getElementById('campaign-panel-overview')); window.dispatchEvent(new Event('tmads-charts-resize')); })">
         <span class="campaign-detail-tab__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="layout-grid" size="sm" %}</span>
         <span class="campaign-detail-tab__label">نمای کلی</span>
