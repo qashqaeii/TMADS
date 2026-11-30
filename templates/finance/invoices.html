@@ -9,8 +9,8 @@
 {% include "finance/includes/atlas_finance_nav.html" %}
 <article class="ga-panel ga-data-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" %}</span><div><h2>فاکتورهای حساب</h2><p>سوابق مالی و رسیدهای قابل پیگیری</p></div></div><small class="muted">{{ invoices|length|format_count }} فاکتور اخیر</small></header>
 {% if invoices %}
-  <div class="table-wrap" tabindex="0" role="region" aria-label="فاکتورهای حساب">
-    <table class="data-table ui-finance-table">
+  <div class="table-wrap ga-signature-table-region" tabindex="0" role="region" aria-label="فاکتورهای حساب">
+    <table class="data-table ui-finance-table ga-signature-table">
       <caption class="sr-only">فاکتورهای حساب</caption>
       <thead><tr><th scope="col">شماره</th><th scope="col">شرح</th><th scope="col">مبلغ</th><th scope="col">تاریخ</th><th scope="col"><span class="sr-only">عملیات</span></th></tr></thead>
       <tbody>

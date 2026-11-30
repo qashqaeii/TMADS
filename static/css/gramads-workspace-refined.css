@@ -552,3 +552,201 @@ body.ui-final.is-app .page-frame .ga-home-coverage {color:var(--signature-muted)
     background-image:none!important;background-color:Canvas!important;color:CanvasText!important;
   }
 }
+
+
+/* Signature phases 4–5: panel rhythm and data workbench.
+   Keep semantic states, native tables, form controls and existing JS hooks. */
+body.ui-final.is-app {
+  --signature-panel-pad:clamp(12px,1.15vw,16px);
+  --signature-panel-line:#e4ebf3;
+  --signature-panel-shadow:0 2px 5px rgb(24 44 66 / .04),0 8px 20px rgb(24 44 66 / .025);
+  --signature-surface:#fff;
+  --signature-table-head:#f2f6fa;
+}
+body.ui-final.is-app .page-frame :is(.ga-panel,.ga-home-panel,.ga-profile-card,.campaigns-table-board,.ga-signature-insights) {
+  min-inline-size:0;background-color:var(--signature-surface);
+  border:1px solid var(--signature-line);border-radius:12px;box-shadow:var(--signature-panel-shadow);
+}
+body.ui-final.is-app .page-frame :is(.ga-panel-head,.ga-home-panel-head,.ga-profile-card__head) {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:8px;min-height:52px;padding:11px var(--signature-panel-pad);
+  border-bottom:1px solid var(--signature-panel-line);
+  border-start-start-radius:11px;border-start-end-radius:11px;
+}
+body.ui-final.is-app .page-frame :is(.ga-panel-title,.ga-atlas-panel-copy) {min-width:0;gap:8px}
+body.ui-final.is-app .page-frame :is(.ga-panel-title,.ga-atlas-panel-copy)>div {min-width:0}
+body.ui-final.is-app .page-frame :is(.ga-panel-head,.ga-home-panel-head,.ga-profile-card__head) :is(h2,h3) {
+  margin:0;color:var(--atlas-ink);font-size:.94rem;line-height:1.6;font-weight:750;overflow-wrap:anywhere;
+}
+body.ui-final.is-app .page-frame :is(.ga-panel-head,.ga-home-panel-head,.ga-profile-card__head) p {
+  color:var(--signature-muted);font-size:.76rem;line-height:1.7;margin:2px 0 0;
+}
+body.ui-final.is-app .page-frame .ga-panel-head>small {font-size:.72rem;color:var(--signature-muted);white-space:normal}
+body.ui-final.is-app .page-frame :is(.ga-panel-body,.ga-profile-card__body) {min-width:0;padding:var(--signature-panel-pad)}
+body.ui-final.is-app .page-frame .ga-panel-body.form-stack {gap:11px}
+body.ui-final.is-app .page-frame :is(.ga-panel-foot,.ga-profile-card__foot) {
+  padding:10px var(--signature-panel-pad);gap:8px;background:#f9fbfd;
+  border-top:1px solid var(--signature-panel-line);
+  border-end-start-radius:11px;border-end-end-radius:11px;
+}
+body.ui-final.is-app .page-frame .ga-panel-foot small {min-width:0;font-size:.72rem;line-height:1.7}
+body.ui-final.is-app .page-frame :is(.ga-split,.ga-help-layout,.ga-home-workspace,.ga-home-recent,.ga-wallet-ledgers) {gap:12px;min-width:0}
+body.ui-final.is-app .page-frame .ga-split>* {min-width:0}
+body.ui-final.is-app .page-frame :is(.ga-link-tile,.ga-queue-item) {
+  border:1px solid #e0e8f1;border-radius:9px;background:#f8fafc;min-width:0;
+}
+body.ui-final.is-app .page-frame :is(.ga-link-tile,.ga-queue-item):is(:hover,:focus-visible) {background:#edf5fd;border-color:#bfd7ee}
+body.ui-final.is-app .page-frame :is(.ga-facts,.record-list) {min-width:0}
+body.ui-final.is-app .page-frame .ga-facts>li {padding:9px 0;gap:8px;border-color:var(--signature-panel-line)}
+/* Only empty or instructional panels receive a soft accent. Data remains white. */
+body.ui-final.is-app .page-frame :is(.ui-empty,.ga-signature-empty,.ga-signature-gated-state) {
+  min-width:0;min-height:146px;padding:22px 16px;gap:7px;
+  text-align:center;justify-items:center;align-content:center;
+}
+body.ui-final.is-app .page-frame :is(.ui-empty,.ga-signature-gated-state) :is(h2,h3) {font-size:.96rem;font-weight:750;margin:0;line-height:1.6}
+body.ui-final.is-app .page-frame :is(.ui-empty,.ga-signature-empty,.ga-signature-gated-state) p {max-inline-size:58ch;margin-inline:auto;line-height:1.85;font-size:.78rem;overflow-wrap:anywhere}
+body.ui-final.is-app .page-frame .ga-signature-gated-state {
+  background-color:#fff;
+  background-image:linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.98)),url("../img/backgrounds/glass-header.webp");
+  background-position:center;background-size:cover;
+}
+body.ui-final.is-app .page-frame .ga-signature-empty-note {color:var(--signature-muted);font-size:.74rem}
+body.ui-final.is-app .ga-atlas-help .ga-help-aside .ga-feature {padding:15px;gap:9px;min-height:0}
+body.ui-final.is-app .ga-atlas-help .ga-help-aside .ga-feature h2 {font-size:1.05rem;line-height:1.6}
+body.ui-final.is-app .ga-atlas-help .ga-signature-help-note {
+  padding-block-start:9px;border-top:1px solid #ffffff35;color:#dcecff;font-size:.74rem;line-height:1.8;
+}
+body.ui-final.is-app .ga-signature-ticket-panel .record-list__item {min-width:0;gap:9px;padding:11px 14px}
+body.ui-final.is-app .ga-signature-ticket-panel .record-list__meta {min-width:0;overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-account .ga-signature-path {
+  display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:0;padding:14px 15px;
+  border-radius:12px;box-shadow:var(--signature-panel-shadow);
+}
+body.ui-final.is-app .ga-atlas-account .ga-signature-path .ga-refined-path-label {flex-wrap:wrap;gap:6px;min-width:0}
+body.ui-final.is-app .ga-atlas-account .ga-signature-path h2 {margin:0}
+body.ui-final.is-app .ga-atlas-account .ga-signature-path p {margin:0;line-height:1.8;flex:1}
+body.ui-final.is-app .ga-atlas-account .ga-signature-path .btn {align-self:flex-start;margin-block-start:3px}
+body.ui-final.is-app .ga-atlas-account .ga-signature-path--unavailable {background:#fff;border-color:var(--signature-line)}
+body.ui-final.is-app .ga-atlas-account .ga-signature-path-state {
+  margin-inline-start:auto;font-size:.67rem;font-weight:500;color:#52657b;
+  border:1px solid #dce5ee;background:#f3f6fa;border-radius:6px;padding:3px 7px;
+}
+body.ui-final.is-app .ga-atlas-account .ga-signature-path-state.is-ready {color:#17619d;background:#edf5fd;border-color:#c9def1}
+body.ui-final.is-app .ga-atlas-refunds .ga-atlas-refund-notice {padding:11px 14px;gap:9px;line-height:1.8;border-radius:10px}
+body.ui-final.is-app .ga-atlas-refunds .ga-signature-refund-layout {grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+body.ui-final.is-app .ga-atlas-refunds .ga-signature-steps {gap:12px}
+body.ui-final.is-app .ga-atlas-refunds .ga-signature-steps li {grid-template-columns:28px minmax(0,1fr);gap:9px;padding-block-end:0}
+body.ui-final.is-app .ga-atlas-refunds .ga-signature-steps li>span {inline-size:28px;block-size:28px;border-radius:50%}
+body.ui-final.is-app .ga-atlas-refunds .ga-signature-steps li:not(:last-child)::before {inset-inline-start:13px;inset-block:31px -9px}
+body.ui-final.is-app .ga-atlas-refunds .ga-signature-steps li p {line-height:1.75}
+body.ui-final.is-app .ga-atlas-refunds .ga-signature-inline-note {
+  display:flex;align-items:flex-start;gap:7px;padding:9px 11px;margin:0;
+  background:#edf5fd;border-radius:8px;color:#285579;line-height:1.7;font-size:.76rem;
+}
+body.ui-final.is-app .ga-atlas-refunds .ga-signature-refund-form textarea {min-height:84px;resize:vertical}
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-signature-wallet-card {padding:13px;gap:10px}
+body.ui-final.is-app .ga-signature-wallet-card .ga-home-wallet-available {border:1px solid #d2e3f2}
+body.ui-final.is-app .ga-signature-wallet-card .ga-home-wallet-bar {height:5px;border-radius:4px}
+body.ui-final.is-app .ga-signature-wallet-card .ga-home-wallet-actions {gap:7px}
+body.ui-final.is-app .ga-signature-wallet-summary {align-items:stretch;gap:12px}
+body.ui-final.is-app .ga-signature-wallet-summary .ga-wallet-balance {min-height:0;padding:15px;gap:9px}
+body.ui-final.is-app .ga-signature-wallet-summary .ga-wallet-balance .ga-amount {font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body.ui-final.is-app .ga-signature-insights {padding:12px 15px}
+body.ui-final.is-app .ga-signature-insights .campaigns-insights__masthead {margin:0 0 8px;gap:8px}
+body.ui-final.is-app .ga-signature-insights .ga-signature-insight-empty {
+  display:flex;align-items:center;gap:10px;padding:11px;background:#f6f9fc;border:1px solid #e5edf5;border-radius:8px;
+}
+body.ui-final.is-app .ga-signature-insight-empty .campaigns-insights__empty {margin:0;min-width:0;line-height:1.7;font-size:.78rem;text-align:start}
+body.ui-final.is-app .ga-signature-insights .campaigns-insights__meta {margin-block-start:8px}
+/* Inventory: a labelled filter workbench with active-query feedback. */
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory {overflow:visible}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-table__head {
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding:11px 14px;border-bottom:1px solid var(--signature-panel-line);
+}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-table__head-lead {display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-table__count {margin:0;display:flex;align-items:center;gap:4px}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-table__tools {display:flex;width:auto;flex:0 1 auto;justify-content:flex-end;gap:10px;min-width:0}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-table__sort-track {padding:2px;background:#f3f6fa;border-color:#e0e8f1;border-radius:8px}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-table__sort-pill {min-height:30px;padding:5px 8px;font-size:.73rem}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-table__sort-pill.is-active {background:white;color:#17619d;border-color:#d0e0f1;box-shadow:none;font-weight:700}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter {
+  padding:11px 14px;background:#f8fafc;border:0;border-bottom:1px solid var(--signature-panel-line);margin:0;
+}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__bar {
+  display:grid;grid-template-columns:minmax(140px,1fr) minmax(115px,.32fr) minmax(115px,.32fr) auto;
+  gap:8px;align-items:end;min-width:0;
+}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__field {
+  display:grid;gap:4px;width:auto;max-width:none;min-width:0;
+}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-filter-label {font-size:.71rem;color:var(--signature-muted);font-weight:650;line-height:1.5}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__control {
+  min-height:40px;height:40px;width:100%;border:1px solid #d3e0ec;background-color:#fff;border-radius:8px;
+}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__input-wrap {position:relative;min-width:0}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__input-icon {
+  position:absolute;inset-inline-start:11px;inset-inline-end:auto;inset-block-start:50%;transform:translateY(-50%);pointer-events:none;
+}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory input.campaigns-filter__control--search {padding-inline-start:33px;padding-inline-end:10px}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__control:focus-visible {
+  outline:2px solid #176db5;outline-offset:1px;
+}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-filter-actions {display:flex;gap:6px;align-items:center;width:auto;min-width:0}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__btn {min-height:40px;white-space:nowrap;padding:7px 10px;font-size:.75rem}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-filter-summary {
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-block-start:9px;min-width:0;font-size:.73rem;color:var(--signature-muted);
+}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-filter-indicator {width:7px;height:7px;border-radius:50%;background:#176db5;flex:none}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-filter-summary strong {color:#17619d}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-filter-chip {padding:3px 7px;border-radius:6px;background:#edf5fd;border:1px solid #d7e6f4;overflow-wrap:anywhere;max-width:100%}
+/* Native tables remain scrollable only within their own region. */
+body.ui-final.is-app .page-frame .ga-signature-table-region {max-inline-size:100%;min-inline-size:0;overflow-x:auto;overscroll-behavior-inline:contain;padding:0}
+body.ui-final.is-app .page-frame .ga-signature-table-region:focus-visible {outline:2px solid #176db5;outline-offset:-2px}
+body.ui-final.is-app .page-frame .ga-signature-table {
+  width:100%;border-collapse:collapse;border-spacing:0;font-size:.8rem;background:#fff;
+}
+body.ui-final.is-app .page-frame .ga-signature-table thead th {
+  background:var(--signature-table-head);color:#415871;border:0;border-bottom:1px solid #dae5ef;
+  font-size:.73rem;font-weight:700;line-height:1.5;padding:10px 12px;white-space:normal;
+}
+body.ui-final.is-app .page-frame .ga-signature-table tbody td {
+  border:0;border-bottom:1px solid var(--signature-panel-line);
+  padding:10px 12px;vertical-align:middle;line-height:1.65;overflow-wrap:anywhere;
+}
+body.ui-final.is-app .page-frame .ga-signature-table tbody tr:last-child td {border-bottom:0}
+body.ui-final.is-app .page-frame .ga-signature-table tbody tr:is(:hover,:focus-within) {background:#f6faff}
+body.ui-final.is-app .page-frame .ga-signature-table tbody tr:is(:hover,:focus-within) td {background-color:transparent}
+body.ui-final.is-app .page-frame .ga-signature-table :is(.num,.tabnums) {font-variant-numeric:tabular-nums}
+body.ui-final.is-app .page-frame .ga-signature-table :is(.num,.row-actions) {text-align:center}
+body.ui-final.is-app .page-frame .ga-signature-table .row-actions {white-space:normal}
+body.ui-final.is-app .page-frame .ga-signature-table .ga-row-identity {gap:7px;min-width:0}
+body.ui-final.is-app .page-frame .ga-signature-table .ga-row-identity>div {min-width:0;overflow-wrap:anywhere}
+body.ui-final.is-app .page-frame .ga-signature-table .campaign-title {font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+body.ui-final.is-app .page-frame .ga-signature-table .campaigns-table__identity-meta {margin-block-start:3px;gap:4px}
+body.ui-final.is-app .page-frame .ga-signature-table a:focus-visible {outline:2px solid #176db5;outline-offset:2px}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-pagination--luxe {border-top:1px solid var(--signature-panel-line);padding:10px 14px}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-mobile-card {border:1px solid var(--signature-line);border-radius:10px;box-shadow:none;margin:0}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-mobile-card__kpis {gap:6px}
+@media(max-width:1100px) {
+  body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__bar {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__field--search {grid-column:1/-1}
+  body.ui-final.is-app .ga-atlas-campaigns .ga-signature-filter-actions {grid-column:1/-1;justify-content:flex-end}
+}
+@media(max-width:900px) {
+  body.ui-final.is-app .ga-atlas-refunds .ga-signature-refund-layout {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px) {
+  body.ui-final.is-app .page-frame :is(.ga-panel-head,.ga-home-panel-head,.ga-profile-card__head) {padding:10px 12px}
+  body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-table__tools {justify-content:flex-start;flex-basis:100%}
+  body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter {padding:10px}
+  body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__control,
+  body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__btn {min-height:44px}
+  body.ui-final.is-app .ga-atlas-campaigns .ga-signature-filter-actions .campaigns-filter__btn--apply {flex:1}
+  body.ui-final.is-app .page-frame .ga-signature-table {min-width:440px}
+  body.ui-final.is-app .ga-atlas-campaigns .ga-signature-table {min-width:650px}
+}
+@media(forced-colors:active) {
+  body.ui-final.is-app .page-frame .ga-signature-gated-state {background-image:none;background-color:Canvas}
+  body.ui-final.is-app .page-frame :is(.ga-panel,.ga-signature-table,.ga-signature-filter-chip) {border-color:CanvasText;box-shadow:none}
+}

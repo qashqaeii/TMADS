@@ -7,12 +7,12 @@
 {% include "includes/dash_header.html" with page_icon="refresh-cw" eyebrow="مالی" title="بازپرداخت" subtitle="ثبت درخواست و پیگیری بازگشت اعتبار سفارش" with_sub=1 %}
 {% include "finance/includes/atlas_finance_nav.html" %}
 <div class="ga-atlas-refund-notice" role="note">{% include "includes/lucide_icon.html" with name="info" size="md" %}<div><strong>بازگشت اعتبار به کیف پول</strong><p>در صورت تأیید درخواست، اعتبار رزروشده سفارش به کیف پول بازمی‌گردد؛ این فرآیند واریز وجه به حساب بانکی نیست.</p></div></div>
-<div class="ga-split"><section class="ga-panel">
+<div class="ga-split ga-signature-refund-layout"><section class="ga-panel ga-signature-refund-form">
   <header class="ga-panel-head"><div class="ga-panel-title"><span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="rotate-ccw" size="md" %}</span><div><h2>ثبت درخواست بازپرداخت</h2><p>سفارش واجد شرایط و دلیل درخواست را مشخص کنید.</p></div></div></header>
   <form method="post" class="finance-form">{% csrf_token %}<div class="ga-panel-body form-stack">
     <div class="field">
       <label for="refund-order">سفارش</label>
-      <select id="refund-order" name="order_id" required>
+      <select id="refund-order" name="order_id" required{% if not order_choices %} aria-describedby="refund-no-orders"{% endif %}>
         <option value="">انتخاب کنید</option>
         {% for oid, label in order_choices %}
         <option value="{{ oid }}">{{ label }}</option>
@@ -22,14 +22,14 @@
       </select>
     </div>
     <div class="field"><label for="refund-reason">دلیل درخواست</label><textarea id="refund-reason" name="reason" rows="3" required></textarea></div>
-    {% if not order_choices %}<p class="ga-inline-note">{% include "includes/gramads_workspace_icon.html" with name="info" %}<span>در حال حاضر سفارش واجد شرایط بازپرداخت ندارید.</span></p>{% endif %}</div><footer class="ga-panel-foot"><small class="muted">ثبت درخواست به معنی تأیید نیست.</small><button class="btn btn-primary" type="submit" {% if not order_choices %}disabled{% endif %}>ثبت درخواست</button></footer>
+    {% if not order_choices %}<p class="ga-inline-note ga-signature-inline-note" id="refund-no-orders">{% include "includes/gramads_workspace_icon.html" with name="info" %}<span>در حال حاضر سفارش واجد شرایط بازپرداخت ندارید.</span></p>{% endif %}</div><footer class="ga-panel-foot"><small class="muted">ثبت درخواست به معنی تأیید نیست.</small><button class="btn btn-primary" type="submit" {% if not order_choices %}disabled{% endif %}>ثبت درخواست</button></footer>
   </form>
-</section><aside class="ga-panel"><header class="ga-panel-head"><h2>روند بررسی بازپرداخت</h2></header><div class="ga-panel-body"><ol class="ga-steps"><li><span>۱</span><div><strong>ثبت درخواست</strong><p>انتخاب سفارش واجد شرایط و ثبت دلیل.</p></div></li><li><span>۲</span><div><strong>بررسی مالی</strong><p>وضعیت سفارش و اعتبار رزروشده بررسی می‌شود.</p></div></li><li><span>۳</span><div><strong>اعلام نتیجه</strong><p>وضعیت نهایی را در فهرست درخواست‌ها دنبال کنید.</p></div></li></ol></div><footer class="ga-panel-foot"><a href="{% url 'support:list' %}">ارتباط با پشتیبانی</a></footer></aside></div>
+</section><aside class="ga-panel ga-signature-process"><header class="ga-panel-head"><h2>روند بررسی بازپرداخت</h2></header><div class="ga-panel-body"><ol class="ga-steps ga-signature-steps"><li><span>۱</span><div><strong>ثبت درخواست</strong><p>انتخاب سفارش واجد شرایط و ثبت دلیل.</p></div></li><li><span>۲</span><div><strong>بررسی مالی</strong><p>وضعیت سفارش و اعتبار رزروشده بررسی می‌شود.</p></div></li><li><span>۳</span><div><strong>اعلام نتیجه</strong><p>وضعیت نهایی را در فهرست درخواست‌ها دنبال کنید.</p></div></li></ol></div><footer class="ga-panel-foot"><a class="btn btn-ghost btn-sm" href="{% url 'support:list' %}">{% include "includes/gramads_workspace_icon.html" with name="headphones" size="sm" %} ارتباط با پشتیبانی</a></footer></aside></div>
 <section class="ga-panel ga-data-panel">
   <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="refresh-cw" %}</span><h2>درخواست‌های من</h2></div><small class="muted">{{ refunds|length|format_count }} درخواست اخیر</small></header>
   {% if refunds %}
-  <div class="table-wrap" tabindex="0" role="region" aria-label="درخواست‌های بازپرداخت">
-    <table class="data-table ui-finance-table">
+  <div class="table-wrap ga-signature-table-region" tabindex="0" role="region" aria-label="درخواست‌های بازپرداخت">
+    <table class="data-table ui-finance-table ga-signature-table">
       <caption class="sr-only">درخواست‌های بازپرداخت</caption>
       <thead><tr><th scope="col">مبلغ</th><th scope="col">وضعیت</th><th scope="col">تاریخ</th></tr></thead>
       <tbody>

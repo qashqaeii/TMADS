@@ -8,8 +8,8 @@
 {% include "includes/dash_header.html" with page_icon="credit-card" eyebrow="مالی" title="تراکنش‌ها" subtitle="سوابق تغییر موجودی کیف پول" with_sub=1 %}
 {% include "finance/includes/atlas_finance_nav.html" %}
 <article class="ga-panel ga-data-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="activity" %}</span><div><h2>گردش اعتبار</h2><p>تغییرات ثبت‌شده موجودی حساب</p></div></div><small class="muted">{{ entries|length|format_count }} ردیف اخیر</small></header>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="تاریخچه تراکنش‌ها">
-    <table class="data-table ui-finance-table">
+  <div class="table-wrap ga-signature-table-region" tabindex="0" role="region" aria-label="تاریخچه تراکنش‌ها">
+    <table class="data-table ui-finance-table ga-signature-table">
       <caption class="sr-only">تاریخچه تراکنش‌ها</caption>
       <thead><tr><th scope="col">نوع</th><th scope="col">مبلغ (تومان)</th><th scope="col">موجودی قابل استفاده پس از تراکنش (تومان)</th><th scope="col">تاریخ</th></tr></thead>
       <tbody>

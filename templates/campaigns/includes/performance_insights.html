@@ -1,7 +1,7 @@
 {% load core_filters ton_display %}
 {% if performance_insights %}
-<section class="campaigns-insights campaigns-insights--premium motion-reveal" aria-labelledby="campaigns-insights-title">
-  <div class="campaigns-insights__accent" aria-hidden="true"></div>
+<section class="campaigns-insights campaigns-insights--premium ga-signature-insights motion-reveal" aria-labelledby="campaigns-insights-title">
+  
 
   <header class="campaigns-insights__masthead">
     <div class="campaigns-insights__masthead-copy">
@@ -78,7 +78,7 @@
   </div>
 
   {% elif performance_insights.note %}
-  <p class="campaigns-insights__empty muted" role="status">{{ performance_insights.note }}</p>
+  <div class="ga-signature-insight-empty" role="status">{% include "includes/gramads_workspace_icon.html" with name="chart-no-axes-combined" size="md" %}<p class="campaigns-insights__empty muted">{{ performance_insights.note }}</p></div>
   {% endif %}
 
   {% if filter_active %}

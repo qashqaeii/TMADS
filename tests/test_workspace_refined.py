@@ -112,3 +112,59 @@ def test_signature_policy_header_is_compact_and_summary_retained(client, custome
     assert "ga-signature-policy-summary" in html
     assert "ga-policy-hero__glow" not in html
     assert "ga-policy-accordion" in html
+
+
+@pytest.mark.django_db
+def test_signature_inventory_filter_results_and_controls(client, customer_user):
+    from apps.campaigns.models import Campaign
+    Campaign.objects.create(customer=customer_user.customer_profile, name="Signature match")
+    Campaign.objects.create(customer=customer_user.customer_profile, name="Other item")
+    client.force_login(customer_user)
+    response = client.get(reverse("campaigns:list"), {"q": "Signature match", "sort": "-views"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-signature-inventory" in html
+    assert "ga-signature-filter-summary" in html
+    assert "نتیجه مطابق فیلتر" in html
+    assert "Signature match" in html and "Other item" not in html
+    for field in ("q", "status", "placement"):
+        assert f'for="campaign-filter-{field}"' in html
+        assert f'id="campaign-filter-{field}"' in html
+    assert 'name="sort" value="-views"' in html
+    assert 'id="campaign-advanced-cols"' in html
+    assert 'id="campaign-data-table"' in html
+    assert "col-advanced" in html
+    assert "tmads_campaign_advanced_cols" in html
+
+
+@pytest.mark.django_db
+def test_signature_support_has_one_new_ticket_action(client, customer_user):
+    client.force_login(customer_user)
+    html = client.get(reverse("support:list")).content.decode()
+    assert "ga-signature-ticket-panel" in html
+    assert html.count(f'href="{reverse("support:create")}"') == 1
+    assert "ga-signature-help-note" in html
+
+
+@pytest.mark.django_db
+def test_signature_refund_form_keeps_financial_guards(client, customer_user):
+    client.force_login(customer_user)
+    response = client.get(reverse("finance:refunds"))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-signature-refund-form" in html
+    assert "ga-signature-steps" in html
+    assert 'name="order_id" required' in html
+    assert 'name="reason" rows="3" required' in html
+    assert "واریز وجه به حساب بانکی نیست" in html
+
+
+@pytest.mark.django_db
+def test_signature_finance_native_table_and_scroll_region(client, customer_user):
+    client.force_login(customer_user)
+    response = client.get(reverse("finance:transactions"))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert 'class="table-wrap ga-signature-table-region" tabindex="0" role="region"' in html
+    assert 'class="data-table ui-finance-table ga-signature-table"' in html
+    assert '<th scope="col">' in html

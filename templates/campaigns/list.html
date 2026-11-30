@@ -27,13 +27,13 @@
 
 
 
-<article class="campaigns-table-board campaigns-table-board--luxe campaign-table-card ga-panel ga-data-panel motion-reveal">
+<article class="campaigns-table-board campaigns-table-board--luxe campaign-table-card ga-panel ga-data-panel ga-signature-inventory motion-reveal">
   <header class="campaigns-table__head campaigns-table__head--luxe table-toolbar table-toolbar--split">
     <div class="campaigns-table__head-lead">
       <h2 class="campaigns-table__title">فهرست کمپین‌ها</h2>
       <p class="campaigns-table__count">
-        <span class="campaigns-table__count-badge tabnums" aria-label="تعداد">{{ kpis.campaign_count }}</span>
-        <span class="campaigns-table__count-text muted">کمپین</span>
+        <span class="campaigns-table__count-badge tabnums" aria-label="تعداد">{{ kpis.campaign_count|format_count }}</span>
+        <span class="campaigns-table__count-text muted">{% if filter_active %}نتیجه مطابق فیلتر{% else %}کمپین{% endif %}</span>
         {% if kpis.any_stale %}<span class="campaigns-table__stale sync-hint" title="برخی ردیف‌ها آمار قدیمی دارند">آمار ناهمگام</span>{% endif %}
       </p>
     </div>
@@ -59,28 +59,28 @@
     <form method="get" class="filter-exec campaigns-filter__form" role="search">
       <div class="campaigns-filter__bar">
         <div class="campaigns-filter__field campaigns-filter__field--search">
-          <label class="sr-only" for="campaign-filter-q">جستجو</label>
+          <label class="ga-signature-filter-label" for="campaign-filter-q">جستجو</label>
           <div class="campaigns-filter__input-wrap">
             <span class="campaigns-filter__input-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="search" size="sm" %}</span>
             <input id="campaign-filter-q" class="filter-exec__control campaigns-filter__control campaigns-filter__control--search" type="search" name="q" value="{{ request.GET.q }}" placeholder="نام یا مقصد کمپین…" autocomplete="off">
           </div>
         </div>
         <div class="campaigns-filter__field campaigns-filter__field--select">
-          <label class="sr-only" for="campaign-filter-status">وضعیت</label>
+          <label class="ga-signature-filter-label" for="campaign-filter-status">وضعیت</label>
           <select id="campaign-filter-status" class="filter-exec__control campaigns-filter__control campaigns-filter__control--select" name="status">
             <option value="">همه وضعیت‌ها</option>
             {% for val,label in status_choices %}<option value="{{ val }}" {% if request.GET.status == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
           </select>
         </div>
         <div class="campaigns-filter__field campaigns-filter__field--select">
-          <label class="sr-only" for="campaign-filter-placement">جایگاه</label>
+          <label class="ga-signature-filter-label" for="campaign-filter-placement">جایگاه</label>
           <select id="campaign-filter-placement" class="filter-exec__control campaigns-filter__control campaigns-filter__control--select" name="placement">
             <option value="">همه جایگاه‌ها</option>
             {% for val,label in placement_choices %}<option value="{{ val }}" {% if request.GET.placement == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
           </select>
         </div>
         <input type="hidden" name="sort" value="{{ sort }}">
-        <div class="campaigns-filter__actions">
+        <div class="campaigns-filter__actions ga-signature-filter-actions">
           <button class="campaigns-filter__btn campaigns-filter__btn--apply" type="submit">{% include "includes/lucide_icon.html" with name="search" size="sm" %} اعمال فیلتر</button>
           {% if request.GET.q or request.GET.status or request.GET.placement %}
           <a class="campaigns-filter__btn campaigns-filter__btn--clear" href="{% url 'campaigns:list' %}{% if sort %}?sort={{ sort|urlencode }}{% endif %}">پاک‌سازی</a>
@@ -88,10 +88,20 @@
         </div>
       </div>
     </form>
+    {% if filter_active %}
+    <div class="ga-signature-filter-summary" role="status">
+      <span class="ga-signature-filter-indicator" aria-hidden="true"></span>
+      <strong>{{ page_obj.paginator.count|format_count }} نتیجه</strong>
+      <span>فیلترهای انتخابی فعال هستند.</span>
+      {% if request.GET.q %}<span class="ga-signature-filter-chip">جستجو: <bdi>{{ request.GET.q|truncatechars:45 }}</bdi></span>{% endif %}
+      {% for val,label in status_choices %}{% if request.GET.status == val %}<span class="ga-signature-filter-chip">{{ label }}</span>{% endif %}{% endfor %}
+      {% for val,label in placement_choices %}{% if request.GET.placement == val %}<span class="ga-signature-filter-chip">{{ label }}</span>{% endif %}{% endfor %}
+    </div>
+    {% endif %}
   </section>
   {% if campaign_rows %}
-  <div class="table-wrap table-wrap--scroll campaign-table-desktop" tabindex="0" role="region" aria-label="جدول کمپین‌ها؛ برای دیدن ستون‌های بیشتر پیمایش کنید">
-    <table class="data-table data-table--campaigns" id="campaign-data-table">
+  <div class="table-wrap table-wrap--scroll campaign-table-desktop ga-signature-table-region" tabindex="0" role="region" aria-label="جدول کمپین‌ها؛ برای دیدن ستون‌های بیشتر پیمایش کنید">
+    <table class="data-table data-table--campaigns ga-signature-table" id="campaign-data-table">
       <caption class="sr-only">وضعیت، عملکرد و عملیات کمپین‌ها</caption>
       <thead>
         <tr>
@@ -108,7 +118,7 @@
           <th scope="col" class="num col-advanced campaigns-table__col">هزینهٔ هزار نمایش</th>
           <th scope="col" class="num col-advanced campaigns-table__col">باقی‌مانده</th>
           <th scope="col" class="col-advanced campaigns-table__col">بروزرسانی</th>
-          <th scope="col" class="campaigns-table__col campaigns-table__col--actions"><span class="sr-only">عملیات</span></th>
+          <th scope="col" class="campaigns-table__col campaigns-table__col--actions">عملیات</th>
         </tr>
       </thead>
       <tbody>
@@ -215,7 +225,7 @@
     {% else %}
     <span class="campaigns-pagination__btn campaigns-pagination__btn--disabled" aria-hidden="true">قبلی</span>
     {% endif %}
-    <span class="campaigns-pagination__status tabnums">صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>
+    <span class="campaigns-pagination__status tabnums">صفحه {{ page_obj.number|format_count }} از {{ page_obj.paginator.num_pages|format_count }}</span>
     {% if page_obj.has_next %}
     <a class="campaigns-pagination__btn" href="{% querystring page=page_obj.next_page_number %}">بعدی</a>
     {% else %}
@@ -225,12 +235,12 @@
   {% endif %}
 
   {% else %}
-  <div class="campaigns-empty campaigns-empty--luxe motion-reveal" role="status">
+  <div class="campaigns-empty campaigns-empty--luxe ga-signature-empty motion-reveal" role="status">
     <span class="campaigns-empty__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="inbox" size="kpi" %}</span>
     {% if filter_active %}
     <p class="campaigns-empty__title">نتیجه‌ای با این فیلتر نیست</p>
     <p class="campaigns-empty__text muted">عبارت جستجو یا وضعیت را تغییر دهید، یا فیلترها را پاک کنید.</p>
-    <a class="campaign-detail__action campaigns-empty__cta" href="{% url 'campaigns:list' %}">پاک کردن فیلترها</a>
+    <a class="campaign-detail__action campaigns-empty__cta" href="{% url 'campaigns:list' %}{% if sort %}?sort={{ sort|urlencode }}{% endif %}">پاک کردن فیلترها</a>
     {% elif not has_any_campaigns %}
     <p class="campaigns-empty__title">هنوز کمپینی ندارید</p>
     <p class="campaigns-empty__text muted">با استودیو پنج‌مرحله‌ای، اولین تبلیغ تلگرام را بسازید — پیش‌نویس خودکار ذخیره می‌شود.</p>
