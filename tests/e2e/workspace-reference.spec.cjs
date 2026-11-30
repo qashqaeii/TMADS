@@ -525,6 +525,11 @@ test('Atlas sidebar V2 — static glyph geometry, active route and mobile drawer
       }
       await expect(sidebar.locator('.sidebar-link[aria-current="page"]')).toHaveCount(1);
       await expect(sidebar.locator('.sidebar-link.active')).toHaveCount(1);
+      if(role==='customer'){
+        await expect(sidebar.locator('.ga-customer-nav .ga-atlas-nav-label')).toHaveCount(0);
+        await expect(sidebar.locator('a[href="/accounts/profile/"]')).toHaveCount(1);
+        await expect(sidebar.locator('.sidebar-foot__user')).toHaveAttribute('href','/accounts/profile/');
+      }
       const metrics=await sidebar.evaluate(el=>{
         const links=[...el.querySelectorAll('.sidebar-link')];
         return {count:links.length,items:links.map(link=>{
@@ -533,13 +538,13 @@ test('Atlas sidebar V2 — static glyph geometry, active route and mobile drawer
           const label=link.querySelector('.nav-label');
           const r=label.getBoundingClientRect();
           const row=link.getBoundingClientRect();
-          return {width:box.width,height:box.height,rowHeight:row.height,contained:r.left>=row.left-1&&r.right<=row.right+1,hidden:label.scrollWidth>label.clientWidth+1};
+          return {width:box.width,height:box.height,expectedSize:glyph.classList.contains('ga-prism')?22:20,rowHeight:row.height,contained:r.left>=row.left-1&&r.right<=row.right+1,hidden:label.scrollWidth>label.clientWidth+1};
         })};
       });
-      expect(metrics.count).toBe(role==='customer'?10:13);
+      expect(metrics.count).toBe(role==='customer'?9:13);
       for(const item of metrics.items){
-        expect(item.width).toBeCloseTo(20,0);
-        expect(item.height).toBeCloseTo(20,0);
+        expect(item.width).toBeCloseTo(item.expectedSize,0);
+        expect(item.height).toBeCloseTo(item.expectedSize,0);
         expect(item.rowHeight).toBeGreaterThanOrEqual(width<900?44:38);
         expect(item.contained).toBe(true);
         expect(item.hidden).toBe(false);

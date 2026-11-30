@@ -18,9 +18,9 @@
     </header>
 
     <div class="sidebar-scroll">
-      <nav class="sidebar-nav" aria-label="منوی اصلی">
+      <nav class="sidebar-nav{% if user.role == 'customer' %} ga-customer-nav{% endif %}" aria-label="منوی اصلی">
         {% if user.role == "customer" %}
-        <div class="ga-atlas-nav-section" role="group" aria-labelledby="atlas-nav-work"><h2 id="atlas-nav-work" class="ga-atlas-nav-label">فضای کار</h2>
+        <div class="ga-atlas-nav-section ga-customer-nav-section" role="group" aria-label="فضای کار">
         <a href="{% url 'dashboard:home' %}" class="sidebar-link {% if request.path == '/app/' or request.path == '/app' %}active{% endif %}"{% if request.path == '/app/' or request.path == '/app' %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="dashboard" %}</span>
           <span class="nav-label">داشبورد</span>
@@ -33,7 +33,7 @@
         <a href="{% url 'accounts:telegram_connection' %}" class="sidebar-link {% if '/accounts/advertiser-account' in request.path or '/accounts/telegram-connections' in request.path %}active{% endif %}"{% if '/accounts/advertiser-account' in request.path or '/accounts/telegram-connections' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="account" %}</span><span class="nav-label">حساب تبلیغاتی</span></a>
         <a href="{% url 'accounts:advertiser_assets' %}" class="sidebar-link {% if '/accounts/advertiser-assets' in request.path %}active{% endif %}"{% if '/accounts/advertiser-assets' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="audience" %}</span><span class="nav-label">مخاطبان و تبدیل</span></a>
         </div>
-        <div class="ga-atlas-nav-section" role="group" aria-labelledby="atlas-nav-finance"><h2 id="atlas-nav-finance" class="ga-atlas-nav-label">امور مالی</h2>
+        <div class="ga-atlas-nav-section ga-customer-nav-section" role="group" aria-label="امور مالی">
         <a href="{% url 'finance:wallet' %}" class="sidebar-link {% if '/finance/wallet' in request.path or '/finance/topup' in request.path or '/finance/transactions' in request.path %}active{% endif %}"{% if '/finance/wallet' in request.path or '/finance/topup' in request.path or '/finance/transactions' in request.path %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="wallet" %}</span>
           <span class="nav-label">کیف پول</span>
@@ -48,7 +48,7 @@
         </a>
 
         </div>
-        <div class="ga-atlas-nav-section" role="group" aria-labelledby="atlas-nav-help"><h2 id="atlas-nav-help" class="ga-atlas-nav-label">حساب و راهنما</h2>
+        <div class="ga-atlas-nav-section ga-customer-nav-section" role="group" aria-label="حساب و راهنما">
         <a href="{% url 'policies:ad_policies' %}" class="sidebar-link {% if '/app/ad-policies' in request.path %}active{% endif %}"{% if '/app/ad-policies' in request.path %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="policy" %}</span>
           <span class="nav-label">قوانین تبلیغ</span>
@@ -56,10 +56,6 @@
         <a href="{% url 'support:list' %}" class="sidebar-link {% if '/support' in request.path %}active{% endif %}"{% if '/support' in request.path %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="support" %}</span>
           <span class="nav-label">پشتیبانی</span>
-        </a>
-        <a href="{% url 'accounts:profile' %}" class="sidebar-link {% if '/accounts/profile' in request.path %}active{% endif %}"{% if '/accounts/profile' in request.path %} aria-current="page"{% endif %}>
-          <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="profile" %}</span>
-          <span class="nav-label">پروفایل</span>
         </a>
 
         </div>
@@ -122,7 +118,7 @@
         <a class="sidebar-foot__topup" href="{% url 'finance:topup' %}" title="شارژ کیف پول" aria-label="شارژ کیف پول">{% include "includes/lucide_icon.html" with name="plus" size="sm" %}</a>
       </div>
       {% endif %}
-      <a class="sidebar-foot__user" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'accounts:profile' %}{% endif %}">
+      <a class="sidebar-foot__user{% if not user.is_platform_manager and request.resolver_match.namespace == 'accounts' and request.resolver_match.url_name == 'profile' %} is-current{% endif %}" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'accounts:profile' %}{% endif %}"{% if not user.is_platform_manager and request.resolver_match.namespace == 'accounts' and request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}{% if not user.is_platform_manager %} title="پروفایل و تنظیمات حساب" aria-label="پروفایل و تنظیمات حساب"{% endif %}>
         {% if customer_profile %}
         {% include "includes/user_avatar.html" with avatar=customer_profile.avatar class_name="sidebar-foot__avatar ui-user-avatar" size=28 %}
         {% else %}

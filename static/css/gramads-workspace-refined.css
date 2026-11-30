@@ -240,3 +240,48 @@ body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-f
 @media(prefers-reduced-motion:reduce) {
   body.ui-final.is-app .page-frame :is(.ga-home-metric,.campaign-kpi-ribbon__cell,.ga-atlas-path-card,.ga-profile-hero__portrait) {transition:none;animation:none;transform:none}
 }
+
+/* Customer navigation — nine destinations, no visual group captions.
+   Keep semantic group labels for assistive technology and the operator menu intact. */
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-nav.ga-customer-nav {
+  gap:0;align-content:start;
+}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-customer-nav-section {
+  gap:3px;min-inline-size:0;
+}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-customer-nav-section + .ga-customer-nav-section {
+  margin-block-start:7px;padding-block-start:7px;border-block-start:1px solid #283b50;
+}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-customer-nav a.sidebar-link {
+  min-height:40px;padding:6px 10px;gap:10px;
+  border-radius:8px;font-size:.85rem;font-weight:500;
+}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-customer-nav a.sidebar-link.active {
+  background:#213950;font-weight:700;
+}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-customer-nav a.sidebar-link.active::before {
+  inset-block:9px;width:3px;background:#8ac9f4;
+}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-customer-nav a.sidebar-link:not(.active):hover {
+  background:#192d43;
+}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot__user.is-current {
+  background:#213950;border-color:#3a5973;color:#fff;
+}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot__user.is-current .atlas-sidebar-user-arrow {
+  color:#9ed7ff;
+}
+/* Preserve the independent scroll area on short screens; keep wallet and account pinned. */
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-scroll:has(.ga-customer-nav) {
+  padding-block:9px 10px;scrollbar-color:#3a5067 transparent;
+}
+@media(max-width:900px) {
+  body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-customer-nav a.sidebar-link {
+    min-height:44px;
+  }
+}
+@media(forced-colors:active) {
+  body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot__user.is-current {
+    outline:2px solid Highlight;outline-offset:-2px;
+  }
+}

@@ -8,9 +8,10 @@ def test_atlas_customer_navigation(client, customer_user):
     client.force_login(customer_user)
     html = client.get("/app/").content.decode()
     assert "ga-atlas-shell" in html
-    for section in ("work", "finance", "help"):
-        assert html.count(f'id="atlas-nav-{section}"') == 1
-        assert f'aria-labelledby="atlas-nav-{section}"' in html
+    sidebar = html.split('id="app-sidebar"', 1)[1].split("</aside>", 1)[0]
+    for label in ("فضای کار", "امور مالی", "حساب و راهنما"):
+        assert f'role="group" aria-label="{label}"' in sidebar
+        assert f'>{label}</h2>' not in sidebar
     assert static("css/gramads-atlas.css") in html
     assert html.index(static("css/gramads-atlas.css")) < html.index(static("css/gramads-icon-system.css"))
     assert html.count('id="app-sidebar"') == 1
@@ -227,9 +228,10 @@ def test_atlas_sidebar_v2_customer_static_glyphs(client, customer_user):
     assert response.status_code == 200
     sidebar = response.content.decode().split('id="app-sidebar"', 1)[1].split("</aside>", 1)[0]
     glyphs = re.findall(r'data-atlas-nav-glyph="([^"]+)"', sidebar)
-    assert glyphs == ["dashboard", "campaigns", "account", "audience", "wallet", "invoice", "refund", "policy", "support", "profile"]
+    assert glyphs == ["dashboard", "campaigns", "account", "audience", "wallet", "invoice", "refund", "policy", "support"]
     assert sidebar.count('aria-current="page"') == 1
-    assert 'id="atlas-nav-work"' in sidebar
+    assert 'ga-customer-nav' in sidebar
+    assert sidebar.count(f'href="{reverse("accounts:profile")}"') == 1
     assert 'operations:overview' not in sidebar
     assert reverse("operations:overview") not in sidebar
 
@@ -248,3 +250,19 @@ def test_atlas_sidebar_v2_operator_static_glyphs(client):
     assert 'ga-gram-icon' in sidebar
     assert sidebar.count('aria-current="page"') == 1
     assert 'id="atlas-nav-work"' not in sidebar
+
+
+@pytest.mark.django_db
+def test_customer_profile_is_only_in_sidebar_footer_and_marks_current_route(client, customer_user):
+    from django.urls import reverse
+    client.force_login(customer_user)
+    response = client.get(reverse("accounts:profile"))
+    assert response.status_code == 200
+    sidebar = response.content.decode().split('id="app-sidebar"', 1)[1].split("</aside>", 1)[0]
+    menu, footer = sidebar.split("</nav>", 1)
+    profile_href = f'href="{reverse("accounts:profile")}"'
+    assert profile_href not in menu
+    assert footer.count(profile_href) == 1
+    assert 'class="sidebar-foot__user is-current"' in footer
+    assert sidebar.count('aria-current="page"') == 1
+    assert 'data-atlas-nav-glyph="support"' in menu
