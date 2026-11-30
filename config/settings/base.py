@@ -78,6 +78,9 @@ TEMPLATES = [
                 "apps.core.context_processors.site_settings",
                 "apps.public.seo.metadata",
             ],
+            "libraries": {
+                "gramads_prism": "apps.core.templatetags.gramads_prism",
+            },
         },
     },
 ]
