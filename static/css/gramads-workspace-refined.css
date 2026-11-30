@@ -309,3 +309,122 @@ body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-s
     outline:2px solid Highlight;outline-offset:-2px;
   }
 }
+
+
+/* Glasswave surfaces: seven original, locally served WebP artworks.
+   The artwork lives behind selected surfaces, never behind editable controls,
+   table rows or the plotting canvas. Existing geometry and data hooks stay intact.
+   Light scrims preserve dark text; dark scrims preserve the white text on feature cards. */
+body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head) {
+  background-color:#f5f9ff;
+  background-image:linear-gradient(270deg,rgba(255,255,255,.90) 0%,rgba(255,255,255,.74) 48%,rgba(255,255,255,.30) 100%),url("../img/backgrounds/glass-header.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center;
+  border-color:#d6e4f2;
+}
+/* Only the leading KPI carries artwork; other KPIs remain quiet white. */
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-metric--primary,
+body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell.campaign-kpi-ribbon__cell--lead {
+  background-color:#edf5fd;
+  background-image:linear-gradient(270deg,rgba(248,252,255,.91),rgba(248,252,255,.80)),url("../img/backgrounds/glass-kpi.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center;
+  color:var(--atlas-ink);
+  border-color:#c9def1;
+  --ga-prism-ink:#183854;
+  --ga-prism-blue:#176DB5;
+  --ga-prism-ice:#D5EBFA;
+}
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-metric--primary :is(.ga-home-metric-label,.ga-home-metric-value,.ga-refined-kpi-hint),
+body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell.campaign-kpi-ribbon__cell--lead :is(.campaign-kpi-ribbon__name,.campaign-kpi-ribbon__value,.ga-refined-kpi-hint) {
+  color:var(--atlas-ink);
+}
+/* Analysis: only the chart heading has a texture. The plotting surface is solid. */
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-chart .ga-home-panel-head {
+  background-color:#f8fbff;
+  background-image:linear-gradient(270deg,rgba(255,255,255,.96),rgba(255,255,255,.84)),url("../img/backgrounds/glass-analytics.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center;
+  border-start-start-radius:11px;
+  border-start-end-radius:11px;
+}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-chart-body {
+  background-color:#fff;
+  border-end-start-radius:11px;
+  border-end-end-radius:11px;
+}
+/* Wallet: compact light balance on the dashboard, full dark art on finance. */
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-wallet-available {
+  background-color:#edf5fd;
+  background-image:linear-gradient(270deg,rgba(248,252,255,.93),rgba(248,252,255,.83)),url("../img/backgrounds/glass-wallet.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center;
+}
+body.ui-final.is-app .page-frame .ga-wallet-summary .ga-wallet-balance {
+  background-color:#102c56;
+  background-image:linear-gradient(270deg,rgba(8,27,55,.78),rgba(8,27,55,.53)),url("../img/backgrounds/glass-wallet.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center;
+  color:#fff;
+  border:1px solid #25466b;
+}
+body.ui-final.is-app .page-frame .ga-wallet-summary .ga-wallet-balance :is(.ga-amount,.ga-unit,.ga-feature-head small,p) {color:#fff}
+body.ui-final.is-app .page-frame .ga-wallet-summary .ga-wallet-balance .btn-primary:not(:disabled) {background:#fff;color:#164b89;border-color:#fff}
+/* Profile keeps the compact light identity layout and readable status chips. */
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero {
+  background-color:#f6faff;
+  background-image:linear-gradient(270deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.91) 48%,rgba(255,255,255,.81) 100%),url("../img/backgrounds/glass-profile.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center;
+  border-color:#d6e4f2;
+}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__copy {position:relative;min-width:0}
+/* Operations hero: dark architectural texture, restrained highlights. */
+body.ui-final.is-app .ga-atlas-ops .ops-lead {
+  background-color:#101f34;
+  background-image:linear-gradient(270deg,rgba(8,25,49,.72),rgba(8,25,49,.54)),url("../img/backgrounds/glass-operations.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center;
+  border-color:#2a4463;
+}
+body.ui-final.is-app .ga-atlas-ops .ops-lead :is(h1,p,.ops-lead__meta,.ops-lead__eyebrow) {color:#f0f6ff}
+body.ui-final.is-app .ga-atlas-ops .ops-lead .btn-ghost {background:#173756;color:#fff;border-color:#7195b8}
+/* Account choice and help: a single highlighted surface, no competing textures. */
+body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card--primary {
+  background-color:#edf5fd;
+  background-image:linear-gradient(270deg,rgba(248,252,255,.95),rgba(248,252,255,.84)),url("../img/backgrounds/glass-feature.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center;
+}
+body.ui-final.is-app .ga-atlas-help .ga-help-aside .ga-feature {
+  background-color:#102c56;
+  background-image:linear-gradient(270deg,rgba(8,27,55,.79),rgba(8,27,55,.55)),url("../img/backgrounds/glass-feature.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:center;
+  border:1px solid #25466b;
+}
+body.ui-final.is-app .page-frame :is(.ga-wallet-balance,.ga-help-aside .ga-feature)::after {content:none}
+@media(max-width:600px) {
+  body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head) {
+    background-image:linear-gradient(270deg,rgba(255,255,255,.94),rgba(255,255,255,.68)),url("../img/backgrounds/glass-header.webp");
+    background-position:center;
+  }
+  body.ui-final.is-app .ga-atlas-profile .ga-profile-hero {background-position:center top}
+  body.ui-final.is-app .ga-atlas-ops .ops-lead {background-position:center}
+}
+@media(forced-colors:active) {
+  body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head,.ga-home-metric--primary,.campaign-kpi-ribbon__cell--lead,.ga-home-chart .ga-home-panel-head,.ga-home-chart-body,.ga-home-wallet-available,.ga-wallet-balance,.ga-profile-hero,.ops-lead,.ga-atlas-path-card--primary,.ga-help-aside .ga-feature) {
+    background-image:none!important;
+    background-color:Canvas!important;
+    color:CanvasText!important;
+  }
+}
