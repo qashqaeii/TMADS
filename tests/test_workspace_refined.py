@@ -1,0 +1,45 @@
+"""Regression checks for the authenticated Refined workspace presentation."""
+import pytest
+from django.templatetags.static import static
+from django.urls import reverse
+from django.contrib.staticfiles import finders
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("route", [
+    "dashboard:home", "campaigns:list", "accounts:profile",
+    "accounts:telegram_connection", "accounts:advertiser_assets",
+    "finance:wallet", "finance:invoices", "support:list",
+])
+def test_refined_workspace_loaded_before_icon_reset(client, customer_user, route):
+    client.force_login(customer_user)
+    response = client.get(reverse(route))
+    assert response.status_code == 200
+    html = response.content.decode()
+    asset = static("css/gramads-workspace-refined.css")
+    assert asset in html
+    assert html.index(static("css/gramads-atlas-final.css")) < html.index(asset)
+    assert html.index(asset) < html.index(static("css/gramads-icon-system.css"))
+    assert finders.find("css/gramads-workspace-refined.css")
+
+
+@pytest.mark.django_db
+def test_dashboard_missing_data_is_not_fabricated(client, customer_user):
+    client.force_login(customer_user)
+    html = client.get(reverse("dashboard:home")).content.decode()
+    assert "ga-refined-kpi-hint" in html
+    assert "هنوز داده‌ای دریافت نشده" in html
+    assert "dash-chart-empty__viz" not in html
+    assert "data-ga-live-rate" in html
+
+
+@pytest.mark.django_db
+def test_profile_and_campaign_controls_retained(client, customer_user):
+    client.force_login(customer_user)
+    profile = client.get(reverse("accounts:profile")).content.decode()
+    assert "data-avatar-open" in profile
+    assert 'name="action" value="password"' in profile
+    campaign = client.get(reverse("campaigns:list")).content.decode()
+    assert 'id="campaign-filter-q"' in campaign
+    assert 'id="campaign-advanced-cols"' in campaign
+    assert "ga-refined-coverage" in campaign

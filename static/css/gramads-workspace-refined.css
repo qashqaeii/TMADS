@@ -1,0 +1,242 @@
+/* GramAds Refined — authenticated workspace, after Atlas and before icon reset.
+   Stable UI hierarchy: one compact masthead, quiet white surfaces, tabular data.
+   Do not clip document scrolling or change business workflows. */
+body.ui-final.is-app {
+  --atlas-ink:#182c42;
+  --atlas-muted:#52657b;
+  --atlas-accent:#176db5;
+  --atlas-canvas:#f3f6fa;
+  --atlas-line:#dce5ee;
+  --atlas-radius:12px;
+  --atlas-control:8px;
+  --atlas-gap:12px;
+  --atlas-shadow:0 1px 2px rgb(18 42 67 / .035);
+  --refined-tint:#edf5fd;
+  --refined-pad:clamp(12px,1.35vw,18px);
+}
+body.ui-final.is-app [data-ga-atlas-shell] > .app-main > main.app-content {
+  background:var(--atlas-canvas);
+  background-image:none;
+}
+body.ui-final.is-app [data-ga-atlas-shell] .page-frame {min-width:0;max-inline-size:1480px}
+body.ui-final.is-app [data-ga-atlas-shell] .page-frame > :is(.app-stack,.ga-atlas-dashboard,.wizard-shell) {gap:12px;min-inline-size:0}
+body.ui-final.is-app [data-ga-atlas-shell] .topbar--premium {box-shadow:none;border-bottom:1px solid var(--atlas-line)}
+/* Avoid a duplicate prominent create action when the page already provides it. */
+@media(min-width:901px) {
+  body.ui-final.is-app [data-ga-atlas-shell]:has(.ga-atlas-dashboard,.ga-atlas-campaigns) .topbar-cta {display:none}
+  body.ui-final.is-app [data-ga-atlas-shell]:has(.ga-atlas-dashboard,.ga-atlas-campaigns) .topbar__sep {display:none}
+}
+/* Headers: no decorative oversized hero, no gradients. */
+body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head) {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:10px 18px;min-block-size:88px;padding:12px var(--refined-pad);
+  margin:0;background:#fff;border:1px solid var(--atlas-line);
+  border-radius:var(--atlas-radius);box-shadow:none;
+}
+body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head)::after,
+body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head)::before {content:none}
+body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head) h1 {
+  font-size:clamp(1.25rem,1.65vw,1.6rem);line-height:1.5;font-weight:750;
+  color:var(--atlas-ink);margin:0;letter-spacing:-.015em;overflow-wrap:anywhere;
+}
+body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head) :is(.page-sub,.ga-atlas-masthead-note,.campaigns-list-hero__sub,.dash-header__hint) {
+  color:var(--atlas-muted);font-size:.79rem;line-height:1.8;margin:3px 0 0;
+  border:0;padding:0;overflow-wrap:anywhere;
+}
+body.ui-final.is-app .page-frame :is(.ga-atlas-masthead-copy,.ga-atlas-list-copy,.dash-header__main) {min-width:0;gap:3px}
+body.ui-final.is-app .page-frame :is(.dash-header__title-row,.ga-home-intro,.campaigns-list-hero__lead) {
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
+}
+body.ui-final.is-app .page-frame .dash-header__title-row .dash-header__kicker {flex-basis:100%;font-size:.7rem;margin:0}
+body.ui-final.is-app .page-frame :is(.ga-home-toolbar,.dash-header__actions) {min-width:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+body.ui-final.is-app .page-frame :is(.ga-home-cta,.campaigns-hero__action) {min-height:40px;box-shadow:none;border-radius:8px}
+/* Uniform panel rhythm across customer, finance, personal and operations. */
+body.ui-final.is-app .page-frame :is(.ga-panel,.ga-home-panel,.ga-profile-card,.campaigns-table-board,.table-card,.detail-panel,.info-module,.card) {
+  min-inline-size:0;border-radius:var(--atlas-radius);border-color:var(--atlas-line);box-shadow:var(--atlas-shadow);
+}
+body.ui-final.is-app .page-frame :is(.ga-panel-head,.ga-home-panel-head,.ga-profile-card__head) {
+  padding:12px var(--refined-pad);min-block-size:0;gap:8px;
+}
+body.ui-final.is-app .page-frame :is(.ga-panel-body,.ga-profile-card__body) {padding:var(--refined-pad);min-width:0}
+body.ui-final.is-app .page-frame :is(.ga-panel-foot,.ga-profile-card__foot) {padding:12px var(--refined-pad)}
+body.ui-final.is-app .page-frame :is(.ga-panel-title h2,.ga-home-panel-title,.ga-profile-card__head h2,.section-title) {
+  font-size:.98rem;line-height:1.6;font-weight:750;overflow-wrap:anywhere;
+}
+body.ui-final.is-app .page-frame :is(.ga-panel-title p,.ga-atlas-panel-copy p,.ga-profile-card__head p) {
+  font-size:.78rem;line-height:1.85;margin:3px 0 0;color:var(--atlas-muted);
+}
+body.ui-final.is-app .page-frame :is(.ga-panel,.ga-profile-card,.ga-home-panel) :is(.btn-primary,.btn-ghost,.btn-secondary) {box-shadow:none}
+body.ui-final.is-app .page-frame :is(.ga-panel,.ga-profile-card) :is(.field,.form-stack) {min-width:0}
+body.ui-final.is-app .page-frame :is(.ga-panel,.ga-profile-card) .field {gap:6px}
+body.ui-final.is-app .page-frame :is(.ga-panel,.ga-profile-card) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=file],[type=range]),select,textarea) {
+  max-width:100%;min-width:0;border-radius:8px;
+}
+body.ui-final.is-app .page-frame .btn {white-space:normal;max-inline-size:100%}
+body.ui-final.is-app .page-frame .btn-primary:not(:disabled) {background:#176db5;border-color:#176db5;box-shadow:none}
+body.ui-final.is-app .page-frame .btn-primary:not(:disabled):hover {background:#125b9a;border-color:#125b9a}
+body.ui-final.is-app .page-frame :is(.ga-atlas-section-head,.ga-atlas-finance-section,.ops-section-heading) {gap:8px;margin-block:0 8px}
+body.ui-final.is-app .page-frame :is(.ga-atlas-section-head h2,.ga-atlas-finance-section h2,.ops-section-heading h2) {font-size:.95rem;line-height:1.55}
+/* KPI: same alignment and hierarchy. Keep status data and missing data distinct. */
+body.ui-final.is-app .page-frame :is(.ga-home-metric-grid,.campaign-kpi-ribbon__track,.kpi-exec-grid) {gap:10px;min-width:0}
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-metric,
+body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell,
+body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell:not(:first-child) {
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;
+  min-height:98px;min-width:0;padding:12px 13px;margin:0;
+  background:#fff;border:1px solid var(--atlas-line);border-radius:12px;
+  color:var(--atlas-ink);box-shadow:none;transform:none;
+  --ga-prism-ink:#183854;--ga-prism-blue:#176DB5;--ga-prism-ice:#D5EBFA;
+}
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-metric--primary,
+body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell--lead {
+  background:var(--refined-tint);border-color:#c9def1;color:var(--atlas-ink);
+}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-metric::before,
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-metric::after,
+body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell::before,
+body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell::after {content:none;display:none}
+body.ui-final.is-app .page-frame :is(.ga-home-metric-label,.campaign-kpi-ribbon__meta) {
+  display:flex;align-items:center;justify-content:space-between;gap:7px;margin:0;
+  min-width:0;color:var(--atlas-muted);font-size:.76rem;line-height:1.5;font-weight:650;
+}
+body.ui-final.is-app .page-frame .campaign-kpi-ribbon__meta {flex-direction:row-reverse}
+body.ui-final.is-app .page-frame :is(.ga-home-metric-icon,.campaign-kpi-ribbon__glyph) {flex-shrink:0;color:#176db5}
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-metric-value,
+body.ui-final.is-app .page-frame .campaign-kpi-ribbon__value {
+  color:var(--atlas-ink);font-size:clamp(1.25rem,1.9vw,1.7rem);font-weight:750;
+  line-height:1.35;text-align:start;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+}
+body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell--lead :is(.campaign-kpi-ribbon__value,.campaign-kpi-ribbon__name),
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-metric--primary .ga-home-metric-label {color:var(--atlas-ink)}
+body.ui-final.is-app .page-frame .ga-refined-kpi-hint {
+  margin:0;color:var(--atlas-muted);font-size:.69rem;font-weight:450;line-height:1.5;overflow-wrap:anywhere;
+}
+body.ui-final.is-app .page-frame .ga-refined-coverage {font-size:.72rem;line-height:1.65;margin:6px 0 0}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-coverage {font-size:.7rem;margin-block:6px 0}
+body.ui-final.is-app .page-frame .kpi-exec {
+  min-width:0;min-height:86px;padding:12px;border-radius:12px;
+  box-shadow:none;gap:10px;
+}
+body.ui-final.is-app .page-frame .kpi-exec__value {font-size:clamp(1.2rem,1.75vw,1.65rem);line-height:1.4;overflow-wrap:anywhere}
+body.ui-final.is-app .page-frame .kpi-exec__label {font-size:.75rem;line-height:1.55}
+/* Dashboard: avoid blank chart taking a full screen, keep real plots readable. */
+body.ui-final.is-app .ga-atlas-dashboard.ga-command {gap:12px}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-workspace {gap:12px}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-chart-body {padding:10px 14px}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-chart-empty {min-height:158px;padding:8px}
+body.ui-final.is-app .ga-atlas-dashboard .dash-chart-empty {display:grid;grid-template-columns:minmax(0,1fr);min-height:0;gap:8px}
+body.ui-final.is-app .ga-atlas-dashboard .dash-chart-empty__content {text-align:center;justify-items:center;align-items:center;padding:8px;min-width:0}
+body.ui-final.is-app .ga-atlas-dashboard .dash-chart-empty__content p {max-inline-size:44ch;margin-inline:auto}
+body.ui-final.is-app .ga-atlas-dashboard .dash-chart-empty__actions {justify-content:center;flex-wrap:wrap;gap:6px}
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-wallet {padding:13px;gap:9px}
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-wallet-available {padding:12px;background:var(--refined-tint);border-radius:9px}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-recent {gap:12px}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-campaign-row {min-width:0;gap:8px}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-wallet-actions {flex-wrap:wrap}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-wallet-links {flex-wrap:wrap}
+/* Campaign inventory: filters, sorting and table read as a single surface. */
+body.ui-final.is-app .ga-atlas-campaigns .campaigns-table__head {padding:12px 14px;gap:8px}
+body.ui-final.is-app .ga-atlas-campaigns .campaigns-filter {margin:0;border-radius:0;border-inline:0;background:#f7f9fc;box-shadow:none}
+body.ui-final.is-app .ga-atlas-campaigns .campaigns-filter__bar {gap:8px}
+body.ui-final.is-app .ga-atlas-campaigns .campaigns-filter__control {min-height:40px;border-radius:8px}
+body.ui-final.is-app .ga-atlas-campaigns .campaigns-filter__btn {min-height:40px;border-radius:8px;box-shadow:none}
+body.ui-final.is-app .ga-atlas-campaigns .campaigns-table__row td {padding-block:10px}
+body.ui-final.is-app .ga-atlas-campaigns .campaigns-portfolio-note {
+  display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:8px 11px;margin:0;
+  background:#fff;border:1px solid var(--atlas-line);border-radius:8px;font-size:.74rem;
+}
+body.ui-final.is-app .ga-refined-inline-link {display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto;color:#176db5;font-weight:650}
+body.ui-final.is-app .ga-refined-inline-link:hover {text-decoration:underline}
+body.ui-final.is-app .page-frame .data-table th {font-size:.73rem;font-weight:650;background:#f4f7fa}
+body.ui-final.is-app .page-frame .data-table tbody td {vertical-align:middle}
+body.ui-final.is-app .page-frame :is(.table-wrap,.table-scroll) {min-inline-size:0;max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+/* Account and finance tabs: a quiet rail, active state carries the emphasis. */
+body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav) {
+  padding:4px;gap:4px;border-radius:10px;background:#fff;box-shadow:none;
+}
+body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a {
+  min-height:38px;padding:6px 9px;border-radius:7px;
+}
+body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a[aria-current="page"] {
+  background:var(--refined-tint);border-color:transparent;color:#125b9a;
+}
+body.ui-final.is-app .ga-atlas-account .ga-atlas-account-paths {gap:10px}
+body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card {padding:14px;gap:7px;background:#fff;border-radius:12px;box-shadow:none}
+body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card--primary {background:var(--refined-tint);border-color:#c9def1}
+body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card h2 {font-size:1rem;line-height:1.6}
+body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card .btn {min-height:38px}
+body.ui-final.is-app .ga-refined-path-label {display:flex;align-items:center;gap:7px;color:#176db5;font-size:.76rem;font-weight:700}
+body.ui-final.is-app .ga-atlas-connections .ga-atlas-connect-panel .ga-panel-body>p {font-size:.84rem;line-height:1.9;margin:0}
+/* Profile identity: use horizontal space instead of an oversized dark banner. */
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero {
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 18px;
+  background:#fff;color:var(--atlas-ink);border:1px solid var(--atlas-line);border-radius:12px;padding:13px 16px;
+}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__main {display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 260px}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__avatar-btn {gap:3px;flex:none}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__portrait {
+  width:60px;height:60px;border:2px solid #dce5ee;border-radius:16px;box-shadow:none;
+}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__avatar-btn:is(:hover,:focus-visible) .ga-profile-hero__portrait {box-shadow:none;transform:none}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__avatar-btn:focus-visible {outline-color:#176db5}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__avatar-edit {
+  color:#176db5;background:transparent;border:0;border-radius:5px;padding:2px 4px;min-height:26px;font-size:.68rem;
+}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__eyebrow {font-size:.7rem;margin:0;color:var(--atlas-muted)}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__copy h1 {font-size:clamp(1.15rem,1.6vw,1.5rem);color:var(--atlas-ink);line-height:1.5}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__meta {color:var(--atlas-muted);font-size:.78rem;margin:2px 0}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__handle {color:#176db5;background:none;border:0;margin:2px 0 0;padding:0;font-size:.75rem;max-width:100%}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__chips {gap:5px;align-items:center;flex:0 1 auto}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-chip {background:#f3f6fa;border:1px solid var(--atlas-line);color:var(--atlas-muted);font-size:.7rem;padding:4px 8px;border-radius:6px}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-chip.is-ok {background:#edf5fd;border-color:#d3e5f6;color:#17619d}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-card {padding:0;gap:0;background:#fff}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-card__head {border-bottom:1px solid var(--atlas-line)}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-fields {padding:14px var(--refined-pad);gap:12px}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-card__foot {border-top:1px solid var(--atlas-line)}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-password-form {gap:12px}
+body.ui-final.is-app .ga-atlas-profile .ga-profile-layout {gap:12px}
+/* Operations, support and wallet emphasis stays contextual rather than a huge hero. */
+body.ui-final.is-app .ga-atlas-ops .ops-lead {min-height:0;padding:14px 18px;border-radius:12px}
+body.ui-final.is-app .ga-atlas-ops .ops-lead h1 {font-size:clamp(1.25rem,1.65vw,1.6rem);line-height:1.5}
+body.ui-final.is-app .ga-atlas-ops .ops-lead__content {min-width:0}
+body.ui-final.is-app .ga-atlas-ops .ops-lead__actions {flex-wrap:wrap}
+body.ui-final.is-app .page-frame :is(.ga-wallet-summary,.ga-wallet-ledgers,.ga-split,.ga-help-layout) {gap:12px}
+body.ui-final.is-app .page-frame .ga-feature {border-radius:12px;box-shadow:none}
+body.ui-final.is-app .page-frame .ga-feature .btn-primary:not(:disabled) {background:#fff;color:#164b89;border-color:#fff}
+body.ui-final.is-app .page-frame .ga-feature .btn-primary:not(:disabled):hover {background:#edf5fd;color:#164b89}
+body.ui-final.is-app .page-frame .ui-empty {padding:20px 14px;gap:8px}
+body.ui-final.is-app .page-frame .ui-empty h2 {font-size:1rem}
+body.ui-final.is-app .page-frame .ui-empty p {font-size:.82rem;max-inline-size:58ch}
+body.ui-final.is-app .page-frame .ui-empty .ga-prism {width:30px;height:30px}
+/* Sidebar: reduce excessive vertical gaps without compromising mobile targets. */
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-head {min-height:64px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-scroll {padding-block:8px 10px;scrollbar-width:thin}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-atlas-nav-section + .ga-atlas-nav-section {margin-block-start:11px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link {min-height:38px;padding-block:5px}
+body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-foot--compact {gap:5px;padding-block:8px max(8px,env(safe-area-inset-bottom,0px))}
+@media(max-width:900px) {
+  body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link {min-height:44px}
+  body.ui-final.is-app .page-frame :is(.ga-home-metric-grid,.campaign-kpi-ribbon__track) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell:last-child:nth-child(odd) {grid-column:1/-1}
+  body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head) {min-height:0;padding:12px;gap:8px}
+}
+@media(max-width:600px) {
+  body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head) {align-items:flex-start}
+  body.ui-final.is-app .page-frame :is(.ga-home-toolbar,.dash-header__actions) {width:100%}
+  body.ui-final.is-app .page-frame :is(.ga-home-toolbar,.dash-header__actions)>.btn {min-height:44px}
+  body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-metric,
+  body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell,
+  body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell:not(:first-child) {padding:10px;min-height:88px}
+  body.ui-final.is-app .ga-atlas-profile .ga-profile-hero {padding:12px;gap:10px}
+  body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__main {flex-basis:100%}
+  body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__avatar-edit {min-height:32px}
+  body.ui-final.is-app .ga-atlas-profile .ga-profile-layout,
+  body.ui-final.is-app .ga-atlas-account .ga-atlas-account-paths {grid-template-columns:minmax(0,1fr)}
+  body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a {min-height:44px}
+  body.ui-final.is-app .ga-atlas-campaigns .campaigns-filter__control,
+  body.ui-final.is-app .ga-atlas-campaigns .campaigns-filter__btn {min-height:44px}
+  body.ui-final.is-app .ga-refined-inline-link {margin-inline-start:0;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.ui-final.is-app .page-frame :is(.ga-home-metric,.campaign-kpi-ribbon__cell,.ga-atlas-path-card,.ga-profile-hero__portrait) {transition:none;animation:none;transform:none}
+}
