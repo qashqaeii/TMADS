@@ -1,11 +1,11 @@
-<header class="dash-header ui-page-heading dash-header--luxe dash-header--editorial ga-page-head{% if with_sub or subtitle %} dash-header--with-sub{% endif %}{% if rich %} dash-header--rich{% endif %} {% if class %}{{ class }}{% endif %}">
-  <div class="dash-header__main">
+<header class="dash-header ui-page-heading dash-header--luxe dash-header--editorial ga-page-head ga-signature-heading{% if with_sub or subtitle %} dash-header--with-sub{% endif %}{% if rich %} dash-header--rich{% endif %} {% if class %}{{ class }}{% endif %}">
+  <div class="dash-header__main ga-signature-heading__copy">
     <div class="dash-header__title-row">
       {% if eyebrow %}<span class="dash-header__kicker">{{ eyebrow }}</span>{% endif %}
       <span class="ga-page-heading-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name=page_icon|default:"layout-grid" size="md" %}</span><h1>{{ title }}</h1>
-      {% if hint and not with_sub %}<span class="dash-header__hint">{{ hint }}</span>{% endif %}
     </div>
     {% if subtitle %}<p class="page-sub">{{ subtitle }}</p>{% endif %}
+    {% if hint and not with_sub %}<p class="dash-header__hint">{{ hint }}</p>{% endif %}
     {% if meta %}<div class="dash-header__meta">{{ meta|safe }}</div>{% endif %}
   </div>
   {% if header_actions %}

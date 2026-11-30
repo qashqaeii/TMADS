@@ -76,3 +76,39 @@ def test_glasswave_surface_artworks_are_local_valid_and_used():
         total_bytes += len(data)
     assert total_bytes < 40_000
     assert "@media(forced-colors:active)" in css
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("route, count", [("dashboard:home", 4), ("campaigns:list", 5)])
+def test_signature_kpi_anatomy_and_missing_data(client, customer_user, route, count):
+    client.force_login(customer_user)
+    response = client.get(reverse(route))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-signature-heading" in html
+    assert html.count("ga-signature-kpi__value") == count
+    assert html.count("ga-signature-kpi__note") == count
+    assert 'data-kpi-state="missing"' in html
+    assert 'data-kpi-state="ready"' in html
+
+
+@pytest.mark.django_db
+def test_signature_shared_header_description_outside_title_row(client, customer_user):
+    client.force_login(customer_user)
+    html = client.get(reverse("finance:wallet")).content.decode()
+    assert "ga-signature-heading__copy" in html
+    title_row = html.split('class="dash-header__title-row"', 1)[1].split("</div>", 1)[0]
+    assert "page-sub" not in title_row
+    assert "مدیریت اعتبار و گردش مالی" in html
+
+
+@pytest.mark.django_db
+def test_signature_policy_header_is_compact_and_summary_retained(client, customer_user):
+    client.force_login(customer_user)
+    response = client.get("/app/ad-policies/")
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-signature-policy-heading" in html
+    assert "ga-signature-policy-summary" in html
+    assert "ga-policy-hero__glow" not in html
+    assert "ga-policy-accordion" in html

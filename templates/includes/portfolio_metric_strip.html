@@ -1,47 +1,46 @@
 {% load core_filters ton_display %}
 <section class="campaign-kpi-board campaign-kpi-board--luxe campaign-kpi-ribbon metric-strip metric-strip--portfolio motion-reveal" aria-label="خلاصه پورتفولیو">
-  <header class="campaign-kpi-ribbon__head"><h2 class="campaign-kpi-ribbon__title">عملکرد تبلیغات</h2></header>
-  <p class="muted ga-refined-coverage" role="status">آمار {{ kpis.stats_count|format_count }} از {{ kpis.linked_count|format_count }} کمپین متصل · خط تیره یعنی داده در دسترس نیست.</p>
-  <div class="campaign-kpi-ribbon__track" role="list">
-    <article class="campaign-kpi-ribbon__cell" role="listitem" style="--kpi-accent: #1f9b78;">
+  <header class="campaign-kpi-ribbon__head ga-signature-kpi-heading"><h2 class="campaign-kpi-ribbon__title">عملکرد تبلیغات</h2><p class="muted ga-refined-coverage" role="status">آمار {{ kpis.stats_count|format_count }} از {{ kpis.linked_count|format_count }} کمپین متصل · خط تیره یعنی داده در دسترس نیست.</p></header>
+  <div class="campaign-kpi-ribbon__track ga-signature-kpis ga-signature-kpis--campaign" role="list">
+    <article class="campaign-kpi-ribbon__cell" data-kpi-state="ready" role="listitem">
       <p class="campaign-kpi-ribbon__meta">
         <span class="campaign-kpi-ribbon__glyph" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="megaphone" size="kpi" %}</span>
         <span class="campaign-kpi-ribbon__name">فعال</span>
       </p>
-      <p class="campaign-kpi-ribbon__value tabnums">{{ kpis.active_count|format_count }}</p>
-      <p class="ga-refined-kpi-hint">از {{ kpis.campaign_count|format_count }} کمپین</p>
+      <p class="campaign-kpi-ribbon__value tabnums ga-signature-kpi__value">{{ kpis.active_count|format_count }}</p>
+      <p class="ga-refined-kpi-hint ga-signature-kpi__note">از {{ kpis.campaign_count|format_count }} کمپین</p>
     </article>
-    <article class="campaign-kpi-ribbon__cell campaign-kpi-ribbon__cell--lead" role="listitem" style="--kpi-accent: #249fe5;">
+    <article class="campaign-kpi-ribbon__cell campaign-kpi-ribbon__cell--lead" data-kpi-state="{% if kpis.has_impressions %}ready{% else %}missing{% endif %}" role="listitem">
       <p class="campaign-kpi-ribbon__meta">
         <span class="campaign-kpi-ribbon__glyph" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="eye" size="kpi" %}</span>
         <span class="campaign-kpi-ribbon__name">نمایش</span>
       </p>
-      <p class="campaign-kpi-ribbon__value tabnums">{% if kpis.has_impressions %}{{ kpis.total_impressions|format_count }}{% else %}—{% endif %}</p>
-      <p class="ga-refined-kpi-hint">{% if kpis.has_impressions %}نمایش ثبت‌شده{% else %}بدون داده{% endif %}</p>
+      <p class="campaign-kpi-ribbon__value tabnums ga-signature-kpi__value">{% if kpis.has_impressions %}{{ kpis.total_impressions|format_count }}{% else %}—{% endif %}</p>
+      <p class="ga-refined-kpi-hint ga-signature-kpi__note">{% if kpis.has_impressions %}نمایش ثبت‌شده{% else %}بدون داده{% endif %}</p>
     </article>
-    <article class="campaign-kpi-ribbon__cell" role="listitem" style="--kpi-accent: #147fc5;">
+    <article class="campaign-kpi-ribbon__cell" data-kpi-state="{% if kpis.has_clicks %}ready{% else %}missing{% endif %}" role="listitem">
       <p class="campaign-kpi-ribbon__meta">
         <span class="campaign-kpi-ribbon__glyph" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="mouse-pointer-click" size="kpi" %}</span>
         <span class="campaign-kpi-ribbon__name">کلیک</span>
       </p>
-      <p class="campaign-kpi-ribbon__value tabnums">{% if kpis.has_clicks %}{{ kpis.total_clicks|format_count }}{% else %}—{% endif %}</p>
-      <p class="ga-refined-kpi-hint">{% if kpis.has_clicks %}کلیک ثبت‌شده{% else %}بدون داده{% endif %}</p>
+      <p class="campaign-kpi-ribbon__value tabnums ga-signature-kpi__value">{% if kpis.has_clicks %}{{ kpis.total_clicks|format_count }}{% else %}—{% endif %}</p>
+      <p class="ga-refined-kpi-hint ga-signature-kpi__note">{% if kpis.has_clicks %}کلیک ثبت‌شده{% else %}بدون داده{% endif %}</p>
     </article>
-    <article class="campaign-kpi-ribbon__cell campaign-kpi-ribbon__cell--ctr" role="listitem" style="--kpi-accent: #ba8229;">
+    <article class="campaign-kpi-ribbon__cell campaign-kpi-ribbon__cell--ctr" data-kpi-state="{% if kpis.has_ctr %}ready{% else %}missing{% endif %}" role="listitem">
       <p class="campaign-kpi-ribbon__meta">
         <span class="campaign-kpi-ribbon__glyph" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="percent" size="kpi" %}</span>
         <span class="campaign-kpi-ribbon__name">نرخ کلیک کل</span>
       </p>
-      <p class="campaign-kpi-ribbon__value tabnums">{% if kpis.has_ctr %}{{ kpis.weighted_ctr|persian_digits }}<span class="campaign-kpi-ribbon__suffix">٪</span>{% else %}—{% endif %}</p>
-      <p class="ga-refined-kpi-hint">{% if kpis.has_ctr %}نسبت کلیک به نمایش{% else %}بدون داده{% endif %}</p>
+      <p class="campaign-kpi-ribbon__value tabnums ga-signature-kpi__value">{% if kpis.has_ctr %}{{ kpis.weighted_ctr|persian_digits }}<span class="campaign-kpi-ribbon__suffix">٪</span>{% else %}—{% endif %}</p>
+      <p class="ga-refined-kpi-hint ga-signature-kpi__note">{% if kpis.has_ctr %}نسبت کلیک به نمایش{% else %}بدون داده{% endif %}</p>
     </article>
-    <article class="campaign-kpi-ribbon__cell campaign-kpi-ribbon__cell--finance" role="listitem" style="--kpi-accent: #8794a7;">
+    <article class="campaign-kpi-ribbon__cell campaign-kpi-ribbon__cell--finance" data-kpi-state="{% if kpis.total_spent_ton != None %}ready{% else %}missing{% endif %}" role="listitem">
       <p class="campaign-kpi-ribbon__meta">
         <span class="campaign-kpi-ribbon__glyph campaign-kpi-ribbon__glyph--gram" aria-hidden="true">{% include "includes/gram_icon.html" with size="sm" decorative=1 %}</span>
         <span class="campaign-kpi-ribbon__name">هزینه</span>
       </p>
-      <p class="campaign-kpi-ribbon__value campaign-kpi-ribbon__value--ton">{% ton_amount kpis.total_spent_ton hint=0 %}</p>
-      <p class="ga-refined-kpi-hint">هزینه ثبت‌شده تبلیغات</p>
+      <p class="campaign-kpi-ribbon__value campaign-kpi-ribbon__value--ton ga-signature-kpi__value">{% ton_amount kpis.total_spent_ton hint=0 %}</p>
+      <p class="ga-refined-kpi-hint ga-signature-kpi__note">{% if kpis.total_spent_ton != None %}هزینه ثبت‌شده تبلیغات{% else %}بدون داده{% endif %}</p>
     </article>
   </div>
 </section>

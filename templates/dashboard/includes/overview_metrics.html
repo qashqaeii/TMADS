@@ -1,26 +1,26 @@
 {% load core_filters %}
 <section class="ga-home-metrics" aria-label="عملکرد تبلیغات">
   <div class="ga-atlas-section-head"><h2>عملکرد تبلیغات</h2><span>آمار کمپین‌های متصل</span></div>
-  <div class="ga-home-metric-grid" role="list">
-    <article class="ga-home-metric ga-home-metric--primary" role="listitem">
+  <div class="ga-home-metric-grid ga-signature-kpis ga-signature-kpis--dashboard" role="list">
+    <article class="ga-home-metric ga-home-metric--primary" data-kpi-state="{% if portfolio.has_impressions %}ready{% else %}missing{% endif %}" role="listitem">
       <div class="ga-home-metric-label"><span>نمایش تبلیغات</span><span class="ga-home-metric-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="eye" size="sm" %}</span></div>
-      <div class="ga-home-metric-value tabnums">{% if portfolio.has_impressions %}{{ impressions|format_count }}{% else %}—{% endif %}</div>
-      <p class="ga-refined-kpi-hint">{% if portfolio.has_impressions %}نمایش ثبت‌شده{% else %}هنوز داده‌ای دریافت نشده{% endif %}</p>
+      <div class="ga-home-metric-value tabnums ga-signature-kpi__value">{% if portfolio.has_impressions %}{{ impressions|format_count }}{% else %}—{% endif %}</div>
+      <p class="ga-refined-kpi-hint ga-signature-kpi__note">{% if portfolio.has_impressions %}نمایش ثبت‌شده{% else %}هنوز داده‌ای دریافت نشده{% endif %}</p>
     </article>
-    <article class="ga-home-metric ga-home-metric--clicks" role="listitem">
+    <article class="ga-home-metric ga-home-metric--clicks" data-kpi-state="{% if portfolio.has_clicks %}ready{% else %}missing{% endif %}" role="listitem">
       <div class="ga-home-metric-label"><span>کلیک</span><span class="ga-home-metric-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="mouse-pointer-click" size="sm" %}</span></div>
-      <div class="ga-home-metric-value tabnums">{% if portfolio.has_clicks %}{{ clicks|format_count }}{% else %}—{% endif %}</div>
-      <p class="ga-refined-kpi-hint">{% if portfolio.has_clicks %}کلیک ثبت‌شده{% else %}هنوز داده‌ای دریافت نشده{% endif %}</p>
+      <div class="ga-home-metric-value tabnums ga-signature-kpi__value">{% if portfolio.has_clicks %}{{ clicks|format_count }}{% else %}—{% endif %}</div>
+      <p class="ga-refined-kpi-hint ga-signature-kpi__note">{% if portfolio.has_clicks %}کلیک ثبت‌شده{% else %}هنوز داده‌ای دریافت نشده{% endif %}</p>
     </article>
-    <article class="ga-home-metric" role="listitem">
+    <article class="ga-home-metric" data-kpi-state="{% if portfolio.has_ctr %}ready{% else %}missing{% endif %}" role="listitem">
       <div class="ga-home-metric-label"><span>نرخ کلیک کل</span><span class="ga-home-metric-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="percent" size="sm" %}</span></div>
-      <div class="ga-home-metric-value ga-home-metric-value--accent tabnums">{% if portfolio.has_ctr %}{{ ctr|persian_digits }}<small>٪</small>{% else %}—{% endif %}</div>
-      <p class="ga-refined-kpi-hint">{% if portfolio.has_ctr %}نسبت کلیک به نمایش{% else %}هنوز داده‌ای دریافت نشده{% endif %}</p>
+      <div class="ga-home-metric-value ga-home-metric-value--accent tabnums ga-signature-kpi__value">{% if portfolio.has_ctr %}{{ ctr|persian_digits }}<small>٪</small>{% else %}—{% endif %}</div>
+      <p class="ga-refined-kpi-hint ga-signature-kpi__note">{% if portfolio.has_ctr %}نسبت کلیک به نمایش{% else %}هنوز داده‌ای دریافت نشده{% endif %}</p>
     </article>
-    <article class="ga-home-metric ga-kpi-active{% if active_count %} ga-home-metric--live{% endif %}" role="listitem">
+    <article class="ga-home-metric ga-kpi-active{% if active_count %} ga-home-metric--live{% endif %}" data-kpi-state="ready" role="listitem">
       <div class="ga-home-metric-label"><span>کمپین‌های فعال</span><span class="ga-home-metric-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="megaphone" size="sm" %}</span></div>
-      <div class="ga-home-metric-value ga-home-metric-active-value tabnums">{{ active_count|format_count }} </div>
-      <p class="ga-refined-kpi-hint">از {{ total_campaigns|format_count }} کمپین</p>
+      <div class="ga-home-metric-value ga-home-metric-active-value tabnums ga-signature-kpi__value">{{ active_count|format_count }} </div>
+      <p class="ga-refined-kpi-hint ga-signature-kpi__note">از {{ total_campaigns|format_count }} کمپین</p>
     </article>
   </div>
   <p class="ga-home-coverage" role="status">{% include "includes/gramads_workspace_icon.html" with name="info" size="sm" %}<span>آمار {{ portfolio.stats_count|format_count }} از {{ portfolio.linked_count|format_count }} کمپین متصل · خط تیره یعنی داده هنوز در دسترس نیست.</span></p>

@@ -4,33 +4,31 @@
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
 <div class="policy-center app-stack ui-policy-center ga-policy-workspace" data-policy-center>
-  <header class="ga-policy-hero" aria-labelledby="policy-hero-title">
-    <div class="ga-policy-hero__glow" aria-hidden="true"></div>
+  <header class="ga-policy-hero ga-signature-heading ga-signature-policy-heading" aria-labelledby="policy-hero-title">
     <div class="ga-policy-hero__main">
       <span class="ga-policy-hero__mark" aria-hidden="true">
         {% include "includes/gramads_workspace_icon.html" with name="shield-check" size="md" %}
       </span>
-      <div class="ga-policy-hero__copy">
-        <p class="ga-policy-hero__eyebrow">مرکز قوانین تبلیغات</p>
+      <div class="ga-policy-hero__copy ga-signature-heading__copy">
         <h1 id="policy-hero-title">{{ intro.title }}</h1>
         <p class="ga-policy-hero__lead">{{ intro.subtitle }}</p>
       </div>
     </div>
-    <ul class="ga-policy-hero__stats" aria-label="نمای کلی راهنما">
+  </header>
+  <ul class="ga-policy-hero__stats ga-signature-policy-summary" aria-label="نمای کلی راهنما">
       <li>
-        <strong>{{ categories|length }}</strong>
+        <strong>{{ categories|length|persian_digits }}</strong>
         <span>موضوع اصلی</span>
       </li>
       <li>
-        <strong>{{ faq|length }}</strong>
+        <strong>{{ faq|length|persian_digits }}</strong>
         <span>سوال متداول</span>
       </li>
       <li>
         <strong>تلگرام</strong>
         <span>مرجع نهایی</span>
       </li>
-    </ul>
-  </header>
+  </ul>
 
   <div class="ga-split ga-policy-layout">
     <div class="ga-policy-main">
