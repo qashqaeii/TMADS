@@ -20,3 +20,14 @@ Regression: pytest tests/test_workspace_refined.py tests/test_atlas_ui.py
 - Finance and audience data tables use native semantic markup, local scrolling and focus treatment. No image behind numeric data.
 - Shared CSS affects authenticated customer and operator panels; dedicated operator redesign remains phase 8.
 - Run tests/test_workspace_refined.py, tests/test_campaign_list_ui.py and tests/test_atlas_ui.py; browser QA at 375/768/1440px remains required.
+
+
+## Phase 6 — forms, navigation and dialogs
+
+- Shared authenticated field and button sizes, explicit keyboard focus, disabled/read-only/error treatment, RTL-aware password toggle and reduced-motion/forced-color rules.
+- Navigation remains native page links with aria-current; existing application keyboard tabs retain their handlers.
+- Profile shows readable avatar labels, restores the original radio selection on cancellation, and returns focus to the trigger. Existing POST/CSRF and avatar choices are unchanged.
+- Wallet top-up exposes an accessible inline amount error and clears it when corrected; payment nonce, amount normalization, minimum and submit guard remain unchanged.
+- Support labels required fields while retaining max lengths and sensitive-data warning.
+- Confirmation dialog remains native and preserves existing action tone, cancel default, and guarded resubmission.
+- No new dependencies or assets. Full browser QA is still required; run workspace, payment and Atlas regression suites.

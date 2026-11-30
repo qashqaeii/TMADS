@@ -69,12 +69,13 @@
         </div>
         <div class="field">
           <label for="profile-email">ایمیل</label>
-          <input id="profile-email" dir="ltr" value="{{ user.email|default:'—' }}" disabled>
+          <input id="profile-email" dir="ltr" value="{{ user.email|default:'—' }}" disabled aria-describedby="profile-email-help">
+          <p id="profile-email-help" class="field-help">ایمیل در این فرم قابل ویرایش نیست.</p>
         </div>
         <div class="field">
           <label for="profile-mobile">موبایل</label>
-          <input id="profile-mobile" dir="ltr" value="{{ user.mobile|default:'—' }}" disabled>
-          <a class="ga-profile-inline-link" href="{% url 'accounts:mobile_settings' %}">تأیید موبایل و تنظیم پیامک</a>
+          <input id="profile-mobile" dir="ltr" value="{{ user.mobile|default:'—' }}" disabled aria-describedby="profile-mobile-help">
+          <a id="profile-mobile-help" class="ga-profile-inline-link" href="{% url 'accounts:mobile_settings' %}">تأیید موبایل و تنظیم پیامک</a>
         </div>
       </div>
 
@@ -131,14 +132,14 @@
     </section>
   </div>
 
-  <dialog class="ui-dialog ga-avatar-dialog" id="profile-avatar-dialog" aria-labelledby="profile-avatar-title">
+  <dialog class="ui-dialog ga-avatar-dialog" id="profile-avatar-dialog" aria-labelledby="profile-avatar-title" aria-describedby="profile-avatar-description">
     <form method="post" class="ui-dialog__inner ga-avatar-dialog__form" data-avatar-form>
       {% csrf_token %}
       <input type="hidden" name="action" value="avatar">
       <header class="ui-dialog__header ga-avatar-dialog__head">
         <div>
           <h2 id="profile-avatar-title">انتخاب آواتار</h2>
-          <p>تصویر دلخواه را انتخاب و ذخیره کنید.</p>
+          <p id="profile-avatar-description">تصویر دلخواه را انتخاب و ذخیره کنید.</p>
         </div>
         <button type="button" class="ui-icon-button ga-avatar-dialog__close" data-avatar-close aria-label="بستن">{% include "includes/lucide_icon.html" with name="x" size="sm" %}</button>
       </header>
@@ -149,7 +150,7 @@
           <span class="ga-avatar-dialog__frame">
             {% include "includes/user_avatar.html" with avatar=value class_name="ga-avatar-dialog__img ui-user-avatar" size=72 %}
           </span>
-          <span class="sr-only">{{ label }}</span>
+          <span class="ga-avatar-dialog__label">{{ label }}</span>
         </label>
         {% endfor %}
       </div>
@@ -194,15 +195,24 @@
       el.classList.toggle("is-selected", el.contains(input) && input.checked);
     });
   }
+  function resetAvatarChoice() {
+    options.forEach(function (input) { input.checked = input.defaultChecked; });
+    options.forEach(function (input) { if (input.checked) markSelected(input); });
+  }
   function openDialog() {
-    if (!dialog) return;
+    if (!dialog || dialog.open) return;
+    resetAvatarChoice();
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "open");
   }
   function closeDialog() {
     if (!dialog) return;
     if (typeof dialog.close === "function") dialog.close();
-    else dialog.removeAttribute("open");
+    else {
+      dialog.removeAttribute("open");
+      resetAvatarChoice();
+      if (openBtn) openBtn.focus();
+    }
   }
 
   if (heroName) heroName.dataset.fallback = heroName.textContent;
@@ -213,8 +223,14 @@
     btn.addEventListener("click", closeDialog);
   });
   if (dialog) {
+    dialog.addEventListener("close", function () {
+      resetAvatarChoice();
+      if (openBtn && openBtn.isConnected) openBtn.focus();
+    });
     dialog.addEventListener("click", function (event) {
-      if (event.target === dialog) closeDialog();
+      if (event.target !== dialog) return;
+      var rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDialog();
     });
   }
   options.forEach(function (input) {

@@ -70,6 +70,12 @@
     var row = form.querySelector("[data-quick-amounts]");
     var total = form.querySelector("[data-topup-total]");
     if (!input || !row || !total) return;
+    var error = form.querySelector("#topup-error");
+    function showAmountError(message) {
+      if (error) { error.textContent = message || ""; error.hidden = !message; }
+      if (message) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
 
     row.hidden = false;
     total.hidden = false;
@@ -78,6 +84,7 @@
 
     function setAmount(amount, syncInput) {
       if (syncInput) input.value = formatAmount(amount);
+      if (Number.isSafeInteger(amount) && amount >= 1000) showAmountError("");
       var valueNode = total.querySelector("[data-topup-value]");
       valueNode.textContent =
         Number.isSafeInteger(amount) && amount >= 1000
@@ -115,7 +122,13 @@
       input.focus();
     });
 
-    input.addEventListener("input", updateFromInput);
+    input.addEventListener("input", function () {
+      showAmountError("");
+      updateFromInput();
+    });
+    input.addEventListener("invalid", function () {
+      showAmountError("مبلغ شارژ را وارد کنید (حداقل ۱٬۰۰۰ تومان).");
+    });
     updateFromInput();
 
     var submit = form.querySelector("[data-payment-submit]");
@@ -128,6 +141,7 @@
         var amount = parseAmount(input.value);
         if (!Number.isSafeInteger(amount) || amount < 1000) {
           event.preventDefault();
+          showAmountError("مبلغ معتبر و حداقل ۱٬۰۰۰ تومان وارد کنید.");
           input.focus();
           return;
         }

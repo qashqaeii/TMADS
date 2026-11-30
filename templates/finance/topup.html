@@ -23,7 +23,7 @@
         <div class="pay-input-wrap">
           <input
             id="topup-amount"
-            aria-describedby="topup-help"
+            aria-describedby="topup-help topup-error"
             inputmode="numeric"
             autocomplete="off"
             name="amount_toman"
@@ -36,6 +36,7 @@
           <span>تومان</span>
         </div>
         <p id="topup-help" class="field-help">حداقل مبلغ شارژ ۱٬۰۰۰ تومان است.</p>
+        <p id="topup-error" class="ga-signature-field-error" role="alert" hidden></p>
       </div>
       <div data-quick-amounts-box>
         <p class="pay-quick-label">انتخاب سریع</p>

@@ -168,3 +168,44 @@ def test_signature_finance_native_table_and_scroll_region(client, customer_user)
     assert 'class="table-wrap ga-signature-table-region" tabindex="0" role="region"' in html
     assert 'class="data-table ui-finance-table ga-signature-table"' in html
     assert '<th scope="col">' in html
+
+
+@pytest.mark.django_db
+def test_signature_topup_accessible_error_and_existing_payment_hooks(client, customer_user):
+    client.force_login(customer_user)
+    response = client.get(reverse("finance:topup"))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert 'aria-describedby="topup-help topup-error"' in html
+    assert 'id="topup-error"' in html
+    assert 'name="payment_nonce"' in html
+    assert 'data-payment-submit' in html
+    assert 'data-quick-amounts' in html
+
+
+@pytest.mark.django_db
+def test_signature_avatar_dialog_has_labels_and_existing_submit_contract(client, customer_user):
+    client.force_login(customer_user)
+    response = client.get(reverse("accounts:profile"))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert 'aria-describedby="profile-avatar-description"' in html
+    assert 'class="ga-avatar-dialog__label"' in html
+    assert 'name="action" value="avatar"' in html
+    assert 'name="avatar"' in html
+    assert "resetAvatarChoice" in html
+    assert 'data-avatar-close' in html
+    assert 'aria-describedby="profile-email-help"' in html
+
+
+@pytest.mark.django_db
+def test_signature_support_required_fields_and_security_notice(client, customer_user):
+    client.force_login(customer_user)
+    response = client.get(reverse("support:create"))
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert html.count('class="ga-signature-required"') == 2
+    assert 'name="subject"' in html
+    assert 'name="body"' in html
+    assert 'aria-describedby="ticket-help"' in html
+    assert "رمز عبور و اطلاعات کارت بانکی را ارسال نکنید" in html
