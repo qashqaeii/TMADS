@@ -11,6 +11,7 @@ from apps.public.seo import PAGES, LEGAL_DRAFTS
 class PageHead(HTMLParser):
     def __init__(self):
         super().__init__()
+        self.in_head = False
         self.title_count = 0
         self.h1_count = 0
         self.meta = {}
@@ -18,14 +19,20 @@ class PageHead(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "title":
+        if tag == "head":
+            self.in_head = True
+        if tag == "title" and self.in_head:
             self.title_count += 1
         if tag == "h1":
             self.h1_count += 1
-        if tag == "meta" and "name" in attrs:
+        if self.in_head and tag == "meta" and "name" in attrs:
             self.meta.setdefault(attrs["name"], []).append(attrs.get("content", ""))
-        if tag == "link" and attrs.get("rel") == "canonical":
+        if self.in_head and tag == "link" and attrs.get("rel") == "canonical":
             self.canonical.append(attrs.get("href"))
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
 
 
 def read_head(response):
