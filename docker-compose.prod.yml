@@ -7,9 +7,22 @@
 # --env-file is still required so compose can resolve ${...} substitution here.
 #
 # Enable GitHub branch protection on `main` (require PR + passing CI) in repo settings.
+x-runtime: &runtime
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
 services:
   db:
+    <<: *runtime
     image: postgres:16-alpine
+    mem_limit: 384m
+    cpus: 0.40
+    pids_limit: 100
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=30", "-c", "work_mem=2MB"]
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-tmads}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
@@ -21,11 +34,14 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-    restart: unless-stopped
 
   redis:
+    <<: *runtime
     image: redis:7-alpine
-    command: redis-server --appendonly yes
+    mem_limit: 192m
+    cpus: 0.15
+    pids_limit: 32
+    command: redis-server --appendonly yes --maxmemory 64mb --maxmemory-policy noeviction
     volumes:
       - redisdata:/data
     healthcheck:
@@ -33,11 +49,22 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
-    restart: unless-stopped
 
   web:
+    <<: *runtime
     build: .
-    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120
+    mem_limit: 448m
+    cpus: 0.50
+    pids_limit: 64
+    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 1 --threads 2 --timeout 120 --max-requests 500 --max-requests-jitter 50
+    volumes:
+      - media:/app/media
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; from urllib.parse import urlsplit; host=urlsplit(os.environ.get('PUBLIC_SITE_URL') or '').netloc or os.environ['ALLOWED_HOSTS'].split(',')[0].strip(); req=urllib.request.Request('http://127.0.0.1:8000/health/', headers={'Host':host,'X-Forwarded-Proto':'https'}); assert urllib.request.urlopen(req,timeout=4).status==200"]
+      interval: 30s
+      timeout: 6s
+      start_period: 40s
+      retries: 3
     env_file: .env.production
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.production
@@ -48,12 +75,19 @@ services:
       redis:
         condition: service_healthy
     ports:
-      - "127.0.0.1:8000:8000"
-    restart: unless-stopped
+      - "127.0.0.1:8010:8000"
 
   celery:
+    <<: *runtime
     build: .
-    command: celery -A config worker -l info --concurrency=2
+    mem_limit: 320m
+    cpus: 0.35
+    pids_limit: 64
+    command: celery -A config worker -l info --concurrency=1 --prefetch-multiplier=1 --max-tasks-per-child=100
+    volumes:
+      - media:/app/media
+    healthcheck:
+      disable: true
     env_file: .env.production
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.production
@@ -63,10 +97,15 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    restart: unless-stopped
 
   celery-beat:
+    <<: *runtime
     build: .
+    mem_limit: 128m
+    cpus: 0.10
+    pids_limit: 32
+    healthcheck:
+      disable: true
     command: celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
     env_file: .env.production
     environment:
@@ -77,8 +116,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    restart: unless-stopped
 
 volumes:
   pgdata:
   redisdata:
+  media:
