@@ -20,6 +20,7 @@ ENV DJANGO_SETTINGS_MODULE=${DJANGO_SETTINGS_MODULE}
 RUN python manage.py collectstatic --noinput
 
 RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin tmads \
+    && mkdir -p /app/media \
     && chown -R tmads:tmads /app
 
 USER tmads
