@@ -47,9 +47,12 @@ def release_checks():
     )
     add("settings", "تنظیمات ایمن محیط تولید", secure,
         "محیط Production، HTTPS، HSTS، کوکی امن و ALLOWED_HOSTS محدود بررسی می‌شود.")
-    postgres = settings.DATABASES.get("default", {}).get("ENGINE") == "django.db.backends.postgresql"
-    add("database", "پایگاه داده PostgreSQL", postgres,
-        "برای استقرار تجاری پایگاه داده PostgreSQL و پشتیبان‌گیری مستقل لازم است.")
+    engine = settings.DATABASES.get("default", {}).get("ENGINE")
+    supported_database = engine in ("django.db.backends.mysql", "django.db.backends.postgresql")
+    add("database", "پایگاه داده MySQL یا PostgreSQL", supported_database,
+        "نوع موتور پشتیبانی‌شده بررسی می‌شود؛ سلامت و بازیابی داده جداگانه نیازمند آزمون است.")
+    add("database_backup", "پشتیبان‌گیری مستقل پایگاه داده", False,
+        "وجود نسخه پشتیبان مستقل و نتیجه آزمون بازیابی باید جداگانه تأیید شود.", pending=True)
     payment = bool(
         not settings.PAYMENT_FAKE_ENABLED and (
             (settings.PAYMENT_GATEWAY == "zarinpal" and not settings.ZARINPAL_SANDBOX and settings.ZARINPAL_MERCHANT_ID)

@@ -25,7 +25,8 @@
 - [ ] Staff roles assigned
 - [ ] `detect_capabilities` run and reviewed
 - [ ] Celery beat/worker running for stats sync
-- [ ] Backup strategy for PostgreSQL
+- [ ] Supported production database (MySQL or PostgreSQL)
+- [ ] Independent database backup and successful restore test
 
 ## QA
 - [ ] `pytest` (including `tests/test_policies.py`) and `manage.py check` green

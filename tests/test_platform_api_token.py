@@ -110,3 +110,29 @@ def test_customer_cannot_connect_platform_account(manager, customer_user, settin
         with pytest.raises(ValueError, match="مرکزی"):
             connect_customer_owned_account(customer_user, "attempt-to-bind-central")
     assert not TelegramAdsConnection.objects.filter(customer=customer_user.customer_profile).exists()
+
+
+@pytest.mark.django_db
+def test_health_reports_database_platform_token_without_exposing_it(client, manager, settings):
+    settings.TELEGRAM_ADS_TOKEN_ENCRYPTION_KEY = "high-entropy-unit-test-secret-" * 4
+    settings.TELEGRAM_ADS_API_TOKEN = ""
+    assert client.get("/health/").json()["telegram_ads_configured"] is False
+    with patch("apps.telegram_ads.services.platform_credentials.TelegramAdsClient") as make_client:
+        make_client.return_value = provider_mock()
+        credential = configure_platform_token(manager, "private-health-test-token")
+    response = client.get("/health/")
+    assert response.status_code == 200
+    assert response.json()["telegram_ads_configured"] is True
+    assert "private-health-test-token" not in response.content.decode()
+    settings.TELEGRAM_ADS_API_TOKEN = "legacy-token"
+    credential.is_active = False
+    credential.save(update_fields=["is_active"])
+    assert client.get("/health/").json()["telegram_ads_configured"] is False
+
+
+@pytest.mark.django_db
+def test_health_reports_legacy_env_token_when_no_database_credential(client, settings):
+    settings.TELEGRAM_ADS_API_TOKEN = "legacy-health-token"
+    response = client.get("/health/")
+    assert response.json()["telegram_ads_configured"] is True
+    assert "legacy-health-token" not in response.content.decode()
