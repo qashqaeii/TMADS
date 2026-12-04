@@ -19,6 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
+      redis:
+        image: redis:7.0
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
       mysql:
         image: mysql:8.4
         env:
@@ -66,6 +75,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y default-libmysqlclient-dev pkg-config
           python -m pip install -r requirements.mysql.txt
+      - name: Verify Redis broker transport
+        run: |
+          python -m pip check
+          python - <<'PY'
+          from kombu import Connection
+          from redis import Redis
+          assert Redis(host='127.0.0.1', port=6379).ping()
+          with Connection('redis://127.0.0.1:6379/1', connect_timeout=5) as conn:
+              conn.connect()
+              channel = conn.channel()
+              channel.close()
+          print('Redis broker transport: OK')
+          PY
       - name: Django system checks
         id: django
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
