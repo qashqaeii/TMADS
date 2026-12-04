@@ -168,14 +168,14 @@
 .studio-feature-bars>i:nth-child(2){--bar:65%}.studio-feature-bars>i:nth-child(3){--bar:54%}.studio-feature-bars>i:nth-child(4){--bar:78%}.studio-feature-bars>i:nth-child(5){--bar:62%}.studio-feature-bars>i:nth-child(6){--bar:88%}.studio-feature-bars>i:nth-child(7){--bar:73%}.studio-feature-bars>i:nth-child(8){--bar:100%;background:#2677d5}
 @media(max-width:520px){.studio-feature-flow{gap:6px}.studio-feature-flow span{padding:6px 9px}.studio-feature-flow>i{width:9px}}
 
-/* Official eNAMAD: style the surrounding card, not the issued seal. */
-.ui-final.public-premium .ui-public-footer .ga-footer-trust{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px;margin-block:8px 20px;border:1px solid #40536b;border-radius:16px;background:#1a2c43;color:#edf4fc;box-sizing:border-box}
-.ga-footer-trust__copy{min-width:0;max-width:560px}
-.ui-final.public-premium .ui-public-footer .ga-footer-trust__copy h2{color:#fff;font-size:1rem;margin:0 0 8px}
-.ui-final.public-premium .ui-public-footer .ga-footer-trust__copy p{color:#cbd9eb;font-size:.85rem;line-height:1.9;margin:0}
-.ga-footer-trust__seal{flex:0 0 auto;display:grid;justify-items:center;gap:8px;padding:12px 16px;border-radius:12px;background:#fff;color:#20364c;max-width:100%;box-sizing:border-box}
-.ui-final.public-premium .ui-public-footer .ga-footer-trust__seal a{display:grid;place-items:center;min-height:100px;min-width:100px;max-width:100%;color:#20364c}
+/* Compact public trust column; the official issued seal stays unchanged. */
+.ui-final.public-premium .ui-public-footer .footer-grid--public{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) minmax(0,1.05fr)}
+.ui-final.public-premium .ui-public-footer .ga-footer-trust{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ui-final.public-premium .ui-public-footer .ga-footer-trust h2{margin-block:0 4px}
+.ga-footer-trust__seal{display:inline-grid;place-items:center;max-width:100%;padding:8px;background:#fff;border-radius:10px;box-sizing:border-box}
+.ui-final.public-premium .ui-public-footer .ga-footer-trust__seal a{display:grid;place-items:center;min-height:84px;min-width:84px;max-width:100%}
 .ga-footer-trust__seal img{display:block;max-width:100%;height:auto;object-fit:contain}
-.ga-footer-trust__seal a:focus-visible{outline:3px solid #1269c2;outline-offset:3px;border-radius:4px}
-.ga-footer-trust__seal span{font-size:.75rem;font-weight:600;text-align:center}
-@media(max-width:600px){.ui-final.public-premium .ui-public-footer .ga-footer-trust{flex-direction:column;align-items:center;text-align:center;gap:16px;padding:16px}.ga-footer-trust__copy{max-width:100%}}
+.ga-footer-trust__seal a:focus-visible,.ga-footer-trust__verify:focus-visible{outline:2px solid #65b9ff;outline-offset:3px}
+.ui-final.public-premium .ui-public-footer .ga-footer-trust__verify{font-size:.78rem;text-decoration:underline;text-underline-offset:4px;line-height:1.6}
+@media(max-width:1050px){.ui-final.public-premium .ui-public-footer .footer-grid--public{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ui-final.public-premium .ui-public-footer .ga-footer-trust{padding-inline-start:10px}}

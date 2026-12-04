@@ -151,8 +151,8 @@
       <a href="{% url 'public:about' %}">درباره ما</a>
       <a href="{% url 'public:contact' %}" {% if request.resolver_match.namespace == 'public' and request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}>تماس</a>
     </div>
+    {% include "includes/enamad_footer.html" %}
   </div>
-  {% include "includes/enamad_footer.html" %}
   <div class="container ui-footer-bottom"><span>© {{ PRODUCT_NAME }}</span><span>استفاده از خدمات تابع شرایط و مجوزهای تبلیغاتی تلگرام است.</span><a href="#main-content" class="pp-top-link">بازگشت به محتوای اصلی ↑</a></div>
 </footer>
 {% endif %}

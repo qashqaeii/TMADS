@@ -14,3 +14,5 @@ def test_official_enamad_seal_in_public_footer(client, route):
     assert footer.count(seal) == 1
     assert 'id="ga-footer-trust-title"' in footer
     assert html.count(seal) == 1
+    assert 'class="footer-col ga-footer-trust"' in footer
+    assert "استعلام اعتبار اینماد" in footer
