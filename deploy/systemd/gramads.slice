@@ -1,0 +1,9 @@
+[Unit]
+Description=GramAds resource budget
+[Slice]
+CPUQuota=80%
+CPUWeight=25
+IOWeight=25
+MemoryHigh=850M
+MemoryMax=1152M
+TasksMax=160

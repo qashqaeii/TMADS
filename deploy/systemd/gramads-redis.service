@@ -1,0 +1,20 @@
+[Unit]
+Description=GramAds private Redis
+After=network.target
+[Service]
+User=gramads
+Group=gramads
+Slice=gramads.slice
+ProtectHome=tmpfs
+BindPaths=/root/GramAds:/srv/gramads
+ProtectSystem=strict
+ReadWritePaths=/srv/gramads/redis
+PrivateTmp=true
+NoNewPrivileges=true
+UMask=0077
+MemoryMax=128M
+ExecStart=/usr/bin/redis-server --bind 127.0.0.1 --port 6381 --protected-mode yes --dir /srv/gramads/redis --appendonly yes --maxmemory 48mb --maxmemory-policy noeviction --daemonize no
+Restart=on-failure
+RestartSec=10
+[Install]
+WantedBy=multi-user.target

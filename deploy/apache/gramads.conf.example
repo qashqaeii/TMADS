@@ -1,0 +1,12 @@
+# Install only after a valid TLS certificate exists. Replace host and certificate paths.
+<VirtualHost *:443>
+    ServerName gramads.ir
+    SSLEngine on
+    SSLCertificateFile /etc/letsencrypt/live/gramads.ir/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/gramads.ir/privkey.pem
+    ProxyPreserveHost On
+    ProxyRequests Off
+    RequestHeader set X-Forwarded-Proto "https"
+    ProxyPass / http://127.0.0.1:8010/
+    ProxyPassReverse / http://127.0.0.1:8010/
+</VirtualHost>

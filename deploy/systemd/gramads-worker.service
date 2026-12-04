@@ -1,0 +1,28 @@
+[Unit]
+After=network-online.target mysql.service gramads-redis.service
+Requires=gramads-redis.service
+
+[Service]
+Type=simple
+User=gramads
+Group=gramads
+Slice=gramads.slice
+WorkingDirectory=/srv/gramads
+Environment=DJANGO_SETTINGS_MODULE=config.settings.production
+Environment=APP_ENV=PRODUCTION
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ProtectHome=tmpfs
+BindPaths=/root/GramAds:/srv/gramads
+ProtectSystem=strict
+ReadWritePaths=/srv/gramads/media /srv/gramads/logs
+PrivateTmp=true
+NoNewPrivileges=true
+UMask=0077
+Restart=on-failure
+RestartSec=10
+MemoryMax=384M
+ExecStart=/srv/gramads/.venv/bin/celery -A config worker -l INFO --concurrency=1 --prefetch-multiplier=1 --max-tasks-per-child=100
+
+[Install]
+WantedBy=multi-user.target
