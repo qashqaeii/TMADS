@@ -22,7 +22,7 @@ UMask=0077
 Restart=on-failure
 RestartSec=10
 MemoryMax=160M
-ExecStart=/srv/gramads/.venv/bin/celery -A config beat -l INFO --scheduler django_celery_beat.schedulers:DatabaseScheduler --pidfile=/srv/gramads/logs/beat.pid
+ExecStart=/usr/bin/env /srv/gramads/.venv/bin/python -m celery -A config beat -l INFO --scheduler django_celery_beat.schedulers:DatabaseScheduler --pidfile=/srv/gramads/logs/beat.pid
 
 [Install]
 WantedBy=multi-user.target

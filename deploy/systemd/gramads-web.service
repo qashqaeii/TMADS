@@ -22,7 +22,7 @@ UMask=0077
 Restart=on-failure
 RestartSec=10
 MemoryMax=448M
-ExecStart=/srv/gramads/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8010 --workers 1 --threads 2 --timeout 120 --max-requests 500 --max-requests-jitter 50
+ExecStart=/usr/bin/env /srv/gramads/.venv/bin/python -m gunicorn config.wsgi:application --bind 127.0.0.1:8010 --workers 1 --threads 2 --timeout 120 --max-requests 500 --max-requests-jitter 50
 
 [Install]
 WantedBy=multi-user.target

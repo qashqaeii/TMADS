@@ -22,7 +22,7 @@ UMask=0077
 Restart=on-failure
 RestartSec=10
 MemoryMax=384M
-ExecStart=/srv/gramads/.venv/bin/celery -A config worker -l INFO --concurrency=1 --prefetch-multiplier=1 --max-tasks-per-child=100
+ExecStart=/usr/bin/env /srv/gramads/.venv/bin/python -m celery -A config worker -l INFO --concurrency=1 --prefetch-multiplier=1 --max-tasks-per-child=100
 
 [Install]
 WantedBy=multi-user.target
