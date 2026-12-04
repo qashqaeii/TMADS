@@ -19,8 +19,14 @@ if len(SECRET_KEY) < 50 or SECRET_KEY.startswith(("dev-", "change-me")):
     MISSING_PRODUCTION_SECRETS.append("SECRET_KEY")
 if not ALLOWED_HOSTS or any("*" in host for host in ALLOWED_HOSTS):
     MISSING_PRODUCTION_SECRETS.append("ALLOWED_HOSTS")
-if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
-    MISSING_PRODUCTION_SECRETS.append("DATABASE_URL (PostgreSQL required)")
+if DATABASES["default"]["ENGINE"] not in ("django.db.backends.mysql", "django.db.backends.postgresql"):
+    MISSING_PRODUCTION_SECRETS.append("DATABASE_URL (MySQL or PostgreSQL required)")
+if DATABASES["default"]["ENGINE"] == "django.db.backends.mysql":
+    DATABASES["default"]["OPTIONS"].update({"charset": "utf8mb4", "isolation_level": "read committed"})
+    if DATABASES["default"]["USER"] == "root":
+        MISSING_PRODUCTION_SECRETS.append("DATABASE_URL (use a dedicated application user)")
+if TELEGRAM_ADS_CUSTOMER_OWNED_ENABLED and len(TELEGRAM_ADS_TOKEN_ENCRYPTION_KEY) < 32:
+    MISSING_PRODUCTION_SECRETS.append("TELEGRAM_ADS_TOKEN_ENCRYPTION_KEY (32+ characters)")
 if PAYMENT_GATEWAY not in ("zarinpal", "zibal") or PAYMENT_FAKE_ENABLED:
     MISSING_PRODUCTION_SECRETS.append("PAYMENT_GATEWAY / PAYMENT_FAKE_ENABLED")
 if PAYMENT_GATEWAY == "zibal" and (not ZIBAL_MERCHANT_ID.strip() or ZIBAL_MERCHANT_ID.strip().lower() == "zibal"):
