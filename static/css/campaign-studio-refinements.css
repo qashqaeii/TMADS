@@ -603,3 +603,38 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 .studio-emoji-status:empty{display:none}
 @keyframes studioEmojiIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.studio-emoji-panel{animation:none}.studio-emoji-item,.studio-emoji-tab,.studio-emoji-toggle{transition:none}}
+
+/* Budget step: independent, spacious sections within the studio content width. */
+#campaign-studio .studio-finance{gap:16px;container-type:inline-size}
+#campaign-studio .studio-finance__columns{grid-template-columns:minmax(0,1fr)!important;gap:16px}
+#campaign-studio .studio-finance__col{padding:20px;gap:20px;border-radius:14px!important;align-content:start}
+#campaign-studio .studio-finance__heading{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--studio-border)}
+#campaign-studio .studio-finance__heading h3{margin:0;font-size:1rem;font-weight:750;color:var(--studio-ink)}
+#campaign-studio .studio-finance__heading p{margin:4px 0 0;font-size:.76rem;color:#64748b;line-height:1.6}
+#campaign-studio .studio-finance__section-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:10px;background:#f3efff;color:var(--studio-accent)}
+#campaign-studio .studio-finance__money,#campaign-studio .studio-finance__pair{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px;align-items:start}
+#campaign-studio .studio-finance__label-row{gap:7px;min-height:24px;flex-wrap:wrap}
+#campaign-studio .studio-finance__control,#campaign-studio .studio-finance__datetime{min-height:50px;border-radius:10px;background:#fff}
+#campaign-studio .studio-finance__control input[data-money-input],#campaign-studio .studio-finance__datetime input{width:0;flex:1 1 0;min-width:0;border:0!important;box-shadow:none!important;text-align:start}
+#campaign-studio .studio-finance__unit{padding-inline:12px;min-width:52px;font-size:.75rem}
+#campaign-studio .studio-finance__add-link{min-height:50px;padding:10px 12px;border:1px dashed #cbd5e1;border-radius:10px;color:var(--studio-accent);background:#faf9ff;text-align:center}
+#campaign-studio .studio-finance__freq{gap:6px;border:0;background:transparent;overflow:visible}
+#campaign-studio .studio-finance__freq-item{min-height:50px;border:1px solid #dfe3e6!important;border-radius:9px}
+#campaign-studio .studio-finance__freq-item:has(input:checked){background:var(--studio-accent);border-color:var(--studio-accent)!important}
+#campaign-studio .studio-finance__status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#campaign-studio .studio-finance__status-item{min-height:48px;padding:10px;border:1px solid #dfe3e6;border-radius:10px;justify-content:center}
+#campaign-studio .studio-finance__status-item:has(input:checked){border-color:var(--studio-accent);background:#f7f4ff}
+#campaign-studio .studio-finance__status-item input{accent-color:var(--studio-accent)}
+#campaign-studio .studio-finance__when{gap:12px}
+#campaign-studio .studio-finance__cal-btn{width:46px;flex:none}
+#campaign-studio .studio-finance__cal-btn svg{width:20px;height:20px}
+#campaign-studio .studio-finance__help{color:#64748b}
+#campaign-studio .studio-finance__optional{color:#64748b;font-weight:400}
+#campaign-studio .studio-finance__summary{padding:16px!important}
+#campaign-studio .studio-finance__summary-row--total strong{color:var(--studio-accent);font-size:1.1rem}
+#campaign-studio .studio-finance [hidden]{display:none!important}
+@container (max-width:480px){
+ #campaign-studio .studio-finance__money,#campaign-studio .studio-finance__pair{grid-template-columns:minmax(0,1fr)!important}
+ #campaign-studio .studio-finance__col{padding:14px;gap:16px}
+ #campaign-studio .studio-finance__status-item{font-size:.76rem;padding:8px}
+}

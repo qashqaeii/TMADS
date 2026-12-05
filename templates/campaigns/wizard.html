@@ -393,7 +393,8 @@
         {% endif %}
 
         <div class="studio-finance__columns">
-          <div class="studio-finance__col">
+          <div class="studio-finance__col studio-finance__col--budget">
+            <header class="studio-finance__heading"><span class="studio-finance__section-icon">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %}</span><div><h3>بودجه و هزینه نمایش</h3><p>مبلغ سرمایه‌گذاری و پیشنهاد نمایش تبلیغ</p></div></header>
             <div class="studio-finance__money">
               <div class="field studio-finance__row">
                 <div class="studio-finance__label-row">
@@ -408,7 +409,7 @@
               </div>
               <div class="field studio-finance__row" data-daily-cap-wrap>
                 <div class="studio-finance__label-row">
-                  <label for="studio-control-17">سقف روزانه</label>
+                  <label for="studio-control-17">سقف روزانه <small class="studio-finance__optional">(اختیاری)</small></label>
                   {% include "campaigns/includes/studio_field_tip.html" with label="سقف روزانه" tip="حداکثر مبلغ روزانه به تومان. خالی = بدون سقف روزانه." %}
                   <button type="button" class="studio-finance__text-action" data-daily-cap-clear {% if not campaign.daily_cap_irr %}hidden{% endif %}>حذف</button>
                 </div>
@@ -417,14 +418,14 @@
                   <input id="studio-control-17" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" dir="ltr" data-money-input data-money-kind="int" aria-describedby="studio-control-17-unit" placeholder="۲۰۰٬۰۰۰">
                   <span class="studio-finance__unit" id="studio-control-17-unit">تومان</span>
                 </div>
-                <button type="button" class="studio-finance__add-link" data-daily-cap-add {% if campaign.daily_cap_irr %}hidden{% endif %}>افزودن سقف روزانه</button>
+                <button type="button" class="studio-finance__add-link" data-daily-cap-add {% if campaign.daily_cap_irr %}hidden{% endif %}>+ افزودن سقف روزانه</button>
               </div>
             </div>
 
             <div class="studio-finance__pair">
               <div class="studio-finance__row" data-cpm-field>
                 <div class="studio-finance__label-row">
-                  <label for="studio-control-18">هزینه پیشنهادی هر هزار نمایش</label>
+                  <label for="studio-control-18">پیشنهاد هر هزار نمایش (CPM)</label>
                   {% include "campaigns/includes/studio_field_tip.html" with label="هزینه پیشنهادی هر هزار نمایش" tip="برای هر هزار نمایش چند گرام حاضرید بپردازید. عدد بالاتر معمولاً شانس دیده شدن را بیشتر می‌کند." %}
                 </div>
                 <div class="studio-finance__control studio-finance__control--bid">
@@ -456,7 +457,8 @@
             </div>
           </div>
 
-          <div class="studio-finance__col">
+          <div class="studio-finance__col studio-finance__col--schedule">
+            <header class="studio-finance__heading"><span class="studio-finance__section-icon">{% include "includes/lucide_icon.html" with name="calendar" size="sm" %}</span><div><h3>زمان‌بندی و انتشار</h3><p>کنترل زمان شروع و وضعیت تبلیغ</p></div></header>
             <div class="studio-finance__row studio-finance__row--status">
               <div class="studio-finance__label-row">
                 <strong id="studio-status-label">وضعیت پس از تأیید</strong>
@@ -465,11 +467,11 @@
               <div class="studio-finance__status" role="radiogroup" aria-labelledby="studio-status-label">
                 <label class="studio-finance__status-item">
                   <input type="radio" name="remote_initial_status" value="active" {% if campaign.ad_settings.remote_initial_status != 'on_hold' %}checked{% endif %}>
-                  <span>فعال</span>
+                  <span>فعال پس از تأیید</span>
                 </label>
                 <label class="studio-finance__status-item">
                   <input type="radio" name="remote_initial_status" value="on_hold" {% if campaign.ad_settings.remote_initial_status == 'on_hold' %}checked{% endif %}>
-                  <span>در انتظار</span>
+                  <span>در انتظار شروع</span>
                 </label>
               </div>
             </div>
@@ -477,7 +479,7 @@
             <div class="studio-finance__when" data-schedule-when>
               <div class="field studio-finance__row">
                 <div class="studio-finance__label-row">
-                  <label for="studio-control-19">زمان شروع</label>
+                  <label for="studio-control-19">زمان شروع <small class="studio-finance__optional">(اختیاری)</small></label>
                   {% include "campaigns/includes/studio_field_tip.html" with label="زمان شروع" tip="تاریخ و ساعت شمسی به وقت ایران. خالی بگذارید اگر هنوز زمان دقیق ندارید." %}
                 </div>
                 <div class="studio-finance__datetime" data-jalali-datetime>
@@ -501,7 +503,7 @@
                 </div>
               </div>
 
-              <button type="button" class="studio-finance__add-link" data-end-add {% if campaign.schedule_end %}hidden{% endif %}>تعیین زمان پایان</button>
+              <button type="button" class="studio-finance__add-link" data-end-add {% if campaign.schedule_end %}hidden{% endif %}>+ تعیین زمان پایان</button>
               <p class="studio-finance__help" id="studio-schedule-help">به وقت ایران (‎+۳:۳۰)</p>
             </div>
 
