@@ -24,7 +24,8 @@ ERRORS = {
     "busy": ("یک درخواست دیگر در حال پردازش است؛ چند لحظه صبر کنید.", 429),
     "rate_limited": ("سرویس هوش مصنوعی موقتاً شلوغ است؛ کمی بعد دوباره تلاش کنید.", 429),
     "provider_auth": ("دسترسی سرویس هوش مصنوعی نیاز به بررسی تنظیمات دارد.", 503),
-    "no_safe_output": ("پیشنهاد امن و قابل‌انتشار ساخته نشد؛ توضیح را شفاف‌تر و مشخص‌تر بنویسید.", 422),
+    "no_safe_output": ("مدل پیشنهاد قابل استفاده‌ای برنگرداند. دوباره تلاش کنید یا توضیح محصول را دقیق‌تر کنید.", 422),
+    "policy_review_output": ("پیشنهادهای تولیدشده از بررسی قوانین تبلیغ عبور نکردند. قوانین و محتوای مقصد را بررسی کنید.", 422),
     "invalid_input": ("ورودی معتبر نیست؛ متن را کوتاه و روشن‌تر کنید.", 400),
     "invalid_output": ("پاسخ قابل اتکا نبود؛ چیزی در پیش‌نویس شما تغییر نکرد.", 502),
     "provider_unavailable": ("دستیار موقتاً در دسترس نیست؛ می‌توانید بدون آن ادامه دهید.", 503),
@@ -33,7 +34,7 @@ ERRORS = {
 
 def fail(exc):
     message, status = ERRORS.get(str(exc), ERRORS["provider_unavailable"])
-    return JsonResponse({"ok": False, "message": message}, status=status)
+    return JsonResponse({"ok": False, "message": message, "code": str(exc) if str(exc) in ERRORS else "provider_unavailable"}, status=status)
 
 
 @never_cache
