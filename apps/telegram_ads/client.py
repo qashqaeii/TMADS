@@ -111,7 +111,7 @@ class TelegramAdsClient:
                     from telead.errors import APIError, TransportError
 
                     if isinstance(exc, APIError):
-                        logger.info("Telegram Ads API %s error: %s", operation, exc)
+                        logger.info("Telegram Ads API %s returned a structured error", operation)
                         raise TelegramAdsApiError(
                             exc.code,
                             description=exc.description,

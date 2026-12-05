@@ -11,6 +11,7 @@ from django.utils import timezone
 
 from apps.campaigns.models import Campaign, CampaignStatusHistory, TelegramAdvertisement
 from apps.telegram_ads.exceptions import TelegramAdsError, TelegramAdsWriteDisabled
+from apps.telegram_ads.diagnostics import safe_api_error_metadata
 from apps.telegram_ads.models import APIRequestLog
 from apps.telegram_ads.services.account_connections import campaign_client
 from apps.telegram_ads.services.ad_payload import build_create_ad_payload, redact_payload_for_display
@@ -125,7 +126,12 @@ def execute_create_ad(
             meta={
                 "campaign_id": str(campaign.id),
                 "connection_id": str(campaign.telegram_connection_id or ""),
-                "error": type(exc).__name__,
+                **safe_api_error_metadata(exc),
+                "payload_keys": sorted(payload),
+                "initial_budget": payload.get("initial_budget"),
+                "daily_budget_limit": payload.get("daily_budget_limit"),
+                "placement": payload.get("placement"),
+                "target_count": len((payload.get("target") or {}).get("bot_ids") or []),
             },
         )
         raise
