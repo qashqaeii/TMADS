@@ -1,44 +1,46 @@
 <section class="tm-ai tm-ai--planner" data-tm-ai="planner" data-ai-url="{% url 'campaigns:ai_plan' campaign.id %}" hidden aria-label="استراتژیست هوشمند کمپین">
-  <details>
-    <summary class="tm-ai-head">
+  
+    <button type="button" class="tm-ai-head tm-ai-launch" data-ai-open aria-haspopup="dialog" aria-controls="tm-ai-planner-dialog">
       <span class="tm-ai-icon" aria-hidden="true">{% include "includes/ai_icon.html" with size="md" %}</span>
       <span class="tm-ai-heading">
         <strong>استراتژیست هوشمند کمپین</strong>
-        <small>از شرح محصول تا بهترین نقطهٔ شروع در تلگرام ادز</small>
+        <small>برای تبلیغ خود یک برنامه پیشنهادی دریافت کنید</small>
       </span>
-      <span class="tm-ai-chevron" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chevron-down" size="sm" %}</span>
-    </summary>
+      <span class="tm-ai-chevron" aria-hidden="true">{% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</span>
+    </button>
+    <dialog id="tm-ai-planner-dialog" class="tm-ai-dialog" aria-labelledby="tm-ai-dialog-title">
+      <header class="tm-ai-dialog-head"><div><h2 id="tm-ai-dialog-title">استراتژیست هوشمند کمپین</h2><p>کسب‌وکار خود را معرفی کنید تا مسیر مناسب تبلیغ را پیشنهاد دهیم.</p></div><button type="button" data-ai-close aria-label="بستن دستیار" class="tm-ai-close">{% include "includes/lucide_icon.html" with name="x" size="md" %}</button></header>
     <div class="tm-ai-body">
       <div class="tm-ai-fields">
         <div class="tm-ai-field tm-ai-field--wide">
-          <label for="tm-ai-plan-brief">محصول یا خدمت را چگونه توصیف می‌کنید؟</label>
-          <textarea id="tm-ai-plan-brief" data-ai-brief maxlength="800" rows="3" placeholder="مزیت اصلی، برای چه کسی، و چرا الان باید دیده شود را کوتاه بنویسید."></textarea>
+          <label for="tm-ai-plan-brief">چه محصول یا خدمتی را تبلیغ می‌کنید؟</label>
+          <textarea id="tm-ai-plan-brief" data-ai-brief maxlength="800" rows="3" placeholder="مثلاً فروشگاه آنلاین لباس داریم و می‌خواهیم مشتریان جدید جذب کنیم."></textarea>
         </div>
         <div class="tm-ai-field">
-          <label for="tm-ai-plan-audience">مخاطب ایده‌آل <small>(اختیاری)</small></label>
+          <label for="tm-ai-plan-audience">مشتریان مورد نظر <small>(اختیاری)</small></label>
           <input id="tm-ai-plan-audience" data-ai-audience maxlength="400" placeholder="مثلاً مدیران فروش آنلاین یا علاقه‌مندان آموزش زبان">
         </div>
         <div class="tm-ai-field">
-          <label for="tm-ai-plan-goal">نتیجهٔ اصلی که می‌خواهید</label>
+          <label for="tm-ai-plan-goal">هدف تبلیغ شما چیست؟</label>
           <select id="tm-ai-plan-goal" data-ai-goal>
             <option value="">پیشنهاد خودکار بر اساس توضیح</option>
             <option value="awareness">شناخته‌شدن برند / محصول</option>
             <option value="traffic">افزایش بازدید مقصد</option>
-            <option value="leads">جذب سرنخ و گفت‌وگو</option>
-            <option value="conversions">افزایش اقدام و تبدیل</option>
-            <option value="community">رشد عضو و جامعه</option>
+            <option value="leads">جذب مشتری و دریافت پیام</option>
+            <option value="conversions">افزایش ثبت‌نام یا خرید</option>
+            <option value="community">افزایش اعضای کانال</option>
             <option value="sales">افزایش فروش</option>
           </select>
         </div>
       </div>
       <p class="tm-ai-hint">پیشنهاد بر اساس توضیح شما ساخته می‌شود. لینک مقصد، شناسه مخاطب و اطلاعات مالی به مدل ارسال نمی‌شود.</p>
       <button type="button" class="btn btn-ghost tm-ai-button" data-ai-generate>
-        <span data-ai-label>طراحی استراتژی شروع</span>
+        <span data-ai-label>دریافت برنامه پیشنهادی</span>
         {% include "includes/ai_icon.html" with size="sm" %}
       </button>
       <p class="tm-ai-status" data-ai-status role="status"></p>
       <div class="tm-ai-results" data-ai-results hidden></div>
-      <p class="tm-ai-hint">اعمال پیشنهاد فقط نام داخلی و نوع هدف‌گیری پیش‌نویس را تنظیم می‌کند؛ مقصد و جزئیات مخاطب را خودتان کامل و بررسی کنید.</p>
+      <p class="tm-ai-hint">پیشنهادها تضمین نتیجه نیستند. با تأیید شما فقط نام کمپین و نوع نمایش تغییر می‌کند؛ سایر تنظیمات را خودتان بررسی کنید.</p>
     </div>
-  </details>
+  </dialog>
 </section>
