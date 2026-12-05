@@ -57,7 +57,7 @@ def review_campaign(campaign_id, *, actor, decision, reason="", internal_reason=
     if decision == "approve":
         if not accepted_current_terms(campaign):
             raise ValueError("پذیرش نسخه فعلی قوانین توسط مشتری ثبت نشده است.")
-        run = CampaignPolicyPreflight(campaign, actor=actor).run(strict=True, context="ops_approve", check_operator=False)
+        run = CampaignPolicyPreflight(campaign, actor=actor).run(strict=True, context="ops_approve")
         if run.blocked:
             errors = [f.message_fa for f in run.findings if f.severity == FindingSeverity.BLOCKED]
             raise ValueError("؛ ".join(errors) or "تأیید ممکن نیست.")

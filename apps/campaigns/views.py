@@ -461,7 +461,6 @@ def campaign_wizard(request, campaign_id=None):
                     policy = CampaignPolicyPreflight(campaign).run(
                         strict=True,
                         context="wizard_pay",
-                        check_operator=False,
                     )
                     if policy.blocked:
                         for finding in policy.findings:
@@ -483,7 +482,7 @@ def campaign_wizard(request, campaign_id=None):
                                 campaign, request=request, acceptance_text=acceptance,
                             )
                             CampaignPolicyPreflight(campaign).run(
-                                strict=True, context="customer_owned_pre_submit", check_operator=False,
+                                strict=True, context="customer_owned_pre_submit",
                             )
                             previous = campaign.status
                             campaign.status = Campaign.Status.READY_FOR_SUBMISSION
@@ -510,7 +509,6 @@ def campaign_wizard(request, campaign_id=None):
                         CampaignPolicyPreflight(campaign).run(
                             strict=True,
                             context="post_payment",
-                            check_operator=False,
                         )
                         return redirect("campaigns:detail", campaign_id=campaign.id)
             elif step < max_step and action == "next":
@@ -590,7 +588,6 @@ def campaign_wizard(request, campaign_id=None):
         campaign,
         strict=False,
         include_budget_info=(step == 4),
-        check_operator=False,
     )
     policy_findings = [serialize_policy_finding(f) for f in policy_run.findings]
 
@@ -1203,7 +1200,6 @@ def campaign_policy_preview(request, campaign_id):
     run = evaluate_campaign(
         campaign,
         strict=False,
-        check_operator=False,
         include_budget_info=(step >= 4),
     )
     from apps.policies.services.serialize import serialize_policy_finding

@@ -63,7 +63,7 @@ def _claim_customer_owned_submission(campaign_id):
             raise ValueError("بودجه حساب تلگرام یا سقف روزانه معتبر نیست.")
         if campaign.budget_currency != campaign.telegram_connection.currency:
             raise ValueError("ارز بودجه با ارز حساب متصل مطابقت ندارد.")
-        assert_submission_ready(campaign, check_operator=False)
+        assert_submission_ready(campaign)
         client = campaign_client(campaign)
         _validate_targets_and_catalog(campaign, client)
         account = campaign_account_snapshot(campaign)
@@ -95,7 +95,7 @@ def _claim_submission(campaign_id):
         order = require_submission_order(campaign, lock=True)
         from apps.operations.review import require_recorded_approval
         require_recorded_approval(campaign)
-        assert_submission_ready(campaign, check_operator=True)
+        assert_submission_ready(campaign)
         client = campaign_client(campaign)
         _validate_targets_and_catalog(campaign, client)
 

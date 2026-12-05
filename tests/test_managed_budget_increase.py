@@ -67,7 +67,6 @@ def test_managed_increase_reserves_funds_transfers_and_settles(customer_user, se
 
     with (
         patch("apps.telegram_ads.services.manage_ad.assert_submission_ready"),
-        patch("apps.telegram_ads.services.manage_ad.CampaignPolicyPreflight.operator_submission_allowed", return_value=True),
         patch("apps.telegram_ads.services.manage_ad.require_recorded_approval"),
         patch("apps.finance.account_funding.fund_platform_managed_transfer") as fund,
         patch("apps.telegram_ads.services.manage_ad.campaign_client") as api,

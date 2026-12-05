@@ -10,7 +10,7 @@ from apps.core.models import AuditLog
 from apps.finance.models import AdvertisingOrder
 from apps.notifications.services import notify_customer
 from apps.operations.review import require_recorded_approval
-from apps.policies.services.preflight import CampaignPolicyPreflight, assert_submission_ready
+from apps.policies.services.preflight import assert_submission_ready
 from apps.telegram_ads.exceptions import TelegramAdsError
 from apps.telegram_ads.services.account_connections import campaign_client
 from apps.telegram_ads.services.sync import has_financial_lock, _apply_remote_ad_payload, _sync_campaign_from_remote
@@ -103,15 +103,13 @@ def _guard(campaign, op):
             raise ValueError("افزایش بودجه مدیریت‌شده فقط برای حساب تأیید‌شده پلتفرم مجاز است.")
     if not settings.TELEGRAM_ADS_WRITE_ENABLED or not settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED:
         raise ValueError("عملیات زنده تبلیغات غیرفعال است.")
-    if not direct and not CampaignPolicyPreflight.operator_submission_allowed():
-        raise ValueError("مجوز اپراتور تأیید نشده است.")
     if has_financial_lock(campaign) or campaign.status in {Campaign.Status.CANCELLED,Campaign.Status.FAILED,Campaign.Status.DRAFT}:
         raise ValueError("کمپین نیازمند تطبیق است.")
     if op.action != Action.PAUSE:
         if campaign.customer.is_suspended:
             raise ValueError("حساب مشتری غیرفعال است.")
         if direct:
-            assert_submission_ready(campaign, check_operator=False)
+            assert_submission_ready(campaign)
         else:
             if not AdvertisingOrder.objects.filter(
                 campaign_id=campaign.pk, customer=campaign.customer, status=AdvertisingOrder.Status.COMPLETED,

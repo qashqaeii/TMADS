@@ -154,7 +154,6 @@ def campaign_review(request, campaign_id):
             run = CampaignPolicyPreflight(campaign, actor=request.user).run(
                 strict=True,
                 context="ops_rerun",
-                check_operator=True,
             )
             if run.blocked:
                 messages.warning(request, "پیش‌پرواز سیاست: موارد مسدودکننده وجود دارد.")
@@ -205,16 +204,13 @@ def campaign_review(request, campaign_id):
     except Exception as exc:
         preflight = {"ok": False, "errors": [str(exc)]}
 
-    from apps.policies.models import OperatorAdvertisingAuthorization
     from apps.policies.services.preflight import CampaignPolicyPreflight
 
     policy_run = CampaignPolicyPreflight(campaign).run(
         strict=True,
         persist=False,
         context="ops_review",
-        check_operator=True,
     )
-    operator_gate = OperatorAdvertisingAuthorization.objects.filter(is_current=True).first()
     review_block = ""
     submit_block = ""
     try:
@@ -228,7 +224,7 @@ def campaign_review(request, campaign_id):
         if not settings.TELEGRAM_ADS_WRITE_ENABLED or not settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED:
             raise ValueError("ارسال زنده در تنظیمات غیرفعال است.")
         if policy_run.blocked:
-            raise ValueError("پیش‌شرط‌های سیاست یا مجوز اپراتور برقرار نیست.")
+            raise ValueError("پیش‌شرط‌های سیاست محتوایی برقرار نیست.")
     except ValueError as exc:
         submit_block = str(exc)
 
@@ -242,7 +238,6 @@ def campaign_review(request, campaign_id):
             "remote_ads": remote_ads,
             "preflight": preflight,
             "policy_run": policy_run,
-            "operator_gate": operator_gate,
             "review_block": review_block,
             "submit_block": submit_block,
             "allocation_pending": bool(order and order.status == AdvertisingOrder.Status.SUBMITTING),

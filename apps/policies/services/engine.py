@@ -1,13 +1,11 @@
 from __future__ import annotations
 
 from apps.campaigns.models import Campaign
-from apps.policies.constants import FindingSeverity, OperatorAuthorizationState
-from apps.policies.models import OperatorAdvertisingAuthorization
+from apps.policies.constants import FindingSeverity
 from apps.policies.services.content_rules import scan_prohibited_hints
 from apps.policies.services.destination_rules import check_destination_readiness
 from apps.policies.services.financial_disclosures import budget_step_guidance
 from apps.policies.services.policy_versions import get_active_policy_version
-from apps.policies.services.rules_registry import rule_meta
 from apps.policies.services.targeting_rules import check_targeting
 from apps.policies.services.text_rules import check_ad_text, check_promote_url_format, check_text_links
 from apps.policies.services.types import PolicyFindingDTO, PolicyRunResult
@@ -53,29 +51,6 @@ def _studio_validation_errors(campaign: Campaign, *, strict: bool) -> list[Polic
     return findings
 
 
-def _operator_gate() -> PolicyFindingDTO | None:
-    state = OperatorAdvertisingAuthorization.current_state()
-    if state == OperatorAuthorizationState.APPROVED:
-        return None
-    meta = rule_meta("TG-TOS-006")
-    if state == OperatorAuthorizationState.REJECTED:
-        severity = FindingSeverity.BLOCKED
-        message = "ارسال زندهٔ تبلیغ از طریق حساب مرکزی در وضعیت فعلی مجاز نیست (بررسی حقوقی)."
-    else:
-        severity = FindingSeverity.BLOCKED
-        message = "مجوز ثبت تبلیغ مشتریان از طرف حساب مرکزی هنوز تأیید نشده است."
-    return PolicyFindingDTO(
-        rule_id="TG-TOS-006",
-        severity=severity,
-        field_key="operator",
-        message_fa=message,
-        source_document=meta.get("document", ""),
-        source_clause=meta.get("clause", ""),
-        source_url=meta.get("url", ""),
-        requires_manual_review=True,
-    )
-
-
 def _terms_gate(campaign: Campaign, *, strict: bool) -> PolicyFindingDTO | None:
     settings = campaign.ad_settings or {}
     if settings.get("terms_accepted"):
@@ -107,7 +82,6 @@ def evaluate_campaign(
     strict: bool = False,
     context: str = "wizard",
     include_budget_info: bool = False,
-    check_operator: bool = False,
 ) -> PolicyRunResult:
     version = get_active_policy_version()
     creative = campaign.creatives.first()
@@ -128,11 +102,6 @@ def evaluate_campaign(
     terms_f = _terms_gate(campaign, strict=strict)
     if terms_f:
         findings.append(terms_f)
-
-    if check_operator:
-        op = _operator_gate()
-        if op:
-            findings.append(op)
 
     if include_budget_info:
         findings.extend(budget_step_guidance())

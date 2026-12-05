@@ -38,6 +38,6 @@ apps/policies/
 
 ## وابستگی‌های تولید
 
-1. ثبت `OperatorAdvertisingAuthorization` با `state=approved` پس از بررسی حقوقی §3.3(e).
+1. ارسال تبلیغ به رکورد `OperatorAdvertisingAuthorization` وابسته نیست.
 2. بازبینی Ops هنگام به‌روزرسانی رسمی Guidelines.
-3. عدم فعال‌سازی `TELEGRAM_ADS_WRITE_ENABLED` بدون gate تأیید‌شده.
+3. ارسال واقعی فقط با هر دو گیت `TELEGRAM_ADS_WRITE_ENABLED` و `TELEGRAM_ADS_PAID_SUBMISSION_ENABLED`.

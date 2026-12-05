@@ -1,8 +1,7 @@
 import pytest
 
 from apps.campaigns.models import AdCreative, Campaign, CampaignTargeting
-from apps.policies.constants import FindingSeverity, OperatorAuthorizationState
-from apps.policies.models import OperatorAdvertisingAuthorization
+from apps.policies.constants import FindingSeverity
 from apps.policies.services.engine import evaluate_campaign
 from apps.policies.services.preflight import CampaignPolicyPreflight, assert_submission_ready
 from apps.policies.services.content_rules import scan_prohibited_hints
@@ -125,18 +124,14 @@ def test_preflight_persists_findings(customer_user):
     AdCreative.objects.create(campaign=campaign, ad_text="متن ساده")
     CampaignTargeting.objects.create(campaign=campaign, config={"bot_ids": ["@vote"]})
     result = CampaignPolicyPreflight(campaign).run(
-        strict=True, context="test", check_operator=False
+        strict=True, context="test",
     )
     assert result.evaluation_id
     assert campaign.policy_evaluations.exists()
 
 
 @pytest.mark.django_db
-def test_submission_blocked_without_operator_gate(customer_user):
-    OperatorAdvertisingAuthorization.objects.create(
-        state=OperatorAuthorizationState.PENDING,
-        is_current=True,
-    )
+def test_submission_still_blocked_by_content_policy(customer_user):
     campaign = Campaign.objects.create(
         customer=customer_user.customer_profile,
         target_type="bots",
@@ -146,22 +141,16 @@ def test_submission_blocked_without_operator_gate(customer_user):
         budget_irr=1_000_000,
         cpm_bid=1,
         wizard_version=2,
-        ad_settings={"terms_accepted": True, "destination_rights_confirmed": True},
+        ad_settings={"destination_rights_confirmed": True, "bot_functional_confirmed": True},
     )
     AdCreative.objects.create(campaign=campaign, ad_text="متن")
     CampaignTargeting.objects.create(campaign=campaign, config={"bot_ids": ["@vote"]})
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="قوانین"):
         assert_submission_ready(campaign)
 
 
 @pytest.mark.django_db
-def test_submission_allowed_with_operator_approved(customer_user):
-    OperatorAdvertisingAuthorization.objects.filter(is_current=True).update(is_current=False)
-    OperatorAdvertisingAuthorization.objects.create(
-        state=OperatorAuthorizationState.APPROVED,
-        is_current=True,
-        documented_basis="test fixture",
-    )
+def test_submission_ready_without_operator_authorization(customer_user):
     campaign = Campaign.objects.create(
         customer=customer_user.customer_profile,
         target_type="bots",
@@ -181,6 +170,7 @@ def test_submission_allowed_with_operator_approved(customer_user):
     CampaignTargeting.objects.create(campaign=campaign, config={"bot_ids": ["@vote"]})
     result = assert_submission_ready(campaign)
     assert result.submission_ready
+    assert all(finding.rule_id != "TG-TOS-006" for finding in result.findings)
 
 
 @pytest.mark.django_db
@@ -191,5 +181,5 @@ def test_cross_tenant_policy_evaluation_isolated(customer_user):
     other_profile = other.customer_profile
     c1 = Campaign.objects.create(customer=customer_user.customer_profile, destination="https://t.me/a")
     c2 = Campaign.objects.create(customer=other_profile, destination="https://t.me/b")
-    CampaignPolicyPreflight(c1).run(strict=False, context="iso", check_operator=False)
+    CampaignPolicyPreflight(c1).run(strict=False, context="iso")
     assert c2.policy_evaluations.count() == 0

@@ -12,7 +12,7 @@
 | TG-LNK-003 | Guidelines | §3 فرمت لینک | همان | بله | خیر | BLOCKED | بیش از یک لینک در متن مجاز نیست |
 | TG-DST-004 | Guidelines | §4 مقصد و هدف‌گیری | همان | جزئی | بله | WARNING/REVIEW | کانال باید در ۱۴ روز اخیر پست داشته باشد |
 | TG-PRH-005 | Guidelines | §5.1–5.12 محتوای ممنوع | همان | راهنما (کلیدواژه) | بله | REVIEW_REQUIRED | موضوع حساس — نیازمند بررسی |
-| TG-TOS-006 | Ads ToS | §3.3(e) ممنوعیت پیشنهاد از طرف شخص ثالث | https://ads.telegram.org/tos | بله (درگاه اپراتور) | بله | BLOCKED | مجوز حساب مرکزی تأیید نشده |
+| TG-TOS-006 | Ads ToS | §3.3(e) ممنوعیت پیشنهاد از طرف شخص ثالث | https://ads.telegram.org/tos | خیر؛ دیگر گیت ارسال نیست | — | — | ارسال تبلیغ به رکورد مجوز حساب مرکزی وابسته نیست |
 | TG-TOS-007 | Ads ToS | §4.3 اعتبار غیرقابل برداشت تلگرام | همان | خیر (UX) | خیر | INFO | تفاوت کیف TMADS و اعتبار تلگرام |
 | TG-GSG-008 | Getting Started | مقصد t.me در راهنمای عمومی | https://ads.telegram.org/getting-started | بله | بله | REVIEW | مقصد وب نیازمند تأیید قالب/API |
 | TMADS-ACC-001 | TMADS Terms | پذیرش مشتری | /terms/ | بله | خیر | BLOCKED (strict) | پذیرش قوانین الزامی است |
@@ -24,7 +24,7 @@
 | TG-FMT-001 | `tests/test_policies.py::test_text_length_blocked` |
 | TG-EDI-002 | `tests/test_policies.py::test_line_break_blocked` |
 | TG-LNK-003 | `tests/test_policies.py::test_multiple_text_links_blocked`, `test_link_mismatch_blocked` |
-| TG-TOS-006 | `tests/test_policies.py::test_submission_blocked_without_operator_gate` |
+| TG-TOS-006 | `tests/test_policies.py::test_submission_ready_without_operator_authorization` |
 
 ## موارد غیرقابل تأیید خودکار (UNKNOWN / اعلامی)
 

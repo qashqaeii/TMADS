@@ -9,7 +9,6 @@
 
 ## Legal & compliance
 - [ ] Telegram Ads account terms allow managed third-party campaigns
-- [ ] `OperatorAdvertisingAuthorization` documented and `approved` before live writes
 - [ ] `docs/TELEGRAM_ADS_POLICY_MAPPING.md` reviewed after Telegram guideline updates
 - [ ] Terms, Privacy, Refund, Content policy content approved
 - [ ] Customer policy center `/app/ad-policies/` reviewed (Persian summaries ≠ legal translation)

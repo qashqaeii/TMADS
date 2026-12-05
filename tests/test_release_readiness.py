@@ -39,3 +39,24 @@ def test_database_engine_readiness_keeps_backup_pending(settings, monkeypatch, e
     items = {item.key: item.state for item in module.release_checks()}
     assert items["database"] == expected
     assert items["database_backup"] == "pending"
+
+
+@pytest.mark.django_db
+def test_live_submission_follows_env_gates_not_operator_record(settings):
+    from apps.operations.release_checks import release_checks
+
+    settings.TELEGRAM_ADS_WRITE_ENABLED = False
+    settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    items = {item.key: item.state for item in release_checks()}
+    assert "operator_authorization" not in items
+    assert items["live_submission"] == "blocked"
+
+    settings.TELEGRAM_ADS_WRITE_ENABLED = True
+    settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = False
+    items = {item.key: item.state for item in release_checks()}
+    assert items["live_submission"] == "blocked"
+
+    settings.TELEGRAM_ADS_WRITE_ENABLED = True
+    settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    items = {item.key: item.state for item in release_checks()}
+    assert items["live_submission"] == "ready"

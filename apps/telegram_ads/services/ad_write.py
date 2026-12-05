@@ -72,7 +72,7 @@ def execute_create_ad(
             campaign.telegram_connection_id
             and campaign.telegram_connection.connection_type == "customer_owned"
         )
-        assert_submission_ready(campaign, check_operator=not direct)
+        assert_submission_ready(campaign)
         order = None if direct else require_submission_order(campaign, claimed=True)
     stable_key = f"tmads-create-{campaign.id}"
     if mode == ExecutionMode.LIVE and idempotency_key not in (None, stable_key):

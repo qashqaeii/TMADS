@@ -8,8 +8,6 @@ from dataclasses import dataclass, asdict
 
 from django.conf import settings
 
-from apps.policies.models import OperatorAdvertisingAuthorization
-
 
 @dataclass(frozen=True)
 class ReleaseCheck:
@@ -31,13 +29,6 @@ def release_checks():
             explanation=detail,
         ))
 
-    current = OperatorAdvertisingAuthorization.objects.filter(is_current=True).order_by("-id").first()
-    approved = bool(
-        current and current.state == "approved" and current.documented_basis.strip()
-        and current.reviewed_at and current.reviewed_by_id
-    )
-    add("operator_authorization", "مجوز تبلیغات از طریق حساب مرکزی", approved,
-        "تأیید معتبر مستند و بررسی‌شده برای حساب مرکزی لازم است؛ وضعیت پیش‌فرض کافی نیست.")
     production = str(getattr(settings, "APP_ENV", "")).upper() == "PRODUCTION"
     secure = bool(
         production and settings.DEBUG is False and settings.SESSION_COOKIE_SECURE
@@ -72,8 +63,8 @@ def release_checks():
     add("telegram_token", "توکن API تبلیغات", token,
         "صرفاً وجود توکن بررسی می‌شود؛ مقدار، بخشی از آن یا شناسه قابل بازیابی نمایش داده نمی‌شود.")
     writes = bool(settings.TELEGRAM_ADS_WRITE_ENABLED and settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED)
-    add("live_submission", "گیت ارسال واقعی تبلیغ", writes and approved,
-        "فعال‌سازی ارسال فقط پس از مجوز معتبر و تست‌های ایمن مجاز است.")
+    add("live_submission", "گیت ارسال واقعی تبلیغ", writes,
+        "ارسال واقعی فقط وقتی هر دو گیت محیطی روشن باشند انجام می‌شود. خاموش کردن هر کدام انتشار را متوقف می‌کند.")
     # These cannot be certified solely from settings or repository state.
     add("integration_tests", "تست مالی و تلگرام در محیط آزمایشی", False,
         "نتیجه تست تراکنش، بازپرداخت، مجوزها و API باید مستقل ثبت شود.", pending=True)

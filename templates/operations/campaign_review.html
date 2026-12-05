@@ -106,11 +106,6 @@
         {% if policy_run %}
         <div class="ops-review-block ops-review-block--policy">
           {% include "campaigns/includes/policy_panel.html" %}
-          {% if operator_gate %}
-          <p class="ops-review-footnote">درگاه حساب مرکزی: {{ operator_gate.get_state_display }}</p>
-          {% else %}
-          <p class="ops-review-footnote ops-review-footnote--warn">مجوز تبلیغ برای حساب‌های دیگر هنوز ثبت نشده است (وضعیت پیش‌فرض: در انتظار).</p>
-          {% endif %}
         </div>
         {% endif %}
 
