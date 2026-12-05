@@ -37,10 +37,10 @@ PLACEMENT_LABELS = {
 }
 
 ANGLE_LABELS = {
-    "benefit": "ارزش پیشنهادی",
+    "benefit": "مزیت‌محور",
     "curiosity": "جذاب و متفاوت",
     "trust": "اطمینان‌بخش",
-    "action": "ترغیب به انتخاب",
+    "action": "دعوت به اقدام",
     "clarity": "ساده و تأثیرگذار",
 }
 
@@ -111,7 +111,7 @@ def creative_variants(customer, campaign, brief, current, field="ad_text", style
     max_chars = {"ad_text": 160, "cta_label": 24, "website_name": 40}[field]
     context = {
         "objective": campaign.objective or None,
-        "creative_prompt_revision": 8,
+        "creative_prompt_revision": 9,
         "style": style,
         "style_direction": CREATIVE_STYLES[style][1],
         "target_type": campaign.target_type,
@@ -203,11 +203,12 @@ def creative_variants(customer, campaign, brief, current, field="ad_text", style
                     angles.add(angle)
                 if len(chosen) == 3:
                     break
-            variants = (chosen + [item for item in ranked if item not in chosen])[:3]
+            selected = (chosen + [item for item in ranked if item not in chosen])[:3]
+            variants = [item for item in variants if item in selected]
         if not variants:
             raise AiError("policy_review_output" if policy_rejected else "no_safe_output")
         for item in variants:
-            item["angle"] = CREATIVE_STYLES[style][0]
+            item["style"] = CREATIVE_STYLES[style][0]
         return {"variants": variants}
 
     return run(
