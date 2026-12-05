@@ -5,41 +5,9 @@
 {% block extra_head %}{{ block.super }}{% if ai_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
 {% block page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-studio-premium.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-studio-refinements.css' %}">{% endblock %}
 {% block content %}
-<div id="campaign-studio" class="wizard-shell studio-shell ui-studio ga-studio-workspace ga-atlas-studio">
-  <header class="studio-masthead ga-signature-studio-header">
-    <div class="studio-masthead__top">
-      <a class="studio-masthead__back" href="{% url 'campaigns:list' %}">
-        {% include "includes/lucide_icon.html" with name="arrow-right" size="sm" %}
-        <span>برگشت به کمپین‌ها</span>
-      </a>
-    </div>
-    <div class="studio-masthead__body">
-      <div class="studio-masthead__copy">
-        
-        <h1>ساخت کمپین</h1>
-        <p>در پنج مرحله تبلیغ خود را آماده کنید.</p>
-      </div>
-      <div class="studio-masthead__draft">
-        <span class="studio-masthead__draft-label"><i></i> پیش‌نویس کمپین</span>
-        <strong dir="auto">{{ campaign.name|default:"کمپین جدید" }}</strong>
-        <small>وضعیت ذخیره در بالای فرم نمایش داده می‌شود.</small>
-      </div>
-    </div>
-  </header>
+<div id="campaign-studio" class="wizard-shell studio-shell ui-studio ga-studio-workspace ga-atlas-studio studio-compact">
   <section class="studio-progress-panel ga-signature-studio-progress" aria-label="پیشرفت ساخت تبلیغ">
-    <div class="studio-progress-panel__top">
-      <div class="studio-progress-panel__title">
-        <span class="studio-progress-panel__eyebrow">پیشرفت</span>
-        <strong>مراحل ساخت کمپین</strong>
-      </div>
-      <div class="studio-progress-panel__count">
-        <strong>{{ step|persian_digits }}</strong><span>/ {{ steps|length|persian_digits }}</span>
-
-      </div>
-    </div>
-    <div class="studio-progress-track" role="progressbar" aria-label="موقعیت مرحله فعلی در پیشرفت تبلیغ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{% widthratio step steps|length 100 %}">
-      <span style="width:{% widthratio step steps|length 100 %}%"></span>
-    </div>
+    <a class="studio-compact-back" href="{% url 'campaigns:list' %}" aria-label="بازگشت به کمپین‌ها">{% include "includes/lucide_icon.html" with name="arrow-right" size="sm" %}</a>
     <nav class="studio-stepper" aria-label="مراحل ساخت تبلیغ">
       <ol class="studio-stepper__list">
         {% for key, label in steps %}
@@ -91,10 +59,7 @@
       <input type="hidden" name="studio_step" value="{{ step }}">
 
       <div class="studio-form-topbar">
-        <div class="studio-form-topbar__step">
-          <span class="studio-form-topbar__index">{{ step|stringformat:"02d"|persian_digits }}</span>
-          <span>گام {{ step|persian_digits }} از {{ steps|length|persian_digits }}</span>
-        </div>
+        <strong class="studio-compact-name" dir="auto">{{ campaign.name|default:"کمپین جدید" }}</strong>
         <div class="studio-form-topbar__tools">
           <div class="studio-draft-state">
             <span class="studio-draft-state__dot" aria-hidden="true"></span>
