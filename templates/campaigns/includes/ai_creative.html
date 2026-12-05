@@ -1,17 +1,19 @@
 <section class="tm-ai tm-ai--creative" data-tm-ai="creative" data-ai-url="{% url 'campaigns:ai_creative' campaign.id %}" hidden aria-label="کپی‌رایتر هوشمند تبلیغ">
-  <details>
-    <summary class="tm-ai-head">
+  <button type="button" class="btn btn-ghost tm-ai-launch" data-ai-open>{% include "includes/ai_icon.html" with size="sm" %}<span>تولید متن با AI</span></button>
+  <dialog class="tm-ai-dialog" aria-label="دستیار تولید محتوا">
+    <div class="tm-ai-head">
       <span class="tm-ai-icon" aria-hidden="true">{% include "includes/ai_icon.html" with size="md" %}</span>
       <span class="tm-ai-heading">
         <strong>کپی‌رایتر هوشمند تبلیغ</strong>
         <small>سه زاویهٔ متن کوتاه، دقیق و قابل انتشار</small>
       </span>
-      <span aria-hidden="true" class="tm-ai-chevron">{% include "includes/lucide_icon.html" with name="chevron-down" size="sm" %}</span>
-    </summary>
+      <button type="button" class="btn btn-ghost" data-ai-close aria-label="بستن">×</button>
+    </div>
     <div class="tm-ai-body">
       <label for="tm-ai-brief">چه چیزی را تبلیغ می‌کنید؟ <small>(اگر متن نوشته‌اید اختیاری است)</small></label>
       <textarea id="tm-ai-brief" data-ai-brief rows="3" maxlength="600" placeholder="مثلاً دوره فشرده زبان برای مبتدی‌ها؛ تمرین روزانه ۱۰ دقیقه‌ای"></textarea>
-      <p class="tm-ai-hint">شماره تماس، لینک و اطلاعات خصوصی وارد نکنید. توضیح شما فقط برای ساخت پیشنهاد متن استفاده می‌شود.</p>
+      <div class="creative-voice"><button type="button" class="btn btn-ghost" data-ai-mic aria-pressed="false">{% include "includes/lucide_icon.html" with name="mic" size="sm" %}<span data-ai-mic-label>صحبت کنید</span></button><button type="button" class="btn btn-ghost" data-ai-voice-cancel hidden>لغو</button><small data-ai-voice-status role="status"></small></div>
+      <p class="tm-ai-hint">تشخیص گفتار ممکن است توسط سرویس مرورگر پردازش شود. شماره تماس، لینک و اطلاعات خصوصی وارد نکنید. توضیح شما فقط برای ساخت پیشنهاد متن استفاده می‌شود.</p>
       <button type="button" class="btn btn-ghost tm-ai-button" data-ai-generate>
         <span data-ai-label>ساخت ۳ پیشنهاد متن</span>
         {% include "includes/ai_icon.html" with size="sm" %}
@@ -20,5 +22,5 @@
       <div class="tm-ai-results" data-ai-results hidden></div>
       <p class="tm-ai-hint">انتخاب هر پیشنهاد فقط متن پیش‌نویس را عوض می‌کند؛ قبل از ادامه حتماً بازبینی و قوانین را چک کنید.</p>
     </div>
-  </details>
+  </dialog>
 </section>
