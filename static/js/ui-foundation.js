@@ -56,3 +56,38 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
+
+/* Toast timing: errors and warnings remain until explicitly dismissed. */
+(function () {
+  "use strict";
+  function bootToasts() {
+    var stack = document.querySelector(".toast-stack");
+    if (!stack) return;
+    var header = document.querySelector(".app-main > .topbar");
+    function position() {
+      if (header) stack.style.setProperty("--ga-toast-top", Math.max(12, header.getBoundingClientRect().bottom + 8) + "px");
+    }
+    position();
+    window.addEventListener("resize", position);
+    if (header && window.ResizeObserver) new ResizeObserver(position).observe(header);
+    stack.querySelectorAll(".toast").forEach(function (notice) {
+      if (!notice.matches(".toast-success,.toast-info") || notice.matches(".toast-error,.toast-warning")) return;
+      var remaining = 6500, started = 0, timer = null, hovered = false, focused = false;
+      function pause() {
+        if (timer !== null) { clearTimeout(timer); timer = null; remaining = Math.max(0, remaining - (Date.now() - started)); }
+      }
+      function resume() {
+        if (timer !== null || hovered || focused || document.hidden || !notice.isConnected) return;
+        started = Date.now();
+        timer = setTimeout(function () { timer = null; notice.remove(); }, remaining);
+      }
+      notice.addEventListener("pointerenter", function () { hovered = true; pause(); });
+      notice.addEventListener("pointerleave", function () { hovered = false; resume(); });
+      notice.addEventListener("focusin", function () { focused = true; pause(); });
+      notice.addEventListener("focusout", function (event) { if (!notice.contains(event.relatedTarget)) { focused = false; resume(); } });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); else resume(); });
+      resume();
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootToasts); else bootToasts();
+})();
