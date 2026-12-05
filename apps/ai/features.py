@@ -83,13 +83,26 @@ Output only JSON:
 """
 
 
-def creative_variants(customer, campaign, brief, current, field="ad_text"):
+CREATIVE_STYLES = {
+    "professional": ("رسمی و حرفه‌ای", "Precise, polished, credible, restrained."),
+    "friendly": ("صمیمی و خودمانی", "Warm conversational Persian, natural and approachable."),
+    "energetic": ("جذاب و پرانرژی", "Vivid, dynamic rhythm without hype or false urgency."),
+    "sales": ("فروش‌محور", "Concrete value and persuasive, truthful call to action."),
+    "creative": ("خلاقانه و متفاوت", "Fresh hooks, original phrasing and memorable imagery."),
+}
+
+
+def creative_variants(customer, campaign, brief, current, field="ad_text", style="professional"):
+    if style not in CREATIVE_STYLES:
+        raise AiError("invalid_output")
     if field not in {"ad_text", "cta_label", "website_name"}:
         raise AiError("invalid_output")
     max_chars = {"ad_text": 160, "cta_label": 24, "website_name": 40}[field]
     context = {
         "objective": campaign.objective or None,
-        "creative_prompt_revision": 6,
+        "creative_prompt_revision": 7,
+        "style": style,
+        "style_direction": CREATIVE_STYLES[style][1],
         "target_type": campaign.target_type,
         "target_type_label": TARGET_TYPE_LABELS.get(campaign.target_type or "", ""),
         "placement": campaign.placement or None,
@@ -180,12 +193,14 @@ def creative_variants(customer, campaign, brief, current, field="ad_text"):
             variants = (chosen + [item for item in ranked if item not in chosen])[:3]
         if not variants:
             raise AiError("policy_review_output" if policy_rejected else "no_safe_output")
+        for item in variants:
+            item["angle"] = CREATIVE_STYLES[style][0]
         return {"variants": variants}
 
     return run(
         customer,
         "creative",
-        CREATIVE_SYSTEM if field == "ad_text" else CREATIVE_SYSTEM + "\nFor this request generate only the requested field: a short preview CTA or truthful website display name, respecting max_chars. Never invent a brand name or claim.",
+        (CREATIVE_SYSTEM + "\nAll candidates must follow the selected style_direction. Vary hooks and structure, not the selected tone. The style applies to every candidate.") if field == "ad_text" else CREATIVE_SYSTEM + "\nFor this request generate only the requested field: a short preview CTA or truthful website display name, respecting max_chars. Never invent a brand name or claim. Follow the selected style_direction for all candidates.",
         context,
         validate,
         max_tokens=1400 if field == "ad_text" else 700,
