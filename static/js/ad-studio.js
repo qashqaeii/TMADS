@@ -577,7 +577,7 @@
       return el;
     }
 
-    function appendBotContent(parent, prefix, title, user, message, photo) {
+    function appendBotContent(parent, prefix, title, user, message, photo, monthlyUsers) {
       var img = null;
       try {
         var url = new URL(photo);
@@ -606,6 +606,9 @@
         body.appendChild(status);
       } else if (message) {
         body.appendChild(textNode("p", prefix + "__status", message));
+      }
+      if (formatMonthly(monthlyUsers)) {
+        body.appendChild(textNode("span", prefix + "__monthly bot-monthly-users", formatMonthly(monthlyUsers)));
       }
       parent.append(img, body);
     }
@@ -868,7 +871,7 @@
         preview.append(scanner, details, status);
         return;
       }
-      appendBotContent(preview, "bot-target-preview", bot.title || payload.username, user, payload.message_fa, bot.photo_url);
+      appendBotContent(preview, "bot-target-preview", bot.title || payload.username, user, payload.message_fa, bot.photo_url, bot.monthly_users);
       if (addBtn) addBtn.disabled = items.length >= 100 || !lastResolve ||
         payload.hard_block || state === "insufficient_audience" || state === "invalid_bot";
     }
@@ -879,7 +882,7 @@
         var li = document.createElement("li");
         li.className = "bot-target-card " + eligibilityClass(it.eligibility);
         var bot = it.bot || {};
-        appendBotContent(li, "bot-target-card", bot.title || it.username, it.username, it.message_fa, bot.photo_url);
+        appendBotContent(li, "bot-target-card", bot.title || it.username, it.username, it.message_fa, bot.photo_url, bot.monthly_users);
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "bot-target-card__remove";
@@ -1041,6 +1044,7 @@
               title: sug.title,
               username: String(sug.username || "").replace(/^@+/, ""),
               photo_url: sug.photo_url,
+              monthly_users: sug.monthly_users,
             },
             source: "similar",
           })
@@ -1103,7 +1107,7 @@
             message_fa: j.message_fa || it.message_fa,
             hard_block: !!j.hard_block,
             verified: !!j.verified,
-            bot: j.bot || it.bot,
+            bot: Object.assign({}, it.bot, j.bot || {}),
           };
           renderList();
           syncHidden();

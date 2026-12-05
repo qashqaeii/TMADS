@@ -463,3 +463,5 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
  #campaign-studio .ui-policy-counts:not(:has(.policy-count:not(.is-zero))){display:none}
  #campaign-studio .policy-panel__body{padding-inline:8px}
 }
+
+#campaign-studio .bot-monthly-users{display:block;font-size:.7rem;line-height:1.5;color:var(--studio-muted,#667085);font-weight:500;font-variant-numeric:tabular-nums}

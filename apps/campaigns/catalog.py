@@ -239,11 +239,19 @@ def _remember_public_bot(username, metadata):
     try:
         # Preserve curated classifications, disabled entries and existing metadata.
         row = TargetBotCatalogEntry.objects.filter(username__iexact=at).first()
+        monthly = metadata.get("monthly_users")
+        if type(monthly) is not int or not 0 < monthly <= 2147483647:
+            monthly = None
         if row is None:
-            TargetBotCatalogEntry.objects.get_or_create(
+            row, _ = TargetBotCatalogEntry.objects.get_or_create(
                 username=at.casefold(),
                 defaults={"title": title, "photo_url": photo[:500],
-                          "category": category, "tags": sorted(tags)},
+                          "category": category, "tags": sorted(tags), "monthly_users": monthly},
             )
+        if monthly is not None and row.monthly_users != monthly:
+            row.monthly_users = monthly
+            row.save(update_fields=["monthly_users", "updated_at"])
+        elif row.monthly_users:
+            metadata["monthly_users"] = row.monthly_users
     except Exception:
         logger.exception("public bot catalog learning failed")

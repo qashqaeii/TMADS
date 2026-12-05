@@ -60,6 +60,7 @@ class BotMetadata:
     title: str | None = None
     username: str | None = None
     photo_url: str | None = None
+    monthly_users: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {k: v for k, v in asdict(self).items() if v is not None}
@@ -107,11 +108,17 @@ def _metadata_from_payload(data: dict[str, Any]) -> BotMetadata:
     username = data.get("username") or raw.get("username")
     if username and not str(username).startswith("@"):
         username = f"@{username}"
+    monthly = data.get("monthly_users") or raw.get("monthly_users")
+    if isinstance(monthly, str) and re.fullmatch(r"[0-9,]+", monthly):
+        monthly = int(monthly.replace(",", "")) if monthly.replace(",", "") else None
+    if type(monthly) is not int or not 0 < monthly <= 2147483647:
+        monthly = None
     return BotMetadata(
         bot_id=data.get("bot_id") or raw.get("bot_id"),
         title=data.get("title") or raw.get("title"),
         username=username,
         photo_url=data.get("photo_url") or raw.get("photo_url"),
+        monthly_users=monthly,
     )
 
 
