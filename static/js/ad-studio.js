@@ -694,7 +694,7 @@
         var media = document.createElement("span");
         media.className = "similar-bots__media";
         appendBotContent(media, "similar-bots-card", sug.title || sug.username, sug.username, formatMonthly(sug.monthly_users), sug.photo_url);
-        label.append(check, media);
+        label.append(media, check);
         grid.appendChild(label);
       });
       similarBody.appendChild(grid);
@@ -776,8 +776,8 @@
           if (!similarSuggestions.length) renderSimilarSkeleton();
           var body = new FormData();
           body.set("seed", seed);
-          body.set("limit", "12");
-          body.set("exclude", JSON.stringify(items.map(function (it) { return it.username; })));
+          body.set("limit", "24");
+          body.set("exclude", JSON.stringify(items.map(function (it) { return it.username; }).concat(similarSuggestions.map(function (row) { return row.username; })).slice(0, 100)));
           var csrf = csrfTokenFrom(root);
           if (csrf) body.set("csrfmiddlewaretoken", csrf);
           try {
@@ -813,7 +813,8 @@
               if (!row || !row.username || row.eligibility !== "eligible" || !row.verified) return;
               var u = normalize(row.username);
               var k = discoveryKey(u);
-              if (!u || k === key || known.has(k) || existing.has(k)) return;
+              if (!u || k === key || existing.has(k)) return;
+              if (known.has(k)) return;
               known.add(k);
               similarSuggestions.push(Object.assign({}, row, {username: u}));
             });
