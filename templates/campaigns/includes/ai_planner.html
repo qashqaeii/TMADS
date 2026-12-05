@@ -11,12 +11,13 @@
     <dialog id="tm-ai-planner-dialog" class="tm-ai-dialog" aria-labelledby="tm-ai-dialog-title">
       <header class="tm-ai-dialog-head"><div><h2 id="tm-ai-dialog-title">استراتژیست هوشمند کمپین</h2><p>کسب‌وکار خود را معرفی کنید تا مسیر مناسب تبلیغ را پیشنهاد دهیم.</p></div><button type="button" data-ai-close aria-label="بستن دستیار" class="tm-ai-close">{% include "includes/lucide_icon.html" with name="x" size="md" %}</button></header>
     <div class="tm-ai-body">
+      <div class="tm-ai-welcome"><span class="tm-ai-orb" aria-hidden="true">{% include "includes/ai_icon.html" with size="lg" %}</span><h3>برای چه کسب‌وکاری تبلیغ می‌کنیم؟</h3><p>توضیح دهید یا با میکروفون صحبت کنید؛ برای شروع یک برنامه پیشنهادی می‌سازیم.</p></div>
       <div class="tm-ai-fields">
         <div class="tm-ai-field tm-ai-field--wide">
-          <label for="tm-ai-plan-brief">چه محصول یا خدمتی را تبلیغ می‌کنید؟</label>
-          <textarea id="tm-ai-plan-brief" data-ai-brief maxlength="800" rows="3" placeholder="مثلاً فروشگاه آنلاین لباس داریم و می‌خواهیم مشتریان جدید جذب کنیم."></textarea>
+          <label for="tm-ai-plan-brief">درباره کسب‌وکارتان بگویید</label><div class="tm-ai-composer">
+          <textarea id="tm-ai-plan-brief" data-ai-brief maxlength="800" rows="3" placeholder="مثلاً فروشگاه آنلاین لباس داریم و می‌خواهیم مشتریان جدید جذب کنیم."></textarea><div class="tm-ai-composer-tools"><button type="button" class="tm-ai-mic" data-ai-mic aria-pressed="false" aria-label="شروع فرمان صوتی">{% include "includes/lucide_icon.html" with name="mic" size="md" %}<span data-ai-mic-label>صحبت کنید</span></button><button type="button" class="tm-ai-mic" data-ai-voice-cancel hidden>لغو</button></div><p data-ai-voice-status class="tm-ai-voice-status" role="status"></p></div>
         </div>
-        <div class="tm-ai-field">
+        <div class="tm-ai-goals tm-ai-field--wide" aria-label="هدف‌های پیشنهادی"><button type="button" data-ai-goal-choice="leads">جذب مشتری</button><button type="button" data-ai-goal-choice="sales">افزایش فروش</button><button type="button" data-ai-goal-choice="awareness">معرفی برند</button><button type="button" data-ai-goal-choice="community">رشد کانال</button></div><div class="tm-ai-field">
           <label for="tm-ai-plan-audience">مشتریان مورد نظر <small>(اختیاری)</small></label>
           <input id="tm-ai-plan-audience" data-ai-audience maxlength="400" placeholder="مثلاً مدیران فروش آنلاین یا علاقه‌مندان آموزش زبان">
         </div>
@@ -33,7 +34,7 @@
           </select>
         </div>
       </div>
-      <p class="tm-ai-hint">پیشنهاد بر اساس توضیح شما ساخته می‌شود. لینک مقصد، شناسه مخاطب و اطلاعات مالی به مدل ارسال نمی‌شود.</p>
+      <p class="tm-ai-hint">گفتار توسط سرویس تشخیص گفتار مرورگر پردازش می‌شود. متن را پیش از ارسال بررسی کنید و اطلاعات حساس وارد نکنید.</p>
       <button type="button" class="btn btn-ghost tm-ai-button" data-ai-generate>
         <span data-ai-label>دریافت برنامه پیشنهادی</span>
         {% include "includes/ai_icon.html" with size="sm" %}
