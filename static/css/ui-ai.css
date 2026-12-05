@@ -142,3 +142,31 @@
 #campaign-studio .tm-ai-dialog .tm-ai-status{color:#6941c6}
 @media(max-width:767px){#campaign-studio .tm-ai-dialog{inset:auto 0 0;margin:0;width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}#campaign-studio .tm-ai-dialog-head{padding:14px 16px}#campaign-studio .tm-ai-dialog .tm-ai-body{padding:16px}#campaign-studio .tm-ai-dialog :is(.tm-ai-fields,.tm-ai-plan-grid){grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#campaign-studio .tm-ai-dialog[open]{animation:none}}
+
+/* Voice-first assistant: responsive composer and accessible recording states. */
+#campaign-studio .tm-ai-dialog{width:min(640px,calc(100vw - 32px));border-radius:20px}
+#campaign-studio .tm-ai-dialog-head{align-items:center;padding:12px 20px}
+#campaign-studio .tm-ai-dialog-head p{display:none}
+#campaign-studio .tm-ai-dialog .tm-ai-body{padding:18px 24px;gap:12px}
+.tm-ai-welcome{text-align:center;display:grid;justify-items:center;gap:8px}
+.tm-ai-welcome h3{margin:0;font-size:1.2rem;color:#202338}
+.tm-ai-welcome p{margin:0;color:#667085;font-size:.84rem;line-height:1.8}
+.tm-ai-orb{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#f7f1ff,#d9c8ff 55%,#a78bfa);box-shadow:0 6px 24px #6941c622}
+.tm-ai-composer{border:1px solid #dcd7e8;border-radius:16px;padding:8px 12px;min-width:0;background:#fff}
+.tm-ai-composer:focus-within{border-color:#6941c6}
+#campaign-studio .tm-ai-dialog .tm-ai-composer textarea{border:0;box-shadow:none;outline:none;min-height:84px;padding:8px 0;resize:vertical}
+.tm-ai-composer-tools{display:flex;align-items:center;gap:8px}
+.tm-ai-mic{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;border:0;background:transparent;color:#6941c6;font:inherit;font-size:.85rem;cursor:pointer}
+.tm-ai-mic[hidden]{display:none}
+.tm-ai-mic[aria-pressed=true]{color:#b42318;animation:tm-ai-voice-pulse 1.4s ease-in-out infinite}
+@keyframes tm-ai-voice-pulse{50%{opacity:.55}}
+.tm-ai-voice-status{font-size:.8rem;color:#6941c6;line-height:1.8;margin:0;overflow-wrap:anywhere}
+.tm-ai-voice-status:empty{display:none}
+.tm-ai-goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tm-ai-goals button{min-height:44px;border:1px solid #e5e7ee;border-radius:10px;background:#fff;color:#44415a;font:inherit;font-size:.8rem;padding:6px;cursor:pointer}
+.tm-ai-goals button[aria-pressed=true]{border-color:#6941c6;color:#6941c6;background:#f5f0ff}
+.tm-ai-goals button:disabled{opacity:.55;cursor:wait}
+#campaign-studio .tm-ai-dialog .tm-ai-fields{gap:10px}
+#campaign-studio .tm-ai-dialog .tm-ai-plan-grid{grid-template-columns:minmax(0,1fr)}
+#campaign-studio .tm-ai-dialog .tm-ai-plan-item{border:0;border-bottom:1px solid #e5e7ee;background:#fff;border-radius:0}
+@media(max-width:767px){#campaign-studio .tm-ai-dialog{width:100%;border-radius:20px 20px 0 0}#campaign-studio .tm-ai-dialog .tm-ai-body{padding:14px 16px}.tm-ai-goals{grid-template-columns:repeat(2,minmax(0,1fr))}.tm-ai-welcome h3{font-size:1.05rem}.tm-ai-orb{width:48px;height:48px}}
