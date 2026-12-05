@@ -170,3 +170,28 @@
 #campaign-studio .tm-ai-dialog .tm-ai-plan-grid{grid-template-columns:minmax(0,1fr)}
 #campaign-studio .tm-ai-dialog .tm-ai-plan-item{border:0;border-bottom:1px solid #e5e7ee;background:#fff;border-radius:0}
 @media(max-width:767px){#campaign-studio .tm-ai-dialog{width:100%;border-radius:20px 20px 0 0}#campaign-studio .tm-ai-dialog .tm-ai-body{padding:14px 16px}.tm-ai-goals{grid-template-columns:repeat(2,minmax(0,1fr))}.tm-ai-welcome h3{font-size:1.05rem}.tm-ai-orb{width:48px;height:48px}}
+
+/* Compact assistant dialog: one composer border, responsive internal scrolling. */
+#campaign-studio .tm-ai-dialog{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:18px;overflow:hidden}
+#campaign-studio .tm-ai-dialog[open]{display:flex;flex-direction:column}
+#campaign-studio .tm-ai-dialog-head{position:static;flex:none;padding:8px 20px;align-items:center}
+#campaign-studio .tm-ai-dialog-head h2{display:flex;align-items:center;gap:8px;margin:0;font-size:1rem}
+#campaign-studio .tm-ai-dialog-head h2 .df-decor-icon{color:#6941c6}
+#campaign-studio .tm-ai-dialog .tm-ai-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px;gap:10px}
+#campaign-studio .tm-ai-welcome{text-align:start;justify-items:start;gap:3px}
+#campaign-studio .tm-ai-welcome h3{font-size:1.08rem}
+#campaign-studio .tm-ai-dialog .tm-ai-fields{gap:10px}
+#campaign-studio .tm-ai-dialog .tm-ai-composer{display:grid;gap:0;padding:8px 12px;border-radius:12px}
+#campaign-studio .tm-ai-dialog .tm-ai-composer textarea{border:0!important;box-shadow:none!important;background:transparent;outline:none!important;min-height:64px;height:76px;padding:4px 0;resize:none}
+#campaign-studio .tm-ai-dialog .tm-ai-composer-tools{align-items:center;gap:8px}
+#campaign-studio .tm-ai-dialog .tm-ai-counter{margin:0;line-height:1.4}
+#campaign-studio .tm-ai-dialog .tm-ai-field :is(input,select){min-height:44px;padding:8px 10px}
+#campaign-studio .tm-ai-dialog .tm-ai-goals button{min-height:40px;border-radius:8px}
+#campaign-studio .tm-ai-dialog .tm-ai-hint{font-size:.73rem;line-height:1.65}
+#campaign-studio .tm-ai-dialog .tm-ai-button{border-radius:10px;min-height:46px}
+@media(max-width:767px){
+#campaign-studio .tm-ai-dialog{width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);border-radius:18px 18px 0 0}
+#campaign-studio .tm-ai-dialog-head{padding:8px 14px}
+#campaign-studio .tm-ai-dialog .tm-ai-body{padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+#campaign-studio .tm-ai-dialog .tm-ai-goals button{min-height:44px}
+}
