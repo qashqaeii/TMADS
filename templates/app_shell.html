@@ -160,6 +160,7 @@
           <span class="topbar-cta__label">کمپین جدید</span>
         </a>
         {% endif %}
+        <div class="ga-header-rate" data-ga-live-rate data-ga-header-rate-url="{% url 'dashboard:live_gram_rate' %}">{% include "includes/live_gram_rate_chip.html" with ton_rate_display=header_gram_rate %}</div>
         <span class="topbar-account-wrap">
           <button type="button" class="topbar-account" @click="accountOpen = !accountOpen" :aria-expanded="accountOpen" aria-controls="account-navigation" aria-label="منوی حساب">
             {% if customer_profile %}
