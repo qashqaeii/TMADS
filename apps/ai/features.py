@@ -79,7 +79,10 @@ Output only JSON:
 """
 
 
-def creative_variants(customer, campaign, brief, current):
+def creative_variants(customer, campaign, brief, current, field="ad_text"):
+    if field not in {"ad_text", "cta_label", "website_name"}:
+        raise AiError("invalid_output")
+    max_chars = {"ad_text": 160, "cta_label": 24, "website_name": 40}[field]
     context = {
         "objective": campaign.objective or None,
         "target_type": campaign.target_type,
@@ -89,7 +92,8 @@ def creative_variants(customer, campaign, brief, current):
         "brief": clean(brief, 600),
         "current": clean(current, 160),
         "constraints": {
-            "max_chars": 160,
+            "max_chars": max_chars,
+            "field": field,
             "single_line": True,
             "language": "fa",
             "no_urls": True,
@@ -120,7 +124,7 @@ def creative_variants(customer, campaign, brief, current):
             text = text.strip()
             key = text.casefold()
             if (
-                not 1 <= len(text) <= 160
+                not 1 <= len(text) <= max_chars
                 or key in seen_texts
                 or PRIVATE.search(text)
                 or "[حذف‌شده]" in text
@@ -158,7 +162,7 @@ def creative_variants(customer, campaign, brief, current):
     return run(
         customer,
         "creative",
-        CREATIVE_SYSTEM,
+        CREATIVE_SYSTEM if field == "ad_text" else CREATIVE_SYSTEM + "\nFor this request generate only the requested field: a short preview CTA or truthful website display name, respecting max_chars. Never invent a brand name or claim.",
         context,
         validate,
         max_tokens=700,
