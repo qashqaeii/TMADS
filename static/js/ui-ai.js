@@ -33,10 +33,10 @@
       if (angle) title.append(node("span", "tm-ai-angle", angle));
       head.append(
         title,
-        node("small", "", Array.from(text).length.toLocaleString("fa-IR") + " / " + limit.toLocaleString("fa-IR"))
+        node("small", "", Array.from(text).length.toLocaleString("fa-IR") + " از " + limit.toLocaleString("fa-IR") + " نویسه")
       );
       var copy = node("p", "", text);
-      var apply = node("button", "btn btn-ghost", "قرار دادن در پیش‌نویس");
+      var apply = node("button", "btn btn-ghost tm-ai-use-copy", "انتخاب متن ←");
       apply.type = "button";
       apply.addEventListener("click", function () {
         editor.value = text;
@@ -47,7 +47,10 @@
         if (dialog && dialog.open) dialog.close();
         editor.focus();
       });
-      card.append(head, copy, apply);
+      var meter = node("progress", "tm-ai-copy-meter");
+      meter.max = limit; meter.value = Array.from(text).length;
+      meter.setAttribute("aria-label", "میزان استفاده از ظرفیت متن");
+      card.append(head, copy, meter, apply);
       root.append(card);
     });
   }
@@ -354,7 +357,7 @@
           return;
         }
         results.hidden = false;
-        if (dialog && dialog.open) results.scrollIntoView({block:"nearest"});
+        if (dialog && dialog.open) results.scrollIntoView({block:"start", behavior:"auto"});
         if (kind !== "planner" || !status.textContent.includes("اعمال شد")) {
           status.textContent = kind === "creative" ? results.childElementCount.toLocaleString("fa-IR") + " پیشنهاد آماده است؛ انتخاب و بازبینی کنید." : readyStatus(kind, payload.cached);
         }
