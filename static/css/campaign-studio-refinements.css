@@ -370,3 +370,11 @@ body:has(#campaign-studio.studio-compact) :is(.app-main,.app-content,.main-conte
 #campaign-studio.studio-compact .studio-footer{padding-top:10px!important;gap:8px!important}
 @media(min-width:1200px){#campaign-studio.studio-compact .studio-layout{grid-template-columns:minmax(0,1fr) minmax(260px,310px)!important}}
 @media(max-width:767px){#campaign-studio.studio-compact .studio-progress-panel{padding:4px 6px!important;gap:4px!important}#campaign-studio .studio-compact-back{flex-basis:26px;padding-inline-end:4px}#campaign-studio.studio-compact .studio-stepper__btn{padding:4px 1px!important;gap:2px!important}#campaign-studio.studio-compact .studio-form{padding:12px!important}#campaign-studio.studio-compact .studio-stepper__copy strong{font-size:.65rem!important}}
+
+/* Completed steps: quiet green, distinct from the active violet step. */
+body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete .studio-stepper__btn{color:#28775b!important;background:#edf8f2!important;box-shadow:none!important;border-radius:8px!important}
+body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete :is(.studio-stepper__number,.studio-stepper__copy strong,.studio-stepper__number svg){color:#28775b!important}
+body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete .studio-stepper__btn:hover{background:#e0f2e8!important}
+#campaign-studio .studio-target-help{margin:0 0 8px;line-height:1.9;font-size:.82rem;color:#596579}
+#campaign-studio .bot-target-studio .catalog-row{min-width:0}
+#campaign-studio .bot-target-studio .catalog-row input{min-width:0}
