@@ -15,17 +15,17 @@
       <textarea id="tm-ai-brief" data-ai-brief rows="3" maxlength="600" placeholder="مثلاً دوره فشرده زبان برای مبتدی‌ها؛ تمرین روزانه ۱۰ دقیقه‌ای"></textarea>
       <div class="creative-voice"><button type="button" class="btn btn-ghost" data-ai-mic aria-pressed="false" aria-label="شروع ورودی صوتی" title="شروع ورودی صوتی">{% include "includes/lucide_icon.html" with name="mic" size="sm" %}<span data-ai-mic-label class="creative-sr-only">شروع ورودی صوتی</span></button><button type="button" class="btn btn-ghost" data-ai-voice-cancel hidden>لغو</button></div></div><small data-ai-voice-status role="status"></small>
       <p class="tm-ai-hint">گفتار ممکن است توسط سرویس مرورگر پردازش شود. اطلاعات خصوصی، شماره تماس یا لینک وارد نکنید.</p>
-      <fieldset class="creative-style-picker" style="border:0;padding:0;margin:0 0 12px;min-width:0">
-        <legend style="font-weight:600;margin-bottom:8px">سبک تبلیغ</legend>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">
-          <button type="button" class="btn btn-ghost" data-ai-style-choice="professional" aria-pressed="true">رسمی و حرفه‌ای</button>
-          <button type="button" class="btn btn-ghost" data-ai-style-choice="friendly" aria-pressed="false">صمیمی و خودمانی</button>
-          <button type="button" class="btn btn-ghost" data-ai-style-choice="energetic" aria-pressed="false">جذاب و پرانرژی</button>
-          <button type="button" class="btn btn-ghost" data-ai-style-choice="sales" aria-pressed="false">فروش‌محور</button>
-          <button type="button" class="btn btn-ghost" data-ai-style-choice="creative" aria-pressed="false">خلاقانه و متفاوت</button>
-          <button type="button" class="btn btn-ghost" data-ai-style-choice="bold" aria-pressed="false">تهاجمی و اغراق‌آمیز</button>
-        </div>
-      </fieldset>
+      <div class="creative-style-picker" style="margin-block:12px;min-width:0">
+        <label for="tm-ai-style" style="display:block;margin-bottom:6px">سبک تبلیغ</label>
+        <select id="tm-ai-style" data-ai-style dir="rtl" style="display:block;width:100%;min-height:44px;box-sizing:border-box;border:1px solid #dce1ea;border-radius:10px;background-color:transparent;padding:8px 12px;font:inherit;color:inherit;cursor:pointer">
+          <option value="professional">رسمی و حرفه‌ای</option>
+          <option value="friendly">صمیمی و خودمانی</option>
+          <option value="energetic">جذاب و پرانرژی</option>
+          <option value="sales">فروش‌محور</option>
+          <option value="creative">خلاقانه و متفاوت</option>
+          <option value="bold">تهاجمی و اغراق‌آمیز</option>
+        </select>
+      </div>
       <button type="button" class="btn btn-ghost tm-ai-button" data-ai-generate>
         <span data-ai-label>ساخت ۳ پیشنهاد · رسمی و حرفه‌ای</span>
         {% include "includes/ai_icon.html" with size="sm" %}
