@@ -226,7 +226,7 @@
         var messages = {"not-allowed":"اجازه میکروفون داده نشد.","service-not-allowed":"سرویس گفتار مجاز نیست.","no-speech":"صدایی تشخیص داده نشد.","audio-capture":"میکروفون در دسترس نیست.","network":"ارتباط با سرویس گفتار برقرار نشد."};
         reset(messages[event.error] || "تشخیص گفتار متوقف شد؛ دوباره تلاش کنید.", true);
       };
-      rec.onend = function () { if (active === rec) reset(finalText.trim() ? "متن آماده است؛ آن را بررسی کنید." : "صدایی ثبت نشد؛ دوباره تلاش کنید.", false); };
+      rec.onend = function () { if (active === rec) reset(finalText.trim() ? "" : "صدایی ثبت نشد؛ دوباره تلاش کنید.", false); };
       try { rec.start(); arm(15000); } catch (_) { reset("شروع میکروفون ممکن نیست.", true); }
     });
     cancel.addEventListener("click", function () { if (!active) return; brief.value = base; brief.dispatchEvent(new Event("input", { bubbles: true })); reset("فرمان صوتی لغو شد.", true); });
@@ -301,6 +301,7 @@
         return;
       }
 
+      delete label.dataset.retry;
       var original = label.textContent;
       var lockedFields = [brief, audience, goal].filter(function (field) { return field && !field.disabled; });
       button.disabled = true;
@@ -315,6 +316,10 @@
       if (audience) data.set("audience", audience.value);
       if (goal) data.set("goal", goal.value);
       if (editor) data.set("current", editor.value);
+      if (kind === "creative") {
+        var selectedEditor = form.querySelector('[name="' + field + '"]');
+        if (selectedEditor) data.set("current", selectedEditor.value);
+      }
       if (kind === "creative") data.set("field", field);
       data.set("csrfmiddlewaretoken", csrf.value);
       lockedFields.forEach(function (field) { field.disabled = true; });
@@ -335,6 +340,7 @@
           status.textContent = !message || /[A-Za-z]{3,}/.test(message)
             ? "دریافت پیشنهاد ممکن نیست؛ کمی بعد دوباره تلاش کنید."
             : message;
+          if (kind === "creative") label.dataset.retry = "true";
           return;
         }
 
@@ -350,7 +356,7 @@
         results.hidden = false;
         if (dialog && dialog.open) results.scrollIntoView({block:"nearest"});
         if (kind !== "planner" || !status.textContent.includes("اعمال شد")) {
-          status.textContent = readyStatus(kind, payload.cached);
+          status.textContent = kind === "creative" ? results.childElementCount.toLocaleString("fa-IR") + " پیشنهاد آماده است؛ انتخاب و بازبینی کنید." : readyStatus(kind, payload.cached);
         }
       } catch (error) {
         status.textContent = controller.signal.aborted
@@ -360,7 +366,7 @@
         clearTimeout(timeout);
         lockedFields.forEach(function (field) { field.disabled = false; });
         button.disabled = false;
-        label.textContent = original;
+        label.textContent = label.dataset.retry ? "تلاش مجدد" : original;
         root.removeAttribute("aria-busy");
       }
     });
