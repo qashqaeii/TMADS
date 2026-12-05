@@ -89,6 +89,7 @@ CREATIVE_STYLES = {
     "energetic": ("جذاب و پرانرژی", "Vivid, dynamic rhythm without hype or false urgency."),
     "sales": ("فروش‌محور", "Concrete value and persuasive, truthful call to action."),
     "creative": ("خلاقانه و متفاوت", "Fresh hooks, original phrasing and memorable imagery."),
+    "bold": ("تهاجمی و اغراق‌آمیز", "Bold high-energy direct-response copy. Maximize emphasis on verified benefits, use vivid rhetorical hyperbole without factual exaggeration, compelling hooks, and strong calls to action. Use urgency only when supported by the brief. Never invent scarcity, claims, discounts, testimonials or guarantees. Aim for 145–160 characters for ad_text when natural, with 1–3 relevant emojis after meaningful phrases, never at sentence starts."),
 }
 
 
