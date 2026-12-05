@@ -5,15 +5,16 @@
       <span class="tm-ai-icon" aria-hidden="true">{% include "includes/ai_icon.html" with size="md" %}</span>
       <span class="tm-ai-heading">
         <strong>کپی‌رایتر هوشمند تبلیغ</strong>
-        <small>سه زاویهٔ متن کوتاه، دقیق و قابل انتشار</small>
+        <small>پیشنهادهای اختصاصی برای تبلیغ شما</small>
       </span>
       <button type="button" class="btn btn-ghost" data-ai-close aria-label="بستن">×</button>
     </div>
     <div class="tm-ai-body">
       <label for="tm-ai-brief">چه چیزی را تبلیغ می‌کنید؟ <small>(اگر متن نوشته‌اید اختیاری است)</small></label>
+      <div class="creative-composer">
       <textarea id="tm-ai-brief" data-ai-brief rows="3" maxlength="600" placeholder="مثلاً دوره فشرده زبان برای مبتدی‌ها؛ تمرین روزانه ۱۰ دقیقه‌ای"></textarea>
-      <div class="creative-voice"><button type="button" class="btn btn-ghost" data-ai-mic aria-pressed="false">{% include "includes/lucide_icon.html" with name="mic" size="sm" %}<span data-ai-mic-label>صحبت کنید</span></button><button type="button" class="btn btn-ghost" data-ai-voice-cancel hidden>لغو</button><small data-ai-voice-status role="status"></small></div>
-      <p class="tm-ai-hint">تشخیص گفتار ممکن است توسط سرویس مرورگر پردازش شود. شماره تماس، لینک و اطلاعات خصوصی وارد نکنید. توضیح شما فقط برای ساخت پیشنهاد متن استفاده می‌شود.</p>
+      <div class="creative-voice"><button type="button" class="btn btn-ghost" data-ai-mic aria-pressed="false" aria-label="شروع ورودی صوتی" title="شروع ورودی صوتی">{% include "includes/lucide_icon.html" with name="mic" size="sm" %}<span data-ai-mic-label class="creative-sr-only">شروع ورودی صوتی</span></button><button type="button" class="btn btn-ghost" data-ai-voice-cancel hidden>لغو</button></div></div><small data-ai-voice-status role="status"></small>
+      <p class="tm-ai-hint">گفتار ممکن است توسط سرویس مرورگر پردازش شود. اطلاعات خصوصی، شماره تماس یا لینک وارد نکنید.</p>
       <button type="button" class="btn btn-ghost tm-ai-button" data-ai-generate>
         <span data-ai-label>ساخت ۳ پیشنهاد متن</span>
         {% include "includes/ai_icon.html" with size="sm" %}
