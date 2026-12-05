@@ -519,3 +519,18 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .tm-ai--creative .tm-ai-body textarea{width:100%;min-height:90px;box-sizing:border-box}
 #campaign-studio .creative-field-head button:focus-visible,#campaign-studio .creative-advanced summary:focus-visible{outline:2px solid #7951c4;outline-offset:3px}
 @media(max-width:480px){#campaign-studio .creative-field-head{gap:5px}#campaign-studio .creative-field-head>label{font-size:.75rem}#campaign-studio .creative-field-head :is(.tm-ai-launch,.creative-ai-field){padding:6px 8px}#campaign-studio .creative-declarations>label.choice-card{min-height:44px}}
+
+/* Icon-only creative actions: keep all controls inside the RTL field header. */
+#campaign-studio .field .creative-field-head{display:flex;direction:rtl;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;padding:0}
+#campaign-studio .field .creative-field-head>label{flex:1 1 0;min-width:0;max-width:100%;margin:0;overflow-wrap:anywhere}
+#campaign-studio .field .creative-field-head>.tm-ai--creative{position:static;inset:auto;transform:none;float:none;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+#campaign-studio .field .creative-field-head>.tm-ai--creative[hidden]{display:none}
+#campaign-studio .field .creative-field-head :is(.tm-ai-launch,.creative-ai-field){position:relative;inset:auto;transform:none;float:none;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;box-sizing:border-box;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;background:transparent;box-shadow:none;color:#7951c4;cursor:pointer;transition:color .18s ease}
+#campaign-studio .field .creative-field-head :is(.tm-ai-launch,.creative-ai-field) svg{width:22px;height:22px;flex:none;transition:transform .22s ease,filter .22s ease}
+#campaign-studio .field .creative-field-head :is(.tm-ai-launch,.creative-ai-field):is(:hover,:focus-visible){color:#5630a8;background:transparent;border:0;box-shadow:none}
+#campaign-studio .field .creative-field-head :is(.tm-ai-launch,.creative-ai-field):is(:hover,:focus-visible) svg{transform:scale(1.13) rotate(-8deg);filter:drop-shadow(0 0 4px #a88be788)}
+#campaign-studio .field .creative-field-head :is(.tm-ai-launch,.creative-ai-field):active svg{transform:scale(.9)}
+#campaign-studio .field .creative-field-head [data-ai-tooltip]::after{content:attr(data-ai-tooltip);position:absolute;z-index:20;inset-inline-end:0;bottom:calc(100% + 4px);width:max-content;max-width:180px;padding:6px 9px;border-radius:6px;background:#202338;color:white;font-size:12px;line-height:1.6;white-space:normal;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .16s ease,transform .16s ease}
+#campaign-studio .field .creative-field-head [data-ai-tooltip]:is(:hover,:focus-visible)::after{opacity:1;transform:translateY(0)}
+#campaign-studio .field .creative-field-head :is(.tm-ai-launch,.creative-ai-field):focus-visible{outline:2px solid #7951c4;outline-offset:-3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#campaign-studio .field .creative-field-head [data-ai-tooltip]::after,#campaign-studio .field .creative-field-head [data-ai-tooltip] svg{transition:none;transform:none}}
