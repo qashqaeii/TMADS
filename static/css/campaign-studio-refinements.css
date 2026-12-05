@@ -396,3 +396,17 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .bot-target-studio .bot-target-card__remove:hover{color:#b42318}
 #campaign-studio .bot-target-studio .bot-target-card__remove:focus-visible{outline:2px solid #6941c6;outline-offset:2px}
 @media(max-width:900px){#campaign-studio .bot-target-studio :is(.bot-target-card__body,.bot-target-preview__body){grid-template-columns:minmax(0,1fr)}#campaign-studio .bot-target-studio :is(.bot-target-card__status,.bot-target-preview__status){grid-column:1;grid-row:3;max-width:none}#campaign-studio .bot-target-studio .bot-target-card__remove{width:44px;height:44px}#campaign-studio .bot-target-studio .bot-target-card{grid-template-columns:36px minmax(0,1fr) 44px;gap:8px;padding:8px}#campaign-studio .bot-target-studio :is(.bot-target-card__avatar,.bot-target-preview__avatar){width:36px;height:36px}}
+
+/* Bot list: explicit RTL identity alignment, independent of title bidi direction. */
+#campaign-studio .bot-target-studio :is(.bot-target-card,.bot-target-preview){direction:rtl;gap:10px;padding:8px 12px}
+#campaign-studio .bot-target-studio :is(.bot-target-card__body,.bot-target-preview__body){direction:rtl;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:2px;align-items:center}
+#campaign-studio .bot-target-studio :is(.bot-target-card__title,.bot-target-preview__title,.bot-target-card__user,.bot-target-preview__user){justify-self:stretch;text-align:right;width:100%;margin:0}
+#campaign-studio .bot-target-studio :is(.bot-target-card__user,.bot-target-preview__user){direction:ltr}
+#campaign-studio .bot-target-studio .bot-target-card--eligible :is(.bot-target-card__status,.bot-target-preview__status){display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;white-space:nowrap;color:#28775b;font-weight:500;background:none;border:0;padding:0}
+#campaign-studio .bot-target-studio .bot-target-check{display:inline-grid;place-items:center;width:16px;height:16px;border:1.4px solid currentColor;border-radius:50%;font-size:11px;line-height:1;background:none}
+@media(max-width:600px){
+#campaign-studio .bot-target-studio :is(.bot-target-card__body,.bot-target-preview__body){grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
+#campaign-studio .bot-target-studio :is(.bot-target-card__status,.bot-target-preview__status){grid-column:1 / -1;grid-row:3}
+#campaign-studio .bot-target-studio .bot-target-card--eligible :is(.bot-target-card__status,.bot-target-preview__status){grid-column:2;grid-row:1 / span 2;font-size:.7rem}
+}
+@media(max-width:360px){#campaign-studio .bot-target-studio .bot-target-card--eligible :is(.bot-target-card__status,.bot-target-preview__status){grid-column:1 / -1;grid-row:3}}
