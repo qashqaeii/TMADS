@@ -62,6 +62,8 @@ def sync_advertisement_detail(ad: TelegramAdvertisement) -> None:
     except TelegramAdsError:
         log_api_request("get_ad", False, {"ad_id": ad.remote_ad_id})
         raise
+    if str(data.get("ad_id")) != str(ad.remote_ad_id):
+        raise TelegramAdsError("Remote ad identity mismatch.")
     _apply_remote_ad_payload(ad, data)
     if not ad.remote_account_id and ad.campaign.telegram_connection_id:
         ad.remote_account_id = ad.campaign.telegram_connection.remote_account_id
@@ -126,14 +128,18 @@ def _sync_campaign_from_remote(ad: TelegramAdvertisement, *, include_target: boo
         from apps.campaigns.models import CampaignStatusHistory
         CampaignStatusHistory.objects.create(campaign=campaign, from_status=previous,
             to_status=campaign.status, note="وضعیت دریافت‌شده از تلگرام")
+        from apps.notifications.services import notify_customer
+        notify_customer(campaign.customer, "وضعیت تبلیغ تغییر کرد",
+            f"تبلیغ «{campaign.name}»: {campaign.get_status_display()}",
+            level="info", related_campaign_id=campaign.pk)
 
     if include_target:
         target = item.get("target")
         if isinstance(target, dict) and target:
-            CampaignTargeting.objects.update_or_create(
-                campaign=campaign,
-                defaults={"config": {"api_target": target, "synced_at": timezone.now().isoformat()}},
-            )
+            targeting, _ = CampaignTargeting.objects.get_or_create(campaign=campaign)
+            targeting.config = {**(targeting.config or {}), "api_target": target,
+                                "synced_at": timezone.now().isoformat()}
+            targeting.save(update_fields=["config", "updated_at"])
         creative = campaign.creatives.first()
         ad_text = str(item.get("text") or "").strip()
         if ad_text:
