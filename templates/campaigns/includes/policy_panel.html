@@ -11,11 +11,11 @@
       <span class="policy-panel__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="shield-check" size="sm" %}</span>
       <span class="policy-panel__summary-copy">
         <strong id="studio-policy-title">بررسی قوانین</strong>
-        <small class="policy-panel__hint">با تغییر فیلدها به‌روز می‌شود</small>
+        <small class="policy-panel__hint">با تغییر اطلاعات تبلیغ به‌روز می‌شود</small>
       </span>
     </span>
     <span class="ui-policy-counts" data-policy-counts role="group" aria-label="خلاصه نتیجه بررسی قوانین">
-      <span class="policy-count policy-count--blocked{% if not blocked %} is-zero{% endif %}" data-policy-count="blocked"><em>مسدود</em><strong>{{ blocked|persian_digits }}</strong></span>
+      <span class="policy-count policy-count--blocked{% if not blocked %} is-zero{% endif %}" data-policy-count="blocked"><em>نیاز به اصلاح</em><strong>{{ blocked|persian_digits }}</strong></span>
       <span class="policy-count policy-count--review{% if not review %} is-zero{% endif %}" data-policy-count="review_required"><em>بررسی</em><strong>{{ review|persian_digits }}</strong></span>
       <span class="policy-count policy-count--warning{% if not warning %} is-zero{% endif %}" data-policy-count="warning"><em>هشدار</em><strong>{{ warning|persian_digits }}</strong></span>
     </span>
@@ -34,7 +34,7 @@
         <p class="policy-findings__message">{{ f.message_fa }}</p>
         {% if f.suggestion_fa %}<p class="policy-findings__hint">{{ f.suggestion_fa }}</p>{% endif %}
         <div class="policy-findings__links">
-          {% if f.field_key and step %}<a href="#field-{{ f.field_key }}" class="policy-findings__jump" data-policy-jump="{{ f.field_key }}">رفتن به فیلد</a>{% endif %}
+          {% if f.field_key and step %}<a href="#field-{{ f.field_key }}" class="policy-findings__jump" data-policy-jump="{{ f.field_key }}">اصلاح اطلاعات</a>{% endif %}
           {% if f.guide_url %}<a class="policy-findings__rule" href="{{ f.guide_url }}" target="_blank" rel="noopener">{{ f.guide_label|default:"مشاهده قانون" }}</a>{% endif %}
           {% if f.source_url and f.source_url != f.guide_url %}<a class="policy-findings__source" href="{{ f.source_url }}" target="_blank" rel="noopener">منبع رسمی</a>{% endif %}
         </div>
