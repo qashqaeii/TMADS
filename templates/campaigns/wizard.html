@@ -146,10 +146,9 @@
       </div>
       {% elif campaign.target_type == 'bots' %}
       <div class="field bot-target-studio" data-bot-selector>
-        <label for="studio-bots">آدرس ربات محل نمایش تبلیغ</label>
-        <p class="field-help studio-target-help" id="studio-bots-help">نام کاربری یا لینک ربات مورد نظر را وارد کنید و «افزودن» را بزنید. این ربات محل نمایش تبلیغ است، نه مقصدی که در مرحله قبل وارد کردید. می‌توانید چند ربات اضافه کنید.</p>
+        <label class="sr-only" for="studio-bots">آدرس ربات محل نمایش تبلیغ</label>
         <div class="catalog-row">
-          <input id="studio-bots" type="text" data-bot-input dir="ltr" aria-describedby="studio-bots-help" placeholder="@examplebot / https://t.me/examplebot" autocomplete="off" spellcheck="false">
+          <input id="studio-bots" type="text" data-bot-input dir="ltr" placeholder="@examplebot / https://t.me/examplebot" autocomplete="off" spellcheck="false">
           <button type="button" class="btn btn-ghost btn-sm" data-bot-add disabled>افزودن</button>
         </div>
         <div class="bot-target-preview" data-bot-preview hidden aria-live="polite"></div>
