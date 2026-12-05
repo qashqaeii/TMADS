@@ -174,6 +174,61 @@
     return "پیشنهاد آماده است؛ پیش از استفاده بررسی کنید.";
   }
 
+  // Browser speech adapter; explicit opt-in, no automatic submission.
+  function bindVoice(dialog, brief, generate) {
+    var mic = dialog.querySelector("[data-ai-mic]");
+    var cancel = dialog.querySelector("[data-ai-voice-cancel]");
+    var status = dialog.querySelector("[data-ai-voice-status]");
+    if (!mic || !brief || !cancel || !status) return;
+    var Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var active = null, timer = null, base = "", finalText = "";
+    function reset(message, abort) {
+      var old = active; active = null; clearTimeout(timer);
+      if (old && abort) { try { old.abort(); } catch (_) {} }
+      mic.setAttribute("aria-pressed", "false");
+      mic.querySelector("[data-ai-mic-label]").textContent = "صحبت کنید";
+      cancel.hidden = true; generate.disabled = false;
+      status.textContent = message || "";
+    }
+    mic.addEventListener("click", function () {
+      if (active) { try { active.stop(); } catch (_) { reset("دوباره تلاش کنید.", true); } return; }
+      if (brief.disabled || generate.disabled) return;
+      if (!Ctor) { status.textContent = "مرورگر شما از فرمان صوتی پشتیبانی نمی‌کند؛ متن را تایپ کنید."; return; }
+      base = brief.value; finalText = "";
+      var rec;
+      try { rec = new Ctor(); } catch (_) { status.textContent = "تشخیص گفتار در دسترس نیست."; return; }
+      active = rec; rec.lang = "fa-IR"; rec.interimResults = true; rec.continuous = true;
+      generate.disabled = true; cancel.hidden = false;
+      mic.setAttribute("aria-pressed", "true");
+      mic.querySelector("[data-ai-mic-label]").textContent = "پایان صحبت";
+      status.textContent = "در انتظار میکروفون…";
+      function arm(ms) { clearTimeout(timer); timer = setTimeout(function () { if (active === rec) reset("زمان گوش دادن پایان یافت؛ متن را بررسی کنید.", true); }, ms); }
+      rec.onstart = function () { if (active === rec) { status.textContent = "دارم گوش می‌دهم…"; arm(15000); } };
+      rec.onresult = function (event) {
+        if (active !== rec) return;
+        var interim = ""; finalText = "";
+        for (var i = 0; i < event.results.length; i++) {
+          var result = event.results[i];
+          if (result.isFinal) finalText += result[0].transcript + " ";
+          else interim += result[0].transcript;
+        }
+        brief.value = [base.trim(), finalText.trim()].filter(Boolean).join(" ").slice(0, 800);
+        brief.dispatchEvent(new Event("input", { bubbles: true }));
+        status.textContent = interim || "دارم گوش می‌دهم…"; arm(15000);
+      };
+      rec.onerror = function (event) {
+        if (active !== rec) return;
+        var messages = {"not-allowed":"اجازه میکروفون داده نشد.","service-not-allowed":"سرویس گفتار مجاز نیست.","no-speech":"صدایی تشخیص داده نشد.","audio-capture":"میکروفون در دسترس نیست.","network":"ارتباط با سرویس گفتار برقرار نشد."};
+        reset(messages[event.error] || "تشخیص گفتار متوقف شد؛ دوباره تلاش کنید.", true);
+      };
+      rec.onend = function () { if (active === rec) reset(finalText.trim() ? "متن آماده است؛ آن را بررسی کنید." : "صدایی ثبت نشد؛ دوباره تلاش کنید.", false); };
+      try { rec.start(); arm(15000); } catch (_) { reset("شروع میکروفون ممکن نیست.", true); }
+    });
+    cancel.addEventListener("click", function () { if (!active) return; brief.value = base; brief.dispatchEvent(new Event("input", { bubbles: true })); reset("فرمان صوتی لغو شد.", true); });
+    dialog.addEventListener("close", function () { if (active) reset("", true); });
+    window.addEventListener("pagehide", function () { if (active) reset("", true); });
+  }
+
   function init(root) {
     var button = root.querySelector("[data-ai-generate]");
     var label = root.querySelector("[data-ai-label]");
@@ -196,7 +251,11 @@
     var dialog = root.querySelector(".tm-ai-dialog");
     var launch = root.querySelector("[data-ai-open]");
     if (dialog && launch) {
-      launch.addEventListener("click", function () { if (!dialog.open) dialog.showModal(); if (brief) brief.focus(); });
+      bindVoice(dialog, brief, button);
+      var choices = Array.from(dialog.querySelectorAll("[data-ai-goal-choice]"));
+      function syncChoices() { choices.forEach(function (choice) { choice.setAttribute("aria-pressed", String(goal.value === choice.dataset.aiGoalChoice)); choice.disabled = goal.disabled; }); }
+      if (goal) { choices.forEach(function (choice) { choice.addEventListener("click", function () { if (goal.disabled) return; goal.value = choice.dataset.aiGoalChoice; goal.dispatchEvent(new Event("input", {bubbles:true})); }); }); goal.addEventListener("input", syncChoices); new MutationObserver(syncChoices).observe(goal, {attributes:true, attributeFilter:["disabled"]}); syncChoices(); }
+      launch.addEventListener("click", function () { if (!dialog.open) dialog.showModal(); if (brief) dialog.querySelector("[data-ai-close]").focus(); });
       dialog.querySelector("[data-ai-close]").addEventListener("click", function () { dialog.close(); });
       dialog.addEventListener("keydown", function (event) { if (event.key === "Enter" && event.target.matches("input")) event.preventDefault(); });
       if (brief) {
@@ -272,6 +331,7 @@
           return;
         }
         results.hidden = false;
+        if (dialog && dialog.open) results.scrollIntoView({block:"nearest"});
         if (kind !== "planner" || !status.textContent.includes("اعمال شد")) {
           status.textContent = readyStatus(kind, payload.cached);
         }
