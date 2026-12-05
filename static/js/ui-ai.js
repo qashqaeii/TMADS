@@ -42,6 +42,8 @@
         editor.dispatchEvent(new Event("input", { bubbles: true }));
         editor.dispatchEvent(new Event("change", { bubbles: true }));
         status.textContent = "متن در پیش‌نویس قرار گرفت؛ قبل از ادامه حتماً بازبینی کنید.";
+        var dialog = root.closest("dialog");
+        if (dialog && dialog.open) dialog.close();
         editor.focus();
       });
       card.append(head, copy, apply);
@@ -212,7 +214,7 @@
           if (result.isFinal) finalText += result[0].transcript + " ";
           else interim += result[0].transcript;
         }
-        brief.value = [base.trim(), finalText.trim()].filter(Boolean).join(" ").slice(0, 800);
+        brief.value = [base.trim(), finalText.trim()].filter(Boolean).join(" ").slice(0, brief.maxLength > 0 ? brief.maxLength : 800);
         brief.dispatchEvent(new Event("input", { bubbles: true }));
         status.textContent = interim || "دارم گوش می‌دهم…"; arm(15000);
       };
@@ -261,7 +263,7 @@
       if (brief) {
         var counter = node("small", "tm-ai-counter");
         brief.after(counter);
-        function count() { counter.textContent = brief.value.length.toLocaleString("fa-IR") + " از ۸۰۰ نویسه"; }
+        function count() { counter.textContent = brief.value.length.toLocaleString("fa-IR") + " از " + (brief.maxLength > 0 ? brief.maxLength : 800).toLocaleString("fa-IR") + " نویسه"; }
         brief.addEventListener("input", count); count();
       }
       [brief, audience, goal].filter(Boolean).forEach(function (field) {
