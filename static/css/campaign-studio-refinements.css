@@ -560,3 +560,12 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .tm-ai--creative [data-ai-voice-cancel][hidden]{display:none}
 @media(max-width:480px){#campaign-studio .tm-ai--creative dialog.tm-ai-dialog{padding:16px}}
 @media(prefers-reduced-motion:reduce){#campaign-studio .creative-composer [data-ai-mic]{animation:none!important}#campaign-studio .creative-composer [data-ai-mic] svg{transition:none}}
+
+/* Single-surface composer, overriding generic form control styles. */
+#campaign-studio .tm-ai--creative .creative-composer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:8px;direction:rtl}
+#campaign-studio .tm-ai--creative .creative-composer textarea#tm-ai-brief{border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;margin:0!important;width:100%;min-width:0;min-height:110px;height:120px;resize:vertical;line-height:1.85;font-size:.88rem;scrollbar-width:thin}
+#campaign-studio .tm-ai--creative .creative-composer .tm-ai-counter{grid-column:1;grid-row:2;justify-self:start;align-self:center}
+#campaign-studio .tm-ai--creative .creative-composer .creative-voice{grid-column:2;grid-row:2;justify-self:end;align-self:center}
+#campaign-studio .tm-ai--creative .tm-ai-body{padding-inline:0;gap:8px}
+#campaign-studio .tm-ai--creative .tm-ai-status:empty{display:none}
+#campaign-studio .tm-ai--creative .tm-ai-status:not(:empty){font-size:.78rem;line-height:1.8;margin:0;padding:8px 10px;background:#f7f5fc;border-radius:8px}
