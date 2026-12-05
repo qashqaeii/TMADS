@@ -105,7 +105,7 @@ def _account_scope_for_customer(customer) -> str:
 def _cache_key(seed: str, *, account_scope: str, exclude_keys: tuple[str, ...], limit: int) -> str:
     excl = ",".join(exclude_keys[:100])
     digest = hashlib.sha256(f"{seed}|{excl}|{limit}".encode()).hexdigest()[:24]
-    return f"tmads:similar_bots:v3:{account_scope}:{digest}"
+    return f"tmads:similar_bots:v4:{account_scope}:{digest}"
 
 
 def _sanitize_exclude(raw: list[str] | None) -> list[str]:
@@ -246,70 +246,42 @@ class SimilarBotsService:
         seed_title = ""
         if isinstance(seed_check.bot, dict):
             seed_title = str(seed_check.bot.get("title") or "")
-        try:
-            candidates = self.adapter.recommend(
-                seed=seed_at,
-                exclude={x.casefold() for x in exclude_list},
-                customer_id=customer_id,
-                limit=MAX_LIMIT,
-                seed_title=seed_title,
-            )
-        except Exception:
-            logger.exception("similar bots adapter failed for seed=%s", seed_at)
-            return SimilarBotsResult(
-                ok=True,
-                seed=seed_at,
-                items=[],
-                message_fa="پیشنهادها موقتاً در دسترس نیست؛ ساخت کمپین را می‌توانید ادامه دهید.",
-                reason="adapter_error",
-            )
-
-        # Expand through a bounded number of verified, relevant neighbors.
-        # Keep the total official eligibility-check budget bounded per request.
-        direct_budget = 24
-        items = self._verify_candidates(
-            candidates[:direct_budget], limit=limit, account_scope=account_scope
-        )
-        remaining_budget = MAX_VERIFY_ATTEMPTS - min(len(candidates), direct_budget)
-        seen = {x.casefold().lstrip("@") for x in exclude_list}
-        seen.update(c.username.casefold().lstrip("@") for c in candidates[:direct_budget])
-        seen.update(i.username.casefold().lstrip("@") for i in items)
-        for neighbor in list(items[:3]):
-            if len(items) >= limit or remaining_budget <= 0:
-                break
-            try:
-                peers = self.adapter.recommend(
-                    seed=neighbor.username,
-                    exclude=seen | {"@" + key for key in seen},
-                    customer_id=customer_id,
-                    limit=min(12, remaining_budget),
-                    seed_title=neighbor.title,
-                )
-            except Exception:
-                logger.warning("similar bots: neighbor expansion failed")
-                continue
-            fresh = []
-            for candidate in peers:
+        from apps.telegram_ads.services.telegram_bot_discovery import discover, remember_verified
+        blocked = {x.casefold().lstrip("@") for x in exclude_list}
+        remote = discover(seed_at)
+        if remote is not None:
+            candidates = []
+            for candidate in remote:
                 key = candidate.username.casefold().lstrip("@")
-                if key in seen:
-                    continue
-                seen.add(key)
-                fresh.append(candidate)
-                if len(fresh) >= remaining_budget:
-                    break
-            remaining_budget -= len(fresh)
-            expanded = self._verify_candidates(
-                fresh, limit=limit - len(items), account_scope=account_scope
-            )
-            existing = {i.username.casefold().lstrip("@") for i in items}
-            for item in expanded:
-                key = item.username.casefold().lstrip("@")
-                if key not in existing and key not in {x.casefold().lstrip("@") for x in exclude_list}:
-                    existing.add(key)
-                    item.score = max(0, item.score - 20)
-                    item.reasons.append("related_neighbor")
-                    items.append(item)
-        items.sort(key=lambda item: (-item.score, item.username.casefold()))
+                if key not in blocked:
+                    candidates.append(candidate)
+                    blocked.add(key)
+            items = self._verify_candidates(candidates[:MAX_VERIFY_ATTEMPTS], limit=limit, account_scope=account_scope)
+            try:
+                remember_verified(seed_at, items)
+            except Exception:
+                logger.exception("similar bots: catalog persistence failed")
+        else:
+            items = []
+        # Catalog supplements subsequent selections, or serves as a fallback when Telegram is unavailable.
+        if (remote is None or bool(exclude)) and len(items) < limit:
+            blocked.update(i.username.casefold().lstrip("@") for i in items)
+            try:
+                candidates = self.adapter.recommend(
+                    seed=seed_at, exclude=blocked | {"@" + key for key in blocked},
+                    customer_id=customer_id, limit=limit - len(items), seed_title=seed_title,
+                )
+                budget = MAX_VERIFY_ATTEMPTS - (min(len(remote), MAX_VERIFY_ATTEMPTS) if remote is not None else 0)
+                items.extend(self._verify_candidates(candidates[:budget], limit=limit-len(items), account_scope=account_scope))
+            except Exception:
+                logger.exception("similar bots catalog fallback failed")
+        unique = {}
+        excluded = {x.casefold().lstrip("@") for x in exclude_list}
+        for item in items:
+            key = item.username.casefold().lstrip("@")
+            if key not in excluded:
+                unique.setdefault(key, item)
+        items = list(unique.values())[:limit]
         reason = "ok" if items else "no_matches"
         message = "" if items else "ربات مشابه معتبری پیدا نشد."
         result = SimilarBotsResult(

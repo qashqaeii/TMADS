@@ -1,0 +1,2 @@
+# Telegram bot discovery
+Configure TELEGRAM_DISCOVERY_API_ID, TELEGRAM_DISCOVERY_API_HASH and TELEGRAM_DISCOVERY_SESSION (authorized Telethon user StringSession) in the web service environment. Keep secrets out of Git. Install requirements and restart workers. Without credentials or on Telegram failure the service uses the relevant catalog. Initial successful Telegram discovery returns only verified Telegram recommendations; subsequent requests with exclusions may supplement from catalog. No migration required.
