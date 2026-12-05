@@ -189,7 +189,8 @@
       var old = active; active = null; clearTimeout(timer);
       if (old && abort) { try { old.abort(); } catch (_) {} }
       mic.setAttribute("aria-pressed", "false");
-      mic.querySelector("[data-ai-mic-label]").textContent = "صحبت کنید";
+      mic.querySelector("[data-ai-mic-label]").textContent = "شروع ورودی صوتی";
+      mic.setAttribute("aria-label", "شروع ورودی صوتی"); mic.title = "شروع ورودی صوتی";
       cancel.hidden = true; generate.disabled = false;
       status.textContent = message || "";
     }
@@ -203,7 +204,8 @@
       active = rec; rec.lang = "fa-IR"; rec.interimResults = true; rec.continuous = true;
       generate.disabled = true; cancel.hidden = false;
       mic.setAttribute("aria-pressed", "true");
-      mic.querySelector("[data-ai-mic-label]").textContent = "پایان صحبت";
+      mic.querySelector("[data-ai-mic-label]").textContent = "پایان ضبط";
+      mic.setAttribute("aria-label", "پایان ضبط"); mic.title = "پایان ضبط";
       status.textContent = "در انتظار میکروفون…";
       function arm(ms) { clearTimeout(timer); timer = setTimeout(function () { if (active === rec) reset("زمان گوش دادن پایان یافت؛ متن را بررسی کنید.", true); }, ms); }
       rec.onstart = function () { if (active === rec) { status.textContent = "دارم گوش می‌دهم…"; arm(15000); } };
@@ -273,7 +275,8 @@
       dialog.addEventListener("keydown", function (event) { if (event.key === "Enter" && event.target.matches("input")) event.preventDefault(); });
       if (brief) {
         var counter = node("small", "tm-ai-counter");
-        brief.after(counter);
+        var composer = brief.closest(".creative-composer");
+        if (composer) composer.append(counter); else brief.after(counter);
         function count() { counter.textContent = brief.value.length.toLocaleString("fa-IR") + " از " + (brief.maxLength > 0 ? brief.maxLength : 800).toLocaleString("fa-IR") + " نویسه"; }
         brief.addEventListener("input", count); count();
       }
