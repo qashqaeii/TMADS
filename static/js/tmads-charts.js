@@ -3,12 +3,12 @@
  */
 (function (global) {
   const COLORS = {
-    impressions: "#249FE5",
-    clicks: "#147FC5",
+    impressions: "#9676df",
+    clicks: "#6941c6",
     actions: "#16866A",
     spent: "#8794A7",
     ctr: "#BA8229",
-    grid: "#E6EBF1",
+    grid: "#e9eaf0",
     muted: "#8794A7",
     heading: "#14243A",
   };
@@ -18,7 +18,7 @@
   const TOOLTIP_PREMIUM_CSS =
     "backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);" +
     "box-shadow:0 18px 48px rgba(16,29,48,0.11),0 1px 0 rgba(255,255,255,0.72) inset;" +
-    "border-radius:12px;border:1px solid rgba(16,29,48,0.08);padding:10px 14px;";
+    "direction:rtl;text-align:right;border-radius:12px;border:1px solid rgba(16,29,48,0.08);padding:10px 14px;";
 
   function baseGrid(extra) {
     return Object.assign(
@@ -168,6 +168,8 @@
           lineStyle: { color: "rgba(23, 125, 199, 0.35)", type: "dashed", width: 1 },
         },
         confine: true,
+        triggerOn: "mousemove|click",
+        transitionDuration: 0.15,
       },
       extra || {}
     );
@@ -264,7 +266,7 @@
     const lbl = labels(data);
     const portfolio = Boolean(opts.portfolio);
     const dashboardHome = Boolean(opts.dashboardHome);
-    const reduceMotion = dashboardHome && global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const analyticsMode = Boolean(opts.analyticsMode);
     const overviewMini = Boolean(opts.overviewMini);
     const compact = Boolean(opts.compact);
@@ -297,11 +299,11 @@
       impressionsSeries.barGap = portfolio ? "35%" : "22%";
       impressionsSeries.itemStyle = {
         borderRadius: [6, 6, 2, 2],
-        color: dashboardHome ? barFill("#95C8F5", "#4C97E0") : barFill("#6CC8F6", "#2AABEE"),
+        color: dashboardHome ? barFill("#c9b8f5", "#9676df") : barFill("#6CC8F6", "#2AABEE"),
       };
       impressionsSeries.emphasis = {
         itemStyle: {
-          color: barFill("#8ED4F9", "#177DC7"),
+          color: barFill("#a88bea", "#6941c6"),
         },
       };
     }
@@ -309,18 +311,18 @@
     const clicksSeries = {
       name: "کلیک",
       type: "line",
-      smooth: dashboardHome ? false : 0.35,
+      smooth: dashboardHome ? 0.22 : 0.35,
       data: data.clicks,
       showSymbol: !dashboardHome || lbl.length <= 16,
       symbol: "circle",
       symbolSize: dashboardHome ? 5 : portfolio ? 7 : 6,
       lineStyle: {
         width: portfolio ? 2.5 : 2.25,
-        color: dashboardHome ? "#174B97" : COLORS.clicks,
+        color: dashboardHome ? "#6941c6" : COLORS.clicks,
       },
       itemStyle: {
         color: "#fff",
-        borderColor: dashboardHome ? "#174B97" : COLORS.clicks,
+        borderColor: dashboardHome ? "#6941c6" : COLORS.clicks,
         borderWidth: 2,
       },
       yAxisIndex: portfolio || analyticsMode ? 1 : 0,
@@ -396,7 +398,7 @@
 
     if (dashboardHome && portfolio) {
       yAxis[0].axisLabel.color = "#526982";
-      yAxis[1].axisLabel.color = "#174B97";
+      yAxis[1].axisLabel.color = "#6941c6";
       yAxis.forEach(axis => { axis.splitNumber = 4; axis.min = 0; axis.minInterval = 1; });
       yAxis[0].splitLine.lineStyle = {color:"#e8eef5", type:"solid"};
     }
@@ -409,7 +411,7 @@
       gridDefaults.top = 26;
       gridDefaults.bottom = 30;
     } else if (dashboardHome) {
-      gridDefaults.top = 20;
+      gridDefaults.top = 38;
       gridDefaults.bottom = 22;
       gridDefaults.left = 2;
       gridDefaults.right = 2;
@@ -426,7 +428,9 @@
       color: [COLORS.impressions, COLORS.clicks, COLORS.actions, COLORS.ctr],
       grid,
       animation: !reduceMotion,
-      animationDuration: dashboardHome ? 420 : 720,
+      animationDuration: dashboardHome ? 650 : 720,
+      animationDurationUpdate: 350,
+      animationEasingUpdate: "cubicOut",
       animationEasing: "cubicOut",
       tooltip: tooltipAxis({
         ...(dashboardHome ? {axisPointer:{type:"line",lineStyle:{color:"#93afce",type:"dashed",width:1}}} : {}),
@@ -529,6 +533,7 @@
         right: premium ? 4 : compact ? 6 : 10,
         top: premium ? 4 : compact ? 12 : 36,
       }),
+      animation: !(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches),
       animationDuration: 650,
       animationEasing: "cubicOut",
       tooltip: tooltipAxis({
