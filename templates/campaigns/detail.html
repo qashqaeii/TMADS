@@ -5,10 +5,10 @@
 {% block charts_head %}
 {% include "includes/charts_exec_scripts.html" %}
 {% endblock %}
-{% block extra_head %}{{ block.super }}{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
-<div class="app-stack campaign-detail campaign-detail--luxe ui-campaign-detail ga-campaign-detail-workspace ga-atlas-detail">
+<div class="app-stack campaign-detail campaign-detail--luxe ui-campaign-detail ga-campaign-detail-workspace ga-atlas-detail ga-detail-polished">
   <nav class="ui-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'campaigns:list' %}">کمپین‌ها</a>{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}<span aria-current="page">جزئیات کمپین</span></nav>
   <article class="campaign-detail__brief campaign-detail__hero campaign-detail__hero--exec campaign-detail__hero--luxe campaign-detail__hero--ref campaign-detail__hero--minimal ga-signature-campaign-brief" aria-label="خلاصه کمپین">
 
@@ -87,7 +87,7 @@
 
 
   {% if campaign.status == "awaiting_telegram" %}
-  <section class="ga-panel" role="status"><div class="ga-panel-body"><strong>تبلیغ در انتظار بررسی تلگرام است</strong><p class="muted">ثبت تبلیغ به معنی شروع نمایش نیست. پس از تأیید تلگرام، وضعیت و آمار در همین صفحه به‌روز می‌شوند. نیازی به ارسال یا پرداخت مجدد نیست.</p></div></section>
+  <section class="ga-detail-notice" role="status"><span class="ga-detail-notice__icon">{% include "includes/lucide_icon.html" with name="clock" size="md" %}</span><div><strong>تبلیغ در انتظار بررسی تلگرام است</strong><p class="muted">ثبت تبلیغ به معنی شروع نمایش نیست. پس از تأیید تلگرام، وضعیت و آمار در همین صفحه به‌روز می‌شوند. نیازی به ارسال یا پرداخت مجدد نیست.</p></div></section>
   {% elif campaign.status == "reconciliation" %}
   <section class="ga-panel" role="status"><div class="ga-panel-body"><strong>در حال بررسی نتیجه ارسال</strong><p class="muted">تیم عملیات نتیجه را تطبیق می‌دهد. سفارش جدید ثبت نکنید.</p></div></section>
   {% endif %}
@@ -288,7 +288,7 @@
 
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-analytics" aria-labelledby="campaign-tab-analytics" x-show="tab === 'analytics'" x-cloak>
       <div class="ga-atlas-analysis-intro"><div><h2>تحلیل عملکرد تبلیغ</h2><p>روند نمایش، نرخ تبدیل و مصرف بودجه بر اساس آمار دریافتی از تلگرام.</p></div><span class="ga-atlas-source-note">خط تیره: داده در دسترس نیست</span></div>
-      <div class="campaign-analytics-suite">
+      <div class="campaign-analytics-suite{% if not chart_has_signal %} ga-detail-no-trend{% endif %}">
         <section class="campaign-analytics-trend motion-reveal" aria-labelledby="campaign-analytics-trend-title">
           <header class="campaign-analytics-trend__head">
             <div class="campaign-analytics-trend__lead">
@@ -404,11 +404,11 @@
                 <span class="campaign-analytics-spend__total-equiv muted tabnums" data-period-kpi="spent-toman">—</span>
               </div>
             </header>
-            {% if has_spend_chart %}
+            {% if has_spend_chart and chart_has_signal %}
             <p class="muted">روزهای فاقد هزینه تأییدشده به گرام، بدون مقدار نمایش داده می‌شوند.</p>
             <div class="campaign-analytics-spend__legend" aria-hidden="true">
               <span class="campaign-analytics-spend__legend-swatch"></span>
-              <span class="campaign-analytics-spend__legend-text">مصرف روزانه (تون)</span>
+              <span class="campaign-analytics-spend__legend-text">مصرف روزانه (گرام)</span>
             </div>
             <div class="campaign-analytics-spend__canvas">
               <div id="campaign-spend-chart" class="chart-box chart-box--spend-luxe" role="img" aria-label="نمودار مصرف روزانه"></div>
@@ -449,7 +449,7 @@
                 <div class="bubble">
                   {% if creative.title %}<strong class="tg-preview__title">{{ creative.title }}</strong>{% endif %}
                   <p class="tg-preview__text">{{ creative.ad_text|default:"متن تبلیغ" }}</p>
-                  {% if creative.cta_label %}<span class="cta">{{ creative.cta_label }}</span>{% elif campaign.destination %}<span class="cta">باز کردن</span>{% endif %}
+                  {% if campaign.placement != "bot_banner" %}{% if creative.cta_label %}<span class="cta">{{ creative.cta_label }}</span>{% elif campaign.destination %}<span class="cta">باز کردن</span>{% endif %}{% endif %}
                 </div>
               </div>
             </div>
@@ -461,10 +461,10 @@
                 <span class="campaign-detail-spec__label">عنوان</span>
                 <span class="campaign-detail-spec__value">{{ creative.title|default:"—" }}</span>
               </li>
-              <li class="campaign-detail-spec__row">
+              {% if campaign.placement != "bot_banner" %}<li class="campaign-detail-spec__row">
                 <span class="campaign-detail-spec__label">دکمه اقدام</span>
                 <span class="campaign-detail-spec__value">{{ creative.cta_label|default:"باز کردن" }}</span>
-              </li>
+              </li>{% endif %}
               <li class="campaign-detail-spec__row">
                 <span class="campaign-detail-spec__label">طول متن</span>
                 <span class="campaign-detail-spec__value tabnums">{{ creative.ad_text|length|persian_digits }} کاراکتر</span>
@@ -545,11 +545,11 @@
             <span class="campaign-detail-panel__glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %}</span>
             <div class="campaign-detail-panel__head-text">
               <h2 class="campaign-detail-panel__title">بودجه و سفارش</h2>
-              <p class="campaign-detail-panel__hint muted">مبالغ ریالی، تخصیص اعتبار تون و وضعیت پرداخت</p>
+              <p class="campaign-detail-panel__hint muted">مبالغ ریالی، اعتبار تخصیص‌یافته و وضعیت پرداخت</p>
             </div>
           </header>
           <ul class="campaign-detail-finance-kpis tabnums" role="list">
-            <li class="campaign-detail-finance-kpis__item">
+            {% if not budget.has_remote or budget.spent_percent is None %}<li class="campaign-detail-finance-kpis__item">
               <span class="campaign-detail-finance-kpis__label">مصرف‌شده</span>
               <span class="campaign-detail-finance-kpis__value">{% ton_amount metrics.spent_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</span>
             </li>
@@ -557,7 +557,7 @@
               <span class="campaign-detail-finance-kpis__label">باقی‌مانده</span>
               <span class="campaign-detail-finance-kpis__value">{% ton_amount metrics.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</span>
             </li>
-            <li class="campaign-detail-finance-kpis__item campaign-detail-finance-kpis__item--accent">
+            {% endif %}<li class="campaign-detail-finance-kpis__item campaign-detail-finance-kpis__item--accent">
               <span class="campaign-detail-finance-kpis__label">هزینهٔ هزار نمایش</span>
               <span class="campaign-detail-finance-kpis__value">{% ton_amount metrics.cpm exchange_rate_id=order_exchange_rate_id hint=0 %}</span>
             </li>
@@ -610,13 +610,13 @@
             <span class="campaign-history-timeline__rail" aria-hidden="true"></span>
             <div class="campaign-history-timeline__body">
               <div class="campaign-history-timeline__status">
-                {% if h.from_status %}
+                {% if h.from_status and h.from_status != h.to_status %}
                 <span class="campaign-history-timeline__from muted">{{ h.from_status|campaign_status_label }}</span>
                 <span class="campaign-history-timeline__arrow" aria-hidden="true">←</span>
                 {% endif %}
                 <span class="status status--pill status--compact {{ h.to_status|campaign_status_class }}">{{ h.to_status|campaign_status_label }}</span>
               </div>
-              {% if h.note %}<p class="campaign-history-timeline__note">{{ h.note }}</p>{% endif %}
+              {% if h.note %}<p class="campaign-history-timeline__note">{% if "Operator recovery after central balance" in h.note %}نتیجه ارسال بررسی شد و کمپین برای ادامه آماده شد.{% else %}{{ h.note }}{% endif %}</p>{% endif %}
               <time class="campaign-history-timeline__time muted tabnums">{{ h.created_at|jalali_datetime }}</time>
             </div>
           </li>

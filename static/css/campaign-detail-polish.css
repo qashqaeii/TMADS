@@ -1,0 +1,41 @@
+/* Scoped campaign detail refinements; retain shared workspace tokens. */
+.ga-detail-polished { --detail-gap: 16px; }
+.ga-detail-polished .campaign-detail__hero-body { min-height: 0 !important; padding: 20px 24px !important; align-items: center; }
+.ga-detail-polished .campaign-detail__hero-toolbar { padding-block: 10px !important; }
+.ga-detail-polished .campaign-detail__masthead { min-width: 0; flex: 1 1 auto; }
+.ga-detail-polished .campaign-detail__meta-bar { flex-wrap: wrap; gap: 8px 14px; }
+.ga-detail-notice { display:flex; align-items:center; gap:14px; padding:16px 20px; border:1px solid #d5e5f1; border-radius:14px; background:#f5faff; color:#183b59; }
+.ga-detail-notice__icon { flex:0 0 40px; height:40px; display:grid; place-items:center; border-radius:12px; background:#e4f0fa; color:#17679d; }
+.ga-detail-notice p { margin:5px 0 0; font-size:.875rem; line-height:1.9; }
+.ga-detail-polished .campaign-detail__split { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start !important; gap:var(--detail-gap); }
+.ga-detail-polished .campaign-overview-card { min-height:0 !important; height:auto !important; padding:20px !important; min-width:0; }
+.ga-detail-polished .campaign-overview-card--connection { display:block !important; }
+.ga-detail-polished .campaign-overview-card__brand-deco { display:none !important; }
+.ga-detail-polished .campaign-overview-card__main { width:100% !important; max-width:none !important; min-width:0; }
+.ga-detail-polished .campaign-overview-card__head { display:flex; align-items:center; gap:10px; }
+.ga-detail-polished .campaign-overview-card__title { white-space:normal; }
+.ga-detail-polished .campaign-overview-facts { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px; }
+.ga-detail-polished .campaign-overview-facts__row { min-width:0; padding:12px 0; }
+.ga-detail-polished .campaign-overview-facts__body { min-width:0; flex:1; }
+.ga-detail-polished .campaign-overview-facts__value,.ga-detail-polished .campaign-overview-facts__link { white-space:normal !important; overflow-wrap:anywhere; text-overflow:clip !important; max-width:none !important; }
+.ga-detail-polished .campaign-overview-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.ga-detail-polished .campaign-overview-metrics__item { padding:12px; min-height:76px; border:1px solid #e4edf4; border-radius:12px; }
+.ga-detail-polished .campaign-analytics-suite { align-items:start !important; }
+.ga-detail-polished .ga-detail-no-trend { grid-template-columns:minmax(0,1fr) !important; }
+.ga-detail-polished .ga-detail-no-trend .campaign-analytics-suite__col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.ga-detail-polished .campaign-analytics-trend,.ga-detail-polished .campaign-analytics-spend,.ga-detail-polished .campaign-analytics-funnel { min-height:0 !important; height:auto !important; }
+.ga-detail-polished .campaign-analytics-trend__empty,.ga-detail-polished .campaign-analytics-spend__empty,.ga-detail-polished .campaign-analytics-funnel__empty,.ga-detail-polished .campaign-trend-card__empty { min-height:120px !important; height:auto !important; padding:20px !important; }
+.ga-detail-polished .campaign-detail-panel { min-height:0 !important; }
+.ga-detail-polished .campaign-detail-finance-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.ga-detail-polished .campaign-detail-finance-rows__row { padding:14px 12px; }
+.ga-detail-polished .campaign-history-timeline { max-width:900px; margin-inline:0 auto; }
+.ga-detail-polished .campaign-history-timeline__body { padding:12px 16px; border:1px solid #e3ebf2; border-radius:12px; background:var(--surface,#fff); }
+.ga-detail-polished .campaign-history-timeline__note { overflow-wrap:anywhere; line-height:1.9; }
+.ga-detail-polished .campaign-detail__tabs .tab-bar { gap:4px; }
+@media(max-width:760px) {
+ .ga-detail-polished .campaign-detail__split,.ga-detail-polished .ga-detail-no-trend .campaign-analytics-suite__col { grid-template-columns:minmax(0,1fr) !important; }
+ .ga-detail-polished .campaign-detail__hero-body { padding:16px !important; }
+ .ga-detail-polished .campaign-detail__tabs .tab-bar { overflow-x:auto; display:flex; }
+ .ga-detail-polished .campaign-detail__tabs .tab-bar button { flex:0 0 auto; white-space:nowrap; }
+ .ga-detail-notice { align-items:flex-start; padding:12px; }
+}
