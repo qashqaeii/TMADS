@@ -27,25 +27,25 @@
 {% include "operations/includes/atlas_ops_nav.html" with section_group="decisions" %}
 
   <section class="ops-review-journey" aria-label="وضعیت بررسی و ارسال">
-    <div class="ops-review-stage {% if review_block %}ops-review-stage--blocked{% else %}ops-review-stage--ready{% endif %}">
+    <div class="ops-review-stage {% if remote_ads %}ops-review-stage--ready{% elif review_block %}ops-review-stage--blocked{% else %}ops-review-stage--ready{% endif %}">
       <span class="ops-review-stage__icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="clipboard-check" %}</span>
       <div>
         <strong>بررسی داخلی</strong>
-        <small>{% if review_block %}نیازمند تکمیل پیش‌شرط‌ها{% else %}آماده تصمیم اپراتور{% endif %}</small>
+        <small>{% if remote_ads %}مرحله بررسی سپری شده{% elif review_block %}نیازمند تکمیل پیش‌شرط‌ها{% else %}آماده تصمیم اپراتور{% endif %}</small>
       </div>
     </div>
-    <div class="ops-review-stage {% if submit_block %}ops-review-stage--blocked{% else %}ops-review-stage--ready{% endif %}">
+    <div class="ops-review-stage {% if remote_ads %}ops-review-stage--ready{% elif submit_block %}ops-review-stage--blocked{% else %}ops-review-stage--ready{% endif %}">
       <span class="ops-review-stage__icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="send" %}</span>
       <div>
         <strong>ارسال به تلگرام</strong>
-        <small>{% if submit_block %}تا رفع محدودیت متوقف است{% else %}پیش‌شرط‌ها برقرارند{% endif %}</small>
+        <small>{% if remote_ads %}تبلیغ در تلگرام ثبت شده{% elif submit_block %}تا رفع محدودیت متوقف است{% else %}پیش‌شرط‌ها برقرارند{% endif %}</small>
       </div>
     </div>
-    <div class="ops-review-stage {% if allocation_pending %}ops-review-stage--pending{% else %}ops-review-stage--idle{% endif %}">
+    <div class="ops-review-stage {% if order.status == "completed" %}ops-review-stage--ready{% elif allocation_pending %}ops-review-stage--pending{% else %}ops-review-stage--idle{% endif %}">
       <span class="ops-review-stage__icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}</span>
       <div>
         <strong>تطبیق اعتبار</strong>
-        <small>{% if allocation_pending %}نیازمند تطبیق با سند تلگرام{% else %}پس از تخصیص معتبر{% endif %}</small>
+        <small>{% if order.status == "completed" %}تسویه انجام شده{% elif allocation_pending %}نیازمند تطبیق با سند تلگرام{% else %}پس از تخصیص معتبر{% endif %}</small>
       </div>
     </div>
   </section>
@@ -86,7 +86,7 @@
           </div>
           <div class="ops-review-fact">
             <span>اعتبار قفل‌شده</span>
-            <strong dir="ltr">{{ order.ton_allocation|persian_digits }} تون</strong>
+            <strong dir="ltr">{{ order.ton_allocation|floatformat:2|persian_digits }} تون</strong>
           </div>
           {% endif %}
         </div>
@@ -109,7 +109,7 @@
         </div>
         {% endif %}
 
-        {% if preflight %}
+        {% if preflight and not remote_ads %}
         <div class="ops-review-block">
           <div class="ops-review-block__head"><h3>بررسی اولیه ارسال</h3></div>
           {% if preflight.ok %}
@@ -125,7 +125,7 @@
           <div class="ops-review-block__head"><h3>تبلیغات متصل</h3></div>
           <ul class="ops-review-remote-list">
             {% for ad in remote_ads %}
-            <li dir="ltr">#{{ ad.remote_ad_id|default:"—" }}</li>
+            <li><strong dir="ltr">#{{ ad.remote_ad_id|default:"—" }}</strong> · <span>{{ campaign.get_status_display }}</span>{% if ad.remote_ad_id %} · <a href="https://ads.telegram.org/account/ad/{{ ad.remote_ad_id|urlencode }}" target="_blank" rel="noopener noreferrer">مشاهده در تلگرام</a>{% endif %}</li>
             {% endfor %}
           </ul>
         </div>
@@ -144,6 +144,9 @@
         </div>
       </header>
       <div class="ga-panel-body form-stack">
+        {% if remote_ads %}
+        <div class="ops-review-secondary" role="status"><h3>تبلیغ ثبت شده است</h3><p class="ops-review-footnote">ارسال مجدد لازم نیست. وضعیت انتشار و تسویه را جداگانه دنبال کنید.</p></div>
+        {% else %}
         {% if review_block %}
         <div class="ops-review-alert" role="status">
           <strong>بررسی داخلی در دسترس نیست</strong>
@@ -151,6 +154,7 @@
         </div>
         {% endif %}
 
+        {% if not review_block %}
         <form method="post" class="form-stack ops-review-decision-form">
           {% csrf_token %}
           <p class="ops-review-hint">در صورت رد، علت را برای مشتری روشن و محترمانه بنویسید. یادداشت داخلی جدا ثبت می‌شود.</p>
@@ -168,6 +172,7 @@
             <button class="btn btn-ghost" name="action" value="rerun_policy" type="submit">بررسی دوباره قوانین</button>
           </div>
         </form>
+        {% endif %}
 
         <div class="ops-review-secondary">
           <div class="ops-review-secondary__head">
@@ -178,11 +183,14 @@
           {% else %}
           <p class="ops-review-footnote">ارسال فقط یک‌بار انجام می‌شود. در صورت ابهام، ابتدا تطبیق را انجام دهید.</p>
           {% endif %}
+          {% if not submit_block %}
           <form method="post">
             {% csrf_token %}
             <button class="btn btn-primary" name="action" value="submit_telegram" type="submit" data-confirm-title="ارسال به تلگرام" data-confirm-message="این اقدام در صورت برقرار بودن پیش‌شرط‌ها می‌تواند بودجه حساب مرکزی را به تبلیغ تخصیص دهد. از بررسی سفارش مطمئن هستید؟" data-confirm-label="ارسال تبلیغ" data-confirm-tone="primary" onclick="return window.tmadsConfirmReady || confirm('این اقدام در صورت برقرار بودن پیش‌شرط‌ها می‌تواند بودجه حساب مرکزی را به تبلیغ تخصیص دهد. از بررسی سفارش مطمئن هستید؟');" {% if submit_block %}disabled{% endif %}>ارسال تبلیغ</button>
           </form>
+          {% endif %}
         </div>
+        {% endif %}
 
         {% if allocation_pending %}
         <div class="ops-review-secondary" aria-labelledby="allocation-title">
