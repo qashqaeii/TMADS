@@ -9,7 +9,11 @@
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
 <div class="dash-home--premium gramads-overview ga-command ga-workspace-system ga-atlas-dashboard">
-  {% include "dashboard/includes/overview_header.html" %}
+  <header class="ga-home-header ga-atlas-masthead ga-signature-heading ga-violet-hero">
+<div class="ga-violet-welcome"><h1>سلام، {{ user.get_full_name|default:user.get_username }}</h1><p>به مرکز عملیات گرام‌ادز خوش آمدید.</p><p>عملکرد کمپین‌ها و بودجه خود را مدیریت کنید.</p></div>
+<svg class="ga-violet-art" viewBox="0 0 220 100" aria-hidden="true"><defs><linearGradient id="gaHeroGradient" x2="0" y2="1"><stop stop-color="#8054ef"/><stop offset="1" stop-color="#dcd0ff"/></linearGradient></defs><path d="M12 88H210" stroke="#d7c8fa" stroke-width="2"/><g fill="url(#gaHeroGradient)"><rect x="30" y="62" width="23" height="26" rx="5"/><rect x="68" y="48" width="23" height="40" rx="5"/><rect x="106" y="32" width="23" height="56" rx="5"/><rect x="144" y="16" width="23" height="72" rx="5"/></g><path d="M22 56L72 25 103 43 190 5M170 8L190 5 186 25" fill="none" stroke="#7144db" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="ga-home-toolbar"><a class="ga-violet-balance" href="{% url 'finance:wallet' %}">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}<span>اعتبار کیف پول<br><strong>{{ wallet.available_irr|irr_to_toman|format_irr }} تومان</strong></span></a><a class="ga-home-cta btn btn-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/gramads_workspace_icon.html" with name="plus" size="btn" %} ساخت کمپین</a></div>
+</header><div class="ga-violet-rate ga-live-panel" data-ga-live-rate data-ga-live-panel>{% include "includes/live_gram_rate_chip.html" %}</div>
 
   <div class="ga-live-panel" data-ga-live-panel>
   {% include "dashboard/includes/overview_metrics.html" with active_count=active_count total_campaigns=total_campaigns impressions=impressions clicks=clicks ctr=ctr %}
@@ -104,7 +108,7 @@
     </article>
     <div class="ga-home-bottom ga-bottom-rail">
       {% include "dashboard/includes/overview_activity.html" %}
-      <article class="ga-home-panel ga-home-quick-card"><header class="ga-home-panel-head"><h2 class="ga-home-panel-title">{% include "includes/gramads_workspace_icon.html" with name="layout-grid" %} دسترسی سریع</h2></header><nav class="ga-home-quick-nav ga-quick-nav" aria-label="دسترسی سریع">
+      <article class="ga-home-panel ga-home-quick-card"><header class="ga-home-panel-head"><h2 class="ga-home-panel-title">{% include "includes/gramads_workspace_icon.html" with name="layout-grid" %} دسترسی سریع</h2></header><nav class="ga-home-quick-nav ga-quick-nav" aria-label="دسترسی سریع"><a href="{% url 'campaigns:wizard_new' %}">{% include "includes/gramads_workspace_icon.html" with name="plus" size="md" %}<span>کمپین جدید</span></a>
         <a href="{% url 'campaigns:list' %}">{% include "includes/gramads_workspace_icon.html" with name="megaphone" size="sm" %}<span>مدیریت کمپین‌ها</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" size="sm" %}</a>
         <a href="{% url 'finance:transactions' %}">{% include "includes/gramads_workspace_icon.html" with name="wallet" size="sm" %}<span>تراکنش‌ها</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" size="sm" %}</a>
         <a href="{% url 'accounts:related_account' %}">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="sm" %}<span>حساب تبلیغاتی</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" size="sm" %}</a>
@@ -112,7 +116,13 @@
       </nav></article>
     </div>
   </section>
-</div>
+<nav class="ga-violet-mobile-nav" aria-label="ناوبری سریع موبایل">
+<a href="{% url 'dashboard:home' %}" aria-current="page">{% include "includes/atlas_nav_glyph.html" with glyph="dashboard" %}<span>خانه</span></a>
+<a href="{% url 'campaigns:list' %}">{% include "includes/atlas_nav_glyph.html" with glyph="campaigns" %}<span>کمپین‌ها</span></a>
+<a href="{% url 'finance:wallet' %}">{% include "includes/atlas_nav_glyph.html" with glyph="wallet" %}<span>کیف پول</span></a>
+<a href="{% url 'accounts:advertiser_assets' %}">{% include "includes/atlas_nav_glyph.html" with glyph="audience" %}<span>مخاطبان</span></a>
+<button type="button" @click="open = true" aria-controls="app-sidebar">{% include "includes/gramads_workspace_icon.html" with name="layout-grid" %}<span>بیشتر</span></button>
+</nav></div>
 
 {% if has_chart %}
 <script>
@@ -123,6 +133,7 @@
   (window.tmadsRunWhenReady || function (cb) { cb(); })(function () {
     const chart = TMADSCharts.portfolioChart(el, data, { dashboardHome: true });
     if (!chart) return;
+    chart.setOption({color:['#b9a2f5','#7040d5'],series:[{itemStyle:{color:'#c4b1f8'}},{itemStyle:{color:'#7040d5'},lineStyle:{color:'#7040d5'}}]});
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const syncMotion = () => chart.setOption({animation: !motion.matches});
     if (motion.addEventListener) motion.addEventListener('change', syncMotion);
