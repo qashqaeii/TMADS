@@ -121,7 +121,7 @@ def _account_scope_for_customer(customer) -> str:
 def _cache_key(seed: str, *, account_scope: str, exclude_keys: tuple[str, ...], limit: int) -> str:
     excl = ",".join(exclude_keys[:100])
     digest = hashlib.sha256(f"{seed}|{excl}|{limit}".encode()).hexdigest()[:24]
-    return f"tmads:similar_channels:v1:{account_scope}:{digest}"
+    return f"tmads:similar_channels:v2:{account_scope}:{digest}"
 
 
 def _is_resolved_channel_id(value: Any) -> bool:
@@ -297,6 +297,8 @@ class SimilarChannelsService:
                 reason="seed_unresolved",
             )
 
+        from apps.telegram_ads.services.channel_catalog import remember_channel, related_channels
+        remember_channel(seed_info)
         blocked = {_username_key(seed_at), *exclude_keys}
         raw_candidates: list[dict[str, Any]] = []
 
@@ -343,8 +345,10 @@ class SimilarChannelsService:
                 if len(raw_candidates) >= MAX_VERIFY:
                     break
 
+        have = blocked | {_username_key(c["username"]) for c in raw_candidates}
+        raw_candidates.extend(related_channels(seed_at, seed_info.get("title", ""), have))
         items: list[SimilarChannelItem] = []
-        for cand in raw_candidates:
+        for cand in raw_candidates[:MAX_VERIFY]:
             if len(items) >= limit:
                 break
             at = _normalize_username(cand["username"])
@@ -359,6 +363,7 @@ class SimilarChannelsService:
             username = _normalize_username(str(resolved.get("username") or at)) or at
             if _username_key(username) in blocked:
                 continue
+            remember_channel(resolved)
             title = _strip_html(str(resolved.get("title") or cand.get("title") or username))
             photo = _safe_https_photo(resolved.get("photo_url")) or cand.get("photo_url") or ""
             subs = cand.get("subscribers")
@@ -389,7 +394,7 @@ class SimilarChannelsService:
             message_fa=message,
             reason="ok" if items else "empty",
         )
-        if use_cache:
+        if use_cache and items:
             cache.set(
                 cache_key,
                 {

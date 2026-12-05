@@ -216,6 +216,8 @@ def resolve_channel(username: str):
         data = TelegramAdsClient().resolve_target_channel(at)
         if type(data.get("channel_id")) is not int or data["channel_id"] == 0:
             return {"ok":False, "pending":True, "error":"کانال هنوز تأیید نشده است."}
+        from apps.telegram_ads.services.channel_catalog import remember_channel
+        remember_channel(data)
         return {"ok":True, "channel":data}
     except TelegramAdsError:
         return {"ok":False, "pending":True, "error":"بررسی کانال در حال حاضر ممکن نیست."}

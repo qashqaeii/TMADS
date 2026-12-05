@@ -201,3 +201,15 @@ class TargetBotCatalogEntry(UUIDModel, TimeStampedModel):
 
     def __str__(self) -> str:
         return self.username
+
+
+class TargetChannelCatalogEntry(UUIDModel, TimeStampedModel):
+    """Public channels learned from official targeting resolution."""
+
+    username = models.CharField(max_length=64, unique=True)
+    title = models.CharField(max_length=200, blank=True)
+    category = models.CharField(max_length=64, blank=True, db_index=True)
+    is_active = models.BooleanField(default=True, db_index=True)
+
+    class Meta:
+        ordering = ["username"]
