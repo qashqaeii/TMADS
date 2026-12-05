@@ -1,15 +1,1 @@
-{% load gramads_prism %}
-{% prism_body name "lucide" size as prism %}
-{% if prism %}
-<span class="icon-shell icon-shell--{{ size|default:'kpi' }} icon-motion icon-shell--ready" data-lucide-host="{{ name }}">
-  <svg class="ga-prism" data-prism-icon="{{ name }}" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false"{% if title %}><title>{{ title }}</title>{% else %}>{% endif %}{{ prism }}</svg>
-</span>
-{% else %}
-{% comment %}
-  Lucide — آیکن آماده (lucide-mount.js).
-  size: nav | kpi | exec | sm | md | btn
-{% endcomment %}
-<span class="icon-shell icon-shell--{{ size|default:'kpi' }} icon-motion" data-lucide-host="{{ name }}">
-  <i data-lucide="{{ name }}" class="lucide-svg df-lucide-svg" aria-hidden="true"{% if title %} title="{{ title }}"{% endif %}></i>
-</span>
-{% endif %}
+<span class="df-decor-icon df-decor-icon--{% if size == 'nav' %}nav{% elif size == 'sm' %}xs{% elif size == 'btn' %}inline{% elif size == 'exec' or size == 'kpi' or not size %}metric{% else %}{{ size }}{% endif %} icon-shell icon-shell--{{ size|default:'kpi' }}" data-lucide-host="{{ name }}"{% if title %} title="{{ title }}"{% endif %}><i data-lucide="{{ name }}" class="df-lucide-svg" aria-hidden="true"></i></span>
