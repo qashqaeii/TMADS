@@ -322,9 +322,9 @@
       {% elif step == 3 %}
       {% if campaign.target_type != 'search' %}
       
-      <div class="template-pills">{% for t in creative_templates %}<button type="button" class="btn btn-ghost btn-sm" data-creative-template-text="{{ t.text }}" data-creative-template-cta="{{ t.cta_label }}">{{ t.title }}</button>{% endfor %}</div>
+      
       <div class="field creative-editor" id="field-ad_text"><div class="creative-field-head"><label for="studio-control-12">متن تبلیغ (حداکثر ۱۶۰ حرف)</label>{% if ai_available %}{% include "campaigns/includes/ai_creative.html" %}{% endif %}</div><textarea id="studio-control-12" name="ad_text" rows="3" maxlength="160" data-ad-text-counter placeholder="مثلاً: همین امروز سفارش بده و ارسال رایگان بگیر">{% if creative %}{{ creative.ad_text }}{% endif %}</textarea>
-      <p class="muted" data-ad-text-count style="font-size:.8rem;margin:.25rem 0 0" aria-live="polite"></p></div>
+      <p class="muted" data-ad-text-count aria-live="polite"></p><div class="creative-template-row"><small>نمونه‌های آماده</small><div class="template-pills">{% for t in creative_templates %}<button type="button" class="btn btn-ghost btn-sm" data-creative-template-text="{{ t.text }}" data-creative-template-cta="{{ t.cta_label }}">{{ t.title }}</button>{% endfor %}</div></div></div>
       <div class="field"><div class="creative-field-head"><label for="studio-control-13">متن دکمه (فقط برای پیش‌نمایش)</label>{% if ai_available and campaign.target_type != 'search' %}<button type="button" class="btn btn-ghost creative-ai-field" data-creative-ai-field="cta_label" aria-label="پیشنهاد متن دکمه (فقط برای پیش‌نمایش) با هوش مصنوعی">{% include "includes/ai_icon.html" with size="sm" %}<span>AI</span></button>{% endif %}</div><input id="studio-control-13" name="cta_label" value="{% if creative %}{{ creative.cta_label }}{% endif %}" placeholder="مثلاً شروع کنید"></div>
       {% else %}
       <p class="muted">برای تبلیغ جستجو متن جداگانه لازم نیست؛ عنوان و لینک مقصد تو پیش‌نمایش نشون داده می‌شه.</p>
