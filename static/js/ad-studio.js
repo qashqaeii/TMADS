@@ -706,107 +706,120 @@
       similarSuggestions = [];
       similarSelected = {};
       activeSimilarSeed = "";
+      discoveryGeneration += 1;
+      discoveryQueue = [];
+      discoverySeen = Object.create(null);
       if (similarInflight && similarInflight.abort) similarInflight.abort();
       updateSimilarAddState();
+    }
+
+    var discoveryQueue = [];
+    var discoverySeen = Object.create(null);
+    var discoveryRunning = false;
+    var discoveryGeneration = 0;
+
+    function discoveryKey(value) {
+      return normalize(value).toLowerCase();
+    }
+
+    function pruneSuggestions() {
+      var existing = new Set(items.map(function (it) {
+        return discoveryKey(it.username);
+      }));
+      similarSuggestions = similarSuggestions.filter(function (row) {
+        var key = discoveryKey(row.username);
+        if (!existing.has(key)) return true;
+        delete similarSelected[key];
+        return false;
+      });
+      if (similarSuggestions.length) {
+        if (similarAddBtn) similarAddBtn.hidden = false;
+        renderSimilarList();
+      } else {
+        updateSimilarAddState();
+      }
     }
 
     function fetchSimilar(seed) {
       if (!similarUrl || !similarPanel || !similarBody) return;
       seed = normalize(seed);
-      if (!seed) {
-        hideSimilar();
-        return;
-      }
-      if (items.length >= 100) {
-        similarPanel.hidden = false;
-        setSimilarStatus("به سقف ۱۰۰ ربات رسیده‌اید.");
-        renderSimilarEmpty("برای افزودن پیشنهاد جدید، ابتدا یکی از ربات‌ها را حذف کنید.");
-        return;
-      }
+      if (!seed) return;
       activeSimilarSeed = seed;
       similarPanel.hidden = false;
-      similarSelected = {};
-      setSimilarStatus("در حال یافتن ربات‌های مرتبط…");
-      renderSimilarSkeleton();
-      updateSimilarAddState();
-      if (similarInflight && similarInflight.abort) similarInflight.abort();
-      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      similarInflight = ctrl;
-      var body = new FormData();
-      body.set("seed", seed);
-      body.set("limit", "12");
-      body.set(
-        "exclude",
-        JSON.stringify(
-          items.map(function (it) {
-            return it.username;
-          })
-        )
-      );
-      var csrf = csrfTokenFrom(root);
-      if (csrf) body.set("csrfmiddlewaretoken", csrf);
-      fetch(similarUrl, {
-        method: "POST",
-        body: body,
-        credentials: "same-origin",
-        headers: {
-          "X-Requested-With": "XMLHttpRequest",
-          "X-CSRFToken": csrf || "",
-        },
-        signal: ctrl ? ctrl.signal : undefined,
-      })
-        .then(function (r) {
-          return r.json().then(function (j) {
-            return { ok: r.ok, status: r.status, body: j || {} };
-          });
-        })
-        .then(function (res) {
-          if (activeSimilarSeed.toLowerCase() !== seed.toLowerCase()) return;
-          if (res.status === 429) {
-            setSimilarStatus(res.body.message_fa || "چند لحظه صبر کنید.");
-            renderSimilarEmpty(res.body.message_fa || "درخواست زیاد است.");
-            return;
-          }
-          if (res.body.feature_enabled === false) {
-            hideSimilar();
-            return;
-          }
-          if (!res.ok && res.body.reason === "invalid_seed") {
-            setSimilarStatus(res.body.message_fa || "ربات معتبر نیست.");
-            renderSimilarEmpty(res.body.message_fa || "ربات معتبر نیست.");
-            return;
-          }
-          var rows = Array.isArray(res.body.items) ? res.body.items : [];
-          var existing = {};
-          items.forEach(function (it) {
-            existing[it.username.toLowerCase()] = true;
-          });
-          similarSuggestions = rows.filter(function (row) {
-            if (!row || !row.username) return false;
-            if (row.eligibility !== "eligible" || !row.verified) return false;
-            var u = normalize(row.username);
-            if (!u || existing[u.toLowerCase()]) return false;
-            if (u.toLowerCase() === seed.toLowerCase()) return false;
-            return true;
-          });
-          if (!similarSuggestions.length) {
-            // One empty message only — keep status quiet to avoid duplicate copy.
-            setSimilarStatus("");
-            renderSimilarEmpty(res.body.message_fa || "ربات مشابه معتبری پیدا نشد.");
-            return;
-          }
-          if (similarAddBtn) similarAddBtn.hidden = false;
-          setSimilarStatus("می‌توانید چند ربات مرتبط را یکجا اضافه کنید.");
-          renderSimilarList();
-        })
-        .catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          if (activeSimilarSeed.toLowerCase() !== seed.toLowerCase()) return;
-          setSimilarStatus("پیشنهادها موقتاً در دسترس نیست؛ می‌توانید دستی ادامه دهید.");
-          renderSimilarEmpty("پیشنهادها موقتاً در دسترس نیست.");
-        });
+      pruneSuggestions();
+      if (items.length >= 100) {
+        setSimilarStatus("به سقف ۱۰۰ ربات رسیده‌اید.");
+        return;
+      }
+      var key = discoveryKey(seed);
+      if (!discoverySeen[key]) {
+        discoverySeen[key] = "queued";
+        discoveryQueue.push(seed);
+      }
+      drainDiscovery();
     }
 
+    async function drainDiscovery() {
+      if (discoveryRunning || !discoveryQueue.length || items.length >= 100) return;
+      discoveryRunning = true;
+      var generation = discoveryGeneration;
+      try {
+        while (discoveryQueue.length && items.length < 100 && generation === discoveryGeneration) {
+          var seed = discoveryQueue.shift();
+          var key = discoveryKey(seed);
+          setSimilarStatus("در حال یافتن ربات‌های مرتبط…");
+          if (!similarSuggestions.length) renderSimilarSkeleton();
+          var body = new FormData();
+          body.set("seed", seed);
+          body.set("limit", "12");
+          body.set("exclude", JSON.stringify(items.map(function (it) { return it.username; })));
+          var csrf = csrfTokenFrom(root);
+          if (csrf) body.set("csrfmiddlewaretoken", csrf);
+          try {
+            var response = await fetch(similarUrl, {
+              method: "POST", body: body, credentials: "same-origin",
+              headers: {"X-Requested-With": "XMLHttpRequest", "X-CSRFToken": csrf || ""}
+            });
+            var data = await response.json();
+            if (generation !== discoveryGeneration) return;
+            if (data.feature_enabled === false) { hideSimilar(); return; }
+            if (!response.ok) {
+              delete discoverySeen[key];
+              setSimilarStatus(data.message_fa || "دریافت پیشنهادها موقتاً ممکن نیست.");
+              if (!similarSuggestions.length) renderSimilarEmpty(data.message_fa);
+              if (response.status === 429) {
+                discoveryQueue.forEach(function (s) { delete discoverySeen[discoveryKey(s)]; });
+                discoveryQueue = [];
+                return;
+              }
+              continue;
+            }
+            discoverySeen[key] = "done";
+            var known = new Set(similarSuggestions.map(function (row) { return discoveryKey(row.username); }));
+            var existing = new Set(items.map(function (it) { return discoveryKey(it.username); }));
+            (Array.isArray(data.items) ? data.items : []).forEach(function (row) {
+              if (!row || !row.username || row.eligibility !== "eligible" || !row.verified) return;
+              var u = normalize(row.username);
+              var k = discoveryKey(u);
+              if (!u || k === key || known.has(k) || existing.has(k)) return;
+              known.add(k);
+              similarSuggestions.push(Object.assign({}, row, {username: u}));
+            });
+            pruneSuggestions();
+            if (!similarSuggestions.length) renderSimilarEmpty(data.message_fa);
+            setSimilarStatus(similarSuggestions.length ? "پیشنهادها بر اساس انتخاب‌های شما به‌روز شدند." : "");
+          } catch (err) {
+            if (generation !== discoveryGeneration) return;
+            delete discoverySeen[key];
+            setSimilarStatus("پیشنهادها موقتاً در دسترس نیست؛ می‌توانید دستی ادامه دهید.");
+            if (!similarSuggestions.length) renderSimilarEmpty("پیشنهادها موقتاً در دسترس نیست.");
+          }
+        }
+      } finally {
+        discoveryRunning = false;
+        if (discoveryQueue.length && items.length < 100) drainDiscovery();
+      }
+    }
     var fetchSimilarDebounced = debounce(function (seed) {
       fetchSimilar(seed);
     }, 450);
@@ -973,12 +986,12 @@
       renderList();
       syncHidden();
       dispatchInput(root);
-      fetchSimilarDebounced(v);
+      if (payload.eligibility === "eligible" && payload.verified) fetchSimilar(v);
     }
 
     function addSelectedSimilar() {
       var added = 0;
-      var seedForRefresh = activeSimilarSeed;
+      var newSeeds = [];
       similarSuggestions.forEach(function (sug) {
         var key = String(sug.username || "").toLowerCase();
         if (!similarSelected[key]) return;
@@ -999,6 +1012,7 @@
           })
         ) {
           added += 1;
+          newSeeds.push(sug.username);
         }
       });
       if (!added) return;
@@ -1006,8 +1020,8 @@
       renderList();
       syncHidden();
       dispatchInput(root);
-      if (seedForRefresh) fetchSimilar(seedForRefresh);
-      else updateSimilarAddState();
+      pruneSuggestions();
+      newSeeds.forEach(fetchSimilar);
     }
 
     if (addBtn) addBtn.addEventListener("click", addCurrent);
@@ -1627,104 +1641,120 @@
       similarSuggestions = [];
       similarSelected = {};
       activeSimilarSeed = "";
+      discoveryGeneration += 1;
+      discoveryQueue = [];
+      discoverySeen = Object.create(null);
       if (similarInflight && similarInflight.abort) similarInflight.abort();
       updateSimilarAddState();
+    }
+
+    var discoveryQueue = [];
+    var discoverySeen = Object.create(null);
+    var discoveryRunning = false;
+    var discoveryGeneration = 0;
+
+    function discoveryKey(value) {
+      return normalize(value).toLowerCase();
+    }
+
+    function pruneSuggestions() {
+      var existing = new Set(items.map(function (it) {
+        return discoveryKey(it);
+      }));
+      similarSuggestions = similarSuggestions.filter(function (row) {
+        var key = discoveryKey(row.username);
+        if (!existing.has(key)) return true;
+        delete similarSelected[key];
+        return false;
+      });
+      if (similarSuggestions.length) {
+        if (similarAddBtn) similarAddBtn.hidden = false;
+        renderSimilarList();
+      } else {
+        updateSimilarAddState();
+      }
     }
 
     function fetchSimilar(seed) {
       if (!similarUrl || !similarPanel || !similarBody) return;
       seed = normalize(seed);
-      if (!seed) {
-        hideSimilar();
-        return;
-      }
-      if (items.length >= 100) {
-        similarPanel.hidden = false;
-        setSimilarStatus("به سقف ۱۰۰ کانال رسیده‌اید.");
-        renderSimilarEmpty("برای افزودن پیشنهاد جدید، ابتدا یکی از کانال‌ها را حذف کنید.");
-        return;
-      }
+      if (!seed) return;
       activeSimilarSeed = seed;
       similarPanel.hidden = false;
-      similarSelected = {};
-      setSimilarStatus("در حال یافتن کانال‌های مرتبط…");
-      renderSimilarSkeleton();
-      updateSimilarAddState();
-      if (similarInflight && similarInflight.abort) similarInflight.abort();
-      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      similarInflight = ctrl;
-      var body = new FormData();
-      body.set("seed", seed);
-      body.set("limit", "12");
-      body.set(
-        "exclude",
-        JSON.stringify(
-          items.map(function (it) {
-            return it;
-          })
-        )
-      );
-      var csrf = csrfTokenFrom(root);
-      if (csrf) body.set("csrfmiddlewaretoken", csrf);
-      fetch(similarUrl, {
-        method: "POST",
-        body: body,
-        credentials: "same-origin",
-        headers: {
-          "X-Requested-With": "XMLHttpRequest",
-          "X-CSRFToken": csrf || "",
-        },
-        signal: ctrl ? ctrl.signal : undefined,
-      })
-        .then(function (r) {
-          return r.json().then(function (j) {
-            return { ok: r.ok, status: r.status, body: j || {} };
-          });
-        })
-        .then(function (res) {
-          if (activeSimilarSeed.toLowerCase() !== seed.toLowerCase()) return;
-          if (res.status === 429) {
-            setSimilarStatus(res.body.message_fa || "چند لحظه صبر کنید.");
-            renderSimilarEmpty(res.body.message_fa || "درخواست زیاد است.");
-            return;
-          }
-          if (res.body.feature_enabled === false) {
-            hideSimilar();
-            return;
-          }
-          if (!res.ok && res.body.reason === "invalid_seed") {
-            setSimilarStatus(res.body.message_fa || "کانال معتبر نیست.");
-            renderSimilarEmpty(res.body.message_fa || "کانال معتبر نیست.");
-            return;
-          }
-          var rows = Array.isArray(res.body.items) ? res.body.items : [];
-          var existing = {};
-          items.forEach(function (it) {
-            existing[normalize(it).toLowerCase()] = true;
-          });
-          similarSuggestions = rows.filter(function (row) {
-            if (!row || !row.username) return false;
-            var u = normalize(row.username);
-            if (!u || existing[u.toLowerCase()]) return false;
-            if (u.toLowerCase() === seed.toLowerCase()) return false;
-            return true;
-          });
-          if (!similarSuggestions.length) {
-            setSimilarStatus("");
-            renderSimilarEmpty(res.body.message_fa || "کانال مشابهی پیدا نشد.");
-            return;
-          }
-          setSimilarStatus("می‌توانید چند کانال مرتبط را یکجا اضافه کنید.");
-          renderSimilarList();
-        })
-        .catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          if (activeSimilarSeed.toLowerCase() !== seed.toLowerCase()) return;
-          setSimilarStatus("پیشنهادها موقتاً در دسترس نیست؛ می‌توانید دستی ادامه دهید.");
-          renderSimilarEmpty("پیشنهادها موقتاً در دسترس نیست.");
-        });
+      pruneSuggestions();
+      if (items.length >= 100) {
+        setSimilarStatus("به سقف ۱۰۰ کانال رسیده‌اید.");
+        return;
+      }
+      var key = discoveryKey(seed);
+      if (!discoverySeen[key]) {
+        discoverySeen[key] = "queued";
+        discoveryQueue.push(seed);
+      }
+      drainDiscovery();
     }
 
+    async function drainDiscovery() {
+      if (discoveryRunning || !discoveryQueue.length || items.length >= 100) return;
+      discoveryRunning = true;
+      var generation = discoveryGeneration;
+      try {
+        while (discoveryQueue.length && items.length < 100 && generation === discoveryGeneration) {
+          var seed = discoveryQueue.shift();
+          var key = discoveryKey(seed);
+          setSimilarStatus("در حال یافتن کانال‌های مرتبط…");
+          if (!similarSuggestions.length) renderSimilarSkeleton();
+          var body = new FormData();
+          body.set("seed", seed);
+          body.set("limit", "12");
+          body.set("exclude", JSON.stringify(items.map(function (it) { return it; })));
+          var csrf = csrfTokenFrom(root);
+          if (csrf) body.set("csrfmiddlewaretoken", csrf);
+          try {
+            var response = await fetch(similarUrl, {
+              method: "POST", body: body, credentials: "same-origin",
+              headers: {"X-Requested-With": "XMLHttpRequest", "X-CSRFToken": csrf || ""}
+            });
+            var data = await response.json();
+            if (generation !== discoveryGeneration) return;
+            if (data.feature_enabled === false) { hideSimilar(); return; }
+            if (!response.ok) {
+              delete discoverySeen[key];
+              setSimilarStatus(data.message_fa || "دریافت پیشنهادها موقتاً ممکن نیست.");
+              if (!similarSuggestions.length) renderSimilarEmpty(data.message_fa);
+              if (response.status === 429) {
+                discoveryQueue.forEach(function (s) { delete discoverySeen[discoveryKey(s)]; });
+                discoveryQueue = [];
+                return;
+              }
+              continue;
+            }
+            discoverySeen[key] = "done";
+            var known = new Set(similarSuggestions.map(function (row) { return discoveryKey(row.username); }));
+            var existing = new Set(items.map(function (it) { return discoveryKey(it); }));
+            (Array.isArray(data.items) ? data.items : []).forEach(function (row) {
+              if (!row || !row.username) return;
+              var u = normalize(row.username);
+              var k = discoveryKey(u);
+              if (!u || k === key || known.has(k) || existing.has(k)) return;
+              known.add(k);
+              similarSuggestions.push(Object.assign({}, row, {username: u}));
+            });
+            pruneSuggestions();
+            if (!similarSuggestions.length) renderSimilarEmpty(data.message_fa);
+            setSimilarStatus(similarSuggestions.length ? "پیشنهادها بر اساس انتخاب‌های شما به‌روز شدند." : "");
+          } catch (err) {
+            if (generation !== discoveryGeneration) return;
+            delete discoverySeen[key];
+            setSimilarStatus("پیشنهادها موقتاً در دسترس نیست؛ می‌توانید دستی ادامه دهید.");
+            if (!similarSuggestions.length) renderSimilarEmpty("پیشنهادها موقتاً در دسترس نیست.");
+          }
+        }
+      } finally {
+        discoveryRunning = false;
+        if (discoveryQueue.length && items.length < 100) drainDiscovery();
+      }
+    }
     function renderList() {
       list.replaceChildren();
       items.forEach(function (val, idx) {
@@ -1798,15 +1828,17 @@
     if (similarAddBtn) {
       similarAddBtn.addEventListener("click", function () {
         var added = 0;
+        var newSeeds = [];
         similarSuggestions.forEach(function (sug) {
           var key = String(sug.username || "").toLowerCase();
           if (!similarSelected[key]) return;
-          if (addChannel(sug.username, { fetchSimilar: false })) added += 1;
+          if (addChannel(sug.username, { fetchSimilar: false })) { added += 1; newSeeds.push(sug.username); }
         });
         if (added) {
           similarSelected = {};
           updateSimilarAddState();
-          if (items.length) fetchSimilar(items[items.length - 1]);
+          pruneSuggestions();
+          newSeeds.forEach(fetchSimilar);
         }
       });
     }
