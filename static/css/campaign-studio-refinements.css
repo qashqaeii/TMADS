@@ -465,3 +465,19 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 }
 
 #campaign-studio .bot-monthly-users{display:block;font-size:.7rem;line-height:1.5;color:var(--studio-muted,#667085);font-weight:500;font-variant-numeric:tabular-nums}
+
+/* Content editor: contextual AI actions, compact disclosure and voice state. */
+#campaign-studio .creative-field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#campaign-studio .creative-field-head .tm-ai--creative{padding:0;margin:0;border:0;background:transparent;box-shadow:none;width:auto}
+#campaign-studio .creative-field-head .tm-ai-launch{display:inline-flex;align-items:center;gap:6px;color:var(--studio-accent,#6941c6);border:1px solid #e3d9f6;background:#faf7ff;border-radius:8px;padding:6px 10px;min-height:34px;font-size:.75rem}
+#campaign-studio .creative-editor textarea[name=ad_text]{min-height:96px;resize:vertical}
+#campaign-studio .creative-advanced{padding:10px 12px;gap:8px;border-radius:10px}
+#campaign-studio .creative-advanced:not([open])>*:not(summary){display:none}
+#campaign-studio .creative-declarations{margin:8px 0 0;padding:0;border:0;display:grid;gap:5px}
+#campaign-studio .creative-declarations .choice-card{min-height:40px;padding:8px 10px;font-size:.76rem;border-radius:8px}
+#campaign-studio .tm-ai--creative .tm-ai-dialog{width:min(560px,calc(100% - 24px));max-height:85dvh;overflow:auto;padding:16px;border:1px solid #e5e7ee;border-radius:16px;background:#fff;color:#202338}
+#campaign-studio .tm-ai--creative .tm-ai-dialog::backdrop{background:rgba(15,23,42,.48)}
+#campaign-studio .creative-voice{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#campaign-studio .creative-voice [data-ai-mic][aria-pressed=true]{color:#a83d4d;background:#fff1f2;box-shadow:0 0 0 3px #fce1e5}
+#campaign-studio .creative-voice small{font-size:.72rem;color:var(--studio-muted,#667085)}
+#campaign-studio .tm-ai--creative[aria-busy=true] [data-ai-generate]{cursor:wait;opacity:.7}
