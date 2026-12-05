@@ -258,9 +258,18 @@
     root.hidden = false;
     var field = "ad_text";
     var style = "professional";
-    var styleChoices = Array.from(root.querySelectorAll("[data-ai-style-choice]"));
-    function styleLabel() { var selected = styleChoices.find(function(c){return c.dataset.aiStyleChoice === style;}); return selected ? "ساخت ۳ پیشنهاد · " + selected.textContent.trim() : "ساخت ۳ پیشنهاد متن"; }
-    styleChoices.forEach(function(c){ c.addEventListener("click", function(){ if(button.disabled) return; style=c.dataset.aiStyleChoice; styleChoices.forEach(function(x){x.setAttribute("aria-pressed",String(x===c));}); label.textContent=styleLabel(); results.hidden=true; results.replaceChildren(); status.textContent=""; }); });
+    var styleSelect = root.querySelector("[data-ai-style]");
+    function styleLabel() {
+      var selected = styleSelect && styleSelect.options[styleSelect.selectedIndex];
+      return selected ? "ساخت ۳ پیشنهاد · " + selected.textContent.trim() : "ساخت ۳ پیشنهاد متن";
+    }
+    if (styleSelect) styleSelect.addEventListener("change", function(){
+      style = styleSelect.value;
+      label.textContent = styleLabel();
+      results.hidden = true;
+      results.replaceChildren();
+      status.textContent = "";
+    });
     var dialog = root.querySelector(".tm-ai-dialog");
     var launch = root.querySelector("[data-ai-open]");
     if (dialog && launch) {
@@ -327,7 +336,7 @@
         var selectedEditor = form.querySelector('[name="' + field + '"]');
         if (selectedEditor) data.set("current", selectedEditor.value);
       }
-      if (kind === "creative") { data.set("field", field); data.set("style", style); styleChoices.forEach(function(c){c.disabled=true;}); }
+      if (kind === "creative") { data.set("field", field); data.set("style", style); if (styleSelect) styleSelect.disabled = true; }
       data.set("csrfmiddlewaretoken", csrf.value);
       lockedFields.forEach(function (field) { field.disabled = true; });
 
@@ -373,7 +382,7 @@
         clearTimeout(timeout);
         lockedFields.forEach(function (field) { field.disabled = false; });
         button.disabled = false;
-        styleChoices.forEach(function(c){c.disabled=false;});
+        if (styleSelect) styleSelect.disabled = false;
         label.textContent = label.dataset.retry ? "تلاش مجدد" : original;
         root.removeAttribute("aria-busy");
       }
