@@ -7,7 +7,7 @@
        data-preview-button="{{ campaign.ad_settings.button|default:'' }}"
        data-preview-show-userpic="{% if campaign.ad_settings.show_userpic %}1{% else %}0{% endif %}">
   <header class="studio-preview__heading">
-    <h2 id="studio-preview-title">Preview</h2>
+    <h2 id="studio-preview-title">پیش‌نمایش تبلیغ</h2>
     <span class="studio-preview__live" aria-label="پیش‌نمایش زنده"><i></i></span>
   </header>
 
@@ -43,7 +43,7 @@
           <span class="tg-ads-preview__channel-avatar">{% include "includes/lucide_icon.html" with name="megaphone" size="sm" %}</span>
           <div class="tg-ads-preview__channel-meta">
             <strong data-preview-channel-context>{% if campaign.target_type == 'users' %}کانال مرتبط با مخاطب{% else %}کانال هدف{% endif %}</strong>
-            <small>اسکرول کانال · تبلیغ پایین فید</small>
+            <small>محل نمایش تبلیغ در پایین کانال</small>
           </div>
         </div>
         <div class="tg-ads-preview__feed" aria-hidden="true">
