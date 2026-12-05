@@ -71,14 +71,14 @@
       <div class="studio-step-heading" id="studio-step-heading">
         <h2 id="studio-step-title">
           {% if step == 1 %}تبلیغ کجا نمایش داده شود؟
-          {% elif step == 2 %}چه کسانی تبلیغ را ببینند؟
+          {% elif step == 2 %}{% if campaign.target_type == "bots" %}تبلیغ در کدام ربات‌ها نمایش داده شود؟{% elif campaign.target_type == "search" %}تبلیغ با چه جستجوهایی نمایش داده شود؟{% elif campaign.target_type == "channels" %}تبلیغ در کدام کانال‌ها نمایش داده شود؟{% else %}چه کسانی تبلیغ را ببینند؟{% endif %}
           {% elif step == 3 %}محتوای تبلیغ را آماده کنید
           {% elif step == 4 %}بودجه و زمان نمایش را تعیین کنید
           {% else %}بررسی و ثبت تبلیغ{% endif %}
         </h2>
         <p>
           {% if step == 1 %}نوع تبلیغ و لینک مقصد را انتخاب کنید.
-          {% elif step == 2 %}مشخص کنید تبلیغ برای چه کسانی و در کجا نمایش داده شود.
+          {% elif step == 2 %}{% if campaign.target_type == "bots" %}ربات‌هایی را انتخاب کنید که کاربران آن‌ها مخاطبان مناسبی برای تبلیغ شما هستند.{% elif campaign.target_type == "search" %}عبارت‌هایی را وارد کنید که مشتریان احتمالی شما در تلگرام جستجو می‌کنند.{% elif campaign.target_type == "channels" %}کانال‌های مشخص یا زبان و موضوع کانال‌های مورد نظر را انتخاب کنید.{% else %}مخاطبان خود را بر اساس کشور، زبان و علایق انتخاب کنید.{% endif %}
           {% elif step == 3 %}متن کوتاه و روشنی بنویسید یا از نمونه‌های آماده استفاده کنید.
           {% elif step == 4 %}مبلغ و زمان نمایش را مشخص کنید. هزینه نهایی قبل از پرداخت نمایش داده می‌شود.
           {% else %}اطلاعات تبلیغ، هزینه و قوانین را بررسی کنید و در صورت تأیید ادامه دهید.{% endif %}
@@ -138,7 +138,7 @@
 
       {% if campaign.target_type == 'search' %}
       <div data-search-chips data-max="10">
-        <label for="studio-control-3">کلمات مورد جستجوی مخاطبان</label>
+        <label for="studio-control-3">عبارت‌های جستجوی مشتریان</label><p class="field-help">هر عبارت را جداگانه وارد کنید و «افزودن» را بزنید؛ مثلاً خرید گوشی یا آموزش زبان.</p>
         <div class="catalog-row"><input id="studio-control-3" type="text" data-search-chip-input placeholder="مثلاً خرید گوشی" dir="auto" autocomplete="off"><button type="button" class="btn btn-ghost btn-sm" data-search-add>افزودن</button></div>
         <p class="muted" data-search-counter style="margin:.35rem 0 0">۰ از ۱۰ کلمه</p>
         <ul class="chip-list" data-search-chip-list></ul>
@@ -146,9 +146,10 @@
       </div>
       {% elif campaign.target_type == 'bots' %}
       <div class="field bot-target-studio" data-bot-selector>
-        <label class="sr-only" for="studio-bots">ربات‌ها</label>
+        <label for="studio-bots">آدرس ربات محل نمایش تبلیغ</label>
+        <p class="field-help studio-target-help" id="studio-bots-help">نام کاربری یا لینک ربات مورد نظر را وارد کنید و «افزودن» را بزنید. این ربات محل نمایش تبلیغ است، نه مقصدی که در مرحله قبل وارد کردید. می‌توانید چند ربات اضافه کنید.</p>
         <div class="catalog-row">
-          <input id="studio-bots" type="text" data-bot-input dir="ltr" placeholder="@mybot یا https://t.me/mybot" autocomplete="off" spellcheck="false">
+          <input id="studio-bots" type="text" data-bot-input dir="ltr" aria-describedby="studio-bots-help" placeholder="@examplebot / https://t.me/examplebot" autocomplete="off" spellcheck="false">
           <button type="button" class="btn btn-ghost btn-sm" data-bot-add disabled>افزودن</button>
         </div>
         <div class="bot-target-preview" data-bot-preview hidden aria-live="polite"></div>
