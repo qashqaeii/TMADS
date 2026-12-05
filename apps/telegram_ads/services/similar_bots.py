@@ -105,7 +105,7 @@ def _account_scope_for_customer(customer) -> str:
 def _cache_key(seed: str, *, account_scope: str, exclude_keys: tuple[str, ...], limit: int) -> str:
     excl = ",".join(exclude_keys[:100])
     digest = hashlib.sha256(f"{seed}|{excl}|{limit}".encode()).hexdigest()[:24]
-    return f"tmads:similar_bots:v2:{account_scope}:{digest}"
+    return f"tmads:similar_bots:v3:{account_scope}:{digest}"
 
 
 def _sanitize_exclude(raw: list[str] | None) -> list[str]:
@@ -264,7 +264,52 @@ class SimilarBotsService:
                 reason="adapter_error",
             )
 
-        items = self._verify_candidates(candidates, limit=limit, account_scope=account_scope)
+        # Expand through a bounded number of verified, relevant neighbors.
+        # Keep the total official eligibility-check budget bounded per request.
+        direct_budget = 24
+        items = self._verify_candidates(
+            candidates[:direct_budget], limit=limit, account_scope=account_scope
+        )
+        remaining_budget = MAX_VERIFY_ATTEMPTS - min(len(candidates), direct_budget)
+        seen = {x.casefold().lstrip("@") for x in exclude_list}
+        seen.update(c.username.casefold().lstrip("@") for c in candidates[:direct_budget])
+        seen.update(i.username.casefold().lstrip("@") for i in items)
+        for neighbor in list(items[:3]):
+            if len(items) >= limit or remaining_budget <= 0:
+                break
+            try:
+                peers = self.adapter.recommend(
+                    seed=neighbor.username,
+                    exclude=seen | {"@" + key for key in seen},
+                    customer_id=customer_id,
+                    limit=min(12, remaining_budget),
+                    seed_title=neighbor.title,
+                )
+            except Exception:
+                logger.warning("similar bots: neighbor expansion failed")
+                continue
+            fresh = []
+            for candidate in peers:
+                key = candidate.username.casefold().lstrip("@")
+                if key in seen:
+                    continue
+                seen.add(key)
+                fresh.append(candidate)
+                if len(fresh) >= remaining_budget:
+                    break
+            remaining_budget -= len(fresh)
+            expanded = self._verify_candidates(
+                fresh, limit=limit - len(items), account_scope=account_scope
+            )
+            existing = {i.username.casefold().lstrip("@") for i in items}
+            for item in expanded:
+                key = item.username.casefold().lstrip("@")
+                if key not in existing and key not in {x.casefold().lstrip("@") for x in exclude_list}:
+                    existing.add(key)
+                    item.score = max(0, item.score - 20)
+                    item.reasons.append("related_neighbor")
+                    items.append(item)
+        items.sort(key=lambda item: (-item.score, item.username.casefold()))
         reason = "ok" if items else "no_matches"
         message = "" if items else "ربات مشابه معتبری پیدا نشد."
         result = SimilarBotsResult(
