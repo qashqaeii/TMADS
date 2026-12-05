@@ -71,7 +71,11 @@ Hard rules
 Craft quality
 - Match the placement and target_type mood (bot banner vs channel post vs search).
 - Each variant must use a different angle from: benefit, curiosity, trust, action, clarity.
-- Lead with the audience pain or desire, then the concrete value, then a soft next step.
+- For ad_text, write three genuinely different concepts, not paraphrases: a concrete benefit, a relevant question or insight, and a direct invitation. Choose angles appropriate to the actual brief.
+- Use the campaign objective to select the persuasive approach. Make the first phrase immediately meaningful to the intended audience. Avoid generic openings such as «بهترین تجربه» or «همین حالا شروع کنید» without a specific reason.
+- For CTA, offer three concise action labels that reflect the actual destination and intended action. For website_name, preserve the supplied brand identity; if no identity is supplied, return no variants rather than inventing one.
+- Use natural Persian rhythm, correct نیم‌فاصله and punctuation; avoid excessive exclamation marks and unsupported superlatives.
+- Prefer a complete, memorable message over filling the character limit. Do not copy illustrative examples or introduce facts absent from the input.
 - Prefer concrete nouns over vague adjectives. Avoid clichés and filler.
 
 Output only JSON:
@@ -85,6 +89,7 @@ def creative_variants(customer, campaign, brief, current, field="ad_text"):
     max_chars = {"ad_text": 160, "cta_label": 24, "website_name": 40}[field]
     context = {
         "objective": campaign.objective or None,
+        "creative_prompt_revision": 2,
         "target_type": campaign.target_type,
         "target_type_label": TARGET_TYPE_LABELS.get(campaign.target_type or "", ""),
         "placement": campaign.placement or None,
@@ -166,7 +171,7 @@ def creative_variants(customer, campaign, brief, current, field="ad_text"):
         context,
         validate,
         max_tokens=700,
-        temperature=0.55,
+        temperature=0.7,
         cache_ttl_seconds=43_200,
     )
 
