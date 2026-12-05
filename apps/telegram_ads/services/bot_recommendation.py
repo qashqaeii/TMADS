@@ -260,12 +260,13 @@ def score_catalog_entry(
         score += 100
         reasons.append("related")
 
-    cand_category = (entry.category or "").strip().casefold()
+    inferred_category, inferred_tags = infer_signals_from_text(entry.username, entry.title)
+    cand_category = (entry.category or "").strip().casefold() or inferred_category
     if seed.category and cand_category and seed.category == cand_category:
         score += 40
         reasons.append("category")
 
-    shared_tags = seed.tags & _as_str_set(entry.tags)
+    shared_tags = seed.tags & (_as_str_set(entry.tags) | inferred_tags)
     if shared_tags:
         score += 15 * min(len(shared_tags), 4)
         reasons.append("tags")
@@ -359,6 +360,17 @@ class CatalogBotRecommendationAdapter:
                     key = _username_key(normalize_catalog_username(extra.username) or "")
                     if key in history_or_co:
                         pooled.append(extra)
+
+        # Include matching inferred signals even when the catalog category is missing.
+        if seed_ctx.category or seed_ctx.tags:
+            pooled_ids = {entry.pk for entry in pooled}
+            for extra in qs.order_by("-priority", "pk")[:500]:
+                if extra.pk in pooled_ids:
+                    continue
+                category, tags = infer_signals_from_text(extra.username, extra.title)
+                if (seed_ctx.category and category == seed_ctx.category) or seed_ctx.tags & tags:
+                    pooled.append(extra)
+                    pooled_ids.add(extra.pk)
 
         scored: list[RecommendationCandidate] = []
         seen_keys: set[str] = set()
