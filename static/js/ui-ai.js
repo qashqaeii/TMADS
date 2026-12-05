@@ -20,6 +20,7 @@
   }
 
   function renderCreative(root, payload, editor, status) {
+    var limit = editor && editor.name === "cta_label" ? 24 : editor && editor.name === "website_name" ? 40 : 160;
     if (!editor || !Array.isArray(payload.variants)) return;
     payload.variants.forEach(function (entry, index) {
       var text = variantText(entry);
@@ -32,7 +33,7 @@
       if (angle) title.append(node("span", "tm-ai-angle", angle));
       head.append(
         title,
-        node("small", "", Array.from(text).length.toLocaleString("fa-IR") + " / ۱۶۰")
+        node("small", "", Array.from(text).length.toLocaleString("fa-IR") + " / " + limit.toLocaleString("fa-IR"))
       );
       var copy = node("p", "", text);
       var apply = node("button", "btn btn-ghost", "قرار دادن در پیش‌نویس");
@@ -250,6 +251,7 @@
       });
     });
     root.hidden = false;
+    var field = "ad_text";
     var dialog = root.querySelector(".tm-ai-dialog");
     var launch = root.querySelector("[data-ai-open]");
     if (dialog && launch) {
@@ -257,7 +259,16 @@
       var choices = Array.from(dialog.querySelectorAll("[data-ai-goal-choice]"));
       function syncChoices() { choices.forEach(function (choice) { choice.setAttribute("aria-pressed", String(goal.value === choice.dataset.aiGoalChoice)); choice.disabled = goal.disabled; }); }
       if (goal) { choices.forEach(function (choice) { choice.addEventListener("click", function () { if (goal.disabled) return; goal.value = choice.dataset.aiGoalChoice; goal.dispatchEvent(new Event("input", {bubbles:true})); }); }); goal.addEventListener("input", syncChoices); new MutationObserver(syncChoices).observe(goal, {attributes:true, attributeFilter:["disabled"]}); syncChoices(); }
-      launch.addEventListener("click", function () { if (!dialog.open) dialog.showModal(); if (brief) dialog.querySelector("[data-ai-close]").focus(); });
+      function openField(next) {
+        if (button.disabled) return;
+        field = next;
+        results.hidden = true; results.replaceChildren(); status.textContent = "";
+        label.textContent = next === "cta_label" ? "ساخت پیشنهاد دکمه" : next === "website_name" ? "ساخت پیشنهاد نام سایت" : "ساخت ۳ پیشنهاد متن";
+        if (!dialog.open) dialog.showModal();
+        if (brief) brief.focus();
+      }
+      launch.addEventListener("click", function () { openField("ad_text"); });
+      if (root.dataset.tmAi === "creative" && form) form.querySelectorAll("[data-creative-ai-field]").forEach(function (control) { control.addEventListener("click", function () { openField(control.dataset.creativeAiField); }); });
       dialog.querySelector("[data-ai-close]").addEventListener("click", function () { dialog.close(); });
       dialog.addEventListener("keydown", function (event) { if (event.key === "Enter" && event.target.matches("input")) event.preventDefault(); });
       if (brief) {
@@ -301,6 +312,7 @@
       if (audience) data.set("audience", audience.value);
       if (goal) data.set("goal", goal.value);
       if (editor) data.set("current", editor.value);
+      if (kind === "creative") data.set("field", field);
       data.set("csrfmiddlewaretoken", csrf.value);
       lockedFields.forEach(function (field) { field.disabled = true; });
 
@@ -323,7 +335,7 @@
           return;
         }
 
-        if (kind === "creative") renderCreative(results, payload, editor, status);
+        if (kind === "creative") renderCreative(results, payload, form.querySelector('[name="' + field + '"]'), status);
         if (kind === "analysis") renderAnalysis(results, payload);
         if (kind === "planner") renderPlanner(results, payload, form, status);
         if (kind === "optimization") renderOptimization(results, payload);
