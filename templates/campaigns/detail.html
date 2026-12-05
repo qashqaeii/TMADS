@@ -10,7 +10,7 @@
 {% include "includes/ga_live_boot.html" %}
 <div class="app-stack campaign-detail campaign-detail--luxe ui-campaign-detail ga-campaign-detail-workspace ga-atlas-detail ga-detail-polished">
   <nav class="ui-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'campaigns:list' %}">کمپین‌ها</a>{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}<span aria-current="page">جزئیات کمپین</span></nav>
-  <article class="campaign-detail__brief campaign-detail__hero campaign-detail__hero--exec campaign-detail__hero--luxe campaign-detail__hero--ref campaign-detail__hero--minimal ga-signature-campaign-brief" aria-label="خلاصه کمپین">
+  <article class="campaign-detail__brief campaign-detail__hero campaign-detail__hero--exec campaign-detail__hero--luxe campaign-detail__hero--ref campaign-detail__hero--minimal ga-signature-campaign-brief ga-compact-hero" aria-label="خلاصه کمپین">
 
 
     <div class="campaign-detail__hero-body campaign-detail__hero-body--ref campaign-detail__hero-body--minimal">
@@ -52,11 +52,7 @@
       </header>
       {% if budget.has_remote and budget.spent_percent is not None %}
       <aside class="campaign-detail__hero-budget campaign-detail__hero-budget--ref campaign-detail__hero-budget--minimal" aria-label="بودجه تبلیغ">
-        {% include "includes/campaign_budget_band.html" with slim=1 hero=1 %}
-        <p class="campaign-detail__budget-caption muted{% if budget.consumption_tone == 'depleted' %} campaign-detail__budget-caption--depleted{% endif %}">
-          <span class="campaign-detail__budget-caption-label">مانده</span>
-          <span class="campaign-detail__budget-caption-value">{% ton_amount budget.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</span>
-        </p>
+        <div class="ga-compact-budget"><span>بودجه باقی‌مانده</span><strong>{% ton_amount budget.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</strong><small>مصرف: {{ budget.spent_percent|floatformat:1|persian_digits }}٪</small></div>
       </aside>
       {% endif %}
     </div>
@@ -87,32 +83,13 @@
 
 
   {% if campaign.status == "awaiting_telegram" %}
-  <section class="ga-detail-notice" role="status"><span class="ga-detail-notice__icon">{% include "includes/lucide_icon.html" with name="clock" size="md" %}</span><div><strong>تبلیغ در انتظار بررسی تلگرام است</strong><p class="muted">ثبت تبلیغ به معنی شروع نمایش نیست. پس از تأیید تلگرام، وضعیت و آمار در همین صفحه به‌روز می‌شوند. نیازی به ارسال یا پرداخت مجدد نیست.</p></div></section>
+  <section class="ga-detail-notice" role="status"><span class="ga-detail-notice__icon">{% include "includes/lucide_icon.html" with name="clock" size="md" %}</span><div><strong>تبلیغ در انتظار بررسی تلگرام است</strong><p class="muted">پس از تأیید تلگرام، نمایش تبلیغ آغاز می‌شود. نیازی به پرداخت یا ارسال مجدد نیست.</p></div></section>
   {% elif campaign.status == "reconciliation" %}
   <section class="ga-panel" role="status"><div class="ga-panel-body"><strong>در حال بررسی نتیجه ارسال</strong><p class="muted">تیم عملیات نتیجه را تطبیق می‌دهد. سفارش جدید ثبت نکنید.</p></div></section>
   {% endif %}
   <div class="ga-live-panel" data-ga-live-panel>
   {% include "includes/campaign_metrics_strip.html" with kpi_ribbon_mode="ref" %}
   </div>
-  {% if budget.has_remote %}
-  <details class="ga-panel ga-budget-settings"><summary class="ga-budget-summary"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="bell" %}</span><span><strong>هشدار باقی‌مانده بودجه</strong><small>تنظیم حد هشدار</small></span>{% include "includes/lucide_icon.html" with name="chevron-down" size="sm" %}</summary><div class="ui-budget-alert-card" aria-label="تنظیم هشدار بودجه">
-    <div class="ui-budget-alert-card__lead">
-      <span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="bell-ring" size="md" %}</span>
-      <div><h2>هشدار باقی‌مانده بودجه</h2><p>براساس مانده واقعی تلگرام؛ فقط اعلان داخل پنل و بدون تغییر خودکار هزینه</p></div>
-    </div>
-    <form method="post" action="{% url 'campaigns:budget_alert_settings' campaign.id %}" class="ui-budget-alert-card__form">{% csrf_token %}
-      <label class="sr-only" for="budget-alert-threshold">حد هشدار بودجه</label>
-      <select id="budget-alert-threshold" name="threshold">
-        <option value="20" {% if campaign.ad_settings.budget_alert_threshold == 20 or campaign.ad_settings.budget_alert_threshold == None %}selected{% endif %}>۲۰٪ مانده</option>
-        <option value="10" {% if campaign.ad_settings.budget_alert_threshold == 10 %}selected{% endif %}>۱۰٪ مانده</option>
-        <option value="5" {% if campaign.ad_settings.budget_alert_threshold == 5 %}selected{% endif %}>۵٪ مانده</option>
-        <option value="0" {% if campaign.ad_settings.budget_alert_threshold == 0 %}selected{% endif %}>خاموش</option>
-      </select>
-      <button class="btn btn-ghost btn-sm" type="submit">ذخیره</button>
-    </form>
-  </div></details>
-  {% endif %}
-
   {% include "campaigns/includes/performance_badges.html" %}
 
   <div class="detail-tabs campaign-detail__tabs" x-data="{ tab: 'overview' }">
@@ -526,6 +503,26 @@
 
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-finance" aria-labelledby="campaign-tab-finance" x-show="tab === 'finance'" x-cloak>
       <div class="campaign-detail-panel-stack">
+  {% if budget.has_remote %}
+  <details class="ga-panel ga-budget-settings"><summary class="ga-budget-summary"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="bell" %}</span><span><strong>هشدار باقی‌مانده بودجه</strong><small>تنظیم حد هشدار</small></span>{% include "includes/lucide_icon.html" with name="chevron-down" size="sm" %}</summary><div class="ui-budget-alert-card" aria-label="تنظیم هشدار بودجه">
+    <div class="ui-budget-alert-card__lead">
+      <span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="bell-ring" size="md" %}</span>
+      <div><h2>هشدار باقی‌مانده بودجه</h2><p>براساس مانده واقعی تلگرام؛ فقط اعلان داخل پنل و بدون تغییر خودکار هزینه</p></div>
+    </div>
+    <form method="post" action="{% url 'campaigns:budget_alert_settings' campaign.id %}" class="ui-budget-alert-card__form">{% csrf_token %}
+      <label class="sr-only" for="budget-alert-threshold">حد هشدار بودجه</label>
+      <select id="budget-alert-threshold" name="threshold">
+        <option value="20" {% if campaign.ad_settings.budget_alert_threshold == 20 or campaign.ad_settings.budget_alert_threshold == None %}selected{% endif %}>۲۰٪ مانده</option>
+        <option value="10" {% if campaign.ad_settings.budget_alert_threshold == 10 %}selected{% endif %}>۱۰٪ مانده</option>
+        <option value="5" {% if campaign.ad_settings.budget_alert_threshold == 5 %}selected{% endif %}>۵٪ مانده</option>
+        <option value="0" {% if campaign.ad_settings.budget_alert_threshold == 0 %}selected{% endif %}>خاموش</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" type="submit">ذخیره</button>
+    </form>
+  </div></details>
+  {% endif %}
+
+
         {% if budget.has_remote and budget.spent_percent is not None %}
         <section class="campaign-detail-panel campaign-detail-panel--finance-meter motion-reveal" aria-label="مصرف بودجه">
           <header class="campaign-detail-panel__head">

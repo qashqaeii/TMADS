@@ -39,3 +39,49 @@
  .ga-detail-polished .campaign-detail__tabs .tab-bar button { flex:0 0 auto; white-space:nowrap; }
  .ga-detail-notice { align-items:flex-start; padding:12px; }
 }
+
+/* Compact workspace architecture: override legacy hero and equalize card grids. */
+.ga-detail-polished.ga-atlas-detail { gap:12px !important; }
+.ga-detail-polished .ga-compact-hero { display:block !important; min-height:0 !important; height:auto !important; padding:0 !important; background:var(--surface,#fff) !important; }
+.ga-detail-polished .ga-compact-hero .campaign-detail__hero-body { display:flex !important; flex-direction:row !important; justify-content:space-between !important; align-items:center !important; min-height:0 !important; height:auto !important; padding:14px 20px !important; gap:16px !important; }
+.ga-detail-polished .ga-compact-hero .campaign-detail__masthead { display:flex !important; flex-direction:column !important; align-items:flex-start !important; justify-content:center !important; gap:8px !important; padding:0 !important; min-height:0 !important; }
+.ga-detail-polished .ga-compact-hero .campaign-detail__title-row { display:flex !important; flex-wrap:wrap; align-items:center !important; gap:9px !important; margin:0 !important; }
+.ga-detail-polished .ga-compact-hero .campaign-detail__title { font-size:1.35rem !important; line-height:1.5 !important; margin:0 !important; }
+.ga-detail-polished .ga-compact-hero .campaign-detail__masthead-foot { display:flex !important; flex-wrap:wrap; align-items:center; gap:8px; margin:0 !important; padding:0 !important; }
+.ga-detail-polished .ga-compact-hero .campaign-detail__meta-bar,.ga-detail-polished .ga-compact-hero .campaign-detail__alerts { display:flex !important; align-items:center; flex-wrap:wrap; margin:0 !important; padding:0 !important; gap:8px !important; }
+.ga-detail-polished .ga-compact-hero .campaign-detail__hero-budget { flex:0 0 auto !important; width:auto !important; min-width:130px; min-height:0 !important; padding:0 16px 0 0 !important; border:0 !important; border-inline-start:1px solid #e1eaf2 !important; }
+.ga-compact-budget { display:grid; gap:4px; font-size:.75rem; color:#526579; }
+.ga-compact-budget strong { font-size:1.15rem; color:#173a56; }
+.ga-detail-polished .ga-compact-hero .campaign-detail__hero-toolbar { min-height:0 !important; height:auto !important; padding:8px 20px !important; margin:0 !important; }
+.ga-detail-polished .ga-compact-hero .campaign-detail__toolbar-track { min-height:0 !important; padding:0 !important; display:flex !important; flex-wrap:wrap; gap:6px !important; }
+.ga-detail-polished .ga-detail-notice { padding:10px 16px; gap:10px; }
+.ga-detail-polished .ga-detail-notice__icon { flex-basis:32px; height:32px; }
+.ga-detail-polished .ga-detail-notice p { margin:2px 0 0; }
+.ga-detail-polished .campaign-detail__split { align-items:stretch !important; }
+.ga-detail-polished .campaign-detail__split > .campaign-overview-card { height:100% !important; box-sizing:border-box; display:flex !important; flex-direction:column; }
+.ga-detail-polished .campaign-overview-card__main { flex:1; display:flex; flex-direction:column; }
+.ga-detail-polished .campaign-overview-facts,.ga-detail-polished .campaign-overview-metrics { flex:1; align-content:stretch; grid-auto-rows:1fr; margin:0 !important; }
+.ga-detail-polished .campaign-overview-facts__row,.ga-detail-polished .campaign-overview-metrics__item { display:flex !important; align-items:center !important; gap:10px; min-height:64px; padding:10px !important; border:1px solid #e3ebf2 !important; border-radius:10px; }
+.ga-detail-polished .campaign-overview-metrics__item { flex-wrap:wrap; }
+.ga-detail-polished .campaign-overview-metrics__value { margin-inline-start:auto; }
+.ga-detail-polished .campaign-detail__tabs .tab-bar { display:grid !important; grid-template-columns:repeat(6,minmax(0,1fr)); padding:4px !important; gap:4px; }
+.ga-detail-polished .campaign-detail__tabs .tab-bar button { min-height:40px !important; padding:8px !important; justify-content:center; }
+.ga-detail-polished .tab-panel { min-width:0; }
+.ga-detail-polished .campaign-creative-luxe { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch !important; gap:16px; }
+.ga-detail-polished .campaign-creative-luxe__aside { min-width:0; align-self:stretch; padding:16px; border:1px solid #e3ebf2; border-radius:12px; }
+.ga-detail-polished .campaign-detail-panel-stack { display:grid; gap:12px; }
+.ga-detail-polished .campaign-detail-panel__head { margin-bottom:12px !important; padding-bottom:12px !important; }
+.ga-detail-polished .campaign-history-timeline { max-width:none; }
+.ga-detail-polished .ga-detail-no-trend .campaign-analytics-suite__col { align-items:stretch; }
+.ga-detail-polished .ga-detail-no-trend .campaign-analytics-suite__col > section { height:100% !important; }
+.ga-detail-polished .targeting-board-wrap { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:760px) {
+ .ga-detail-polished .ga-compact-hero .campaign-detail__hero-body { flex-wrap:wrap; padding:12px !important; }
+ .ga-detail-polished .ga-compact-hero .campaign-detail__hero-budget { border:0 !important; padding:0 !important; }
+ .ga-detail-polished .ga-compact-hero .campaign-detail__hero-toolbar { padding:8px 12px !important; }
+ .ga-detail-polished .campaign-detail__tabs .tab-bar { display:flex !important; overflow-x:auto; }
+ .ga-detail-polished .campaign-creative-luxe { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:420px) {
+ .ga-detail-polished .campaign-overview-facts,.ga-detail-polished .campaign-overview-metrics { grid-template-columns:minmax(0,1fr); }
+}
