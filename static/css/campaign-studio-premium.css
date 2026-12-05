@@ -1002,14 +1002,14 @@ html.schedule-modal-open{overflow:hidden}
 }
 #campaign-studio .tg-ads-preview__skeleton--short{width:42%}
 #campaign-studio .tg-ads-preview__bubble--bot{
-  background:#f3ecff;
-  border:1px solid rgba(138,110,210,.18);
-  border-radius:14px 14px 14px 5px;
-  box-shadow:0 2px 10px rgba(40,30,70,.08);
+  background:#e8f3fc;
+  border:1px solid rgba(51,144,236,.15);
+  border-radius:14px;
+  box-shadow:0 1px 3px rgba(16,40,64,.08);
 }
 #campaign-studio .tg-ads-preview--bots .tg-ads-preview__ad-badge,
 #campaign-studio .tg-ads-preview__stage.is-bot-banner .tg-ads-preview__ad-badge{
-  background:#8b5cf6;
+  background:#3390ec;
 }
 #campaign-studio .tg-ads-preview__bot-composer{
   display:flex;

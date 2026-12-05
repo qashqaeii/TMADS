@@ -258,7 +258,8 @@ def apply_studio_step(campaign: Campaign, step: int, data, files=None) -> None:
         if campaign.target_type != Campaign.TargetType.SEARCH:
             creative.ad_text = (data.get("ad_text") or "").strip()
         creative.title = (data.get("creative_title") or campaign.name or "").strip()
-        creative.cta_label = (data.get("cta_label") or "").strip()
+        if "cta_label" in data:
+            creative.cta_label = (data.get("cta_label") or "").strip()
         upload = (files or {}).get("creative_media") if files else None
         if upload:
             from apps.campaigns.media_validation import validate_telegram_creative_media

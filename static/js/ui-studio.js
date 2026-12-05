@@ -268,8 +268,6 @@
     }
 
     function resolveCta(destination) {
-      var custom = String(value("cta_label", panel.dataset.previewCta) || "").trim();
-      if (custom) return custom;
       var dest = String(destination || "");
       var isExternal = /^https?:\/\//i.test(dest) && !/(?:t\.me|telegram\.me)\//i.test(dest);
       if (isExternal) {
