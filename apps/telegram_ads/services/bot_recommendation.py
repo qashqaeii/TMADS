@@ -293,6 +293,11 @@ def score_catalog_entry(
     if entry.priority:
         score += max(-20, min(20, int(entry.priority)))
 
+    # Behavioral and popularity signals may rank relevant bots, never establish relevance.
+    if seed.category and cand_category and seed.category != cand_category:
+        return None
+    if not any(reason in reasons for reason in ("related", "category", "tags", "topics")):
+        return None
     if score < MIN_RECOMMENDATION_SCORE:
         return None
 
