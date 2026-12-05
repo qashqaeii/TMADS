@@ -86,6 +86,11 @@
   </article>
 
 
+  {% if campaign.status == "awaiting_telegram" %}
+  <section class="ga-panel" role="status"><div class="ga-panel-body"><strong>تبلیغ در انتظار بررسی تلگرام است</strong><p class="muted">ثبت تبلیغ به معنی شروع نمایش نیست. پس از تأیید تلگرام، وضعیت و آمار در همین صفحه به‌روز می‌شوند. نیازی به ارسال یا پرداخت مجدد نیست.</p></div></section>
+  {% elif campaign.status == "reconciliation" %}
+  <section class="ga-panel" role="status"><div class="ga-panel-body"><strong>در حال بررسی نتیجه ارسال</strong><p class="muted">تیم عملیات نتیجه را تطبیق می‌دهد. سفارش جدید ثبت نکنید.</p></div></section>
+  {% endif %}
   <div class="ga-live-panel" data-ga-live-panel>
   {% include "includes/campaign_metrics_strip.html" with kpi_ribbon_mode="ref" %}
   </div>

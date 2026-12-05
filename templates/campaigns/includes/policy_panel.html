@@ -40,7 +40,7 @@
         </div>
       </li>
       {% empty %}
-      <li class="policy-findings__empty">مورد مهمی یافت نشد. می‌توانید ادامه دهید.</li>
+      <li class="policy-findings__empty">{% if blocked or review or warning %}جزئیات نتیجه در دسترس نیست؛ برای تصمیم‌گیری بررسی مجدد لازم است.{% else %}در بررسی فعلی مورد مهمی یافت نشد. تأیید نهایی با تلگرام است.{% endif %}</li>
       {% endfor %}
     </ul>
 

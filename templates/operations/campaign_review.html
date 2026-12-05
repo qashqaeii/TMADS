@@ -73,7 +73,7 @@
           </div>
           <div class="ops-review-fact">
             <span>هدف</span>
-            <strong>{{ campaign.get_objective_display|default:"—" }}</strong>
+            <strong>{% if campaign.targeting.config.bot_ids %}{{ campaign.targeting.config.bot_ids|length|persian_digits }} ربات{% elif campaign.targeting.config.api_target.bot_ids %}{{ campaign.targeting.config.api_target.bot_ids|length|persian_digits }} ربات{% else %}{{ campaign.get_objective_display|default:"—" }}{% endif %}</strong>
           </div>
           {% if order %}
           <div class="ops-review-fact">

@@ -52,3 +52,25 @@ def test_remote_sync_preserves_unknown_status_and_financial_lock():
     campaign.refresh_from_db()
     assert campaign.status == Campaign.Status.RECONCILIATION
     assert campaign.name == "T"
+
+
+@pytest.mark.django_db
+def test_remote_transition_notifies_once_and_preserves_targeting():
+    from apps.campaigns.models import CampaignTargeting
+    from apps.notifications.models import Notification
+    from apps.telegram_ads.services.sync import _sync_campaign_from_remote
+
+    user = User.objects.create_user(username="sync-transition", password="x")
+    customer = user.customer_profile
+    campaign = Campaign.objects.create(customer=customer, name="T", status=Campaign.Status.AWAITING_TELEGRAM)
+    targeting = CampaignTargeting.objects.create(campaign=campaign, config={"bot_ids": ["@original"]})
+    ad = TelegramAdvertisement.objects.create(campaign=campaign, remote_ad_id="48",
+        remote_status_raw={"status": "active", "target": {"bot_ids": ["@remote"]}})
+    for _ in range(2):
+        _sync_campaign_from_remote(ad, include_target=True)
+    campaign.refresh_from_db()
+    targeting.refresh_from_db()
+    assert campaign.status == Campaign.Status.ACTIVE
+    assert targeting.config["bot_ids"] == ["@original"]
+    assert targeting.config["api_target"]["bot_ids"] == ["@remote"]
+    assert Notification.objects.filter(customer=customer, related_campaign_id=campaign.pk).count() == 1
