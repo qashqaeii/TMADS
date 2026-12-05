@@ -847,6 +847,27 @@
       var user = "@" + String(bot.username || payload.username || "").replace(/^@+/, "");
       var state = payload.eligibility || "unknown";
       preview.className = "bot-target-preview " + eligibilityClass(state);
+      preview.setAttribute("aria-live", "polite");
+      preview.setAttribute("aria-busy", payload.loading ? "true" : "false");
+      if (payload.loading) {
+        preview.classList.add("bot-target-preview--scanning");
+        var scanner = document.createElement("span");
+        scanner.className = "bot-scan__avatar";
+        scanner.setAttribute("aria-hidden", "true");
+        scanner.textContent = "⌕";
+        var details = document.createElement("div");
+        details.className = "bot-scan__details";
+        details.appendChild(textNode("strong", "bot-scan__title", "در حال شناسایی ربات"));
+        details.appendChild(textNode("span", "bot-scan__username", user, "ltr"));
+        var track = document.createElement("span");
+        track.className = "bot-scan__track";
+        track.setAttribute("aria-hidden", "true");
+        details.appendChild(track);
+        var status = textNode("span", "bot-scan__status", "بررسی اطلاعات و صلاحیت تبلیغاتی");
+        status.setAttribute("role", "status");
+        preview.append(scanner, details, status);
+        return;
+      }
       appendBotContent(preview, "bot-target-preview", bot.title || payload.username, user, payload.message_fa, bot.photo_url);
       if (addBtn) addBtn.disabled = items.length >= 100 || !lastResolve ||
         payload.hard_block || state === "insufficient_audience" || state === "invalid_bot";
@@ -939,7 +960,7 @@
       lastResolve = null;
       if (inflight && inflight.abort) inflight.abort();
       if (addBtn) addBtn.disabled = true;
-      renderPreview(input.value.trim() ? {eligibility: "unknown", username: normalize(input.value), message_fa: "در حال بررسی ربات…"} : null);
+      renderPreview(input.value.trim() ? {eligibility: "unknown", loading: true, username: normalize(input.value), message_fa: "در حال بررسی ربات…"} : null);
       resolveDebounced();
     });
 
