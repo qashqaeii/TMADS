@@ -192,6 +192,8 @@ def search_locations(country_code: str, query: str, *, limit: int = 20, raise_on
 def resolve_bot(username: str) -> dict[str, Any]:
     try:
         result: BotEligibilityResult = check_bot_eligibility(username)
+        if result.ok and result.verified and result.eligibility == "eligible":
+            _remember_public_bot(result.username, result.bot)
         return result.to_json()
     except Exception:
         logger.exception("resolve_bot programming error")
@@ -217,3 +219,29 @@ def resolve_channel(username: str):
         return {"ok":True, "channel":data}
     except TelegramAdsError:
         return {"ok":False, "pending":True, "error":"بررسی کانال در حال حاضر ممکن نیست."}
+
+
+def _remember_public_bot(username, metadata):
+    """Learn public, officially verified metadata without storing customer identity."""
+    from apps.telegram_ads.models import TargetBotCatalogEntry
+    from apps.telegram_ads.services.bot_recommendation import infer_signals_from_text
+
+    at, _ = parse_bot_peer_input(str(metadata.get("username") or username or ""))
+    if not at or type(metadata.get("bot_id")) is not int or metadata["bot_id"] <= 0:
+        return
+    title = re.sub(r"<[^>]*>", "", str(metadata.get("title") or "")).strip()[:200]
+    category, tags = infer_signals_from_text(at, title)
+    photo = str(metadata.get("photo_url") or "").strip()
+    if not re.fullmatch(r"https://[^\s<>\"']+", photo):
+        photo = ""
+    try:
+        # Preserve curated classifications, disabled entries and existing metadata.
+        row = TargetBotCatalogEntry.objects.filter(username__iexact=at).first()
+        if row is None:
+            TargetBotCatalogEntry.objects.get_or_create(
+                username=at.casefold(),
+                defaults={"title": title, "photo_url": photo[:500],
+                          "category": category, "tags": sorted(tags)},
+            )
+    except Exception:
+        logger.exception("public bot catalog learning failed")
