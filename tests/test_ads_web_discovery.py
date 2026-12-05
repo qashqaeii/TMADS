@@ -1,8 +1,8 @@
 from unittest.mock import patch, MagicMock
-from django.test import SimpleTestCase
+from django.test import TestCase
 from apps.telegram_ads.services.telegram_ads_web import TelegramAdsWebClient, WebDiscoveryUnavailable
 
-class WebDiscoveryTests(SimpleTestCase):
+class WebDiscoveryTests(TestCase):
     @patch.dict("os.environ", {"TELEGRAM_ADS_WEB_COOKIE": "test-cookie", "TELEGRAM_ADS_WEB_HASH": "0123456789abcdef"})
     @patch("apps.telegram_ads.services.telegram_ads_web.requests.Session")
     def test_two_stage_lookup(self, factory):
