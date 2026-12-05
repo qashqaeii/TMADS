@@ -707,6 +707,9 @@
       similarSelected = {};
       activeSimilarSeed = "";
       discoveryGeneration += 1;
+      clearTimeout(discoveryRetryTimer);
+      discoveryRetryTimer = null;
+      discoveryRetryCount = 0;
       discoveryQueue = [];
       discoverySeen = Object.create(null);
       if (similarInflight && similarInflight.abort) similarInflight.abort();
@@ -717,6 +720,8 @@
     var discoverySeen = Object.create(null);
     var discoveryRunning = false;
     var discoveryGeneration = 0;
+    var discoveryRetryTimer = null;
+    var discoveryRetryCount = 0;
 
     function discoveryKey(value) {
       return normalize(value).toLowerCase();
@@ -760,7 +765,7 @@
     }
 
     async function drainDiscovery() {
-      if (discoveryRunning || !discoveryQueue.length || items.length >= 100) return;
+      if (discoveryRunning || discoveryRetryTimer || !discoveryQueue.length || items.length >= 100) return;
       discoveryRunning = true;
       var generation = discoveryGeneration;
       try {
@@ -788,12 +793,19 @@
               setSimilarStatus(data.message_fa || "دریافت پیشنهادها موقتاً ممکن نیست.");
               if (!similarSuggestions.length) renderSimilarEmpty(data.message_fa);
               if (response.status === 429) {
-                discoveryQueue.forEach(function (s) { delete discoverySeen[discoveryKey(s)]; });
-                discoveryQueue = [];
+                discoverySeen[key] = "queued";
+                discoveryQueue.unshift(seed);
+                var retryAfter = Number(response.headers.get("Retry-After"));
+                var delay = Math.max(1000, retryAfter > 0 ? retryAfter * 1000 : Math.min(60000, 5000 * Math.pow(2, Math.min(discoveryRetryCount++, 4))));
+                discoveryRetryTimer = setTimeout(function () {
+                  discoveryRetryTimer = null;
+                  drainDiscovery();
+                }, delay);
                 return;
               }
               continue;
             }
+            discoveryRetryCount = 0;
             discoverySeen[key] = "done";
             var known = new Set(similarSuggestions.map(function (row) { return discoveryKey(row.username); }));
             var existing = new Set(items.map(function (it) { return discoveryKey(it.username); }));
@@ -868,8 +880,8 @@
       lastResolve = { query: query, payload: payload };
       renderPreview(payload);
       if (payload.eligibility === "eligible" && payload.verified) {
-        fetchSimilarDebounced(query);
-      } else if (payload.hard_block || payload.eligibility === "invalid_bot") {
+        fetchSimilar(query);
+      } else if ((payload.hard_block || payload.eligibility === "invalid_bot") && !items.length) {
         hideSimilar();
       }
     }
@@ -1073,8 +1085,8 @@
           };
           renderList();
           syncHidden();
-          if (j.eligibility === "eligible" && j.verified && !activeSimilarSeed) {
-            fetchSimilarDebounced(items[currentIndex].username);
+          if (j.eligibility === "eligible" && j.verified) {
+            fetchSimilar(items[currentIndex].username);
           }
         })
         .catch(function () {});
@@ -1642,6 +1654,9 @@
       similarSelected = {};
       activeSimilarSeed = "";
       discoveryGeneration += 1;
+      clearTimeout(discoveryRetryTimer);
+      discoveryRetryTimer = null;
+      discoveryRetryCount = 0;
       discoveryQueue = [];
       discoverySeen = Object.create(null);
       if (similarInflight && similarInflight.abort) similarInflight.abort();
@@ -1652,6 +1667,8 @@
     var discoverySeen = Object.create(null);
     var discoveryRunning = false;
     var discoveryGeneration = 0;
+    var discoveryRetryTimer = null;
+    var discoveryRetryCount = 0;
 
     function discoveryKey(value) {
       return normalize(value).toLowerCase();
@@ -1695,7 +1712,7 @@
     }
 
     async function drainDiscovery() {
-      if (discoveryRunning || !discoveryQueue.length || items.length >= 100) return;
+      if (discoveryRunning || discoveryRetryTimer || !discoveryQueue.length || items.length >= 100) return;
       discoveryRunning = true;
       var generation = discoveryGeneration;
       try {
@@ -1723,12 +1740,19 @@
               setSimilarStatus(data.message_fa || "دریافت پیشنهادها موقتاً ممکن نیست.");
               if (!similarSuggestions.length) renderSimilarEmpty(data.message_fa);
               if (response.status === 429) {
-                discoveryQueue.forEach(function (s) { delete discoverySeen[discoveryKey(s)]; });
-                discoveryQueue = [];
+                discoverySeen[key] = "queued";
+                discoveryQueue.unshift(seed);
+                var retryAfter = Number(response.headers.get("Retry-After"));
+                var delay = Math.max(1000, retryAfter > 0 ? retryAfter * 1000 : Math.min(60000, 5000 * Math.pow(2, Math.min(discoveryRetryCount++, 4))));
+                discoveryRetryTimer = setTimeout(function () {
+                  discoveryRetryTimer = null;
+                  drainDiscovery();
+                }, delay);
                 return;
               }
               continue;
             }
+            discoveryRetryCount = 0;
             discoverySeen[key] = "done";
             var known = new Set(similarSuggestions.map(function (row) { return discoveryKey(row.username); }));
             var existing = new Set(items.map(function (it) { return discoveryKey(it); }));
