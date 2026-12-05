@@ -2,15 +2,14 @@
 {% load core_filters humanize static ton_display %}
 {% block container_class %}container-wide{% endblock %}
 {% block page_title %}کمپین‌ها{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/gramads-campaign-clean.css' %}">{% endblock %}
 {% block charts_head %}
 {% if has_portfolio_chart %}{% include "includes/charts_exec_scripts.html" %}{% endif %}
 {% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
-<div class="app-stack campaigns-page campaigns-page--luxe ui-campaign-list ga-campaign-workspace ga-atlas-campaigns">
-<div class="campaigns-list-hero-shell motion-reveal">
-{% include "campaigns/includes/list_page_header.html" %}
-</div>
+<div class="app-stack campaigns-page campaigns-page--luxe ui-campaign-list ga-campaign-workspace ga-atlas-campaigns ga-campaign-clean">
+
 
 <div class="ga-live-panel" data-ga-live-panel>
 {% include "includes/portfolio_metric_strip.html" %}
@@ -38,6 +37,7 @@
       </p>
     </div>
     <div class="table-toolbar__cluster campaigns-table__tools">
+      <a class="btn btn-primary ga-campaign-create" href="{% url 'campaigns:wizard_new' %}">{% include "includes/gramads_workspace_icon.html" with name="plus" size="sm" %} ساخت کمپین</a>
       <label class="campaigns-table__density campaigns-table__density--desktop table-density-toggle" title="نمایش ستون‌های تکمیلی در جدول">
         <input type="checkbox" id="campaign-advanced-cols" class="table-density-toggle__input campaigns-table__density-input">
         <span class="campaigns-table__density-ui" aria-hidden="true"></span>
@@ -208,7 +208,7 @@
       {% if c.status == 'draft' or c.status == 'awaiting_payment' %}
       <footer class="campaigns-mobile-card__foot">
         {% if c.status == 'draft' %}
-        <a class="campaigns-table__link-btn campaigns-table__link-btn--primary" href="{% url 'campaigns:wizard' c.id %}">ادامه ویزارد</a>
+        <a class="campaigns-table__link-btn campaigns-table__link-btn--primary" href="{% url 'campaigns:wizard' c.id %}">ادامه ساخت کمپین</a>
         {% endif %}
         {% include "includes/campaign_delete_form.html" with campaign=c %}
       </footer>
