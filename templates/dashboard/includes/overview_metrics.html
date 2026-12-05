@@ -1,6 +1,6 @@
 {% load core_filters %}
 <section class="ga-home-metrics" aria-label="عملکرد تبلیغات">
-  <div class="ga-atlas-section-head"><h2>عملکرد تبلیغات</h2><span>آمار کمپین‌های متصل</span></div>
+
   <div class="ga-home-metric-grid ga-signature-kpis ga-signature-kpis--dashboard" role="list">
     <article class="ga-home-metric ga-home-metric--primary" data-kpi-state="{% if portfolio.has_impressions %}ready{% else %}missing{% endif %}" role="listitem">
       <div class="ga-home-metric-label"><span>نمایش تبلیغات</span><span class="ga-home-metric-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="eye" size="sm" %}</span></div>
