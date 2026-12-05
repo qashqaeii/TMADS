@@ -9,9 +9,9 @@
       <span class="tm-ai-chevron" aria-hidden="true">{% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</span>
     </button>
     <dialog id="tm-ai-planner-dialog" class="tm-ai-dialog" aria-labelledby="tm-ai-dialog-title">
-      <header class="tm-ai-dialog-head"><div><h2 id="tm-ai-dialog-title">استراتژیست هوشمند کمپین</h2><p>کسب‌وکار خود را معرفی کنید تا مسیر مناسب تبلیغ را پیشنهاد دهیم.</p></div><button type="button" data-ai-close aria-label="بستن دستیار" class="tm-ai-close">{% include "includes/lucide_icon.html" with name="x" size="md" %}</button></header>
+      <header class="tm-ai-dialog-head"><div><h2 id="tm-ai-dialog-title">{% include "includes/ai_icon.html" with size="md" %} دستیار هوشمند کمپین</h2><p>کسب‌وکار خود را معرفی کنید تا مسیر مناسب تبلیغ را پیشنهاد دهیم.</p></div><button type="button" data-ai-close aria-label="بستن دستیار" class="tm-ai-close">{% include "includes/lucide_icon.html" with name="x" size="md" %}</button></header>
     <div class="tm-ai-body">
-      <div class="tm-ai-welcome"><span class="tm-ai-orb" aria-hidden="true">{% include "includes/ai_icon.html" with size="lg" %}</span><h3>برای چه کسب‌وکاری تبلیغ می‌کنیم؟</h3><p>توضیح دهید یا با میکروفون صحبت کنید؛ برای شروع یک برنامه پیشنهادی می‌سازیم.</p></div>
+      <div class="tm-ai-welcome"><h3>برای چه کسب‌وکاری تبلیغ می‌کنیم؟</h3><p>بنویسید یا صحبت کنید تا برنامه تبلیغاتی مناسب شما را پیشنهاد دهیم.</p></div>
       <div class="tm-ai-fields">
         <div class="tm-ai-field tm-ai-field--wide">
           <label for="tm-ai-plan-brief">درباره کسب‌وکارتان بگویید</label><div class="tm-ai-composer">
@@ -19,12 +19,12 @@
         </div>
         <div class="tm-ai-goals tm-ai-field--wide" aria-label="هدف‌های پیشنهادی"><button type="button" data-ai-goal-choice="leads">جذب مشتری</button><button type="button" data-ai-goal-choice="sales">افزایش فروش</button><button type="button" data-ai-goal-choice="awareness">معرفی برند</button><button type="button" data-ai-goal-choice="community">رشد کانال</button></div><div class="tm-ai-field">
           <label for="tm-ai-plan-audience">مشتریان مورد نظر <small>(اختیاری)</small></label>
-          <input id="tm-ai-plan-audience" data-ai-audience maxlength="400" placeholder="مثلاً مدیران فروش آنلاین یا علاقه‌مندان آموزش زبان">
+          <input id="tm-ai-plan-audience" data-ai-audience maxlength="400" placeholder="مثلاً خریداران لباس">
         </div>
         <div class="tm-ai-field">
           <label for="tm-ai-plan-goal">هدف تبلیغ شما چیست؟</label>
           <select id="tm-ai-plan-goal" data-ai-goal>
-            <option value="">پیشنهاد خودکار بر اساس توضیح</option>
+            <option value="">انتخاب خودکار</option>
             <option value="awareness">شناخته‌شدن برند / محصول</option>
             <option value="traffic">افزایش بازدید مقصد</option>
             <option value="leads">جذب مشتری و دریافت پیام</option>
@@ -34,14 +34,14 @@
           </select>
         </div>
       </div>
-      <p class="tm-ai-hint">گفتار توسط سرویس تشخیص گفتار مرورگر پردازش می‌شود. متن را پیش از ارسال بررسی کنید و اطلاعات حساس وارد نکنید.</p>
+      <p class="tm-ai-hint">گفتار توسط مرورگر پردازش می‌شود؛ اطلاعات حساس وارد نکنید.</p>
       <button type="button" class="btn btn-ghost tm-ai-button" data-ai-generate>
         <span data-ai-label>دریافت برنامه پیشنهادی</span>
         {% include "includes/ai_icon.html" with size="sm" %}
       </button>
       <p class="tm-ai-status" data-ai-status role="status"></p>
       <div class="tm-ai-results" data-ai-results hidden></div>
-      <p class="tm-ai-hint">پیشنهادها تضمین نتیجه نیستند. با تأیید شما فقط نام کمپین و نوع نمایش تغییر می‌کند؛ سایر تنظیمات را خودتان بررسی کنید.</p>
+      <p class="tm-ai-hint">با تأیید شما فقط نام کمپین و نوع نمایش تغییر می‌کند. نتیجه تبلیغ تضمین‌شده نیست.</p>
     </div>
   </dialog>
 </section>
