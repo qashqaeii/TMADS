@@ -162,9 +162,13 @@ CELERY_BEAT_SCHEDULE = {
         "task": "apps.telegram_ads.tasks.task_emit_budget_alerts",
         "schedule": 3600.0,
     },
-    "sync-remote-ads-list-daily": {
+    "settle-pending-allocations": {
+        "task": "apps.finance.tasks.task_settle_pending_allocations",
+        "schedule": 300.0,
+    },
+    "sync-remote-ads-list-periodic": {
         "task": "apps.telegram_ads.tasks.task_sync_remote_ads",
-        "schedule": 86400.0,
+        "schedule": 300.0,
     },
     "refresh-ton-exchange-rate": {
         "task": "apps.finance.tasks.refresh_ton_exchange_rate",
