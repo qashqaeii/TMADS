@@ -143,12 +143,6 @@
         <span class="ga-atlas-breadcrumb-separator" aria-hidden="true">/</span><span class="topbar-title">{% block page_title %}داشبورد{% endblock %}</span>
       </div>
       <div class="topbar__cluster topbar__cluster--end topbar-actions" role="group" aria-label="میانبرهای حساب">
-        {% if user.role == "customer" %}
-        <a class="topbar-action topbar-action--primary topbar-cta" href="{% url 'campaigns:wizard_new' %}" aria-label="کمپین جدید">
-          {% include "includes/lucide_icon.html" with name="plus" size="btn" %}
-          <span class="topbar-cta__label">کمپین جدید</span>
-        </a>
-        {% endif %}
         <div class="ga-header-rate" data-ga-live-rate data-ga-header-rate-url="{% url 'dashboard:live_gram_rate' %}">{% include "includes/live_gram_rate_chip.html" with ton_rate_display=header_gram_rate %}</div>
         <span class="ga-header-divider" aria-hidden="true"></span>
         {% if user.role == "customer" %}
