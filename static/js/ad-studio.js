@@ -598,7 +598,15 @@
       body.className = prefix + "__body";
       body.appendChild(textNode("strong", prefix + "__title", title, "auto"));
       body.appendChild(textNode("span", prefix + "__user", user, "ltr"));
-      if (message) body.appendChild(textNode("p", prefix + "__status", message));
+      if (parent.classList.contains("bot-target-card--eligible")) {
+        var status = textNode("span", prefix + "__status", "تأیید شده");
+        var check = textNode("span", "bot-target-check", "✓");
+        check.setAttribute("aria-hidden", "true");
+        status.appendChild(check);
+        body.appendChild(status);
+      } else if (message) {
+        body.appendChild(textNode("p", prefix + "__status", message));
+      }
       parent.append(img, body);
     }
 
