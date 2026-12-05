@@ -24,8 +24,8 @@ logger = logging.getLogger(__name__)
 
 CACHE_TTL_SECONDS = 30 * 60
 DEFAULT_LIMIT = 12
-MAX_LIMIT = 24
-MAX_VERIFY_ATTEMPTS = 36
+MAX_LIMIT = 50
+MAX_VERIFY_ATTEMPTS = 60
 
 
 @dataclass
@@ -105,7 +105,7 @@ def _account_scope_for_customer(customer) -> str:
 def _cache_key(seed: str, *, account_scope: str, exclude_keys: tuple[str, ...], limit: int) -> str:
     excl = ",".join(exclude_keys[:100])
     digest = hashlib.sha256(f"{seed}|{excl}|{limit}".encode()).hexdigest()[:24]
-    return f"tmads:similar_bots:v4:{account_scope}:{digest}"
+    return f"tmads:similar_bots:v5:{account_scope}:{digest}"
 
 
 def _sanitize_exclude(raw: list[str] | None) -> list[str]:
@@ -264,7 +264,7 @@ class SimilarBotsService:
         else:
             items = []
         # Catalog supplements subsequent selections, or serves as a fallback when Telegram is unavailable.
-        if (remote is None or bool(exclude)) and len(items) < limit:
+        if (remote is None or any(x.casefold() != seed_at.casefold() for x in exclude_list)) and len(items) < limit:
             blocked.update(i.username.casefold().lstrip("@") for i in items)
             try:
                 candidates = self.adapter.recommend(

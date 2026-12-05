@@ -286,6 +286,17 @@ class TelegramAdsClient:
         return self._run("resolve_target_channel", lambda client: _model_to_dict(
             client.get_target_channel(channel, for_excluding=True) if for_excluding else client.get_target_channel(channel)))
 
+    def get_similar_bots(self, *, bot: str) -> Any:
+        """Probe the ads API using the current authorized platform client."""
+        def _call(client):
+            target = _model_to_dict(client.get_target_bot(bot.lstrip('@')))
+            raw = target.get('raw') if isinstance(target.get('raw'), dict) else target
+            value = raw.get('val') or target.get('val')
+            if not isinstance(value, str) or not value:
+                raise TelegramAdsError('Ads API did not return a web targeting value')
+            return client.call('getSimilarBots', {'bots': value})
+        return self._run('get_similar_bots', _call)
+
     def get_similar_channels(
         self,
         *,
