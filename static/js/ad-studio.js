@@ -746,8 +746,10 @@
       discoverySeen = Object.create(null);
       discoveryFound = new Set();
       discoveryRequests = 0;
+      discoveryStarted = false;
       if (similarInflight && similarInflight.abort) similarInflight.abort();
       updateSimilarAddState();
+      updateDiscoveryMore();
     }
 
     var discoveryQueue = [];
@@ -760,6 +762,27 @@
     var discoveryRequests = 0;
     var discoveryLimit = 100;
     var discoveryRequestLimit = 20;
+    var discoveryStarted = false;
+    var discoveryMore = null;
+
+    function updateDiscoveryMore() {
+      if (!similarBody || !similarBody.parentNode) return;
+      if (!discoveryMore) {
+        discoveryMore = document.createElement('button');
+        discoveryMore.type = 'button';
+        discoveryMore.className = 'btn btn-secondary';
+        discoveryMore.style.marginBlock = '12px';
+        similarBody.parentNode.insertBefore(discoveryMore, similarBody.nextSibling);
+        discoveryMore.addEventListener('click', function () {
+          if (discoveryRunning || discoveryStopped()) return;
+          if (!discoveryQueue.length && activeSimilarSeed) discoveryQueue.push(activeSimilarSeed);
+          drainDiscovery();
+        });
+      }
+      discoveryMore.hidden = !activeSimilarSeed || discoveryFound.size >= discoveryLimit || discoveryRequests >= discoveryRequestLimit || items.length >= 100;
+      discoveryMore.disabled = discoveryRunning;
+      discoveryMore.textContent = discoveryRunning ? 'در حال کشف…' : 'کشف بیشتر';
+    }
 
     function discoveryStopped() {
       if (discoveryFound.size < discoveryLimit && discoveryRequests < discoveryRequestLimit && items.length < 100) return false;
@@ -805,15 +828,20 @@
         discoverySeen[key] = "queued";
         discoveryQueue.push(seed);
       }
-      drainDiscovery();
+      updateDiscoveryMore();
+      if (!discoveryStarted && !discoveryRunning) {
+        discoveryStarted = true;
+        drainDiscovery();
+      }
     }
 
     async function drainDiscovery() {
       if (discoveryStopped() || discoveryRunning || discoveryRetryTimer || !discoveryQueue.length) return;
       discoveryRunning = true;
+      updateDiscoveryMore();
       var generation = discoveryGeneration;
       try {
-        while (discoveryQueue.length && generation === discoveryGeneration && !discoveryStopped()) {
+        if (discoveryQueue.length && generation === discoveryGeneration && !discoveryStopped()) {
           discoveryRequests += 1;
           var seed = discoveryQueue.shift();
           var key = discoveryKey(seed);
@@ -837,19 +865,7 @@
               delete discoverySeen[key];
               setSimilarStatus(data.message_fa || "دریافت پیشنهادها موقتاً ممکن نیست.");
               if (!similarSuggestions.length) renderSimilarEmpty(data.message_fa);
-              if (response.status === 429 && discoveryRetryCount < 3 && !discoveryStopped()) {
-                discoveryRetryCount += 1;
-                discoverySeen[key] = "queued";
-                discoveryQueue.unshift(seed);
-                var retryAfter = Number(response.headers.get("Retry-After"));
-                var delay = Math.max(1000, retryAfter > 0 ? retryAfter * 1000 : Math.min(60000, 5000 * Math.pow(2, Math.min(discoveryRetryCount - 1, 4))));
-                discoveryRetryTimer = setTimeout(function () {
-                  discoveryRetryTimer = null;
-                  drainDiscovery();
-                }, delay);
-                return;
-              }
-              continue;
+              return;
             }
             discoveryRetryCount = 0;
             discoverySeen[key] = "done";
@@ -877,7 +893,8 @@
         }
       } finally {
         discoveryRunning = false;
-        if (!discoveryStopped() && discoveryQueue.length) drainDiscovery();
+        discoveryStopped();
+        updateDiscoveryMore();
       }
     }
     var fetchSimilarDebounced = debounce(function (seed) {
