@@ -8,11 +8,8 @@
 {% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
-<div class="dash-home--premium gramads-overview ga-command ga-workspace-system ga-atlas-dashboard">
-  <header class="ga-home-header ga-atlas-masthead ga-signature-heading ga-violet-hero">
-<div class="ga-violet-welcome"><h1>داشبورد</h1><p>سلام، {{ user.get_full_name|default:user.get_username }}؛ عملکرد تبلیغات خود را در یک نگاه بررسی کنید.</p></div>
-<div class="ga-home-toolbar"><div class="ga-violet-rate ga-live-panel" data-ga-live-rate data-ga-live-panel>{% include "includes/live_gram_rate_chip.html" %}</div><a class="ga-home-cta btn btn-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/gramads_workspace_icon.html" with name="plus" size="btn" %} ساخت کمپین</a></div>
-</header>
+<div class="dash-home--premium gramads-overview ga-command ga-workspace-system ga-atlas-dashboard ga-dashboard-clean">
+
 
   <div class="ga-live-panel" data-ga-live-panel>
   {% include "dashboard/includes/overview_metrics.html" with active_count=active_count total_campaigns=total_campaigns impressions=impressions clicks=clicks ctr=ctr %}
@@ -107,12 +104,7 @@
     </article>
     <div class="ga-home-bottom ga-bottom-rail">
       {% include "dashboard/includes/overview_activity.html" %}
-      <article class="ga-home-panel ga-home-quick-card"><header class="ga-home-panel-head"><h2 class="ga-home-panel-title">{% include "includes/gramads_workspace_icon.html" with name="layout-grid" %} دسترسی سریع</h2></header><nav class="ga-home-quick-nav ga-quick-nav" aria-label="دسترسی سریع">
-        <a href="{% url 'campaigns:list' %}">{% include "includes/gramads_workspace_icon.html" with name="megaphone" size="sm" %}<span>مدیریت کمپین‌ها</span></a>
-        <a href="{% url 'finance:transactions' %}">{% include "includes/gramads_workspace_icon.html" with name="wallet" size="sm" %}<span>تراکنش‌ها</span></a>
-        <a href="{% url 'accounts:related_account' %}">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="sm" %}<span>حساب تبلیغاتی</span></a>
-        <a href="{% url 'support:list' %}">{% include "includes/gramads_workspace_icon.html" with name="headphones" size="sm" %}<span>پشتیبانی</span></a>
-      </nav></article>
+
     </div>
   </section>
 <nav class="ga-violet-mobile-nav" aria-label="ناوبری سریع موبایل">
@@ -132,7 +124,7 @@
   (window.tmadsRunWhenReady || function (cb) { cb(); })(function () {
     const chart = TMADSCharts.portfolioChart(el, data, { dashboardHome: true });
     if (!chart) return;
-    chart.setOption({color:['#b9a2f5','#7040d5'],series:[{itemStyle:{color:'#c4b1f8'}},{itemStyle:{color:'#7040d5'},lineStyle:{color:'#7040d5'}}]});
+
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const syncMotion = () => chart.setOption({animation: !motion.matches});
     if (motion.addEventListener) motion.addEventListener('change', syncMotion);
