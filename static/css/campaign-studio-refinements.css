@@ -481,3 +481,9 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .creative-voice [data-ai-mic][aria-pressed=true]{color:#a83d4d;background:#fff1f2;box-shadow:0 0 0 3px #fce1e5}
 #campaign-studio .creative-voice small{font-size:.72rem;color:var(--studio-muted,#667085)}
 #campaign-studio .tm-ai--creative[aria-busy=true] [data-ai-generate]{cursor:wait;opacity:.7}
+
+#campaign-studio .creative-ai-field{display:inline-flex;align-items:center;gap:5px;border:1px solid #e3d9f6;background:#faf7ff;color:#6941c6;border-radius:8px;min-height:34px;padding:5px 9px;font-size:.75rem}
+#campaign-studio .tm-ai--creative[aria-busy=true] [data-ai-status]{position:relative;padding-bottom:10px}
+#campaign-studio .tm-ai--creative[aria-busy=true] [data-ai-status]::after{content:"";position:absolute;inset:auto 0 0;height:3px;border-radius:4px;background:linear-gradient(90deg,#eee7fa 0%,#8963ce 50%,#eee7fa 100%);background-size:200% 100%;animation:creative-ai-sweep 1.4s linear infinite}
+@keyframes creative-ai-sweep{to{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){#campaign-studio .tm-ai--creative[aria-busy=true] [data-ai-status]::after{animation:none}}
