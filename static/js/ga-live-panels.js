@@ -182,10 +182,28 @@
     }
   }
 
+  function startHeaderRate() {
+    var node = document.querySelector("[data-ga-header-rate-url]");
+    if (!node) return;
+    var busy = false;
+    async function refresh() {
+      if (busy || document.hidden) return;
+      busy = true;
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 15000);
+      try { applyRateHtml(await fetchRate(node.getAttribute("data-ga-header-rate-url"), controller.signal)); }
+      catch (e) { /* retain last rendered rate */ }
+      finally { clearTimeout(timeout); busy = false; }
+    }
+    var root = document.querySelector("[data-ga-live-boot][data-ga-live-rate-url]");
+    if (!root) refresh();
+    setInterval(refresh, 60000);
+  }
+  function start() { boot(); startHeaderRate(); }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
+    document.addEventListener("DOMContentLoaded", start);
   } else {
-    boot();
+    start();
   }
 
   window.GramAdsLive = {
