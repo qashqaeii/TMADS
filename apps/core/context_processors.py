@@ -16,7 +16,16 @@ def site_settings(request):
             "reserved_toman": wallet.reserved_irr // 10,
         }
 
+    header_gram_rate = None
+    if getattr(getattr(request, "user", None), "is_authenticated", False):
+        try:
+            from apps.finance.services.ton_exchange_rate import get_ui_rate_snapshot
+            header_gram_rate = get_ui_rate_snapshot()
+        except Exception:
+            pass  # Keep the workspace usable if the rate provider is unavailable.
+
     return {
+        "header_gram_rate": header_gram_rate,
         "PRODUCT_NAME": settings.PRODUCT_NAME,
         "PRODUCT_TAGLINE": settings.PRODUCT_TAGLINE,
         "APP_ENV": settings.APP_ENV,
