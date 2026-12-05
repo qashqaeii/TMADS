@@ -1,10 +1,10 @@
-from django.test import SimpleTestCase
+from django.test import TestCase
 
 from apps.telegram_ads.diagnostics import safe_api_error_metadata
 from apps.telegram_ads.exceptions import TelegramAdsApiError
 
 
-class SafeApiErrorMetadataTests(SimpleTestCase):
+class SafeApiErrorMetadataTests(TestCase):
     def test_structured_error_without_sensitive_description(self):
         exc = TelegramAdsApiError("BUDGET_INVALID", description="secret token abc", method="createAd")
         self.assertEqual(safe_api_error_metadata(exc), {

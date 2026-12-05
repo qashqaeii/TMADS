@@ -1,9 +1,9 @@
 from decimal import Decimal
-from django.test import SimpleTestCase
+from django.test import TestCase
 from apps.telegram_ads.management.commands.recover_central_submission import verify_baseline
 
 
-class RecoveryBaselineTests(SimpleTestCase):
+class RecoveryBaselineTests(TestCase):
     def setUp(self):
         self.account = {"account_id": "1", "currency": "TON", "remaining_budget": "4.01348"}
         self.ads = [{"ad_id": 72, "title": "old"}]
