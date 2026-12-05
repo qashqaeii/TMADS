@@ -715,6 +715,8 @@
       discoveryRetryCount = 0;
       discoveryQueue = [];
       discoverySeen = Object.create(null);
+      discoveryFound = new Set();
+      discoveryRequests = 0;
       if (similarInflight && similarInflight.abort) similarInflight.abort();
       updateSimilarAddState();
     }
@@ -725,6 +727,19 @@
     var discoveryGeneration = 0;
     var discoveryRetryTimer = null;
     var discoveryRetryCount = 0;
+    var discoveryFound = new Set();
+    var discoveryRequests = 0;
+    var discoveryLimit = 100;
+    var discoveryRequestLimit = 20;
+
+    function discoveryStopped() {
+      if (discoveryFound.size < discoveryLimit && discoveryRequests < discoveryRequestLimit && items.length < 100) return false;
+      discoveryQueue = [];
+      clearTimeout(discoveryRetryTimer);
+      discoveryRetryTimer = null;
+      setSimilarStatus(discoveryFound.size >= discoveryLimit ? "سقف ۱۰۰ پیشنهاد یکتا تکمیل شد." : "جستجوی خودکار متوقف شد.");
+      return true;
+    }
 
     function discoveryKey(value) {
       return normalize(value).toLowerCase();
@@ -755,10 +770,7 @@
       activeSimilarSeed = seed;
       similarPanel.hidden = false;
       pruneSuggestions();
-      if (items.length >= 100) {
-        setSimilarStatus("به سقف ۱۰۰ ربات رسیده‌اید.");
-        return;
-      }
+      if (discoveryStopped()) return;
       var key = discoveryKey(seed);
       if (!discoverySeen[key]) {
         discoverySeen[key] = "queued";
@@ -768,18 +780,19 @@
     }
 
     async function drainDiscovery() {
-      if (discoveryRunning || discoveryRetryTimer || !discoveryQueue.length || items.length >= 100) return;
+      if (discoveryStopped() || discoveryRunning || discoveryRetryTimer || !discoveryQueue.length) return;
       discoveryRunning = true;
       var generation = discoveryGeneration;
       try {
-        while (discoveryQueue.length && items.length < 100 && generation === discoveryGeneration) {
+        while (discoveryQueue.length && generation === discoveryGeneration && !discoveryStopped()) {
+          discoveryRequests += 1;
           var seed = discoveryQueue.shift();
           var key = discoveryKey(seed);
           setSimilarStatus("در حال یافتن ربات‌های مرتبط…");
           if (!similarSuggestions.length) renderSimilarSkeleton();
           var body = new FormData();
           body.set("seed", seed);
-          body.set("limit", "24");
+          body.set("limit", String(Math.min(24, discoveryLimit - discoveryFound.size)));
           body.set("exclude", JSON.stringify(items.map(function (it) { return it.username; }).concat(similarSuggestions.map(function (row) { return row.username; })).slice(0, 100)));
           var csrf = csrfTokenFrom(root);
           if (csrf) body.set("csrfmiddlewaretoken", csrf);
@@ -795,11 +808,12 @@
               delete discoverySeen[key];
               setSimilarStatus(data.message_fa || "دریافت پیشنهادها موقتاً ممکن نیست.");
               if (!similarSuggestions.length) renderSimilarEmpty(data.message_fa);
-              if (response.status === 429) {
+              if (response.status === 429 && discoveryRetryCount < 3 && !discoveryStopped()) {
+                discoveryRetryCount += 1;
                 discoverySeen[key] = "queued";
                 discoveryQueue.unshift(seed);
                 var retryAfter = Number(response.headers.get("Retry-After"));
-                var delay = Math.max(1000, retryAfter > 0 ? retryAfter * 1000 : Math.min(60000, 5000 * Math.pow(2, Math.min(discoveryRetryCount++, 4))));
+                var delay = Math.max(1000, retryAfter > 0 ? retryAfter * 1000 : Math.min(60000, 5000 * Math.pow(2, Math.min(discoveryRetryCount - 1, 4))));
                 discoveryRetryTimer = setTimeout(function () {
                   discoveryRetryTimer = null;
                   drainDiscovery();
@@ -817,13 +831,14 @@
               var u = normalize(row.username);
               var k = discoveryKey(u);
               if (!u || k === key || existing.has(k)) return;
-              if (known.has(k)) return;
+              if (known.has(k) || discoveryFound.has(k) || discoveryFound.size >= discoveryLimit) return;
+              discoveryFound.add(k);
               known.add(k);
               similarSuggestions.push(Object.assign({}, row, {username: u}));
             });
             pruneSuggestions();
             if (!similarSuggestions.length) renderSimilarEmpty(data.message_fa);
-            setSimilarStatus(similarSuggestions.length ? "پیشنهادها بر اساس انتخاب‌های شما به‌روز شدند." : "");
+            if (!discoveryStopped()) setSimilarStatus(similarSuggestions.length ? "پیشنهادها بر اساس انتخاب‌های شما به‌روز شدند." : "");
           } catch (err) {
             if (generation !== discoveryGeneration) return;
             delete discoverySeen[key];
@@ -833,7 +848,7 @@
         }
       } finally {
         discoveryRunning = false;
-        if (discoveryQueue.length && items.length < 100) drainDiscovery();
+        if (!discoveryStopped() && discoveryQueue.length) drainDiscovery();
       }
     }
     var fetchSimilarDebounced = debounce(function (seed) {
