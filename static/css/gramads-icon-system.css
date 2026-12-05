@@ -560,3 +560,13 @@ html body.ui-final .toast-stack .ui-notice__close:focus-visible{outline:2px soli
 @keyframes ga-toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:767px){html body.ui-final .toast-stack{left:12px!important;right:12px!important;bottom:auto!important;top:var(--ga-toast-top,calc(76px + env(safe-area-inset-top,0px)))!important;width:auto!important;max-height:40dvh;padding:0}}
 @media(prefers-reduced-motion:reduce){html body.ui-final .toast-stack .toast{animation:none!important;transition:none!important}}
+
+/* Shared scrollbar treatment for all surfaces inheriting base.html. */
+:root{--ga-scroll-thumb:#a9a4bb;--ga-scroll-hover:#82759f;--ga-scroll-track:transparent}
+*{scrollbar-width:thin;scrollbar-color:var(--ga-scroll-thumb) var(--ga-scroll-track)}
+*::-webkit-scrollbar{width:7px;height:7px}
+*::-webkit-scrollbar-track{background:var(--ga-scroll-track)}
+*::-webkit-scrollbar-thumb{background:var(--ga-scroll-thumb);border:1px solid transparent;background-clip:padding-box;border-radius:999px}
+*::-webkit-scrollbar-thumb:hover{background-color:var(--ga-scroll-hover)}
+*::-webkit-scrollbar-corner{background:transparent}
+@media(forced-colors:active){*{scrollbar-color:auto}}
