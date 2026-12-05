@@ -89,9 +89,9 @@
     card.append(head);
     var grid = node("div", "tm-ai-plan-grid");
     [
-      ["چرا این مسیر؟", plan.reason],
+      ["چرا این نوع تبلیغ؟", plan.reason],
       ["مخاطب هدف", plan.audience_summary],
-      ["جهت پیام تبلیغ", plan.creative_direction]
+      ["پیشنهاد برای متن تبلیغ", plan.creative_direction]
     ].forEach(function (item) {
       if (typeof item[1] !== "string" || !item[1]) return;
       var block = node("div", "tm-ai-plan-item");
@@ -109,7 +109,7 @@
       missing.append(list);
       card.append(missing);
     }
-    var apply = node("button", "btn btn-primary", "اعمال روی پیش‌نویس");
+    var apply = node("button", "btn btn-primary", "اعمال نام و نوع نمایش");
     apply.type = "button";
     apply.addEventListener("click", function () {
       var name = form && form.querySelector('[name="campaign_name"]');
@@ -126,6 +126,8 @@
       target.checked = true;
       target.dispatchEvent(new Event("change", { bubbles: true }));
       status.textContent = "استراتژی روی پیش‌نویس اعمال شد؛ مقصد و جزئیات هدف‌گیری را خودتان کامل کنید.";
+      var dialog = root.closest("dialog");
+      if (dialog && dialog.open) dialog.close();
       name.focus();
     });
     card.append(apply);
@@ -191,6 +193,24 @@
       });
     });
     root.hidden = false;
+    var dialog = root.querySelector(".tm-ai-dialog");
+    var launch = root.querySelector("[data-ai-open]");
+    if (dialog && launch) {
+      launch.addEventListener("click", function () { if (!dialog.open) dialog.showModal(); if (brief) brief.focus(); });
+      dialog.querySelector("[data-ai-close]").addEventListener("click", function () { dialog.close(); });
+      dialog.addEventListener("keydown", function (event) { if (event.key === "Enter" && event.target.matches("input")) event.preventDefault(); });
+      if (brief) {
+        var counter = node("small", "tm-ai-counter");
+        brief.after(counter);
+        function count() { counter.textContent = brief.value.length.toLocaleString("fa-IR") + " از ۸۰۰ نویسه"; }
+        brief.addEventListener("input", count); count();
+      }
+      [brief, audience, goal].filter(Boolean).forEach(function (field) {
+        field.addEventListener("input", function () {
+          if (!results.hidden) { results.hidden = true; results.replaceChildren(); status.textContent = "اطلاعات تغییر کرد؛ دوباره پیشنهاد بگیرید."; }
+        });
+      });
+    }
 
     button.addEventListener("click", async function () {
       if (button.disabled) return;
@@ -207,6 +227,7 @@
       }
 
       var original = label.textContent;
+      var lockedFields = [brief, audience, goal].filter(function (field) { return field && !field.disabled; });
       button.disabled = true;
       label.textContent = busyLabel(kind);
       root.setAttribute("aria-busy", "true");
@@ -220,6 +241,7 @@
       if (goal) data.set("goal", goal.value);
       if (editor) data.set("current", editor.value);
       data.set("csrfmiddlewaretoken", csrf.value);
+      lockedFields.forEach(function (field) { field.disabled = true; });
 
       var controller = new AbortController();
       var timeout = setTimeout(function () { controller.abort(); }, 30_000);
@@ -259,6 +281,7 @@
           : "ارتباط با دستیار برقرار نشد. بدون دستیار ادامه دهید.";
       } finally {
         clearTimeout(timeout);
+        lockedFields.forEach(function (field) { field.disabled = false; });
         button.disabled = false;
         label.textContent = original;
         root.removeAttribute("aria-busy");
