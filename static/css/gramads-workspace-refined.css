@@ -1128,3 +1128,54 @@ body.ui-final.is-app .page-frame .ga-dashboard-clean .ga-home-chart-empty .btn-p
  body.ui-final.is-app .topbar .ga-home-rate-note{display:none}
  body.ui-final.is-app .page-frame .ga-dashboard-clean .ga-home-chart-canvas{height:240px!important}
 }
+
+/* Desktop dashboard: matching row heights, intrinsic mobile cards. */
+@media (min-width: 768px) {
+  @container ga-command (min-width: 851px) {
+    body.ui-final.is-app .page-frame .ga-atlas-dashboard.ga-dashboard-clean {
+      gap: 16px;
+    }
+    body.ui-final.is-app .page-frame .ga-atlas-dashboard.ga-dashboard-clean :is(.ga-home-workspace,.ga-home-recent) {
+      grid-template-columns: minmax(0,2fr) minmax(260px,1fr);
+      gap: 16px;
+      align-items: stretch !important;
+    }
+    body.ui-final.is-app .page-frame .ga-atlas-dashboard.ga-dashboard-clean .ga-home-metric-grid {
+      gap: 16px;
+      grid-auto-rows: 1fr;
+      align-items: stretch;
+    }
+    body.ui-final.is-app .page-frame .ga-atlas-dashboard.ga-dashboard-clean :is(.ga-home-workspace,.ga-home-recent) > .ga-home-panel,
+    body.ui-final.is-app .page-frame .ga-atlas-dashboard.ga-dashboard-clean .ga-home-bottom > .ga-home-panel {
+      align-self: stretch !important;
+      height: auto !important;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    body.ui-final.is-app .page-frame .ga-atlas-dashboard.ga-dashboard-clean .ga-home-bottom {
+      display: grid !important;
+      grid-template-columns: minmax(0,1fr) !important;
+      grid-template-rows: 1fr;
+      align-self: stretch !important;
+      align-content: stretch;
+    }
+    body.ui-final.is-app .page-frame .ga-atlas-dashboard.ga-dashboard-clean .ga-home-chart-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    body.ui-final.is-app .page-frame .ga-atlas-dashboard.ga-dashboard-clean .ga-home-chart-empty {
+      flex: 1 1 auto;
+      align-content: center;
+    }
+    body.ui-final.is-app .page-frame .ga-atlas-dashboard.ga-dashboard-clean .ga-home-wallet-actions {
+      margin-block-start: auto;
+    }
+    body.ui-final.is-app .page-frame .ga-atlas-dashboard.ga-dashboard-clean :is(.ga-home-campaign-empty,.ga-home-activity-empty) {
+      flex: 1 1 auto;
+      align-content: center;
+    }
+  }
+}
