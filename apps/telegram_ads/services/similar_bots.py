@@ -105,7 +105,7 @@ def _account_scope_for_customer(customer) -> str:
 def _cache_key(seed: str, *, account_scope: str, exclude_keys: tuple[str, ...], limit: int) -> str:
     excl = ",".join(exclude_keys[:100])
     digest = hashlib.sha256(f"{seed}|{excl}|{limit}".encode()).hexdigest()[:24]
-    return f"tmads:similar_bots:v1:{account_scope}:{digest}"
+    return f"tmads:similar_bots:v2:{account_scope}:{digest}"
 
 
 def _sanitize_exclude(raw: list[str] | None) -> list[str]:
@@ -251,7 +251,7 @@ class SimilarBotsService:
                 seed=seed_at,
                 exclude={x.casefold() for x in exclude_list},
                 customer_id=customer_id,
-                limit=limit,
+                limit=MAX_LIMIT,
                 seed_title=seed_title,
             )
         except Exception:
@@ -274,7 +274,7 @@ class SimilarBotsService:
             message_fa=message,
             reason=reason,
         )
-        if use_cache:
+        if use_cache and items:
             cache.set(
                 cache_key,
                 {
