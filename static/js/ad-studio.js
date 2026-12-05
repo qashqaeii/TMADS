@@ -567,6 +567,7 @@
         };
       });
       if (hiddenJson) hiddenJson.value = JSON.stringify(map);
+      updateDiscoveryCounters();
     }
 
     function textNode(tag, cls, value, dir) {
@@ -629,6 +630,7 @@
     }
 
     function updateSimilarAddState() {
+      updateDiscoveryCounters();
       if (!similarAddBtn) return;
       var count = selectedSimilarCount();
       var room = Math.max(0, 100 - items.length);
@@ -641,6 +643,33 @@
 
     function setSimilarStatus(text) {
       if (similarStatus) similarStatus.textContent = text || "";
+      updateDiscoveryCounters();
+    }
+
+    var discoveryCounters = null;
+    function updateDiscoveryCounters() {
+      if (!similarPanel || !similarBody || !similarBody.parentNode) return;
+      if (!discoveryCounters) {
+        discoveryCounters = document.createElement("div");
+        discoveryCounters.setAttribute("role", "status");
+        discoveryCounters.style.cssText = "display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.85rem;padding:8px 0;";
+        similarBody.parentNode.insertBefore(discoveryCounters, similarBody);
+      }
+      var format = new Intl.NumberFormat("fa-IR");
+      var found = discoveryFound ? discoveryFound.size : 0;
+      var confirmed = items.filter(function (it) { return it.verified && it.eligibility === "eligible"; }).length;
+      var values = [
+        ["کشف‌شده", format.format(found) + " / " + format.format(100)],
+        ["پیشنهادهای موجود", format.format(similarSuggestions.length)],
+        ["تیک‌خورده", format.format(selectedSimilarCount())],
+        ["تأیید و اضافه‌شده", format.format(confirmed)]
+      ];
+      discoveryCounters.replaceChildren();
+      values.forEach(function (pair) {
+        var cell = document.createElement("span");
+        cell.append(document.createTextNode(pair[0] + ": "), textNode("strong", "", pair[1]));
+        discoveryCounters.appendChild(cell);
+      });
     }
 
     function renderSimilarSkeleton() {
