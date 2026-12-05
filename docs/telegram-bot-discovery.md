@@ -1,1 +1,12 @@
-Ads-native discovery uses the existing telead authorized client. The observed browser method is getSimilarBots with an opaque bots value. The promote API may not expose that value or method; in that case the catalog fallback remains active. No browser cookies or MTProto credentials are used. Live compatibility must be verified before claiming parity. Run pytest tests/test_ads_bot_discovery.py tests/test_similar_bots.py.
+# Telegram Ads web discovery
+
+The web endpoint differs from promoteapi. Configure a dedicated, authorized
+operator session using TELEGRAM_ADS_WEB_COOKIE and TELEGRAM_ADS_WEB_HASH in
+the service environment (never commit these). Rotate any exposed session.
+The adapter performs searchBot with query and field=bots, validates the returned
+username, then sends its opaque val to getSimilarBots. Only read operations
+are used; redirects are disabled and requests have bounded timeouts.
+The existing verified catalog fallback remains available.
+Session provisioning and renewal require operator action; automatic login and
+hash refresh are not implemented. The endpoint is undocumented and live
+compatibility must be checked after provisioning.

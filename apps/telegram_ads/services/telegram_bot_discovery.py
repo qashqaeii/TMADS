@@ -1,11 +1,11 @@
-"""Ads-native recommendations; no MTProto credentials or browser cookies."""
+"""Ads web recommendations with verified catalog persistence."""
 import logging
 import re
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from django.db import transaction
 from django.db.models import Q
-from apps.telegram_ads.client import TelegramAdsClient
+from apps.telegram_ads.services.telegram_ads_web import TelegramAdsWebClient
 from apps.telegram_ads.models import TargetBotCatalogEntry
 from apps.telegram_ads.services.bot_recommendation import RecommendationCandidate, normalize_catalog_username, infer_signals_from_text
 
@@ -50,7 +50,7 @@ def parse_response(payload):
 
 def discover(seed):
     try:
-        return parse_response(TelegramAdsClient().get_similar_bots(bot=seed))
+        return parse_response(TelegramAdsWebClient().get_similar_bots(bot=seed))
     except Exception as exc:
         logger.info("Ads-native bot discovery unavailable: %s", type(exc).__name__)
         return None
