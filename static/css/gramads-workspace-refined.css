@@ -1045,3 +1045,61 @@ body.ui-final.is-app .ga-signature-policy-layout summary:focus-visible {outline:
   body.ui-final.is-app .ga-signature-invoice {max-inline-size:none;box-shadow:none}
   body.ui-final.is-app .ga-signature-invoice .ui-invoice-total {background-image:none}
 }
+
+
+/* Dashboard editorial layout — deliberately after the shared signature rules. */
+body.ui-final.is-app:has(.ga-atlas-dashboard) .ui-shell > .app-main > main.app-content{background:#f6f7fa!important;background-image:none!important}
+body.ui-final.is-app:has(.ga-atlas-dashboard) .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2{background:#202039!important;background-image:none!important}
+body.ui-final.is-app:has(.ga-atlas-dashboard) .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link.active{background:#393353!important;color:#fff!important}
+body.ui-final.is-app:has(.ga-atlas-dashboard) .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link.active::before{background:#a78bfa!important}
+body.ui-final.is-app .ga-atlas-dashboard.ga-command{--ga-brand:#6941c6;--ga-ink:#202338;--ga-muted:#667085;display:grid;gap:18px;max-width:1440px;margin-inline:auto;min-width:0}
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-violet-hero{min-height:0!important;padding:4px 0 8px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;gap:16px}
+body.ui-final.is-app .ga-atlas-dashboard .ga-violet-welcome h1{font-size:1.65rem;color:#202338;line-height:1.4;margin:0 0 4px}
+body.ui-final.is-app .ga-atlas-dashboard .ga-violet-welcome p{color:#667085;font-size:.83rem;margin:0;line-height:1.8}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+body.ui-final.is-app .ga-atlas-dashboard .ga-violet-rate{margin:0}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-cta,body.ui-final.is-app .ga-atlas-dashboard .ga-home-wallet-actions .btn-primary{background:#6941c6!important;box-shadow:none!important;border:1px solid #6941c6!important;border-radius:9px!important;min-height:42px}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-metric-grid>.ga-home-metric{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px;min-height:116px!important;padding:14px!important;background:#fff!important;background-image:none!important;border:1px solid #e5e7ee!important;border-radius:12px!important;box-shadow:none!important}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-metric-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;color:#475467!important}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-metric-icon{display:grid!important;place-items:center;flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;border-radius:9px!important;background:var(--tile,#f1ebff)!important;color:var(--accent,#6941c6)!important}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-metric-value{font-size:clamp(1.4rem,2vw,1.9rem)!important;font-weight:750;line-height:1.25;color:#202338!important}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-signature-kpi__note{font-size:.72rem;color:#667085!important;margin:0;line-height:1.6}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-coverage{margin:8px 0 0;font-size:.7rem;color:#667085}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-panel{background:#fff!important;border:1px solid #e5e7ee!important;border-radius:12px!important;box-shadow:none!important;min-height:0!important;height:auto!important;align-self:start;min-width:0}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard :is(.ga-home-workspace,.ga-home-recent){display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);align-items:start!important;gap:14px}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-panel-head{padding:14px 16px!important;background:#fff!important;border-bottom:1px solid #edf0f4!important;min-height:0}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-panel-title{font-size:.95rem;font-weight:700;color:#202338}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-chart-body{min-height:0!important;height:auto!important;padding:12px 16px!important;background:#fff!important}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-chart-empty{min-height:170px!important;height:auto!important;display:grid;place-items:center;padding:12px}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-chart-canvas{height:250px!important;min-height:0!important}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-wallet{padding:16px!important;gap:12px}
+body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-wallet-available{background:#f6f4fb!important;border:1px solid #eee9f8!important}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-wallet-bar-seg--avail{background:#6941c6!important}
+body.ui-final.is-app .ga-atlas-dashboard .ga-home-wallet-actions{grid-template-columns:minmax(0,1fr) auto!important}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-bottom{display:grid;gap:14px;align-content:start;min-height:0!important;height:auto!important}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-campaigns{min-height:0!important;height:auto!important;align-self:start!important}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-campaign-list{min-height:0!important;height:auto!important;flex:0 0 auto!important;padding:0 10px 8px}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-campaign-row{min-height:64px;background:#fff;border-radius:8px}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-campaign-row:hover{background:#f8f7fc}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-quick-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;padding:12px!important}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-quick-nav>a{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-height:52px!important;padding:10px!important;background:#f8f9fc!important;border:1px solid #e9ebf2!important;border-radius:9px!important;text-align:start;color:#344054;font-size:.76rem}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-quick-nav>a>.df-decor-icon{display:inline-flex!important;color:#6941c6;flex:none!important}
+body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-activity-list{max-height:230px}
+@container ga-command (max-width:850px){
+ body.ui-final.is-app .page-frame .ga-atlas-dashboard :is(.ga-home-workspace,.ga-home-recent){grid-template-columns:minmax(0,1fr)}
+ body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767px){
+ body.ui-final.is-app .ga-atlas-dashboard.ga-command{gap:14px}
+ body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-violet-hero{display:grid;gap:12px}
+ body.ui-final.is-app .ga-atlas-dashboard .ga-violet-welcome h1{font-size:1.4rem}
+ body.ui-final.is-app .ga-atlas-dashboard .ga-home-toolbar{justify-content:space-between;width:100%}
+ body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-metric-grid>.ga-home-metric{padding:10px!important;min-height:104px!important}
+ body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-metric-label{font-size:.73rem}
+ body.ui-final.is-app .page-frame .ga-atlas-dashboard :is(.ga-home-workspace,.ga-home-recent){grid-template-columns:minmax(0,1fr)}
+ body.ui-final.is-app .ga-atlas-dashboard .ga-home-chart-canvas{height:220px!important}
+ body.ui-final.is-app .ga-atlas-dashboard .ga-home-cta{min-height:44px}
+ body.ui-final.is-app:has(.ga-atlas-dashboard) .ui-shell > .app-main > main.app-content{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+}
