@@ -12,16 +12,12 @@
         {% include "includes/lucide_icon.html" with name="arrow-right" size="sm" %}
         <span>برگشت به کمپین‌ها</span>
       </a>
-      <div class="studio-masthead__brand" aria-label="ساخت تبلیغ در گرام‌ادز">
-        <span class="studio-masthead__brand-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="sparkles" size="md" %}</span>
-        <span><strong>گرام‌ادز</strong><small>ساخت تبلیغ</small></span>
-      </div>
     </div>
     <div class="studio-masthead__body">
       <div class="studio-masthead__copy">
         
-        <h1>استودیو ساخت تبلیغ</h1>
-        <p>مخاطب، محتوای تبلیغ و بودجه را تنظیم کنید و قبل از ثبت، همه جزئیات را بررسی کنید.</p>
+        <h1>ساخت کمپین</h1>
+        <p>در پنج مرحله تبلیغ خود را آماده کنید.</p>
       </div>
       <div class="studio-masthead__draft">
         <span class="studio-masthead__draft-label"><i></i> پیش‌نویس کمپین</span>
@@ -29,21 +25,19 @@
         <small>وضعیت ذخیره در بالای فرم نمایش داده می‌شود.</small>
       </div>
     </div>
-    <span class="studio-masthead__orb studio-masthead__orb--one" aria-hidden="true"></span>
-    <span class="studio-masthead__orb studio-masthead__orb--two" aria-hidden="true"></span>
   </header>
   <section class="studio-progress-panel ga-signature-studio-progress" aria-label="پیشرفت ساخت تبلیغ">
     <div class="studio-progress-panel__top">
       <div class="studio-progress-panel__title">
-        <span class="studio-progress-panel__eyebrow">مسیر ساخت</span>
-        <strong>گام‌به‌گام تا ثبت تبلیغ</strong>
+        <span class="studio-progress-panel__eyebrow">پیشرفت</span>
+        <strong>مراحل ساخت کمپین</strong>
       </div>
       <div class="studio-progress-panel__count">
         <strong>{{ step|persian_digits }}</strong><span>/ {{ steps|length|persian_digits }}</span>
-        <small>{% widthratio step steps|length 100 %}٪ از مسیر مراحل</small>
+
       </div>
     </div>
-    <div class="studio-progress-track" role="progressbar" aria-label="موقعیت مرحله فعلی در مسیر ساخت تبلیغ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{% widthratio step steps|length 100 %}">
+    <div class="studio-progress-track" role="progressbar" aria-label="موقعیت مرحله فعلی در پیشرفت تبلیغ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{% widthratio step steps|length 100 %}">
       <span style="width:{% widthratio step steps|length 100 %}%"></span>
     </div>
     <nav class="studio-stepper" aria-label="مراحل ساخت تبلیغ">
@@ -54,8 +48,7 @@
           <span class="studio-stepper__btn studio-stepper__btn--static">
             <span class="studio-stepper__number">{{ forloop.counter|persian_digits }}</span>
             <span class="studio-stepper__copy">
-              <strong>{{ label }}</strong>
-              <small>{% if key == "goal" %}جایگاه نمایش{% elif key == "audience" %}مخاطب هدف{% elif key == "creative" %}محتوای تبلیغ{% elif key == "budget" %}بودجه{% else %}بررسی نهایی{% endif %}</small>
+              <strong>{% if key == "goal" %}نوع تبلیغ{% elif key == "audience" %}مخاطبان{% elif key == "creative" %}محتوا{% elif key == "budget" %}بودجه{% else %}تأیید نهایی{% endif %}</strong>
             </span>
           </span>
         </li>
@@ -64,8 +57,7 @@
           <button type="submit" class="studio-stepper__btn" form="campaign-studio-form" name="goto_step" value="{{ forloop.counter }}" formnovalidate aria-label="رفتن به مرحله {{ label }}">
             <span class="studio-stepper__number">{% include "includes/lucide_icon.html" with name="check" size="sm" %}</span>
             <span class="studio-stepper__copy">
-              <strong>{{ label }}</strong>
-              <small>{% if key == "goal" %}جایگاه نمایش{% elif key == "audience" %}مخاطب هدف{% elif key == "creative" %}محتوای تبلیغ{% elif key == "budget" %}بودجه{% else %}بررسی نهایی{% endif %}</small>
+              <strong>{% if key == "goal" %}نوع تبلیغ{% elif key == "audience" %}مخاطبان{% elif key == "creative" %}محتوا{% elif key == "budget" %}بودجه{% else %}تأیید نهایی{% endif %}</strong>
             </span>
           </button>
         </li>
@@ -74,8 +66,7 @@
           <span class="studio-stepper__btn studio-stepper__btn--static">
             <span class="studio-stepper__number">{{ forloop.counter|persian_digits }}</span>
             <span class="studio-stepper__copy">
-              <strong>{{ label }}</strong>
-              <small>{% if key == "goal" %}جایگاه نمایش{% elif key == "audience" %}مخاطب هدف{% elif key == "creative" %}محتوای تبلیغ{% elif key == "budget" %}بودجه{% else %}بررسی نهایی{% endif %}</small>
+              <strong>{% if key == "goal" %}نوع تبلیغ{% elif key == "audience" %}مخاطبان{% elif key == "creative" %}محتوا{% elif key == "budget" %}بودجه{% else %}تأیید نهایی{% endif %}</strong>
             </span>
           </span>
         </li>
@@ -114,18 +105,18 @@
       </div>
       <div class="studio-step-heading" id="studio-step-heading">
         <h2 id="studio-step-title">
-          {% if step == 1 %}کجا می‌خوای تبلیغ نمایش داده بشه؟
-          {% elif step == 2 %}می‌خوای کی این تبلیغ رو ببینه؟
-          {% elif step == 3 %}متن تبلیغ‌ت چی باشه؟
-          {% elif step == 4 %}چقدر می‌خوای هزینه کنی و از کی شروع بشه؟
-          {% else %}همه‌چی درسته؟ یه نگاه آخر بنداز{% endif %}
+          {% if step == 1 %}تبلیغ کجا نمایش داده شود؟
+          {% elif step == 2 %}چه کسانی تبلیغ را ببینند؟
+          {% elif step == 3 %}محتوای تبلیغ را آماده کنید
+          {% elif step == 4 %}بودجه و زمان نمایش را تعیین کنید
+          {% else %}بررسی و ثبت تبلیغ{% endif %}
         </h2>
         <p>
-          {% if step == 1 %}نوع نمایش رو انتخاب کن و بگو مخاطب با کلیک کجا بره.
-          {% elif step == 2 %}جای نمایش و مخاطب رو ساده انتخاب کن؛ اگر خواستی جزئیات بیشتر هم هست.
-          {% elif step == 3 %}یه متن کوتاه و واضح بنویس. اگر خواستی از قالب‌های آماده هم استفاده کن.
-          {% elif step == 4 %}بودجه و زمان نمایش رو بگو. مبلغ دقیق قبل از پرداخت دوباره نشون داده می‌شه.
-          {% else %}خلاصه تبلیغ، مبلغ و قوانین رو ببین؛ اگر اوکی بود ادامه بده.{% endif %}
+          {% if step == 1 %}نوع تبلیغ و لینک مقصد را انتخاب کنید.
+          {% elif step == 2 %}مشخص کنید تبلیغ برای چه کسانی و در کجا نمایش داده شود.
+          {% elif step == 3 %}متن کوتاه و روشنی بنویسید یا از نمونه‌های آماده استفاده کنید.
+          {% elif step == 4 %}مبلغ و زمان نمایش را مشخص کنید. هزینه نهایی قبل از پرداخت نمایش داده می‌شود.
+          {% else %}اطلاعات تبلیغ، هزینه و قوانین را بررسی کنید و در صورت تأیید ادامه دهید.{% endif %}
         </p>
       </div>
       <input type="hidden" name="studio_mode" value="{{ studio_mode }}">
@@ -144,21 +135,21 @@
         {% endfor %}
       </div>
       <div class="field" style="margin-top:1rem">
-        <label for="studio-control-1">اسم این تبلیغ (برای خودت)</label>
+        <label for="studio-control-1">نام کمپین (فقط برای شما)</label>
         <input id="studio-control-1" name="campaign_name" value="{{ campaign.name }}" maxlength="128" autocomplete="off" placeholder="مثلاً فروش نوروز">
-        <p class="muted" style="font-size:.8rem;margin:.25rem 0 0">مخاطب این اسم رو نمی‌بینه؛ فقط برای مدیریت خودته.</p>
+        <p class="muted" style="font-size:.8rem;margin:.25rem 0 0">این نام به مخاطبان نمایش داده نمی‌شود.</p>
       </div>
       <div class="field" id="field-destination">
-        <label for="studio-control-2">با کلیک روی تبلیغ، کجا برن؟</label>
+        <label for="studio-control-2">لینک مقصد تبلیغ</label>
         <input id="studio-control-2" name="destination" value="{{ campaign.destination }}" dir="ltr" placeholder="https://t.me/..." autocomplete="off">
       </div>
       <fieldset class="policy-declarations policy-declarations--step1" id="field-destination_rights_confirmed">
         <legend class="sr-only">تأیید حق تبلیغ مقصد</legend>
         <label class="choice-card">
           <input type="checkbox" name="destination_rights_confirmed" value="1" {% if campaign.ad_settings.destination_rights_confirmed %}checked{% endif %}>
-          حق تبلیغ این مقصد رو دارم.
+          اجازه تبلیغ این مقصد را دارم.
         </label>
-        <p class="field-help">یعنی مالک مقصدی یا اجازهٔ رسمی تبلیغش رو داری.</p>
+        <p class="field-help">شما مالک مقصد هستید یا اجازه رسمی تبلیغ آن را دارید.</p>
       </fieldset>
       {% include "campaigns/includes/policy_panel.html" %}
 
@@ -182,8 +173,8 @@
 
       {% if campaign.target_type == 'search' %}
       <div data-search-chips data-max="10">
-        <label for="studio-control-3">چه کلمه‌هایی سرچ می‌کنن؟</label>
-        <div class="catalog-row"><input id="studio-control-3" type="text" data-search-chip-input placeholder="مثلاً خرید گوشی" dir="auto" autocomplete="off"><button type="button" class="btn btn-ghost btn-sm" data-search-add>اضافه کن</button></div>
+        <label for="studio-control-3">کلمات مورد جستجوی مخاطبان</label>
+        <div class="catalog-row"><input id="studio-control-3" type="text" data-search-chip-input placeholder="مثلاً خرید گوشی" dir="auto" autocomplete="off"><button type="button" class="btn btn-ghost btn-sm" data-search-add>افزودن</button></div>
         <p class="muted" data-search-counter style="margin:.35rem 0 0">۰ از ۱۰ کلمه</p>
         <ul class="chip-list" data-search-chip-list></ul>
         <input type="hidden" name="search_queries_json" data-search-chip-hidden value="{{ search_queries_json|escape }}">
@@ -367,14 +358,14 @@
       {% if campaign.target_type != 'search' %}
       {% if ai_available %}{% include "campaigns/includes/ai_creative.html" %}{% endif %}
       <div class="template-pills">{% for t in creative_templates %}<button type="button" class="btn btn-ghost btn-sm" data-creative-template-text="{{ t.text }}" data-creative-template-cta="{{ t.cta_label }}">{{ t.title }}</button>{% endfor %}</div>
-      <div class="field" id="field-ad_text"><label for="studio-control-12">چی می‌خوای به مخاطب بگی؟ (حداکثر ۱۶۰ حرف)</label><textarea id="studio-control-12" name="ad_text" rows="5" maxlength="160" data-ad-text-counter placeholder="مثلاً: همین امروز سفارش بده و ارسال رایگان بگیر">{% if creative %}{{ creative.ad_text }}{% endif %}</textarea>
+      <div class="field" id="field-ad_text"><label for="studio-control-12">متن تبلیغ (حداکثر ۱۶۰ حرف)</label><textarea id="studio-control-12" name="ad_text" rows="5" maxlength="160" data-ad-text-counter placeholder="مثلاً: همین امروز سفارش بده و ارسال رایگان بگیر">{% if creative %}{{ creative.ad_text }}{% endif %}</textarea>
       <p class="muted" data-ad-text-count style="font-size:.8rem;margin:.25rem 0 0" aria-live="polite"></p></div>
-      <div class="field"><label for="studio-control-13">روی دکمه چی نوشته باشه؟ (فقط برای پیش‌نمایش خودت)</label><input id="studio-control-13" name="cta_label" value="{% if creative %}{{ creative.cta_label }}{% endif %}" placeholder="مثلاً شروع کنید"></div>
+      <div class="field"><label for="studio-control-13">متن دکمه (فقط برای پیش‌نمایش)</label><input id="studio-control-13" name="cta_label" value="{% if creative %}{{ creative.cta_label }}{% endif %}" placeholder="مثلاً شروع کنید"></div>
       {% else %}
       <p class="muted">برای تبلیغ جستجو متن جداگانه لازم نیست؛ عنوان و لینک مقصد تو پیش‌نمایش نشون داده می‌شه.</p>
       {% endif %}
-      <div class="field"><label for="studio-control-14">لینک مقصد کجاست؟</label><input id="studio-control-14" name="destination" value="{{ campaign.destination }}" dir="ltr"></div>
-      <details class="card-muted card-pad form-stack" {% if campaign.ad_settings.website_name %}open{% endif %}><summary>اگر مقصدت وب‌سایته</summary><p class="field-help">فقط وقتی لینک خارج از تلگرام می‌ذاری. بستگی به مجوز حسابت داره.</p><div class="field"><label for="website-name">اسم سایت چی باشه؟ (حداکثر ۴۰ حرف)</label><input id="website-name" name="website_name" maxlength="40" value="{{ campaign.ad_settings.website_name|default:'' }}"></div><div class="field">
+      <div class="field"><label for="studio-control-14">لینک مقصد تبلیغ</label><input id="studio-control-14" name="destination" value="{{ campaign.destination }}" dir="ltr"></div>
+      <details class="card-muted card-pad form-stack" {% if campaign.ad_settings.website_name %}open{% endif %}><summary>تنظیمات مقصد وب‌سایت</summary><p class="field-help">فقط وقتی لینک خارج از تلگرام می‌ذاری. بستگی به مجوز حسابت داره.</p><div class="field"><label for="website-name">نام سایت (حداکثر ۴۰ حرف)</label><input id="website-name" name="website_name" maxlength="40" value="{{ campaign.ad_settings.website_name|default:'' }}"></div><div class="field">
         <label for="website-photo">عکس سایت (اختیاری)</label>
         <input id="website-photo" type="file" name="website_photo" accept="image/jpeg,image/png" aria-describedby="website-photo-hint">
         <p id="website-photo-hint" class="field-help">حداکثر ۱ مگابایت، حداقل ۱۵۰×۱۵۰ پیکسل. قبل از پرداخت باید از تلگرام تأیید بشه.</p>
@@ -396,12 +387,12 @@
           </span>
           <span class="studio-userpic-fee" aria-hidden="true">+٪۳۰</span>
         </label>
-        <p class="field-help studio-userpic-option__hint">طبق قوانین تلگرام، تبلیغ با تصویر پروفایل مقصد معمولاً برای نمایش به حدود ۳۰٪ CPM بالاتر نیاز دارد. این افزایش از سمت تلگرام است، نه کارمزد گرام‌ادز.</p>
+        <p class="field-help studio-userpic-option__hint">طبق قوانین تلگرام، تبلیغ با تصویر پروفایل مقصد معمولاً برای نمایش به حدود ۳۰٪ هزینه پیشنهادی بیشتر برای هر هزار نمایش نیاز دارد. این افزایش از سمت تلگرام است، نه کارمزد گرام‌ادز.</p>
       </div>
       {% endif %}
       {% if campaign.target_type == 'channels' or campaign.target_type == 'users' or creative.media %}
       <div class="field">
-        <label for="studio-control-15">عکس یا ویدیو هم می‌خوای؟ (اختیاری)</label>
+        <label for="studio-control-15">عکس یا ویدیو (اختیاری)</label>
         {% if campaign.target_type == 'channels' or campaign.target_type == 'users' %}
         <input id="studio-control-15" type="file" name="creative_media" accept="image/jpeg,image/png,video/mp4" aria-describedby="creative-media-help">
         {% endif %}
@@ -416,8 +407,8 @@
       </div>
       {% endif %}
       <fieldset class="policy-declarations" style="margin-top:1rem;border:0;padding:0">
-        <legend class="section-title" style="font-size:.88rem">چند تا چیز مهم رو تأیید کن</legend>
-        <label class="choice-card" id="field-destination_rights_confirmed"><input type="checkbox" name="destination_rights_confirmed" value="1" {% if campaign.ad_settings.destination_rights_confirmed %}checked{% endif %}> حق تبلیغ این مقصد رو دارم.</label>
+        <legend class="section-title" style="font-size:.88rem">تأیید شرایط تبلیغ</legend>
+        <label class="choice-card" id="field-destination_rights_confirmed"><input type="checkbox" name="destination_rights_confirmed" value="1" {% if campaign.ad_settings.destination_rights_confirmed %}checked{% endif %}> اجازه تبلیغ این مقصد را دارم.</label>
         <label class="choice-card" id="field-profile_complete_confirmed"><input type="checkbox" name="profile_complete_confirmed" value="1" {% if campaign.ad_settings.profile_complete_confirmed %}checked{% endif %}> عکس پروفایل و معرفی مقصد کامله.</label>
         <label class="choice-card" id="field-channel_active_confirmed"><input type="checkbox" name="channel_active_confirmed" value="1" {% if campaign.ad_settings.channel_active_confirmed %}checked{% endif %}> اگر کانال تبلیغ می‌کنم، تو ۱۴ روز اخیر حداقل یک پست داشته.</label>
         <label class="choice-card" id="field-bot_functional_confirmed"><input type="checkbox" name="bot_functional_confirmed" value="1" {% if campaign.ad_settings.bot_functional_confirmed %}checked{% endif %}> اگر ربات تبلیغ می‌کنم، روی موبایل و کامپیوتر جواب می‌ده.</label>
@@ -469,8 +460,8 @@
             <div class="studio-finance__pair">
               <div class="studio-finance__row" data-cpm-field>
                 <div class="studio-finance__label-row">
-                  <label for="studio-control-18">پیشنهاد نمایش</label>
-                  {% include "campaigns/includes/studio_field_tip.html" with label="پیشنهاد نمایش" tip="برای هر هزار نمایش چند گرام حاضرید بپردازید. عدد بالاتر معمولاً شانس دیده شدن را بیشتر می‌کند." %}
+                  <label for="studio-control-18">هزینه پیشنهادی هر هزار نمایش</label>
+                  {% include "campaigns/includes/studio_field_tip.html" with label="هزینه پیشنهادی هر هزار نمایش" tip="برای هر هزار نمایش چند گرام حاضرید بپردازید. عدد بالاتر معمولاً شانس دیده شدن را بیشتر می‌کند." %}
                 </div>
                 <div class="studio-finance__control studio-finance__control--bid">
                   <input type="hidden" name="cpm_bid" value="{{ campaign.cpm_bid|default:'1' }}" data-money-raw>
@@ -479,14 +470,14 @@
                 </div>
                 <aside class="studio-finance__note" data-cpm-userpic-hint {% if not campaign.ad_settings.show_userpic %}hidden{% endif %}>
                   <span class="studio-finance__note-tag" data-cpm-userpic-badge>+٪۳۰</span>
-                  <p>با نمایش تصویر مقصد، تلگرام معمولاً CPM بالاتری می‌خواهد.</p>
+                  <p>با نمایش تصویر مقصد، تلگرام معمولاً هزینه پیشنهادی بیشتری برای هر هزار نمایش می‌خواهد.</p>
                   {% include "campaigns/includes/studio_field_tip.html" with label="افزایش تصویر مقصد" tip="چون نمایش تصویر مقصد فعال است، تلگرام معمولاً حدود ۳۰٪ پیشنهاد بالاتر می‌خواهد. این از سمت تلگرام است، نه کارمزد گرام‌ادز." %}
                 </aside>
               </div>
 
               <div class="studio-finance__row">
                 <div class="studio-finance__label-row">
-                  <strong id="studio-freq-label">نمایش روزانه</strong>
+                  <strong id="studio-freq-label">تعداد نمایش به هر نفر در روز</strong>
                   {% include "campaigns/includes/studio_field_tip.html" with label="تکرار نمایش" tip="هر نفر در روز حداکثر چند بار این تبلیغ را ببیند." %}
                 </div>
                 <div class="studio-finance__freq" role="radiogroup" aria-labelledby="studio-freq-label">
@@ -504,8 +495,8 @@
           <div class="studio-finance__col">
             <div class="studio-finance__row studio-finance__row--status">
               <div class="studio-finance__label-row">
-                <strong id="studio-status-label">وضعیت اولیه</strong>
-                {% include "campaigns/includes/studio_field_tip.html" with label="وضعیت اولیه" tip="بعد از تأیید تلگرام: فوراً فعال شود یا در انتظار بماند." %}
+                <strong id="studio-status-label">وضعیت پس از تأیید</strong>
+                {% include "campaigns/includes/studio_field_tip.html" with label="وضعیت پس از تأیید" tip="بعد از تأیید تلگرام: فوراً فعال شود یا در انتظار بماند." %}
               </div>
               <div class="studio-finance__status" role="radiogroup" aria-labelledby="studio-status-label">
                 <label class="studio-finance__status-item">
@@ -528,7 +519,7 @@
                 <div class="studio-finance__datetime" data-jalali-datetime>
                   <input id="studio-control-19" name="schedule_start" type="text" data-jalali-input autocomplete="off" placeholder="انتخاب از تقویم" value="{{ campaign.schedule_start|jalali_input }}" aria-describedby="studio-schedule-help" aria-haspopup="dialog">
                   <button type="button" class="studio-finance__cal-btn" data-jalali-open aria-label="باز کردن تقویم شروع">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M8 3.5v3.5M16 3.5v3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    {% include "includes/lucide_icon.html" with name="calendar" size="sm" %}
                   </button>
                 </div>
               </div>
@@ -541,7 +532,7 @@
                 <div class="studio-finance__datetime" data-jalali-datetime>
                   <input id="studio-control-20" name="schedule_end" type="text" data-jalali-input autocomplete="off" placeholder="انتخاب از تقویم" value="{{ campaign.schedule_end|jalali_input }}" aria-describedby="studio-schedule-help" aria-haspopup="dialog">
                   <button type="button" class="studio-finance__cal-btn" data-jalali-open aria-label="باز کردن تقویم پایان">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M8 3.5v3.5M16 3.5v3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    {% include "includes/lucide_icon.html" with name="calendar" size="sm" %}
                   </button>
                 </div>
               </div>
@@ -623,7 +614,7 @@
               </div>
               {% endif %}
               <div class="studio-review__row">
-                <dt class="studio-review__label">وضعیت اولیه</dt>
+                <dt class="studio-review__label">وضعیت پس از تأیید</dt>
                 <dd class="studio-review__value">{% if campaign.ad_settings.remote_initial_status == 'on_hold' %}در انتظار{% else %}فعال{% endif %}</dd>
               </div>
             </dl>
@@ -642,7 +633,7 @@
                 <div class="studio-final__pay-line"><span>کارمزد</span><strong class="tabnums">{{ quote_totals.service_fee_irr|irr_to_toman|format_irr }}</strong></div>
                 {% if quote_totals.risk_buffer_irr %}
                 <div class="studio-final__pay-line">
-                  <span>موقت نوسان نرخ</span>
+                  <span>مبلغ موقت برای تغییر قیمت گرام</span>
                   <strong class="tabnums">{{ quote_totals.risk_buffer_irr|irr_to_toman|format_irr }}</strong>
                 </div>
                 {% endif %}
@@ -664,7 +655,7 @@
             {% else %}
             <article class="studio-final__pay studio-final__pay--empty" role="status">
               <strong>مبلغ نهایی آماده نیست</strong>
-              <p>برای ادامه، مبلغ روز را محاسبه کن. تا قبل از پرداخت چیزی کم نمی‌شود.</p>
+              <p>برای ادامه، مبلغ روز را محاسبه کنید. تا قبل از پرداخت چیزی کم نمی‌شود.</p>
               <button name="action" value="refresh_quote" type="submit" formnovalidate class="btn btn-primary studio-final__quote-btn">محاسبه مبلغ</button>
             </article>
             {% endif %}
@@ -709,23 +700,23 @@
 
       <footer class="studio-footer">
         <p class="studio-footer__hint">
-          {% if step == 5 %}با پرداخت، درخواستت برای بررسی ارسال می‌شه؛ روشن شدن نهایی تبلیغ با تأیید تلگرام است.
-          {% else %}نگران نباش؛ پیش‌نویس ذخیره می‌شه و هر وقت خواستی ادامه می‌دی.{% endif %}
+          {% if step == 5 %}پس از پرداخت، درخواست برای بررسی ارسال می‌شود. انتشار تبلیغ به تأیید تلگرام بستگی دارد.
+          {% else %}پیش‌نویس ذخیره می‌شود و می‌توانید بعداً ادامه دهید.{% endif %}
         </p>
         <div class="hero-actions studio-actions-bar">
           {% if step > 1 %}
           <button class="btn btn-ghost studio-action-back" name="action" value="back" type="submit" formnovalidate>
-            {% include "includes/lucide_icon.html" with name="arrow-right" size="sm" %}<span>برگرد</span>
+            {% include "includes/lucide_icon.html" with name="arrow-right" size="sm" %}<span>مرحله قبل</span>
           </button>
           {% endif %}
           <button class="btn btn-ghost studio-action-save" name="action" value="save_draft" type="submit" formnovalidate>
-            {% include "includes/lucide_icon.html" with name="save" size="sm" %}<span>ذخیره کن</span>
+            {% include "includes/lucide_icon.html" with name="save" size="sm" %}<span>ذخیره پیش‌نویس</span>
           </button>
           {% if step == 5 %}
-            <button class="btn btn-ghost studio-action-review-save" name="action" value="next" type="submit">فعلاً ذخیره کن</button>
+            <button class="btn btn-ghost studio-action-review-save" name="action" value="next" type="submit">ذخیره و پایان</button>
           {% elif step < 5 %}
             <button class="btn btn-primary studio-action-primary" name="action" value="next" type="submit">
-              <span>{% if step == 1 %}بریم سراغ مخاطب{% elif step == 2 %}بریم سراغ متن{% elif step == 3 %}بریم سراغ بودجه{% else %}بریم سراغ نگاه آخر{% endif %}</span>
+              <span>{% if step == 1 %}ادامه: مخاطبان{% elif step == 2 %}ادامه: محتوا{% elif step == 3 %}ادامه: بودجه{% else %}ادامه: بررسی نهایی{% endif %}</span>
               {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}
             </button>
           {% endif %}
