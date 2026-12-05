@@ -425,3 +425,41 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .similar-bots__check{appearance:auto;accent-color:#6941c6;position:static;width:18px;height:18px;flex:0 0 18px;margin:0;cursor:pointer}
 @media(max-width:900px){#campaign-studio .similar-bots__grid{grid-template-columns:minmax(0,1fr);max-height:320px}}
 @media(prefers-reduced-motion:reduce){#campaign-studio .similar-bots__item{transition:none}}
+
+/* Compact policy disclosure: identical layout for server and live findings. */
+#campaign-studio .policy-panel{padding:0!important;margin-block:4px 0;overflow:hidden}
+#campaign-studio .policy-panel__summary{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;align-items:center;gap:8px;padding:10px 12px;min-height:54px;background:#fff}
+#campaign-studio .policy-panel[open]>.policy-panel__summary{border-bottom:1px solid var(--studio-border,#e5e7ee)}
+#campaign-studio .policy-panel__summary-main{gap:8px}
+#campaign-studio .policy-panel__summary-copy strong{font-size:.82rem;color:var(--studio-ink,#202338)}
+#campaign-studio .policy-panel__hint{font-size:.68rem;color:var(--studio-muted,#667085)}
+#campaign-studio .ui-policy-counts{width:auto;margin:0;gap:4px}
+#campaign-studio .policy-count{min-height:22px;padding:2px 6px;font-size:.67rem;border-radius:5px}
+#campaign-studio .policy-count.is-zero{display:none}
+#campaign-studio .policy-panel__body{padding:0 12px 8px;gap:0;border:0}
+#campaign-studio .policy-panel:not([open])>.policy-panel__body{display:none}
+#campaign-studio .policy-findings{display:block;margin:0;padding:0}
+#campaign-studio .policy-findings__item{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:9px 10px;margin:0;border:0;border-bottom:1px solid var(--studio-border,#e5e7ee);border-inline-start:2px solid #a0a9b8;border-radius:0;background:#fff;box-shadow:none}
+#campaign-studio .policy-findings__item--blocked{border-inline-start-color:#bd4558}
+#campaign-studio .policy-findings__item--review_required{border-inline-start-color:#b98232}
+#campaign-studio .policy-findings__item--warning{border-inline-start-color:#5586b0}
+#campaign-studio .policy-findings__item--info{border-inline-start-color:#c3cbd4}
+#campaign-studio .policy-findings__top{gap:6px}
+#campaign-studio .policy-findings__badge{font-size:.65rem;padding:1px 5px;border-radius:4px}
+#campaign-studio .policy-findings__clause{background:transparent;color:var(--studio-muted,#667085);font-size:.65rem;padding:0;font-weight:500}
+#campaign-studio .policy-findings__rule-title{font-size:.76rem;line-height:1.5;color:var(--studio-ink,#202338);margin:0}
+#campaign-studio .policy-findings__message{font-family:inherit;font-size:.75rem;line-height:1.65;margin:0}
+#campaign-studio .policy-findings__hint{font-size:.7rem;line-height:1.6;margin:0;color:var(--studio-muted,#667085)}
+#campaign-studio .policy-findings__links{gap:4px 12px;margin:0}
+#campaign-studio .policy-findings__links a{font-size:.69rem;line-height:1.7}
+#campaign-studio .policy-findings__jump{color:var(--studio-accent,#6941c6)}
+#campaign-studio .policy-findings__links a:hover{text-decoration:underline}
+#campaign-studio .policy-panel__actions{padding:8px 0 0;gap:8px;justify-content:space-between}
+#campaign-studio .policy-findings__empty{border:0;padding:12px 0}
+@media(max-width:600px){
+ #campaign-studio .policy-panel__summary{grid-template-columns:minmax(0,1fr) 24px;padding:9px 10px;gap:5px}
+ #campaign-studio .policy-panel__chevron{grid-column:2;grid-row:1}
+ #campaign-studio .ui-policy-counts{grid-column:1;grid-row:2;padding-inline-start:36px}
+ #campaign-studio .ui-policy-counts:not(:has(.policy-count:not(.is-zero))){display:none}
+ #campaign-studio .policy-panel__body{padding-inline:8px}
+}
