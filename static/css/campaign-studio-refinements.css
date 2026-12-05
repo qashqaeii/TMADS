@@ -569,3 +569,15 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .tm-ai--creative .tm-ai-body{padding-inline:0;gap:8px}
 #campaign-studio .tm-ai--creative .tm-ai-status:empty{display:none}
 #campaign-studio .tm-ai--creative .tm-ai-status:not(:empty){font-size:.78rem;line-height:1.8;margin:0;padding:8px 10px;background:#f7f5fc;border-radius:8px}
+
+/* Compact creative result cards, with a quiet character-capacity indicator. */
+.tm-ai--creative .tm-ai-creative-option{padding:12px 14px;gap:8px;display:grid;min-width:0;transition:border-color .16s ease,background-color .16s ease}
+.tm-ai--creative .tm-ai-creative-option:hover{border-color:#b9a8df;background:#fcfbff}
+.tm-ai--creative .tm-ai-creative-option p{font-size:.9rem;line-height:1.9;margin:0;overflow-wrap:anywhere}
+.tm-ai--creative .tm-ai-copy-meter{appearance:none;width:100%;height:3px;border:0;border-radius:4px;overflow:hidden;background:#ece9f3;accent-color:#7953c4}
+.tm-ai--creative .tm-ai-copy-meter::-webkit-progress-bar{background:#ece9f3}
+.tm-ai--creative .tm-ai-copy-meter::-webkit-progress-value{background:#7953c4;border-radius:4px}
+.tm-ai--creative .tm-ai-copy-meter::-moz-progress-bar{background:#7953c4}
+.tm-ai--creative .tm-ai-use-copy{justify-self:end;width:auto;min-height:36px;padding:5px 12px;color:#6840b8;border-color:transparent;background:transparent}
+.tm-ai--creative .tm-ai-use-copy:hover{background:#f0ebfa}
+@media(prefers-reduced-motion:reduce){.tm-ai--creative .tm-ai-creative-option{transition:none}}
