@@ -80,6 +80,7 @@ def creative(request, campaign_id):
             campaign,
             request.POST.get("brief", ""),
             request.POST.get("current", ""),
+            field=request.POST.get("field", "ad_text"),
         )
     except AiError as exc:
         return fail(exc)
