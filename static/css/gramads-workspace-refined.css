@@ -1103,3 +1103,28 @@ body.ui-final.is-app .page-frame .ga-atlas-dashboard .ga-home-activity-list{max-
  body.ui-final.is-app .ga-atlas-dashboard .ga-home-cta{min-height:44px}
  body.ui-final.is-app:has(.ga-atlas-dashboard) .ui-shell > .app-main > main.app-content{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* Persistent workspace header and single activity rail. */
+body.ui-final.is-app .ui-shell .app-main>.topbar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e7ee;z-index:25}
+body.ui-final.is-app .topbar .topbar-title{display:inline!important;font-weight:750;color:#202338}
+body.ui-final.is-app .topbar .topbar-cta{display:inline-flex!important;align-items:center;background:#6941c6!important;color:#fff!important;border-radius:9px;min-height:40px}
+body.ui-final.is-app .topbar .ga-header-rate{display:flex;align-items:center;flex:none;min-width:0}
+body.ui-final.is-app .topbar .ga-header-rate .ga-home-chip{display:flex;align-items:center;gap:5px;margin:0;padding:7px 10px;border:1px solid #e5e7ee;border-radius:9px;background:#f8f9fc;color:#344054;font-size:12px;white-space:nowrap}
+body.ui-final.is-app .topbar .ga-home-chip-value{font-weight:750;color:#202338}
+body.ui-final.is-app .topbar .ga-home-chip-live{color:#087854;font-size:10px}
+body.ui-final.is-app .topbar .ga-home-rate-note{font-size:10px;color:#667085}
+body.ui-final.is-app .page-frame .ga-dashboard-clean .ga-home-bottom{display:block!important;grid-template-columns:none!important;min-width:0}
+body.ui-final.is-app .page-frame .ga-dashboard-clean .ga-home-bottom>article{width:100%;min-width:0}
+body.ui-final.is-app .page-frame .ga-dashboard-clean .ga-home-activity-list{max-height:300px;overflow:auto}
+body.ui-final.is-app .page-frame .ga-dashboard-clean .ga-home-activity-list__body{word-break:normal;overflow-wrap:anywhere}
+body.ui-final.is-app .page-frame .ga-dashboard-clean .ga-home-chart-canvas{height:300px!important}
+body.ui-final.is-app .page-frame .ga-dashboard-clean .ga-home-chart-empty .btn-primary{background:#6941c6!important;border-color:#6941c6!important}
+@media(max-width:767px){
+ body.ui-final.is-app .ui-shell .app-main>.topbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+ body.ui-final.is-app .topbar .ui-workspace-label,body.ui-final.is-app .topbar .ga-atlas-breadcrumb-separator{display:none!important}
+ body.ui-final.is-app .topbar .topbar__cluster--end{display:flex;flex-wrap:wrap;gap:6px;min-width:0;justify-content:flex-end}
+ body.ui-final.is-app .topbar .topbar-cta__label{display:none}
+ body.ui-final.is-app .topbar .ga-header-rate .ga-home-chip{font-size:11px;padding:6px;gap:3px}
+ body.ui-final.is-app .topbar .ga-home-rate-note{display:none}
+ body.ui-final.is-app .page-frame .ga-dashboard-clean .ga-home-chart-canvas{height:240px!important}
+}
