@@ -22,7 +22,7 @@
         <span class="schedule-summary__teaser" data-schedule-teaser>
           {% if schedule_summary_rows %}{{ schedule_summary_rows|length }} روز انتخاب‌شده{% else %}بازه‌ای انتخاب نشده{% endif %}
         </span>
-        <button type="button" class="schedule-editor__open" data-schedule-open>ویرایش</button>
+        <button type="button" class="schedule-editor__open" aria-haspopup="dialog" data-schedule-open>ویرایش</button>
       </summary>
       <ul class="schedule-summary__days" data-schedule-summary aria-live="polite">
         {% for row in schedule_summary_rows %}
@@ -39,7 +39,7 @@
 
   <div class="schedule-modal" data-schedule-modal hidden>
     <div class="schedule-modal__backdrop" data-schedule-cancel></div>
-    <div class="schedule-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title">
+    <div class="schedule-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" tabindex="-1">
       <div class="schedule-modal__card">
         <header class="schedule-modal__head">
           <strong id="schedule-modal-title">برنامه زمانی تبلیغ</strong>
