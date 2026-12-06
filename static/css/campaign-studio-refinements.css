@@ -286,7 +286,7 @@
 }
 
 /* Unified GramAds dashboard language for every creation step. */
-#campaign-studio{--studio-accent:#6941c6;--studio-border:#e5e7ee;--studio-ink:#202338;--studio-muted:#667085;display:grid;gap:16px;max-width:1440px;margin-inline:auto;min-width:0}
+#campaign-studio{--studio-accent:var(--ga-color-brand);--studio-border:var(--ga-color-border);--studio-ink:var(--ga-color-ink);--studio-muted:var(--ga-color-muted);display:grid;gap:16px;max-width:var(--ga-content-max);margin-inline:auto;min-width:0}
 #campaign-studio :is(.studio-masthead,.studio-progress-panel,.studio-form,.studio-aside){background:#fff!important;background-image:none!important;border:1px solid var(--studio-border)!important;border-radius:12px!important;box-shadow:none!important;color:var(--studio-ink)!important}
 #campaign-studio .studio-masthead{padding:14px 18px!important;gap:10px}
 #campaign-studio .studio-masthead__body{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -299,7 +299,7 @@
 #campaign-studio .studio-stepper__list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;overflow:visible}
 #campaign-studio .studio-stepper__item{min-width:0;min-height:44px;background:transparent!important;border:0!important;box-shadow:none!important}
 #campaign-studio .studio-stepper__btn{width:100%;height:100%;min-height:44px;display:flex;align-items:center;gap:8px;padding:8px!important;border-radius:8px!important;background:transparent!important;color:var(--studio-muted)!important}
-#campaign-studio .studio-stepper__item.is-active .studio-stepper__btn{background:#f1ebfc!important;color:var(--studio-accent)!important}
+#campaign-studio .studio-stepper__item.is-active .studio-stepper__btn{background:var(--ga-color-brand-soft)!important;color:var(--studio-accent)!important}
 #campaign-studio .studio-stepper__number{background:none!important;border:0!important;box-shadow:none!important;color:inherit!important}
 #campaign-studio .studio-stepper__copy strong{font-size:.8rem!important;white-space:normal}
 #campaign-studio .studio-layout{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "preview";gap:16px;align-items:start}
@@ -309,9 +309,9 @@
 #campaign-studio :is(.studio-step-heading p,.field-help,.muted,.studio-footer__hint){font-size:.83rem!important;line-height:1.85;color:var(--studio-muted)}
 #campaign-studio .studio-form :is(.target-grid,.choice-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-rows:1fr}
 #campaign-studio .studio-form :is(.target-card,.choice-card){background:#fff!important;border:1px solid var(--studio-border)!important;border-radius:10px!important;box-shadow:none!important;padding:14px!important;min-width:0;cursor:pointer;transition:border-color .15s,background-color .15s}
-#campaign-studio .studio-form :is(.target-card,.choice-card):has(input:checked){border-color:var(--studio-accent)!important;background:#faf7ff!important}
+#campaign-studio .studio-form :is(.target-card,.choice-card):has(input:checked){border-color:var(--studio-accent)!important;background:var(--ga-color-brand-soft)!important}
 #campaign-studio :is(.ui-target-symbol,.studio-masthead__brand-icon,.policy-panel__icon,.studio-form-topbar__index,.studio-finance__cal-btn){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--studio-accent)!important}
-#campaign-studio .studio-form :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea){max-width:100%;min-width:0;min-height:44px;border:1px solid #dfe3eb!important;border-radius:9px!important;background:#fff!important;box-shadow:none!important;font-size:.9rem!important}
+#campaign-studio .studio-form :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),select,textarea){max-width:100%;min-width:0;min-height:44px;border:1px solid var(--ga-color-control-border)!important;border-radius:var(--ga-radius-control)!important;background:#fff!important;box-shadow:none!important;font-size:.9rem!important}
 #campaign-studio input:is([type=checkbox],[type=radio]){accent-color:var(--studio-accent)}
 #campaign-studio :is(a,button,input,textarea,select,summary):focus-visible{outline:2px solid var(--studio-accent)!important;outline-offset:3px}
 #campaign-studio .btn-primary,#campaign-studio .schedule-modal__save{background:var(--studio-accent)!important;border-color:var(--studio-accent)!important;color:white!important;box-shadow:none!important;border-radius:9px!important}
@@ -321,7 +321,7 @@
 #campaign-studio :is(.studio-finance__col,.studio-final__pay,.studio-final__wallet,.studio-finance__summary,.policy-panel,.schedule-editor,.studio-final__terms){background:#fff!important;background-image:none!important;border:1px solid var(--studio-border)!important;border-radius:10px!important;box-shadow:none!important;color:var(--studio-ink)!important}
 #campaign-studio .studio-finance__columns,#campaign-studio .studio-final__layout{gap:12px;align-items:stretch}
 #campaign-studio .studio-finance__col{padding:14px;min-width:0}
-#campaign-studio .studio-final__pay-total{background:#f5f1fc!important;color:var(--studio-ink)!important}
+#campaign-studio .studio-final__pay-total{background:var(--ga-color-brand-soft)!important;color:var(--studio-ink)!important}
 #campaign-studio .studio-review__value{overflow-wrap:anywhere;min-width:0}
 #campaign-studio .studio-preview__heading h2{font-size:1rem!important;color:var(--studio-ink)!important}
 #campaign-studio .schedule-grid-wrap{overflow:auto;max-width:100%}
@@ -332,14 +332,14 @@
 #campaign-studio .studio-masthead,#campaign-studio .studio-progress-panel,#campaign-studio .studio-form,#campaign-studio .studio-aside{padding:12px!important}
 #campaign-studio .studio-stepper__list{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
 #campaign-studio .studio-stepper__btn{flex-direction:column;justify-content:center;gap:4px;padding:5px 2px!important;text-align:center}
-#campaign-studio .studio-stepper__copy strong{font-size:.68rem!important;line-height:1.5}
+#campaign-studio .studio-stepper__copy strong{font-size:var(--ga-font-xs)!important;line-height:var(--ga-leading-tight);overflow-wrap:anywhere}
 #campaign-studio .studio-form :is(.target-grid,.choice-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #campaign-studio .studio-form :is(.target-card,.choice-card){padding:10px!important}
 #campaign-studio .studio-form-topbar{flex-wrap:wrap}
 #campaign-studio .studio-finance__columns,#campaign-studio .studio-finance__pair,#campaign-studio .studio-final__layout{grid-template-columns:minmax(0,1fr)!important}
 #campaign-studio .studio-actions-bar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #campaign-studio .studio-action-primary{grid-column:1/-1}
-#campaign-studio .studio-form :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px!important}
+#campaign-studio .studio-form :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),select,textarea){font-size:16px!important}
 }
 @media(max-width:360px){#campaign-studio .studio-form :is(.target-grid,.choice-grid){grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#campaign-studio *{transition:none!important;animation:none!important}}
@@ -353,7 +353,7 @@ body:has(#campaign-studio.studio-compact) :is(.app-main,.app-content,.main-conte
 #campaign-studio.studio-compact .studio-stepper__list{margin:0!important;padding:0!important;gap:4px!important}
 #campaign-studio.studio-compact .studio-stepper__item{margin:0!important;min-height:44px!important}
 #campaign-studio.studio-compact .studio-stepper__btn{justify-content:center;min-height:44px!important;padding:5px 8px!important;gap:6px!important}
-#campaign-studio.studio-compact .studio-stepper__item.is-active .studio-stepper__btn{background:transparent!important;box-shadow:inset 0 -2px #6941c6!important;border-radius:0!important}
+#campaign-studio.studio-compact .studio-stepper__item.is-active .studio-stepper__btn{background:transparent!important;box-shadow:inset 0 -2px var(--studio-accent)!important;border-radius:0!important}
 #campaign-studio.studio-compact .studio-stepper__number{font-size:.8rem!important;min-width:16px!important;width:auto!important;height:auto!important}
 #campaign-studio.studio-compact .studio-layout{gap:12px!important}
 #campaign-studio.studio-compact .studio-form{padding:16px!important;gap:12px!important}
@@ -369,11 +369,11 @@ body:has(#campaign-studio.studio-compact) :is(.app-main,.app-content,.main-conte
 #campaign-studio.studio-compact .studio-preview__heading{margin:0 0 8px!important}
 #campaign-studio.studio-compact .studio-footer{padding-top:10px!important;gap:8px!important}
 @media(min-width:1200px){#campaign-studio.studio-compact .studio-layout{grid-template-columns:minmax(0,1fr) minmax(260px,310px)!important}}
-@media(max-width:767px){#campaign-studio.studio-compact .studio-progress-panel{padding:4px 6px!important;gap:4px!important}#campaign-studio .studio-compact-back{flex-basis:26px;padding-inline-end:4px}#campaign-studio.studio-compact .studio-stepper__btn{padding:4px 1px!important;gap:2px!important}#campaign-studio.studio-compact .studio-form{padding:12px!important}#campaign-studio.studio-compact .studio-stepper__copy strong{font-size:.65rem!important}}
+@media(max-width:767px){#campaign-studio.studio-compact .studio-progress-panel{padding:4px 6px!important;gap:4px!important}#campaign-studio .studio-compact-back{flex-basis:26px;padding-inline-end:4px}#campaign-studio.studio-compact .studio-stepper__btn{padding:4px 1px!important;gap:2px!important}#campaign-studio.studio-compact .studio-form{padding:12px!important}#campaign-studio.studio-compact .studio-stepper__copy strong{font-size:var(--ga-font-xs)!important;overflow-wrap:anywhere}}
 
 /* Completed steps: quiet green, distinct from the active violet step. */
-body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete .studio-stepper__btn{color:#28775b!important;background:#edf8f2!important;box-shadow:none!important;border-radius:8px!important}
-body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete :is(.studio-stepper__number,.studio-stepper__copy strong,.studio-stepper__number svg){color:#28775b!important}
+body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete .studio-stepper__btn{color:var(--ga-color-success)!important;background:var(--ga-color-success-soft)!important;box-shadow:none!important;border-radius:8px!important}
+body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete :is(.studio-stepper__number,.studio-stepper__copy strong,.studio-stepper__number svg){color:var(--ga-color-success)!important}
 body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete .studio-stepper__btn:hover{background:#e0f2e8!important}
 #campaign-studio .studio-target-help{margin:0 0 8px;line-height:1.9;font-size:.82rem;color:#596579}
 #campaign-studio .bot-target-studio .catalog-row{min-width:0}
@@ -611,19 +611,19 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .studio-finance__heading{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--studio-border)}
 #campaign-studio .studio-finance__heading h3{margin:0;font-size:1rem;font-weight:750;color:var(--studio-ink)}
 #campaign-studio .studio-finance__heading p{margin:4px 0 0;font-size:.76rem;color:#64748b;line-height:1.6}
-#campaign-studio .studio-finance__section-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:10px;background:#f3efff;color:var(--studio-accent)}
+#campaign-studio .studio-finance__section-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:10px;background:var(--ga-color-brand-soft);color:var(--studio-accent)}
 #campaign-studio .studio-finance__money,#campaign-studio .studio-finance__pair{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px;align-items:start}
 #campaign-studio .studio-finance__label-row{gap:7px;min-height:24px;flex-wrap:wrap}
 #campaign-studio .studio-finance__control,#campaign-studio .studio-finance__datetime{min-height:50px;border-radius:10px;background:#fff}
 #campaign-studio .studio-finance__control input[data-money-input],#campaign-studio .studio-finance__datetime input{width:0;flex:1 1 0;min-width:0;border:0!important;box-shadow:none!important;text-align:start}
 #campaign-studio .studio-finance__unit{padding-inline:12px;min-width:52px;font-size:.75rem}
-#campaign-studio .studio-finance__add-link{min-height:50px;padding:10px 12px;border:1px dashed #cbd5e1;border-radius:10px;color:var(--studio-accent);background:#faf9ff;text-align:center}
+#campaign-studio .studio-finance__add-link{min-height:50px;padding:10px 12px;border:1px dashed #cbd5e1;border-radius:10px;color:var(--studio-accent);background:var(--ga-color-brand-soft);text-align:center}
 #campaign-studio .studio-finance__freq{gap:6px;border:0;background:transparent;overflow:visible}
 #campaign-studio .studio-finance__freq-item{min-height:50px;border:1px solid #dfe3e6!important;border-radius:9px}
 #campaign-studio .studio-finance__freq-item:has(input:checked){background:var(--studio-accent);border-color:var(--studio-accent)!important}
 #campaign-studio .studio-finance__status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #campaign-studio .studio-finance__status-item{min-height:48px;padding:10px;border:1px solid #dfe3e6;border-radius:10px;justify-content:center}
-#campaign-studio .studio-finance__status-item:has(input:checked){border-color:var(--studio-accent);background:#f7f4ff}
+#campaign-studio .studio-finance__status-item:has(input:checked){border-color:var(--studio-accent);background:var(--ga-color-brand-soft)}
 #campaign-studio .studio-finance__status-item input{accent-color:var(--studio-accent)}
 #campaign-studio .studio-finance__when{gap:12px}
 #campaign-studio .studio-finance__cal-btn{width:46px;flex:none}
