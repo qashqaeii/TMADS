@@ -1194,6 +1194,27 @@
     var masks = [0, 0, 0, 0, 0, 0, 0];
     var draft = null;
     var zoneSnapshot = null;
+    var previousFocus = null;
+    var inertSnapshot = [];
+
+    function setBackgroundInert() {
+      var node = modal;
+      while (node && node !== document.body) {
+        var parent = node.parentElement;
+        if (!parent) break;
+        Array.from(parent.children).forEach(function (sibling) {
+          if (sibling === node || sibling.matches('script,style,link,template')) return;
+          inertSnapshot.push([sibling, sibling.inert]);
+          sibling.inert = true;
+        });
+        node = parent;
+      }
+    }
+
+    function restoreBackground() {
+      inertSnapshot.forEach(function (pair) { pair[0].inert = pair[1]; });
+      inertSnapshot = [];
+    }
     var FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 
     function toFa(value) {
@@ -1329,17 +1350,29 @@
     }
 
     function openModal() {
+      if (!modal || !modal.hidden) return;
+      previousFocus = document.activeElement;
       draft = cloneMasks(masks);
       zoneSnapshot = captureZone();
-      if (modal) modal.hidden = false;
+      modal.hidden = false;
+      setBackgroundInert();
       document.documentElement.classList.add("schedule-modal-open");
       paint();
-      if (saveBtn) saveBtn.focus();
+      var heading = modal.querySelector('[aria-labelledby]');
+      if (heading) heading.focus();
+      else if (saveBtn) saveBtn.focus();
     }
 
     function closeModal() {
-      if (modal) modal.hidden = true;
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      restoreBackground();
       document.documentElement.classList.remove("schedule-modal-open");
+      if (previousFocus && previousFocus.isConnected && previousFocus.getClientRects().length) previousFocus.focus();
+      else if (enabled && enabled.isConnected) enabled.focus();
+      previousFocus = null;
+      draft = null;
+      zoneSnapshot = null;
     }
 
     function cancelModal() {
@@ -1449,7 +1482,16 @@
       if (e.key === "Escape") {
         e.preventDefault();
         cancelModal();
+        return;
       }
+      if (e.key !== 'Tab') return;
+      var focusable = Array.from(modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]')).filter(function (node) {
+        return node.tabIndex >= 0 && node.getClientRects().length && node.getAttribute('aria-disabled') !== 'true';
+      });
+      if (!focusable.length) { e.preventDefault(); return; }
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || focusable.indexOf(document.activeElement) < 0)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || focusable.indexOf(document.activeElement) < 0)) { e.preventDefault(); first.focus(); }
     });
 
     if (enabled) {
