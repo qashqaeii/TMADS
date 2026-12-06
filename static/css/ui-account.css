@@ -50,17 +50,31 @@
 .ui-final .ui-auth-card .field > label { color:var(--ui-ink); }
 
 /* Account resources: keep destructive operations separate from routine work. */
-.ui-assets-toolbar { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
-.ui-assets-toolbar .ui-section-tabs { flex:1 1 auto; }
+.ui-assets-toolbar { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--ga-space-3);min-width:0; }
+.ui-assets-toolbar .ui-section-tabs { flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;overflow:visible; }
 .ui-final .ui-assets .data-table { min-width:440px; }
-.ui-final .ui-assets .data-table :is(th,td) { padding:12px 14px; }
-.ui-final .ui-assets .choice-card { display:flex;align-items:flex-start;gap:8px;border:1px solid var(--ui-border);border-radius:10px;padding:11px;color:var(--ui-ink);font-size:.86rem;line-height:1.8; }
+.ui-final .ui-assets .data-table :is(th,td) { padding:var(--ga-space-3) var(--ga-space-4); }
+.ui-final .ui-assets .choice-card { display:flex;align-items:flex-start;gap:var(--ga-space-3);border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-control);padding:var(--ga-space-3);color:var(--ga-color-ink);font-size:var(--ga-font-sm);line-height:var(--ga-leading-body); }
 .ui-final .ui-assets .choice-card input { margin-top:4px;flex:none; }
-.ui-sensitive-panel { border:1px solid #e9c8d0;box-shadow:none; }
-.ui-sensitive-panel > summary { display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:650;list-style:none;min-height:38px;flex-wrap:wrap; }
+.ui-sensitive-panel { border:1px solid var(--ga-color-border);box-shadow:none; }
+.ui-sensitive-panel > summary { display:flex;align-items:center;gap:var(--ga-space-2);cursor:pointer;font-weight:var(--ga-font-weight-bold);list-style:none;min-height:var(--ga-control-lg);flex-wrap:wrap; }
 .ui-sensitive-panel > summary::-webkit-details-marker { display:none; }
 .ui-sensitive-panel > summary > span:first-child { flex:1; }
-.ui-sensitive-panel[open] > summary { border-bottom:1px solid var(--ui-border);padding-bottom:12px;margin-bottom:14px; }
+.ui-sensitive-panel[open] > summary { border-bottom:1px solid var(--ga-color-border);padding-bottom:var(--ga-space-3);margin-bottom:var(--ga-space-4); }
 .ui-sensitive-body { display:grid;gap:14px; }
 .ui-account-shortcuts { padding:12px;background:#fff;border:1px solid var(--ui-border);border-radius:var(--ui-radius); }
 @media(max-width:600px){.ui-assets-toolbar{align-items:stretch}.ui-assets-toolbar>.btn{width:100%}}
+
+/* Account inventory and consent controls: preserve existing forms and permission gates. */
+.ui-final .ga-atlas-account :is(.ga-panel,.ga-atlas-connection-card,.ga-atlas-asset-library,.ga-atlas-asset-create){min-inline-size:0}
+.ui-final .ga-atlas-account :is(.ui-remote-summary,.hero-actions,.ga-panel-foot){flex-wrap:wrap;gap:var(--ga-space-3);min-width:0}
+.ui-final .ga-atlas-account .hero-actions > form{min-width:0;max-width:100%}
+.ui-final .ga-atlas-account .hero-actions .btn{white-space:normal}
+.ui-final .ga-atlas-account .ga-atlas-account-balance strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0;text-align:end}
+.ui-final .ui-assets .choice-card:focus-within,.ui-sensitive-panel > summary:focus-visible{outline:2px solid var(--ga-color-focus);outline-offset:3px}
+.ui-final .ui-assets .choice-card:has(input:checked){border-color:var(--ga-color-brand);background:var(--ga-color-brand-soft)}
+.ui-final .ui-assets .ui-sensitive-panel .choice-card:has(input:checked){border-color:var(--ga-color-danger);background:var(--ga-color-danger-soft)}
+.ui-final .ui-assets :is(#audience-hashes,#pixel-code){font-family:ui-monospace,monospace;font-size:var(--ga-font-sm);max-inline-size:100%;resize:vertical;min-block-size:128px}
+.ui-final .ui-assets .ga-atlas-asset-placeholder{border:1px dashed var(--ga-color-control-border);border-radius:var(--ga-radius-card);background:var(--ga-color-canvas);padding:var(--ga-space-6);color:var(--ga-color-muted);text-align:center}
+.ui-final .ui-assets .ga-atlas-asset-placeholder h3{color:var(--ga-color-ink);font-size:var(--ga-font-base)}
+@media(max-width:600px){.ui-final .ga-atlas-account .hero-actions > :is(form,a,button){flex:1 1 140px}.ui-final .ga-atlas-account .hero-actions form>.btn{width:100%;min-height:var(--ga-control-lg)}.ui-final .ui-assets .ui-section-tabs>a{min-height:var(--ga-control-lg)}.ui-final .ui-assets :is(input:not([type=checkbox],[type=radio],[type=hidden]),textarea,select){font-size:16px}}
