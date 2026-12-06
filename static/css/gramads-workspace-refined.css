@@ -850,35 +850,35 @@ body.ui-final.is-app .page-frame .pay-flow .ui-quick-amounts .btn:hover {transfo
 body.ui-final.is-app .ui-dialog {
   direction:rtl;text-align:start;box-sizing:border-box;
   max-inline-size:calc(100vw - 24px);max-block-size:calc(100dvh - 24px);
-  border:1px solid var(--signature-line);border-radius:14px;background:#fff;
-  color:var(--atlas-ink);box-shadow:0 20px 70px rgb(15 32 53 / .22);
+  border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-dialog);background:var(--ga-color-surface);
+  color:var(--ga-color-ink);box-shadow:var(--ga-shadow-overlay);
   overscroll-behavior:contain;
 }
-body.ui-final.is-app .ui-dialog::backdrop {background:rgb(14 30 48 / .58)}
+body.ui-final.is-app .ui-dialog::backdrop {background:rgb(15 23 42 / .52)}
 body.ui-final.is-app .ga-confirm-dialog {width:min(420px,calc(100vw - 24px));padding:0}
-body.ui-final.is-app .ga-confirm-dialog .ui-dialog__inner {padding:16px;gap:12px}
+body.ui-final.is-app .ga-confirm-dialog .ui-dialog__inner {padding:var(--ga-space-5);gap:var(--ga-space-3)}
 body.ui-final.is-app .ui-dialog .ui-dialog__header {display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
 body.ui-final.is-app .ui-dialog .ui-dialog__header h2,
 body.ui-final.is-app .ga-confirm-dialog .ga-confirm-copy h2 {font-size:1.1rem;line-height:1.6;margin:0;font-weight:750}
 body.ui-final.is-app .ui-dialog .ui-dialog__header p,
-body.ui-final.is-app .ga-confirm-dialog .ga-confirm-copy p {color:#52657b;line-height:1.85;font-size:.83rem;overflow-wrap:anywhere;margin:3px 0 0;white-space:pre-wrap}
+body.ui-final.is-app .ga-confirm-dialog .ga-confirm-copy p {color:var(--ga-color-muted);line-height:1.85;font-size:.83rem;overflow-wrap:anywhere;margin:3px 0 0;white-space:pre-wrap}
 body.ui-final.is-app .ui-dialog .ui-dialog__actions {display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 body.ui-final.is-app .ui-dialog .ui-dialog__actions .btn {flex:1;min-height:44px}
-body.ui-final.is-app .ui-dialog .ui-icon-button {min-width:38px;min-height:38px;display:grid;place-items:center;color:#52657b;flex:none;cursor:pointer}
-body.ui-final.is-app .ui-dialog .ui-icon-button:focus-visible {outline:2px solid var(--signature-focus);outline-offset:2px}
+body.ui-final.is-app .ui-dialog .ui-icon-button {min-width:var(--ga-control-lg);min-height:var(--ga-control-lg);display:grid;place-items:center;color:var(--ga-color-muted);flex:none;cursor:pointer}
+body.ui-final.is-app .ui-dialog .ui-icon-button:focus-visible {outline:2px solid var(--ga-color-focus);outline-offset:2px}
 body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog {width:min(540px,calc(100vw - 24px));padding:0}
 body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__form {padding:0;gap:0;min-width:0}
 body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__head {padding:14px 16px;border-bottom:1px solid var(--signature-panel-line)}
 body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__options {padding:12px 16px;gap:8px;min-width:0;grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
 body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__option {
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:5px;min-width:0;padding:8px 4px;border:1px solid #dce5ee;border-radius:10px;background:#fff;
+  gap:5px;min-width:0;padding:8px 4px;border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-control);background:var(--ga-color-surface);
 }
 body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__option.is-selected,
-body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__option:has(input:checked) {border-color:#176db5;background:#edf5fd}
-body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__option:has(input:focus-visible) {outline:2px solid var(--signature-focus);outline-offset:2px}
-body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__label {font-size:.69rem;line-height:1.5;color:#52657b;text-align:center;overflow-wrap:anywhere}
-body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__actions {padding:12px 16px;border-top:1px solid var(--signature-panel-line);background:#f9fbfd}
+body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__option:has(input:checked) {border-color:var(--ga-color-brand);background:var(--ga-color-brand-soft)}
+body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__option:has(input:focus-visible) {outline:2px solid var(--ga-color-focus);outline-offset:2px}
+body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__label {font-size:.69rem;line-height:1.5;color:var(--ga-color-muted);text-align:center;overflow-wrap:anywhere}
+body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__actions {padding:12px 16px;border-top:1px solid var(--signature-panel-line);background:var(--ga-color-canvas)}
 @media(max-width:600px) {
   body.ui-final.is-app .page-frame .field :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=file],[type=range],[type=color],[type=button],[type=submit],[type=reset]),select,textarea) {font-size:16px;min-height:44px}
   body.ui-final.is-app .page-frame .field .ui-password-wrap input {padding-inline-end:48px}
