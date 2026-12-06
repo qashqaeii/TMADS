@@ -46,3 +46,6 @@ def test_detail_workspace_preserves_management_and_preview(client, customer_user
     assert "campaign-panel-advisor" in content
     assert "Actual ad copy" in content
     assert reverse("campaigns:remote_management", args=[campaign.pk]) in content
+
+    assert "campaign-kpi-ribbon--workbench" in content
+    assert content.index('id="campaign-chart-mini"') < content.index('aria-label="پیش‌نمایش تبلیغ"') if "id=\"campaign-chart-mini\"" in content else content.index("روند کمپین") < content.index('aria-label="پیش‌نمایش تبلیغ"')

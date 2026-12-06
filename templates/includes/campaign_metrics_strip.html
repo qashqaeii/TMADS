@@ -1,7 +1,7 @@
 {% load core_filters ton_display %}
-<section class="campaign-kpi-board campaign-kpi-board--luxe campaign-kpi-ribbon metric-strip metric-strip--campaign motion-reveal{% if kpi_ribbon_mode == 'ref' %} campaign-kpi-ribbon--ref{% endif %}" aria-label="آمار کمپین">
+<section class="campaign-kpi-board campaign-kpi-board--luxe campaign-kpi-ribbon metric-strip metric-strip--campaign motion-reveal{% if kpi_ribbon_mode == 'ref' %} campaign-kpi-ribbon--ref{% elif kpi_ribbon_mode == 'workbench' %} campaign-kpi-ribbon--workbench{% endif %}" aria-label="آمار کمپین">
   <header class="campaign-kpi-ribbon__head">
-    <h2 class="campaign-kpi-ribbon__title">شاخص‌های عملکرد</h2>
+    <h2 class="campaign-kpi-ribbon__title">شاخص‌های عملکرد</h2>{% if kpi_ribbon_mode == "workbench" %}<small class="muted">کل دوره · آخرین آمار ثبت‌شده</small>{% endif %}
     {% if metrics.clicks %}
     <div class="campaign-kpi-ribbon__insight tabnums" title="نرخ تبدیل کلیک به اقدام">
       <span class="campaign-kpi-ribbon__insight-label">تبدیل</span>
