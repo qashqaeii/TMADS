@@ -76,8 +76,24 @@
 .ui-final .status-warn { background:var(--ui-warning-soft);color:var(--ui-warning); }
 .ui-final .status-danger { background:var(--ui-danger-soft);color:var(--ui-danger); }
 .ui-final .status-info { background:var(--ga-color-brand-soft);color:var(--ga-color-brand-hover); }
-.ui-final :is(.exec-menu__panel,.row-actions__menu,.topbar-account-menu) { border:1px solid var(--ui-border);border-radius:var(--ui-radius);box-shadow:var(--ui-overlay-shadow);padding:5px;background:var(--ui-panel); }
-.ui-final :is(.exec-menu__item,.topbar-account-menu__item) { border-radius:7px;min-height:38px;font-size:.85rem; }
+.ui-final :is(.exec-menu__panel,.row-actions__menu,.topbar-account-menu) {
+  border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-card);
+  box-shadow:var(--ga-shadow-overlay);padding:var(--ga-space-1);background:var(--ga-color-surface);
+  max-inline-size:calc(100vw - 24px);max-block-size:min(420px,calc(100dvh - 24px));
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.ui-final :is(.exec-menu__item,.row-actions__menu > a,.row-actions__menu > button,.topbar-account-menu__item) {
+  border-radius:var(--ga-radius-control);min-height:var(--ga-control-sm);
+  font-size:var(--ga-font-sm);line-height:var(--ga-leading-tight);overflow-wrap:anywhere;
+}
+.ui-final :is(.exec-menu__item,.row-actions__menu > a,.row-actions__menu > button,.topbar-account-menu__item):focus-visible {
+  outline:2px solid var(--ga-color-focus);outline-offset:-2px;
+}
+@media(max-width:600px) {
+  .ui-final :is(.exec-menu__item,.row-actions__menu > a,.row-actions__menu > button,.topbar-account-menu__item) {
+    min-height:var(--ga-control-lg);
+  }
+}
 .ui-final .ui-icon-button { width:38px;height:38px;min-height:38px;padding:0;flex:none; }
 .ui-final .ui-dialog { width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid var(--ui-border);border-radius:18px;color:var(--ui-ink);background:#fff;box-shadow:var(--ui-overlay-shadow);overflow:auto; }
 .ui-final .ui-dialog::backdrop { background:rgb(16 29 48 / .56);backdrop-filter:blur(3px); }
