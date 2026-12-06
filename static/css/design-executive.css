@@ -7313,6 +7313,8 @@ details.exec-menu[open] > summary { color: var(--brand-action); background: var(
 }
 .ui-tip-pop--visible {
   opacity: 1;
+  pointer-events: auto;
+  overflow-wrap: anywhere;
   transform: translateY(0) scale(1);
 }
 .ui-tip-pop--below {
@@ -7324,6 +7326,7 @@ details.exec-menu[open] > summary { color: var(--brand-action); background: var(
 .ui-tip-pop[hidden] {
   display: block !important;
   visibility: hidden;
+  pointer-events: none;
   opacity: 0;
 }
 body.is-app .sync-hint[title] {
