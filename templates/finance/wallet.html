@@ -6,7 +6,7 @@
 {% block content %}
 <div class="app-stack finance-page ui-finance pay-wallet ga-wallet-workspace ga-atlas-finance ga-atlas-wallet">
 {% url 'finance:topup' as topup_url %}
-{% include "includes/dash_header.html" with page_icon="wallet" title="کیف پول" subtitle="مدیریت اعتبار و گردش مالی" action_url=topup_url action_label="شارژ کیف پول" action_primary=1 with_sub=1 %}
+{% include "includes/dash_header.html" with page_icon="wallet" title="کیف پول" subtitle="مدیریت اعتبار و گردش مالی" with_sub=1 %}
 {% include "finance/includes/atlas_finance_nav.html" %}
 <div class="ga-atlas-finance-section"><h2>خلاصه اعتبار</h2><span>همه مبالغ به تومان</span></div>
 <section class="ga-wallet-summary ga-signature-wallet-summary" aria-label="خلاصه کیف پول">
@@ -19,7 +19,7 @@
   </div></nav>
 </section>
 <div class="ga-atlas-finance-section"><h2>فعالیت مالی اخیر</h2><span>پرداخت‌ها و تغییرات ثبت‌شده اعتبار</span></div>
-<div class="ga-wallet-ledgers">{% if recent_payments %}<article class="card card-pad pay-history" aria-labelledby="bank-payment-history"><header><div><h2 id="bank-payment-history" class="section-title">پرداخت‌های بانکی اخیر</h2><p class="muted">تلاش‌های شارژ و وضعیت تأیید آنها</p></div><a class="btn btn-ghost btn-sm" href="{% url 'finance:topup' %}">شارژ کیف پول</a></header><ul>{% for payment in recent_payments %}<li><div class="pay-history-amount"><strong><bdi>{{ payment.amount_irr|irr_to_toman|format_irr }}</bdi> تومان</strong><small><time datetime="{{ payment.created_at|date:'c' }}">{{ payment.created_at|jalali_datetime }}</time></small></div><span class="pay-state pay-state--{{ payment.status }}">{% if payment.status == 'redirected' or payment.status == 'created' %}در انتظار تأیید{% else %}{{ payment.get_status_display }}{% endif %}</span><a class="btn btn-ghost btn-sm" href="{% url 'finance:payment_result' payment.id %}">{% if payment.status == 'verified' %}رسید{% else %}پیگیری{% endif %} {% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}</a></li>{% endfor %}</ul></article>{% endif %}
+<div class="ga-wallet-ledgers">{% if recent_payments %}<article class="card card-pad pay-history" aria-labelledby="bank-payment-history"><header><div><h2 id="bank-payment-history" class="section-title">پرداخت‌های بانکی اخیر</h2><p class="muted">تلاش‌های شارژ و وضعیت تأیید آنها</p></div></header><ul>{% for payment in recent_payments %}<li><div class="pay-history-amount"><strong><bdi>{{ payment.amount_irr|irr_to_toman|format_irr }}</bdi> تومان</strong><small><time datetime="{{ payment.created_at|date:'c' }}">{{ payment.created_at|jalali_datetime }}</time></small></div><span class="pay-state pay-state--{{ payment.status }}">{% if payment.status == 'redirected' or payment.status == 'created' %}در انتظار تأیید{% else %}{{ payment.get_status_display }}{% endif %}</span><a class="btn btn-ghost btn-sm" href="{% url 'finance:payment_result' payment.id %}">{% if payment.status == 'verified' %}رسید{% else %}پیگیری{% endif %} {% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}</a></li>{% endfor %}</ul></article>{% endif %}
 <article class="ga-panel ga-data-panel ga-wallet-transactions">
   <header class="ga-panel-head">
     <div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="activity" %}</span><h2>تراکنش‌های اخیر</h2></div>
