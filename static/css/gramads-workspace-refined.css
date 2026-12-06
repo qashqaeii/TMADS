@@ -355,16 +355,13 @@ body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-wallet-available {
   background-position:center;
 }
 body.ui-final.is-app .page-frame .ga-wallet-summary .ga-wallet-balance {
-  background-color:#102c56;
-  background-image:linear-gradient(270deg,rgba(8,27,55,.78),rgba(8,27,55,.53)),url("../img/backgrounds/glass-wallet.webp");
-  background-size:cover;
-  background-repeat:no-repeat;
-  background-position:center;
-  color:#fff;
-  border:1px solid #25466b;
+  background:var(--ga-color-surface);color:var(--ga-color-ink);
+  border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-card);
 }
-body.ui-final.is-app .page-frame .ga-wallet-summary .ga-wallet-balance :is(.ga-amount,.ga-unit,.ga-feature-head small,p) {color:#fff}
-body.ui-final.is-app .page-frame .ga-wallet-summary .ga-wallet-balance .btn-primary:not(:disabled) {background:#fff;color:#164b89;border-color:#fff}
+body.ui-final.is-app .page-frame .ga-wallet-summary .ga-wallet-balance .ga-amount {color:var(--ga-color-ink)}
+body.ui-final.is-app .page-frame .ga-wallet-summary .ga-wallet-balance :is(.ga-unit,.ga-feature-head small,p) {color:var(--ga-color-muted)}
+body.ui-final.is-app .page-frame .ga-wallet-summary .ga-wallet-balance .btn-primary:not(:disabled) {background:var(--ga-color-brand);color:var(--ga-color-on-brand);border-color:var(--ga-color-brand)}
+body.ui-final.is-app .page-frame .ga-wallet-summary .ga-wallet-balance .btn-primary:not(:disabled):hover {background:var(--ga-color-brand-hover)}
 /* Profile keeps the compact light identity layout and readable status chips. */
 body.ui-final.is-app .ga-atlas-profile .ga-profile-hero {
   background-color:#f6faff;
@@ -618,7 +615,7 @@ body.ui-final.is-app .ga-atlas-account .ga-signature-path-state {
   border:1px solid var(--ga-color-border);background:var(--ga-color-soft);border-radius:var(--ga-radius-sm);padding:var(--ga-space-1) var(--ga-space-2);
 }
 body.ui-final.is-app .ga-atlas-account .ga-signature-path-state.is-ready {color:var(--ga-color-success);background:var(--ga-color-success-soft);border-color:var(--ga-color-border)}
-body.ui-final.is-app .ga-atlas-refunds .ga-atlas-refund-notice {padding:11px 14px;gap:9px;line-height:1.8;border-radius:10px}
+body.ui-final.is-app .ga-atlas-refunds .ga-atlas-refund-notice {padding:var(--ga-space-3) var(--ga-space-4);gap:var(--ga-space-3);line-height:var(--ga-leading-body);border-radius:var(--ga-radius-control);background:var(--ga-color-brand-soft);color:var(--ga-color-ink);border:1px solid var(--ga-color-border)}
 body.ui-final.is-app .ga-atlas-refunds .ga-signature-refund-layout {grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 body.ui-final.is-app .ga-atlas-refunds .ga-signature-steps {gap:12px}
 body.ui-final.is-app .ga-atlas-refunds .ga-signature-steps li {grid-template-columns:28px minmax(0,1fr);gap:9px;padding-block-end:0}
@@ -627,15 +624,15 @@ body.ui-final.is-app .ga-atlas-refunds .ga-signature-steps li:not(:last-child)::
 body.ui-final.is-app .ga-atlas-refunds .ga-signature-steps li p {line-height:1.75}
 body.ui-final.is-app .ga-atlas-refunds .ga-signature-inline-note {
   display:flex;align-items:flex-start;gap:7px;padding:9px 11px;margin:0;
-  background:#edf5fd;border-radius:8px;color:#285579;line-height:1.7;font-size:.76rem;
+  background:var(--ga-color-soft);border-radius:var(--ga-radius-control);color:var(--ga-color-muted);line-height:var(--ga-leading-body);font-size:var(--ga-font-sm);
 }
 body.ui-final.is-app .ga-atlas-refunds .ga-signature-refund-form textarea {min-height:84px;resize:vertical}
 body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-signature-wallet-card {padding:13px;gap:10px}
 body.ui-final.is-app .ga-signature-wallet-card .ga-home-wallet-available {border:1px solid #d2e3f2}
 body.ui-final.is-app .ga-signature-wallet-card .ga-home-wallet-bar {height:5px;border-radius:4px}
 body.ui-final.is-app .ga-signature-wallet-card .ga-home-wallet-actions {gap:7px}
-body.ui-final.is-app .ga-signature-wallet-summary {align-items:stretch;gap:12px}
-body.ui-final.is-app .ga-signature-wallet-summary .ga-wallet-balance {min-height:0;padding:15px;gap:9px}
+body.ui-final.is-app .ga-signature-wallet-summary {align-items:stretch;gap:var(--ga-space-4)}
+body.ui-final.is-app .ga-signature-wallet-summary .ga-wallet-balance {min-height:0;padding:var(--ga-space-4);gap:var(--ga-space-3)}
 body.ui-final.is-app .ga-signature-wallet-summary .ga-wallet-balance .ga-amount {font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 body.ui-final.is-app .ga-signature-insights {padding:12px 15px}
 body.ui-final.is-app .ga-signature-insights .campaigns-insights__masthead {margin:0 0 8px;gap:8px}
@@ -994,7 +991,7 @@ body.ui-final.is-app .ga-atlas-wallet .pay-history {padding:13px;gap:8px}
 body.ui-final.is-app .ga-atlas-wallet .pay-history li {gap:7px;padding:9px 0;min-width:0}
 body.ui-final.is-app :is(.ga-atlas-invoices,.ga-atlas-ledger) .data-table td :is(bdi,time) {overflow-wrap:anywhere}
 body.ui-final.is-app .ga-signature-invoice {max-inline-size:880px;width:100%;margin-inline:auto;box-sizing:border-box;gap:12px}
-body.ui-final.is-app .ga-signature-invoice .ui-invoice-total {background-color:#edf5fd;background-image:linear-gradient(270deg,#f8fcfff5,#f8fcffcf),url("../img/backgrounds/glass-wallet.webp");background-size:cover;background-position:center;border:1px solid #c9def1;border-radius:10px;color:var(--atlas-ink)}
+body.ui-final.is-app .ga-signature-invoice .ui-invoice-total {background:var(--ga-color-brand-soft);border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-card);color:var(--ga-color-ink)}
 body.ui-final.is-app .ga-signature-invoice .ui-invoice-total strong {font-size:clamp(1.35rem,2.1vw,1.85rem);color:var(--atlas-ink)}
 body.ui-final.is-app .ga-signature-invoice .finance-line {gap:10px;padding-block:10px;flex-wrap:wrap}
 body.ui-final.is-app .ga-signature-invoice :is(.finance-invoice__description,.finance-invoice__reference) {overflow-wrap:anywhere;max-width:100%}
