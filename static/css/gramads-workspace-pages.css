@@ -178,12 +178,12 @@
 .ui-final.is-app .ui-finance-amount{font-size:1.6rem;letter-spacing:0;font-variant-numeric:tabular-nums}
 .ui-final.is-app .ui-finance .wallet-ledger .finance-line{padding:11px 0}
 .ui-final.is-app .ui-finance .dash-panel__head{padding:12px 14px}
-.ui-final.is-app .ui-finance .ui-finance-table :is(th,td){padding:10px 13px}
-.ui-final.is-app .ui-finance .ui-finance-guide{background:linear-gradient(150deg,#fff,#f4f8fd);border-radius:var(--gw-radius)}
+.ui-final.is-app .ui-finance .ui-finance-table :is(th,td){padding:var(--ga-space-3) var(--ga-space-4)}
+.ui-final.is-app .ui-finance .ui-finance-guide{background:var(--ga-color-surface);border-radius:var(--ga-radius-card)}
 .ui-final.is-app .ui-finance .finance-form{gap:12px}
-.ui-final.is-app .ui-finance .ui-invoice-total{background:linear-gradient(135deg,#f0f7ff,#e4efff);border-color:#d5e6f8;border-radius:12px;color:var(--gw-ink)}
+.ui-final.is-app .ui-finance .ui-invoice-total{background:var(--ga-color-brand-soft);border-color:var(--ga-color-border);border-radius:var(--ga-radius-card);color:var(--ga-color-ink)}
 .ui-final.is-app .ui-finance .ui-invoice-total strong{font-variant-numeric:tabular-nums}
-.ui-final.is-app .ui-finance .ui-quote-total{background:#edf5fe;border-radius:9px;padding:12px}
+.ui-final.is-app .ui-finance .ui-quote-total{background:var(--ga-color-brand-soft);border-radius:var(--ga-radius-control);padding:var(--ga-space-3)}
 .ui-final.is-app .ui-finance .pay-history{gap:10px}
 .ui-final.is-app :is(.pay-checkout-form,.pay-summary-card,.pay-result-card,.pay-receipt){border:1px solid var(--gw-stroke);border-radius:var(--gw-radius);box-shadow:var(--gw-shadow)}
 .ui-final.is-app :is(.pay-heading,.pay-history) h2{font-size:1rem}
@@ -305,3 +305,6 @@
  .ui-final.is-app .ga-confirm-dialog::backdrop,.ui-final.is-app :is(.exec-menu__panel,.row-actions__menu){animation:none!important;transition:none!important}
 }
 @media(max-width:600px){.ui-final.is-app .row-actions__more,.ui-final.is-app :is(.exec-menu__item,.topbar-account-menu__item){min-height:44px}.ui-final.is-app .row-actions__more{min-width:44px}}
+
+.ui-final.is-app .ui-finance .ui-finance-table :is(.tabnums,.ga-atlas-ledger-amount){font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;}
+.ui-final.is-app .ui-finance .ga-signature-table-region:focus-visible{outline:2px solid var(--ga-color-focus);outline-offset:2px;}
