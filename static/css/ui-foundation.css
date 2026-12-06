@@ -165,3 +165,10 @@ html:has(dialog:modal) {overflow:hidden;}
  .ui-final .ui-dialog {max-inline-size:calc(100vw - 24px);max-block-size:calc(100dvh - 24px);}
  .ui-final .ui-dialog .ui-icon-button {min-inline-size:var(--ga-control-lg);min-block-size:var(--ga-control-lg);}
 }
+
+/* Initial loading only: live refresh must retain the last rendered values. */
+.ui-final .ga-skeleton[aria-hidden="true"] {display:block;min-block-size:var(--ga-space-4);border-radius:var(--ga-radius-sm);background:var(--ga-color-soft);animation:ga-skeleton-pulse 1.4s ease-in-out infinite;}
+.ui-final .ga-skeleton--value {inline-size:60%;min-block-size:var(--ga-space-8);}
+.ui-final .ga-skeleton--line {inline-size:100%;}
+@keyframes ga-skeleton-pulse {0%,100%{opacity:1}50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.ui-final .ga-skeleton[aria-hidden="true"]{animation:none}}
