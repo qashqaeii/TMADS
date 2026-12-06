@@ -168,24 +168,28 @@
 #campaign-studio .studio-form .chip-list{margin:2px 0 0;gap:4px}
 #campaign-studio .studio-form .catalog-suggest,
 #campaign-studio .studio-form .catalog-suggest--dense{
-  max-height:min(280px,42vh);
-  overflow:auto;
-  overscroll-behavior:contain;
-  margin:.2rem 0 0;
-  padding:.2rem;
-  border:1px solid #dfe8f1;
-  border-radius:10px;
-  background:#fff;
-  box-shadow:0 10px 24px rgba(19,47,77,.12);
+  max-block-size:min(320px,42dvh);
+  overflow:auto;overscroll-behavior:contain;
+  margin:var(--ga-space-1) 0 0;padding:var(--ga-space-1);
+  border:1px solid var(--ga-color-border);
+  border-radius:var(--ga-radius-control);
+  background:var(--ga-color-surface);box-shadow:var(--ga-shadow-overlay);
 }
 #campaign-studio .studio-form .catalog-suggest .catalog-suggest__item{
-  min-height:34px;
-  padding:.4rem .65rem;
-  font-size:.82rem;
-  line-height:1.35;
-  border-radius:6px;
+  min-block-size:var(--ga-control-md);min-inline-size:0;
+  padding:var(--ga-space-2) var(--ga-space-3);
+  font-size:var(--ga-font-sm);line-height:var(--ga-leading-tight);
+  border-radius:var(--ga-radius-sm);overflow-wrap:anywhere;white-space:normal;
 }
-#campaign-studio .studio-form .catalog-suggest .catalog-suggest__item small{display:none}
+#campaign-studio .studio-form .catalog-suggest .catalog-suggest__item small{
+  display:block;color:var(--ga-color-muted);font-size:var(--ga-font-xs);overflow-wrap:anywhere;
+}
+#campaign-studio .studio-form .catalog-suggest .catalog-suggest__item:focus-visible{
+  outline:2px solid var(--ga-color-focus);outline-offset:-2px;
+}
+@media(max-width:600px){
+  #campaign-studio .studio-form .catalog-suggest .catalog-suggest__item{min-block-size:var(--ga-control-lg)}
+}
 #campaign-studio .studio-form .target-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 #campaign-studio .studio-form .target-card{position:relative;display:grid;align-content:start;gap:8px;min-height:138px;padding:15px!important;border:1px solid #e2eaf2!important;border-radius:15px!important;background:#fff!important;box-shadow:none!important}
 #campaign-studio .studio-form .target-card>input{position:absolute;opacity:0;pointer-events:none}
