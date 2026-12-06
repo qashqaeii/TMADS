@@ -1,20 +1,20 @@
 /* Shared authenticated workspace design. Loaded after legacy page styles.
    Public pages and authentication flows are deliberately excluded. */
 body.ui-final.is-app.ga-workspace-next {
- --gn-canvas:#f5f7fa; --gn-paper:#fff; --gn-ink:#192b3c; --gn-muted:#526478;
- --gn-line:#dfe6ee; --gn-blue:#145eaa; --gn-blue-hover:#104b8a; --gn-tint:#eaf2fc;
- --gn-success:#146b4d; --gn-warning:#805515; --gn-danger:#b03848;
- --gn-radius:12px; --gn-control:8px; --gn-space:16px;
+ --gn-canvas:var(--ga-color-canvas); --gn-paper:var(--ga-color-surface); --gn-ink:var(--ga-color-ink); --gn-muted:var(--ga-color-muted);
+ --gn-line:var(--ga-color-border); --gn-blue:var(--ga-color-brand); --gn-blue-hover:var(--ga-color-brand-hover); --gn-tint:var(--ga-color-brand-soft);
+ --gn-success:var(--ga-color-success); --gn-warning:var(--ga-color-warning); --gn-danger:var(--ga-color-danger);
+ --gn-radius:var(--ga-radius-card); --gn-control:var(--ga-radius-control); --gn-space:var(--ga-space-4);
  --atlas-ink:var(--gn-ink); --atlas-muted:var(--gn-muted); --atlas-accent:var(--gn-blue);
  --atlas-canvas:var(--gn-canvas); --atlas-line:var(--gn-line); --atlas-radius:var(--gn-radius);
  --atlas-control:var(--gn-control); --atlas-shadow:none; --atlas-gap:16px;
  --gw-ink:var(--gn-ink); --gw-muted:var(--gn-muted); --gw-accent:var(--gn-blue);
  --gw-canvas:var(--gn-canvas); --gw-surface:var(--gn-paper); --gw-stroke:var(--gn-line);
  --gw-radius:var(--gn-radius); --gw-radius-control:var(--gn-control); --gw-shadow:none;
- color:var(--gn-ink); font-size:14px; line-height:1.75;
+ color:var(--gn-ink); font-size:var(--ga-font-sm); line-height:var(--ga-leading-body);
 }
 body.ga-workspace-next [data-ga-atlas-shell] > .app-main > main.app-content {background:var(--gn-canvas)!important; padding-block:20px!important;}
-body.ga-workspace-next [data-ga-atlas-shell] .page-frame {max-inline-size:1440px;min-inline-size:0;}
+body.ga-workspace-next [data-ga-atlas-shell] .page-frame {max-inline-size:var(--ga-content-max);min-inline-size:0;}
 body.ga-workspace-next .page-frame > :is(.app-stack,.ga-atlas-dashboard,.wizard-shell) {gap:16px!important;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium {
  background:#fff!important; background-image:none!important; border-inline-end:1px solid var(--gn-line)!important; box-shadow:none!important;
@@ -53,12 +53,12 @@ body.ga-workspace-next .ga-next-dashboard-heading p {margin:3px 0 0;color:var(--
 body.ui-final.is-app.ga-workspace-next .page-frame :is(.ga-panel,.ga-home-panel,.ga-profile-card,.campaigns-table-board,.table-card,.detail-panel,.info-module,.card,.campaign-detail-panel,.ga-cockpit-card,.campaign-trend-card,.campaign-analytics-trend,.campaign-analytics-spend,.campaign-analytics-funnel) {background:var(--gn-paper)!important;border:1px solid var(--gn-line)!important;border-radius:var(--gn-radius)!important;box-shadow:none!important;min-inline-size:0;}
 body.ga-workspace-next .page-frame :is(.ga-panel-head,.ga-home-panel-head,.ga-profile-card__head,.campaign-detail-panel__head) {min-height:0!important;gap:8px!important;border-color:var(--gn-line)!important;}
 body.ga-workspace-next .page-frame :is(.ga-panel-title h2,.ga-home-panel-title,.section-title,.campaign-detail-panel__title) {font-size:1rem!important;line-height:1.6!important;font-weight:720!important;color:var(--gn-ink)!important;}
-body.ui-final.is-app.ga-workspace-next .page-frame .btn {border-radius:8px!important;box-shadow:none!important;font-size:.85rem!important;font-weight:650;min-height:40px;padding-inline:14px;line-height:1.5;}
+body.ui-final.is-app.ga-workspace-next .page-frame .btn {border-radius:8px!important;box-shadow:none!important;font-size:.85rem!important;font-weight:650;min-height:var(--ga-control-md);padding-inline:14px;line-height:1.5;}
 body.ui-final.is-app.ga-workspace-next .page-frame .btn-primary:not(:disabled) {background:var(--gn-blue)!important;border-color:var(--gn-blue)!important;color:white!important;}
 body.ui-final.is-app.ga-workspace-next .page-frame .btn-primary:not(:disabled):hover {background:var(--gn-blue-hover)!important;border-color:var(--gn-blue-hover)!important;}
 body.ui-final.is-app.ga-workspace-next .page-frame :is(.btn-ghost,.btn-secondary) {background:#fff;border-color:var(--gn-line);color:var(--gn-ink);}
-body.ga-workspace-next .page-frame :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button]),select,textarea) {border-radius:8px!important;border-color:#ccd7e2;max-inline-size:100%;font-size:.9rem;}
-body.ga-workspace-next :is(button,a,input,select,textarea,summary):focus-visible {outline:2px solid var(--gn-blue)!important;outline-offset:3px!important;}
+body.ga-workspace-next .page-frame :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button]),select,textarea) {border-radius:8px!important;border-color:var(--ga-color-control-border);max-inline-size:100%;font-size:.9rem;}
+body.ga-workspace-next :is(button,a,input,select,textarea,summary):focus-visible {outline:2px solid var(--ga-color-focus)!important;outline-offset:3px!important;}
 body.ga-workspace-next .page-frame table {border-collapse:collapse;font-size:.85rem;}
 body.ga-workspace-next .page-frame table th {background:#f7f9fc!important;color:var(--gn-muted)!important;font-weight:650;}
 body.ga-workspace-next .page-frame table :is(th,td) {border-color:var(--gn-line)!important;padding-block:12px;}
