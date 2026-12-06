@@ -5,7 +5,7 @@
 {% block content %}
 <div class="app-stack ui-account-page ga-profile-page ga-atlas-personal ga-atlas-profile" data-profile-page>
   <section class="ga-profile-hero ga-profile-identity" aria-label="هویت حساب">
-    <div class="ga-profile-hero__glow" aria-hidden="true"></div>
+    
     <div class="ga-profile-hero__main">
       <button
         type="button"
@@ -13,7 +13,7 @@
         data-avatar-open
         aria-haspopup="dialog"
         aria-controls="profile-avatar-dialog"
-        title="تغییر آواتار"
+        title="تغییر آواتار" aria-label="تغییر آواتار"
       >
         <span class="ga-profile-hero__avatar" data-profile-hero-avatar>
           {% include "includes/user_avatar.html" with avatar=profile.avatar class_name="ga-profile-hero__portrait ui-user-avatar" size=64 %}
@@ -25,7 +25,7 @@
       </button>
       <div class="ga-profile-hero__copy">
         <p class="ga-profile-hero__eyebrow">حساب کاربری گرام‌ادز</p>
-        <h1 data-profile-hero-name>{{ profile.display_name|default:user.get_full_name|default:user.get_username }}</h1>
+        <h1 dir="auto" data-profile-hero-name>{{ profile.display_name|default:user.get_full_name|default:user.get_username }}</h1>
         <p class="ga-profile-hero__meta">
           <span>{{ user.get_role_display }}</span>
           {% if profile.company_name %}<span data-profile-hero-company>{{ profile.company_name }}</span>{% else %}<span data-profile-hero-company hidden></span>{% endif %}
@@ -61,11 +61,11 @@
       <div class="ga-profile-fields">
         <div class="field">
           <label for="profile-display-name">نام نمایشی</label>
-          <input id="profile-display-name" autocomplete="name" name="display_name" value="{{ profile.display_name }}" placeholder="نام شما" data-profile-display-name>
+          <input id="profile-display-name" autocomplete="name" name="display_name" dir="auto" value="{{ profile.display_name }}" placeholder="نام شما" data-profile-display-name>
         </div>
         <div class="field">
           <label for="profile-company">نام کسب‌وکار</label>
-          <input id="profile-company" autocomplete="organization" name="company_name" value="{{ profile.company_name }}" placeholder="اختیاری" data-profile-company-name>
+          <input id="profile-company" autocomplete="organization" name="company_name" dir="auto" value="{{ profile.company_name }}" placeholder="اختیاری" data-profile-company-name>
         </div>
         <div class="field">
           <label for="profile-email">ایمیل</label>
@@ -96,9 +96,10 @@
       <div class="ga-profile-card__body">
         <p class="ga-profile-meta">دستگاه‌های متصل: {{ telegram_bot_devices }}</p>
         {% if telegram_bot_link_token %}
-        <div class="ga-profile-callout" dir="ltr">
+        <div class="ga-profile-callout">
           <p><strong>کد اتصال ({{ telegram_bot_link_ttl }} دقیقه):</strong></p>
-          <p>/start link_{{ telegram_bot_link_token }}</p>
+          <p dir="ltr" class="ga-profile-link-code">/start link_{{ telegram_bot_link_token }}</p>
+          <p class="field-help">این کد را فقط در ربات رسمی گرام‌ادز استفاده کنید و در اختیار دیگران قرار ندهید.</p>
         </div>
         {% endif %}
         <form method="post" action="{% url 'telegram_bot:create_link_token' %}">
@@ -112,12 +113,12 @@
     <section class="ga-profile-card ga-profile-card--security">
       <header class="ga-profile-card__head">
         <div>
-          <h2>امنیت ورود</h2>
+          <h2 id="profile-security-title">امنیت ورود</h2>
           <p>از رمز عبور منحصربه‌فرد برای این حساب استفاده کنید.</p>
         </div>
       </header>
       <div class="ga-profile-card__body">
-        <form method="post" class="ga-profile-password-form form-stack">
+        <form method="post" class="ga-profile-password-form form-stack" aria-labelledby="profile-security-title">
           {% csrf_token %}
           <input type="hidden" name="action" value="password">
           {% if password_form.non_field_errors %}
