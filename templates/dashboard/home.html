@@ -11,7 +11,7 @@
 <div class="dash-home--premium gramads-overview ga-command ga-workspace-system ga-atlas-dashboard ga-dashboard-clean">
 
 
-  <header class="ga-next-dashboard-heading"><div><h1>نمای کلی تبلیغات</h1><p>عملکرد، اعتبار و فعالیت کمپین‌ها در یک نگاه</p></div><a class="btn btn-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} ساخت کمپین</a></header>
+  <header class="ga-next-dashboard-heading" data-atlas-motion="progressive"><div><h1>نمای کلی تبلیغات</h1><p>عملکرد، اعتبار و فعالیت کمپین‌ها در یک نگاه</p></div><a class="btn btn-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} ساخت کمپین</a></header>
   <div class="ga-live-panel" data-ga-live-panel>
   {% include "dashboard/includes/overview_metrics.html" with active_count=active_count total_campaigns=total_campaigns impressions=impressions clicks=clicks ctr=ctr %}
   </div>
@@ -108,12 +108,12 @@
 
     </div>
   </section>
-<nav class="ga-violet-mobile-nav" aria-label="ناوبری سریع موبایل">
+<nav class="ga-dashboard-mobile-nav" aria-label="ناوبری سریع موبایل">
 <a href="{% url 'dashboard:home' %}" aria-current="page">{% include "includes/atlas_nav_glyph.html" with glyph="dashboard" %}<span>خانه</span></a>
 <a href="{% url 'campaigns:list' %}">{% include "includes/atlas_nav_glyph.html" with glyph="campaigns" %}<span>کمپین‌ها</span></a>
 <a href="{% url 'finance:wallet' %}">{% include "includes/atlas_nav_glyph.html" with glyph="wallet" %}<span>کیف پول</span></a>
 <a href="{% url 'accounts:advertiser_assets' %}">{% include "includes/atlas_nav_glyph.html" with glyph="audience" %}<span>مخاطبان</span></a>
-<button type="button" @click="open = true" aria-controls="app-sidebar">{% include "includes/gramads_workspace_icon.html" with name="layout-grid" %}<span>بیشتر</span></button>
+<button type="button" @click="accountOpen = false; open = true" aria-controls="app-sidebar" :aria-expanded="open.toString()">{% include "includes/gramads_workspace_icon.html" with name="layout-grid" %}<span>بیشتر</span></button>
 </nav></div>
 
 {% if has_chart %}
