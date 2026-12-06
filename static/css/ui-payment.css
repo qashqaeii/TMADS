@@ -11,8 +11,8 @@
 .pay-orb{width:66px;height:66px;display:grid;place-items:center;border-radius:20px;background:var(--pay-soft);color:var(--pay-accent)}
 .pay-result-card h2{font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.55;margin:0;color:var(--pay-ink)}
 .pay-result-card p,.pay-help{color:var(--pay-muted,#52667a);line-height:1.95;margin:0;font-size:.92rem}
-.pay-amount,.pay-balance{display:grid;gap:7px;background:#f5f8fb;border:1px solid #dfe8f0;border-radius:15px;padding:18px;width:100%;min-width:0}
-.pay-amount>small,.pay-balance>small{color:#52667a}.pay-amount strong,.pay-balance strong{font-size:clamp(1.4rem,3.2vw,2.3rem);color:var(--pay-ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.pay-amount strong small,.pay-balance strong small{font-size:.84rem;font-weight:500}
+.pay-amount,.pay-balance{display:grid;gap:var(--ga-space-2);background:var(--ga-color-canvas);border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-card);padding:var(--ga-space-4);width:100%;min-width:0}
+.pay-amount>small,.pay-balance>small{color:var(--ga-color-muted)}.pay-amount strong,.pay-balance strong{font-size:clamp(1.4rem,3.2vw,2.3rem);color:var(--pay-ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.pay-amount strong small,.pay-balance strong small{font-size:.84rem;font-weight:500}
 .pay-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}.pay-actions form{margin:0}
 .pay-flow .btn{min-height:44px;transition:transform .2s,box-shadow .2s}.pay-flow .btn:active{transform:scale(.98)}.pay-flow :is(a,button,input):focus-visible{outline:2px solid #146ca8;outline-offset:3px}
 .pay-receipt h2{margin:0 0 16px;font-size:1.15rem}.pay-receipt dl{margin:0 0 16px;display:grid}.pay-receipt dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 16px;border-block-end:1px solid var(--pay-line);padding:12px 0}.pay-receipt dt{color:var(--pay-muted);font-size:.86rem}.pay-receipt dd{margin:0;max-width:100%;overflow-wrap:anywhere;font-weight:650;font-size:.88rem}
@@ -46,16 +46,16 @@
 .pay-flow .ui-quick-amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pay-flow .ui-quick-amounts[hidden],.pay-flow [data-topup-total][hidden],.pay-flow [data-pay-copy][hidden],.pay-flow [data-pay-print][hidden]{display:none!important}
 .pay-flow .ui-quick-amounts .btn{white-space:normal;min-width:0;border:1px solid #dce5ed;min-height:48px;line-height:1.5;padding:8px;background:#fff;border-radius:12px;transition:background .2s,border-color .2s,transform .2s}
-.pay-flow .ui-quick-amounts .btn[aria-pressed=true]{border-color:#146ca8;background:#eaf4fb;color:#0d5b90;font-weight:750}
+.pay-flow .ui-quick-amounts .btn[aria-pressed=true]{border-color:var(--ga-color-brand);background:var(--ga-color-brand-soft);color:var(--ga-color-brand-hover);font-weight:var(--ga-font-weight-bold)}
 .pay-flow .ui-topup-total{border:0;border-top:1px solid var(--pay-line);border-radius:0;padding:15px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent}
 .pay-flow .ui-topup-total strong{font-size:clamp(1.1rem,2.4vw,1.45rem);color:var(--pay-ink);overflow-wrap:anywhere}
 .pay-flow .pay-provider{border-radius:15px;background:#f7fafc}.pay-flow .pay-provider strong{font-size:.92rem}
 .pay-flow .pay-main-action{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:13px;font-weight:700;box-shadow:0 7px 16px rgb(20 108 168 / .13);transition:transform .24s var(--pay-ease),box-shadow .24s var(--pay-ease)}
 .pay-flow .pay-main-action:disabled{cursor:wait;opacity:.7}.pay-flow .pay-secondary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;color:var(--pay-muted);font-size:.88rem;text-decoration:none}
 .pay-flow .pay-summary-card h2{margin:0;font-size:1.08rem}
-.pay-flow .pay-balance{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#14334f,#20577c);color:white;border:0;border-radius:17px;padding:20px;gap:9px}
-.pay-flow .pay-balance::after{content:"";position:absolute;width:160px;height:160px;border:1px solid rgb(255 255 255 / .14);box-shadow:0 0 0 22px rgb(255 255 255 / .035);border-radius:50%;inset-inline-end:-50px;inset-block-start:-50px;z-index:-1}
-.pay-flow .pay-balance>small,.pay-flow .pay-balance strong,.pay-flow .pay-balance strong small{color:#fff}
+.pay-flow .pay-balance{position:relative;isolation:isolate;overflow:hidden;background:var(--ga-color-surface);color:var(--ga-color-ink);border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-card);padding:var(--ga-space-5);gap:var(--ga-space-2)}
+.pay-flow .pay-balance strong{color:var(--ga-color-ink)}
+.pay-flow .pay-balance>small,.pay-flow .pay-balance strong small{color:var(--ga-color-muted)}
 .pay-flow .pay-process{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .pay-process li{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--pay-muted);line-height:1.8}
 .pay-process li>.pay-process-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#edf4fa;color:#146ca8;flex:none}
@@ -77,7 +77,7 @@
 .pay-flow .pay-kicker{font-size:.79rem;font-weight:750;color:var(--pay-accent);line-height:1.55}
 .pay-flow .pay-result-card h2{font-size:clamp(1.45rem,3vw,2rem);margin:0;text-wrap:balance}
 .pay-flow .pay-result-card>p:not(.pay-kicker){max-width:44ch;font-size:.89rem}
-.pay-flow .pay-amount{margin-block:5px;background:#f7f9fc;border-radius:17px;padding:20px;gap:7px;text-align:center}
+.pay-flow .pay-amount{margin-block:var(--ga-space-1);background:var(--ga-color-canvas);border-radius:var(--ga-radius-card);padding:var(--ga-space-5);gap:var(--ga-space-2);text-align:center}
 .pay-flow .pay-amount strong{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.5}
 .pay-flow .pay-receipt{display:grid;align-content:start;gap:18px;border-radius:24px;padding:clamp(20px,3vw,30px)}
 .pay-flow .pay-receipt .pay-heading h2{margin:0 0 4px;font-size:1.08rem}
@@ -142,3 +142,5 @@
  .pay-invoice .finance-line{align-items:flex-start}
 }
 @media(max-width:380px){.pay-wallet .pay-history li{grid-template-columns:minmax(0,1fr)}.pay-wallet .pay-state{justify-self:start}.pay-invoice .pay-invoice-link{width:100%}}
+
+.pay-flow :is(.pay-amount,.pay-balance) strong small {font-size:var(--ga-font-sm);font-weight:var(--ga-font-weight-normal);}
