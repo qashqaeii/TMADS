@@ -14,7 +14,12 @@ allow /srv/gramads/runtime in the web and worker systemd ReadWritePaths.
 The repository's unit examples include this path.
 
 Celery Beat schedules a refresh every five minutes. It accepts new cookies
-and an unambiguous API hash exposed by the authorized page. Discovery retries
+and an unambiguous API hash exposed by the authorized page. If no new hash is
+found, it checks the existing hash instead. Every scheduled refresh validates
+its candidate via the read-only searchBot response before persisting it.
+TELEGRAM_ADS_WEB_PROBE_BOT optionally selects a known searchable bot (default
+@BotFather); set it to a bot confirmed searchable in the operator account if
+necessary. A failed validation raises a task failure, not a success. Discovery retries
 once after an explicit session rejection. Rate limits and redirects are not
 retried. A failed refresh does not overwrite the last saved session. The
 verified catalog fallback remains available. No database migration or new

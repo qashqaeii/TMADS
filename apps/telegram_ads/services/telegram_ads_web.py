@@ -133,11 +133,33 @@ def _page_hash(page):
     return values.pop()
 
 
-def _refresh(session):
+def _refresh(session, previous_hash):
     response = session.get(PAGE, timeout=TIMEOUT, allow_redirects=False)
+    if response.status_code in {401, 403}:
+        raise SessionRejected("web session rejected")
     if response.status_code != 200 or urlsplit(response.url).hostname != HOST:
         raise WebDiscoveryUnavailable("web refresh rejected")
-    return _page_hash(response.text)
+    try:
+        return _page_hash(response.text)
+    except WebDiscoveryUnavailable:
+        # A page without an explicit hash is not proof of expiration.
+        # The caller must validate the existing hash before saving anything.
+        return previous_hash
+
+
+def _probe(session, api_hash):
+    # Use the same read-only API contract as real discovery, never a write.
+    username = os.environ.get("TELEGRAM_ADS_WEB_PROBE_BOT", "@BotFather").strip()
+    username = "@" + username.lstrip("@")
+    if not re.fullmatch(r"@[A-Za-z0-9_]{5,32}", username):
+        raise WebDiscoveryUnavailable("invalid web session probe configuration")
+    payload = _call(session, api_hash, "searchBot", query=username, field="bots")
+    target = payload.get("bot")
+    if not isinstance(target, dict) or str(target.get("username", "")).lstrip("@").casefold() != username[1:].casefold():
+        raise WebDiscoveryUnavailable("web session probe target not verified")
+    value = target.get("val")
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,512}", value):
+        raise WebDiscoveryUnavailable("web session probe response invalid")
 
 
 def _call(session, api_hash, method, **fields):
@@ -184,13 +206,14 @@ class TelegramAdsWebClient:
                 })
                 api_hash = _load(session, path)
                 if username is None:
-                    api_hash = _refresh(session)
+                    api_hash = _refresh(session, api_hash)
+                    _probe(session, api_hash)
                     result = True
                 else:
                     try:
                         result = _lookup(session, api_hash, username)
                     except SessionRejected:
-                        api_hash = _refresh(session)
+                        api_hash = _refresh(session, api_hash)
                         result = _lookup(session, api_hash, username)
                 _save(session, path, api_hash)
                 return result

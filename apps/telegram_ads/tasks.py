@@ -46,5 +46,5 @@ def task_refresh_web_discovery_session():
         TelegramAdsWebClient().refresh_session()
     except WebDiscoveryUnavailable as exc:
         logger.warning("Telegram Ads web session refresh unavailable: %s", exc)
-        return
+        raise
     logger.info("Telegram Ads web session refreshed")
