@@ -141,8 +141,8 @@ body.ui-final.is-app .page-frame .kpi-exec {
   min-width:0;min-height:86px;padding:12px;border-radius:12px;
   box-shadow:none;gap:10px;
 }
-body.ui-final.is-app .page-frame .kpi-exec__value {font-size:clamp(1.2rem,1.75vw,1.65rem);line-height:1.4;overflow-wrap:anywhere}
-body.ui-final.is-app .page-frame .kpi-exec__label {font-size:.75rem;line-height:1.55}
+body.ui-final.is-app .page-frame .kpi-exec__value {font-size:clamp(var(--ga-font-lg),1.75vw,1.65rem);line-height:var(--ga-leading-tight);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body.ui-final.is-app .page-frame .kpi-exec__label {font-size:var(--ga-font-sm);line-height:var(--ga-leading-tight);color:var(--ga-color-muted)}
 /* Dashboard: avoid blank chart taking a full screen, keep real plots readable. */
 body.ui-final.is-app .ga-atlas-dashboard.ga-command {gap:12px}
 body.ui-final.is-app .ga-atlas-dashboard .ga-home-workspace {gap:12px}
@@ -548,7 +548,7 @@ body.ui-final.is-app {
   --signature-panel-line:var(--ga-color-border);
   --signature-panel-shadow:var(--ga-shadow-card);
   --signature-surface:var(--ga-color-surface);
-  --signature-table-head:#f2f6fa;
+  --signature-table-head:var(--ga-color-soft);
 }
 body.ui-final.is-app .page-frame :is(.ga-panel,.ga-home-panel,.ga-profile-card,.campaigns-table-board,.ga-signature-insights) {
   min-inline-size:0;background-color:var(--signature-surface);
@@ -587,15 +587,14 @@ body.ui-final.is-app .page-frame :is(.ga-facts,.record-list) {min-width:0}
 body.ui-final.is-app .page-frame .ga-facts>li {padding:9px 0;gap:8px;border-color:var(--signature-panel-line)}
 /* Only empty or instructional panels receive a soft accent. Data remains white. */
 body.ui-final.is-app .page-frame :is(.ui-empty,.ga-signature-empty,.ga-signature-gated-state) {
-  min-width:0;min-height:146px;padding:22px 16px;gap:7px;
+  min-width:0;min-height:146px;padding:var(--ga-space-6) var(--ga-space-4);gap:var(--ga-space-2);
   text-align:center;justify-items:center;align-content:center;
 }
 body.ui-final.is-app .page-frame :is(.ui-empty,.ga-signature-gated-state) :is(h2,h3) {font-size:.96rem;font-weight:750;margin:0;line-height:1.6}
 body.ui-final.is-app .page-frame :is(.ui-empty,.ga-signature-empty,.ga-signature-gated-state) p {max-inline-size:58ch;margin-inline:auto;line-height:1.85;font-size:.78rem;overflow-wrap:anywhere}
 body.ui-final.is-app .page-frame .ga-signature-gated-state {
-  background-color:#fff;
-  background-image:linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.98)),url("../img/backgrounds/glass-header.webp");
-  background-position:center;background-size:cover;
+  background-color:var(--ga-color-surface);
+  background-image:none;
 }
 body.ui-final.is-app .page-frame .ga-signature-empty-note {color:var(--signature-muted);font-size:.74rem}
 body.ui-final.is-app .ga-atlas-help .ga-help-aside .ga-feature {padding:15px;gap:9px;min-height:0}
@@ -658,7 +657,7 @@ body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-tabl
 body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-table__sort-pill {min-height:30px;padding:5px 8px;font-size:.73rem}
 body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-table__sort-pill.is-active {background:white;color:#17619d;border-color:#d0e0f1;box-shadow:none;font-weight:700}
 body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter {
-  padding:11px 14px;background:#f8fafc;border:0;border-bottom:1px solid var(--signature-panel-line);margin:0;
+  padding:var(--ga-space-3) var(--ga-space-4);background:var(--ga-color-canvas);border:0;border-bottom:1px solid var(--ga-color-border);margin:0;
 }
 body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__bar {
   display:grid;grid-template-columns:minmax(140px,1fr) minmax(115px,.32fr) minmax(115px,.32fr) auto;
@@ -669,7 +668,7 @@ body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filt
 }
 body.ui-final.is-app .ga-atlas-campaigns .ga-signature-filter-label {font-size:.71rem;color:var(--signature-muted);font-weight:650;line-height:1.5}
 body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__control {
-  min-height:40px;height:40px;width:100%;border:1px solid #d3e0ec;background-color:#fff;border-radius:8px;
+  min-height:var(--ga-control-md);height:auto;width:100%;border:1px solid var(--ga-color-control-border);background-color:var(--ga-color-surface);border-radius:var(--ga-radius-control);
 }
 body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__input-wrap {position:relative;min-width:0}
 body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-filter__input-icon {
@@ -694,15 +693,15 @@ body.ui-final.is-app .page-frame .ga-signature-table {
   width:100%;border-collapse:collapse;border-spacing:0;font-size:.8rem;background:#fff;
 }
 body.ui-final.is-app .page-frame .ga-signature-table thead th {
-  background:var(--signature-table-head);color:#415871;border:0;border-bottom:1px solid #dae5ef;
+  background:var(--signature-table-head);color:var(--ga-color-muted);border:0;border-bottom:1px solid var(--ga-color-border);
   font-size:.73rem;font-weight:700;line-height:1.5;padding:10px 12px;white-space:normal;
 }
 body.ui-final.is-app .page-frame .ga-signature-table tbody td {
   border:0;border-bottom:1px solid var(--signature-panel-line);
-  padding:10px 12px;vertical-align:middle;line-height:1.65;overflow-wrap:anywhere;
+  padding:var(--ga-space-3);vertical-align:middle;line-height:var(--ga-leading-body);overflow-wrap:anywhere;
 }
 body.ui-final.is-app .page-frame .ga-signature-table tbody tr:last-child td {border-bottom:0}
-body.ui-final.is-app .page-frame .ga-signature-table tbody tr:is(:hover,:focus-within) {background:#f6faff}
+body.ui-final.is-app .page-frame .ga-signature-table tbody tr:is(:hover,:focus-within) {background:var(--ga-color-brand-soft)}
 body.ui-final.is-app .page-frame .ga-signature-table tbody tr:is(:hover,:focus-within) td {background-color:transparent}
 body.ui-final.is-app .page-frame .ga-signature-table :is(.num,.tabnums) {font-variant-numeric:tabular-nums}
 body.ui-final.is-app .page-frame .ga-signature-table :is(.num,.row-actions) {text-align:center}
@@ -712,7 +711,7 @@ body.ui-final.is-app .page-frame .ga-signature-table .ga-row-identity>div {min-w
 body.ui-final.is-app .page-frame .ga-signature-table .campaign-title {font-weight:700;line-height:1.6;overflow-wrap:anywhere}
 body.ui-final.is-app .page-frame .ga-signature-table .campaigns-table__identity-meta {margin-block-start:3px;gap:4px}
 body.ui-final.is-app .page-frame .ga-signature-table a:focus-visible {outline:2px solid #176db5;outline-offset:2px}
-body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-pagination--luxe {border-top:1px solid var(--signature-panel-line);padding:10px 14px}
+body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-pagination--luxe {border-top:1px solid var(--ga-color-border);padding:var(--ga-space-3) var(--ga-space-4)}
 body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-mobile-card {border:1px solid var(--signature-line);border-radius:10px;box-shadow:none;margin:0}
 body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-mobile-card__kpis {gap:6px}
 @media(max-width:1100px) {
