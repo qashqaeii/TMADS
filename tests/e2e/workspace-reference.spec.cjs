@@ -169,7 +169,8 @@ for (const role of Object.keys(routes)) {
         await expect(page.locator('#ui-confirmation')).toHaveCount(1);
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' @ '+width).toBe(true);
         const css=await page.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--gw-radius').trim());
-        expect(css).toBe('15px');
+        expect(css).toBe('12px');
+        expect(css).toBe(await page.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--ga-radius-card').trim()));
         if (process.env.TMADS_E2E_CAPTURE === '1') {
           await page.evaluate(()=>document.fonts.ready);
           const file=route.replace(/^\/|\/$/g,'').replaceAll('/','-')||'root';
@@ -295,10 +296,13 @@ test('Atlas campaign dossier and guided studio — mobile to desktop', async ({p
         await page.screenshot({path:testInfo.outputPath('atlas-analysis-'+width+'.png'),fullPage:true,animations:'disabled'});
       }
     }
-    const edit=page.locator('.campaign-detail__toolbar-item').filter({hasText:'ویرایش'}).first();
+    const menu=page.locator('details[data-disclosure-menu].campaign-detail__toolbar-item');
+    await menu.locator('summary').click();
+    const edit=menu.getByRole('link',{name:'ویرایش مراحل ساخت'});
     await expect(edit).toBeVisible();
     const studioUrl=await edit.getAttribute('href');
-    const studio=await page.goto(studioUrl);
+    expect(studioUrl).toBeTruthy();
+    const [studio]=await Promise.all([page.waitForNavigation(),edit.click()]);
     expect(studio.status()).toBe(200);
     await expect(page.locator('.ga-atlas-studio')).toBeVisible();
     await expect(page.locator('#campaign-studio-form')).toBeVisible();
@@ -472,11 +476,11 @@ test('Atlas final polish — one-shot motion, accessible confirmation and passiv
     await expect(overlay).toHaveClass(/is-active/);
     expect(await overlay.evaluate(el=>getComputedStyle(el).pointerEvents)).toBe('none');
     await expect(page.locator('[data-ga-live-panel][aria-busy="true"]').first()).toBeVisible();
-    await expect(page.locator('.ga-home-cta')).toBeVisible();
+    await expect(page.locator('.ga-next-dashboard-heading').getByRole('link',{name:'ساخت کمپین'})).toBeVisible();
     releaseRate();
     await expect(overlay).not.toHaveClass(/is-active/);
     await expect(page.locator('[data-ga-live-panel][aria-busy="true"]')).toHaveCount(0);
-    const title=page.locator('.ga-atlas-masthead-copy');
+    const title=page.locator('.ga-next-dashboard-heading');
     await expect(title).toHaveAttribute('data-atlas-motion-seen','true');
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto('/accounts/telegram-connections/');
