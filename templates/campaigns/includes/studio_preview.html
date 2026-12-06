@@ -11,14 +11,15 @@
     <span class="studio-preview__live" aria-label="پیش‌نمایش زنده"><i></i></span>
   </header>
 
-  <div class="tg-ads-preview" data-tg-ads-preview aria-label="پیش‌نمایش محل نمایش تبلیغ در تلگرام">
+  <p class="studio-preview__disclaimer" id="studio-preview-disclaimer">نمایش تقریبی تبلیغ در تلگرام؛ ظاهر نهایی ممکن است بسته به دستگاه و نسخه تلگرام متفاوت باشد.</p>
+  <div class="tg-ads-preview" data-tg-ads-preview aria-describedby="studio-preview-disclaimer" aria-label="پیش‌نمایش محل نمایش تبلیغ در تلگرام">
     <div class="tg-ads-preview__phone" aria-hidden="true">
       <span class="tg-ads-preview__phone-speaker"></span>
     </div>
     <div class="tg-ads-preview__stage" data-preview-stage style="--tg-wallpaper: url('{% static 'img/backgrounds/telegramWallpaper.webp' %}')">
 
       {# نتایج جستجو #}
-      <div data-preview-search {% if campaign.target_type != 'search' %}hidden{% endif %} class="tg-ads-preview__search">
+      <div data-preview-search {% if campaign.target_type != 'search' and campaign.placement != 'search_result' %}hidden{% endif %} class="tg-ads-preview__search">
         <div class="tg-ads-preview__search-bar">
           <span aria-hidden="true">{% include "includes/lucide_icon.html" with name="search" size="sm" %}</span>
           <span data-preview-query>{% firstof campaign.targeting.config.search_queries.0 'جستجو' %}</span>
@@ -38,7 +39,7 @@
       </div>
 
       {# پیام اسپانسری در پایین کانال — کاربران خاص و داخل کانال‌ها #}
-      <div data-preview-message data-preview-shell="channel_post" {% if campaign.target_type == 'search' or campaign.placement == 'video_banner' or campaign.placement == 'bot_banner' %}hidden{% endif %} class="tg-ads-preview__thread tg-ads-preview__thread--channel tg-ads-preview__thread--channel-bottom">
+      <div data-preview-message data-preview-shell="channel_post" {% if campaign.target_type == 'search' or campaign.target_type == 'bots' or campaign.placement == 'search_result' or campaign.placement == 'video_banner' or campaign.placement == 'bot_banner' %}hidden{% endif %} class="tg-ads-preview__thread tg-ads-preview__thread--channel tg-ads-preview__thread--channel-bottom">
         <div class="tg-ads-preview__channel-bar" aria-hidden="true">
           <span class="tg-ads-preview__channel-avatar">{% include "includes/lucide_icon.html" with name="megaphone" size="sm" %}</span>
           <div class="tg-ads-preview__channel-meta">
