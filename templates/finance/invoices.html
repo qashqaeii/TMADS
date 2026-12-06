@@ -12,14 +12,14 @@
   <div class="table-wrap ga-signature-table-region" tabindex="0" role="region" aria-label="فاکتورهای حساب">
     <table class="data-table ui-finance-table ga-signature-table">
       <caption class="sr-only">فاکتورهای حساب</caption>
-      <thead><tr><th scope="col">شماره</th><th scope="col">شرح</th><th scope="col">مبلغ</th><th scope="col">تاریخ</th><th scope="col"><span class="sr-only">عملیات</span></th></tr></thead>
+      <thead><tr><th scope="col">شماره</th><th scope="col">شرح</th><th scope="col">مبلغ (تومان)</th><th scope="col">تاریخ</th><th scope="col"><span class="sr-only">عملیات</span></th></tr></thead>
       <tbody>
       {% for inv in invoices %}
       <tr>
         <td><div class="ga-row-identity"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" %}</span><div><strong><a href="{% url 'finance:invoice_detail' inv.id %}"><bdi>{{ inv.invoice_number }}</bdi></a></strong></div></div></td>
-        <td>{{ inv.description|default:"—" }}</td>
-        <td class="tabnums">{{ inv.amount_irr|irr_to_toman|format_irr }} تومان</td>
-        <td><time datetime="{{ inv.created_at|date:'c' }}">{{ inv.created_at|jalali_datetime }}</time></td><td><a class="btn btn-ghost btn-sm" href="{% url 'finance:invoice_detail' inv.id %}">مشاهده</a></td>
+        <td dir="auto">{{ inv.description|default:"—" }}</td>
+        <td class="tabnums ga-atlas-ledger-amount"><bdi>{{ inv.amount_irr|irr_to_toman|format_irr }}</bdi></td>
+        <td><time datetime="{{ inv.created_at|date:'c' }}">{{ inv.created_at|jalali_datetime }}</time></td><td><a class="btn btn-ghost btn-sm" href="{% url 'finance:invoice_detail' inv.id %}" aria-label="مشاهده فاکتور {{ inv.invoice_number }}">مشاهده</a></td>
       </tr>
       {% endfor %}
       </tbody>
