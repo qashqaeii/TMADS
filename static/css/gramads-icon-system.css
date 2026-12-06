@@ -455,7 +455,7 @@ body.ui-final .icon-shell:has(.ga-prism) {
 }
 
 .df-decor-icon--lg {
-    --df-decor-size: 2.25rem;
+    --df-decor-size: min(2rem, 32px);
     --mk-icon-stroke: 2;
 }
 

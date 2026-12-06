@@ -118,8 +118,8 @@ body.ui-final.is-app.ga-workspace-next [data-ga-atlas-shell] .topbar-account-men
  body.ui-final.is-app.ga-workspace-next [data-ga-atlas-shell] .sidebar-close {
   min-inline-size:var(--ga-control-lg);min-block-size:var(--ga-control-lg);
  }
- body.ui-final.is-app.ga-workspace-next [data-ga-atlas-shell] .sidebar-link {
-  min-height:var(--ga-control-lg)!important;
+ body.ui-final.is-app.ga-workspace-next [data-ga-atlas-shell] .sidebar--premium a.sidebar-link {
+  min-block-size:var(--ga-control-lg)!important;
  }
 }
 @media(forced-colors:active) {
