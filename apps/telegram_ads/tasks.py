@@ -36,3 +36,15 @@ def task_sync_active_ad_stats():
             except TelegramAdsError:
                 continue
     return count
+
+
+@shared_task(ignore_result=True)
+def task_refresh_web_discovery_session():
+    from apps.telegram_ads.services.telegram_ads_web import TelegramAdsWebClient, WebDiscoveryUnavailable
+
+    try:
+        TelegramAdsWebClient().refresh_session()
+    except WebDiscoveryUnavailable as exc:
+        logger.warning("Telegram Ads web session refresh unavailable: %s", exc)
+        return
+    logger.info("Telegram Ads web session refreshed")

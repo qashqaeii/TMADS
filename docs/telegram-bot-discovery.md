@@ -1,12 +1,28 @@
 # Telegram Ads web discovery
 
-The web endpoint differs from promoteapi. Configure a dedicated, authorized
-operator session using TELEGRAM_ADS_WEB_COOKIE and TELEGRAM_ADS_WEB_HASH in
-the service environment (never commit these). Rotate any exposed session.
-The adapter performs searchBot with query and field=bots, validates the returned
-username, then sends its opaque val to getSimilarBots. Only read operations
-are used; redirects are disabled and requests have bounded timeouts.
-The existing verified catalog fallback remains available.
-Session provisioning and renewal require operator action; automatic login and
-hash refresh are not implemented. The endpoint is undocumented and live
-compatibility must be checked after provisioning.
+Configure a dedicated authorized operator session once in the service environment:
+TELEGRAM_ADS_WEB_COOKIE (a valid Cookie header) and TELEGRAM_ADS_WEB_HASH.
+Never commit or log either value. The adapter uses only searchBot and
+getSimilarBots and a GET of the ad creation page; no write operations.
+
+The current Cookie jar and hash are persisted atomically in
+runtime/telegram_ads.session (private directory, mode 0700; file 0600 on Linux).
+An optional TELEGRAM_ADS_WEB_SESSION_FILE absolute path overrides the location.
+Both web and worker must share the same writable directory. On native deploy:
+create /root/GramAds/runtime owned by gramads:gramads with mode 0700 and
+allow /srv/gramads/runtime in the web and worker systemd ReadWritePaths.
+The repository's unit examples include this path.
+
+Celery Beat schedules a refresh every five minutes. It accepts new cookies
+and an unambiguous API hash exposed by the authorized page. Discovery retries
+once after an explicit session rejection. Rate limits and redirects are not
+retried. A failed refresh does not overwrite the last saved session. The
+verified catalog fallback remains available. No database migration or new
+service is required.
+
+The web endpoint is undocumented; confirm the page hash format and renewal
+behavior on the actual authorized account. Refresh cannot recreate a revoked
+session, extend a server-enforced absolute expiry, or bypass a login challenge.
+If login is required, stop web and worker, replace the initial credentials
+in .env, remove the private session file, and restart both services.
+Never share the session file or its contents.

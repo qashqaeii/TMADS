@@ -152,6 +152,10 @@ GRAMADS_BOT_TOKEN = env("GRAMADS_BOT_TOKEN", default="")
 GRAMADS_BOT_WEBHOOK_SECRET = env("GRAMADS_BOT_WEBHOOK_SECRET", default="")
 
 CELERY_BEAT_SCHEDULE = {
+    "refresh-telegram-ads-web-session": {
+        "task": "apps.telegram_ads.tasks.task_refresh_web_discovery_session",
+        "schedule": 300.0,
+    },
     "dispatch-transactional-sms": {"task": "apps.notifications.tasks.dispatch_sms", "schedule": 60.0},
     "flush-telegram-outbox": {"task": "apps.telegram_bot.tasks.flush_telegram_outbox", "schedule": 30.0},
     "sync-active-ad-stats-hourly": {

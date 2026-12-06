@@ -17,3 +17,6 @@ media/
 # Generated transparent feature derivatives.
 /static/img/features/*.optimized.webp
 /static/img/features/*.webp.tmp
+
+# Private persistent web-session state (never commit credentials).
+/runtime/

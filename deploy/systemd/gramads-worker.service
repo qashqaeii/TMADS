@@ -15,7 +15,7 @@ Environment=PYTHONDONTWRITEBYTECODE=1
 ProtectHome=tmpfs
 BindPaths=/root/GramAds:/srv/gramads
 ProtectSystem=strict
-ReadWritePaths=/srv/gramads/media /srv/gramads/logs
+ReadWritePaths=/srv/gramads/media /srv/gramads/logs /srv/gramads/runtime
 PrivateTmp=true
 NoNewPrivileges=true
 UMask=0077
