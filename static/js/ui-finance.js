@@ -14,7 +14,9 @@
   }
 
   function parseAmount(value) {
-    var digits = toAsciiDigits(value).replace(/[^\d]/g, "");
+    var raw = toAsciiDigits(value).trim();
+    if (!/^[\d,٬\s]+$/.test(raw)) return NaN;
+    var digits = raw.replace(/[,٬\s]/g, "");
     if (!digits) return NaN;
     var amount = Number(digits);
     return Number.isSafeInteger(amount) ? amount : NaN;
@@ -54,11 +56,13 @@
           return;
         }
         checkButton.disabled = true;
+        recheck.setAttribute("aria-busy", "true");
         checkLabel.textContent = "در حال بررسی…";
       });
       window.addEventListener("pageshow", function (event) {
         if (event.persisted) {
           checkButton.disabled = false;
+          recheck.removeAttribute("aria-busy");
           checkLabel.textContent = "بررسی مجدد وضعیت";
         }
       });
@@ -109,8 +113,8 @@
             input.setSelectionRange(formatted.length, formatted.length);
           }
         }
-      } else if (!toAsciiDigits(input.value).replace(/[^\d]/g, "")) {
-        input.value = "";
+      } else if (input.value.trim()) {
+        showAmountError("مبلغ را فقط با رقم و جداکننده هزارگان وارد کنید.");
       }
       setAmount(amount, false);
     }
@@ -147,12 +151,14 @@
         }
         input.value = String(amount);
         submit.disabled = true;
+        form.setAttribute("aria-busy", "true");
         (submit.querySelector("[data-pay-submit-label]") || submit).textContent =
           "در حال آماده‌سازی پرداخت…";
       });
       window.addEventListener("pageshow", function (event) {
         if (event.persisted) {
           submit.disabled = false;
+          form.removeAttribute("aria-busy");
           (submit.querySelector("[data-pay-submit-label]") || submit).textContent =
             "ادامه پرداخت";
           updateFromInput();
