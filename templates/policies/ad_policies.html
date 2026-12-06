@@ -193,11 +193,14 @@
   function openHashTarget() {
     var hash = window.location.hash;
     if (!hash) return;
-    var el = document.querySelector(hash);
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return; }
+    var el = document.getElementById(id);
     if (!el) return;
     var details = el.closest("details") || (el.tagName === "DETAILS" ? el : null);
     if (details) details.open = true;
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openHashTarget);
   else openHashTarget();
