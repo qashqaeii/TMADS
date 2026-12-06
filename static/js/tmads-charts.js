@@ -527,7 +527,7 @@
     const spentSeries = (data.spent || []).filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v))).map(Number);
     const peakSpent = Math.max(...spentSeries, 0.0001);
     chart.setOption({
-      color: [luxeSpend ? "#B8944A" : COLORS.spent],
+      color: [COLORS.spent],
       grid: baseGrid({
         bottom: compact ? (premium ? 26 : 28) : 40,
         left: premium ? 4 : compact ? 6 : 10,
@@ -563,19 +563,11 @@
           barMaxWidth: compact ? (luxeSpend ? 14 : premium ? 12 : 14) : 22,
           itemStyle: {
             borderRadius: luxeSpend ? [6, 6, 0, 0] : premium ? [5, 5, 0, 0] : [4, 4, 1, 1],
-            color: luxeSpend
-              ? barFill("#D4B978", "#A8863E")
-              : premium
-                ? barFill("#B8C5CF", "#94A5B3")
-                : barFill("#A8B8C6", "#8A9DAB"),
+            color: COLORS.spent,
           },
           emphasis: {
             itemStyle: {
-              color: luxeSpend
-                ? barFill("#E2C992", "#92702F")
-                : premium
-                  ? barFill("#CDD6DE", "#7A8C9B")
-                  : barFill("#BCC9D4", "#6D7F8E"),
+              color: COLORS.impressions,
             },
           },
         },
@@ -653,9 +645,9 @@
       `<filter id="tmads-fg-shadow" x="-12%" y="-8%" width="124%" height="120%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#243449" flood-opacity="0.12"/></filter>` +
       `</defs>` +
       `<g filter="url(#tmads-fg-shadow)">` +
-      `<path d="${pImp}" fill="url(#tmads-fg-imp)"/>` +
-      `<path d="${pClk}" fill="url(#tmads-fg-clk)"/>` +
-      `<path d="${pAct}" fill="url(#tmads-fg-act)"/>` +
+      `<path d="${pImp}" fill="${COLORS.impressions}"/>` +
+      `<path d="${pClk}" fill="${COLORS.clicks}"/>` +
+      `<path d="${pAct}" fill="${COLORS.actions}"/>` +
       `</g>` +
       (textless
         ? ""
@@ -692,11 +684,12 @@
     const maxVal = Math.max(imp, clk, act, 1);
     const shareOfImpressions = (v) => (imp > 0 ? formatPct((v / imp) * 100) : "—");
     const steps = [
-      { name: "نمایش", value: imp, itemStyle: { color: funnelSegmentGradient("#4BC4F7", "#2AABEE") } },
-      { name: "کلیک", value: clk, itemStyle: { color: funnelSegmentGradient("#3D95D4", "#177DC7") } },
-      { name: "اقدام", value: act, itemStyle: { color: funnelSegmentGradient("#1F9B78", "#16866A") } },
+      { name: "نمایش", value: imp, itemStyle: { color: COLORS.impressions } },
+      { name: "کلیک", value: clk, itemStyle: { color: COLORS.clicks } },
+      { name: "اقدام", value: act, itemStyle: { color: COLORS.actions } },
     ];
     chart.setOption({
+      animation: !(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches),
       animationDuration: 600,
       animationEasing: "cubicOut",
       tooltip: {
