@@ -1,0 +1,68 @@
+/* GramAds design foundation — canonical semantic tokens.
+   Compatibility aliases belong in the consuming stylesheets, not here. */
+:root {
+  --ga-color-brand: #2563eb;
+  --ga-color-brand-hover: #1d4ed8;
+  --ga-color-brand-soft: #eff6ff;
+  --ga-color-canvas: #f8fafc;
+  --ga-color-surface: #ffffff;
+  --ga-color-ink: #0f172a;
+  --ga-color-muted: #526174;
+  --ga-color-border: #e2e8f0;
+  --ga-color-control-border: #8492a6;
+  --ga-color-soft: #f1f5f9;
+  --ga-color-focus: #2563eb;
+  --ga-color-success: #047857;
+  --ga-color-success-soft: #ecfdf5;
+  --ga-color-warning: #92400e;
+  --ga-color-warning-soft: #fffbeb;
+  --ga-color-danger: #b91c1c;
+  --ga-color-danger-soft: #fef2f2;
+  --ga-color-on-brand: #ffffff;
+  --ga-font-family: Vazirmatn, system-ui, sans-serif;
+  --ga-font-xs: .75rem;
+  --ga-font-sm: .875rem;
+  --ga-font-base: 1rem;
+  --ga-font-lg: 1.125rem;
+  --ga-font-xl: 1.5rem;
+  --ga-font-weight-normal: 400;
+  --ga-font-weight-bold: 700;
+  --ga-leading-tight: 1.4;
+  --ga-leading-body: 1.75;
+  --ga-space-1: 4px;
+  --ga-space-2: 8px;
+  --ga-space-3: 12px;
+  --ga-space-4: 16px;
+  --ga-space-5: 20px;
+  --ga-space-6: 24px;
+  --ga-space-8: 32px;
+  --ga-radius-sm: 6px;
+  --ga-radius-control: 8px;
+  --ga-radius-card: 12px;
+  --ga-radius-dialog: 16px;
+  --ga-control-sm: 36px;
+  --ga-control-md: 40px;
+  --ga-control-lg: 44px;
+  --ga-icon-sm: 16px;
+  --ga-icon-md: 20px;
+  --ga-icon-lg: 24px;
+  --ga-shadow-card: 0 1px 2px rgb(15 23 42 / .04);
+  --ga-shadow-overlay: 0 16px 48px rgb(15 23 42 / .16);
+  --ga-motion-duration: 150ms;
+  --ga-motion-easing: ease;
+  --ga-motion: var(--ga-motion-duration) var(--ga-motion-easing);
+  --ga-shell-sidebar: 244px;
+  --ga-shell-topbar: 64px;
+  --ga-content-max: 1440px;
+  --ga-layer-dropdown: 30;
+  --ga-layer-sidebar: 40;
+  --ga-layer-overlay: 100;
+  --ga-layer-toast: 110;
+  --ga-chart-1: #2563eb;
+  --ga-chart-2: #047857;
+  --ga-chart-3: #7c3aed;
+  --ga-chart-4: #92400e;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ga-motion-duration: 0ms; }
+}
