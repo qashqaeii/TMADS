@@ -6,7 +6,7 @@
   "use strict";
 
   var SHOW_MS = 180;
-  var HIDE_MS = 90;
+  var HIDE_MS = 300;
   var SKIP =
     "input,textarea,select,option,.ton-amount--convertible,[data-tip-skip],.ui-tip-pop,.ton-amount__tip,.budget-hero-card__ring-host,.budget-hero-card__popover";
 
@@ -70,6 +70,7 @@
     var gap = 10;
     pop.style.visibility = "hidden";
     pop.hidden = false;
+    pop.style.maxWidth = Math.max(0, window.innerWidth - 20) + "px";
     var width = pop.offsetWidth || 0;
     var height = pop.offsetHeight || 0;
     var top = rect.top - height - gap;
@@ -141,6 +142,7 @@
   }
 
   function scheduleShow(hit) {
+    clearTimeout(hideTimer);
     if (pinned && anchor === hit.el) return;
     if (anchor === hit.el && pop && !pop.hidden) return;
     if (pending === hit.el) return;
@@ -155,6 +157,7 @@
 
   function onPointerOver(e) {
     if (!isApp() || pinned) return;
+    if (pop && pop.contains(e.target)) { clearTimeout(hideTimer); return; }
     var hit = tipFrom(e.target);
     if (!hit) return;
     scheduleShow(hit);
@@ -166,7 +169,7 @@
     var active = anchor || pending;
     if (!active) return;
     var to = e.relatedTarget;
-    if (to && (active === to || active.contains(to))) return;
+    if (to && (active === to || active.contains(to) || (pop && pop.contains(to)))) { clearTimeout(hideTimer); return; }
     if (active.contains(document.activeElement)) return;
     clearTimeout(showTimer);
     pending = null;
@@ -186,7 +189,7 @@
     var active = anchor || pending;
     if (!active) return;
     var to = e.relatedTarget;
-    if (to && (active === to || active.contains(to))) return;
+    if (to && (active === to || active.contains(to) || (pop && pop.contains(to)))) { clearTimeout(hideTimer); return; }
     clearTimeout(showTimer);
     pending = null;
     hideTimer = setTimeout(hide, HIDE_MS);
@@ -215,7 +218,7 @@
   }
 
   function onLayout() {
-    if (anchor && !anchor.isConnected) { hide(); return; }
+    if (anchor && (!anchor.isConnected || !anchor.getClientRects().length)) { hide(); return; }
     if (anchor && pop && !pop.hidden) position();
   }
 
