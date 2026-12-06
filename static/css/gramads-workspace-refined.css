@@ -174,16 +174,6 @@ body.ui-final.is-app .ga-refined-inline-link:hover {text-decoration:underline}
 body.ui-final.is-app .page-frame .data-table th {font-size:.73rem;font-weight:650;background:#f4f7fa}
 body.ui-final.is-app .page-frame .data-table tbody td {vertical-align:middle}
 body.ui-final.is-app .page-frame :is(.table-wrap,.table-scroll) {min-inline-size:0;max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
-/* Account and finance tabs: a quiet rail, active state carries the emphasis. */
-body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav) {
-  padding:4px;gap:4px;border-radius:10px;background:#fff;box-shadow:none;
-}
-body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a {
-  min-height:38px;padding:6px 9px;border-radius:7px;
-}
-body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a[aria-current="page"] {
-  background:var(--refined-tint);border-color:transparent;color:#125b9a;
-}
 body.ui-final.is-app .ga-atlas-account .ga-atlas-account-paths {gap:10px}
 body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card {padding:14px;gap:7px;background:#fff;border-radius:12px;box-shadow:none}
 body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card--primary {background:var(--refined-tint);border-color:#c9def1}
@@ -256,7 +246,7 @@ body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-f
   body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__avatar-edit {min-height:32px}
   body.ui-final.is-app .ga-atlas-profile .ga-profile-layout,
   body.ui-final.is-app .ga-atlas-account .ga-atlas-account-paths {grid-template-columns:minmax(0,1fr)}
-  body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a {min-height:44px}
+  body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a {min-height:var(--ga-control-lg)}
   body.ui-final.is-app .ga-atlas-campaigns .campaigns-filter__control,
   body.ui-final.is-app .ga-atlas-campaigns .campaigns-filter__btn {min-height:44px}
   body.ui-final.is-app .ga-refined-inline-link {margin-inline-start:0;min-height:40px}
@@ -825,21 +815,29 @@ body.ui-final.is-app :is(.page-frame,.ui-dialog) .btn[aria-disabled="true"] {
 }
 body.ui-final.is-app .page-frame .btn-ghost:not(:disabled):not([aria-disabled="true"]):hover {border-color:#afc9e1;background-color:#f0f6fc}
 body.ui-final.is-app .page-frame .btn-ghost:active {transform:none}
-/* Navigation links are page links, not simulated ARIA tabs. Active link is announced by aria-current. */
+/* Shared page navigation: real links, wrapping rather than clipping.
+   Preserve route and aria-current semantics across the four navigation families. */
 body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav) {
-  display:flex;align-items:center;gap:4px;padding:5px;border:1px solid var(--signature-line);
-  border-radius:10px;background:#fff;min-inline-size:0;
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--ga-space-1);
+  padding:var(--ga-space-1);border:1px solid var(--ga-color-border);
+  border-radius:var(--ga-radius-card);background:var(--ga-color-surface);
+  min-inline-size:0;max-inline-size:100%;overflow:visible;scrollbar-width:none;box-shadow:none;
 }
+body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)::-webkit-scrollbar {display:none}
 body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a {
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  min-height:38px;padding:7px 10px;border-radius:7px;border:1px solid transparent;
-  font-size:.79rem;font-weight:550;line-height:1.5;text-decoration:none;color:#52657b;min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:var(--ga-space-2);
+  min-height:var(--ga-control-md);padding:var(--ga-space-2) var(--ga-space-3);
+  border-radius:var(--ga-radius-control);border:1px solid transparent;
+  font-size:var(--ga-font-sm);font-weight:var(--ga-font-weight-normal);line-height:var(--ga-leading-tight);
+  text-decoration:none;color:var(--ga-color-muted);min-inline-size:0;max-inline-size:100%;
+  white-space:normal;overflow-wrap:anywhere;box-shadow:none;
 }
-body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a:hover {background:#f3f7fb;color:#17619d}
+body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a:hover {background:var(--ga-color-soft);color:var(--ga-color-brand-hover)}
 body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a[aria-current="page"] {
-  color:#125b9a;background:#edf5fd;border-color:#cde0f3;font-weight:750;
+  color:var(--ga-color-brand-hover);background:var(--ga-color-brand-soft);
+  border-color:transparent;font-weight:var(--ga-font-weight-bold);
 }
-body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a:focus-visible {outline:2px solid var(--signature-focus);outline-offset:1px}
+body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a:focus-visible {outline:2px solid var(--ga-color-focus);outline-offset:1px}
 body.ui-final.is-app .page-frame [data-ga-keyboard-tabs] [role="tab"] {min-width:0;overflow-wrap:anywhere}
 body.ui-final.is-app .page-frame [data-ga-keyboard-tabs] [role="tab"][aria-selected="true"] {font-weight:750}
 /* Payment amount is a composed control. Do not style the inner input as a separate field. */
@@ -889,7 +887,7 @@ body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__actions {padding:12px 
   body.ui-final.is-app .page-frame .field .ui-password-wrap input {padding-inline-end:48px}
   body.ui-final.is-app .page-frame .ui-password-toggle {width:44px;height:44px}
   body.ui-final.is-app .page-frame .btn:not(.btn-sm),body.ui-final.is-app .ui-dialog .btn {min-height:44px}
-  body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a {min-height:44px;flex:1 1 auto}
+  body.ui-final.is-app .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-atlas-ops-nav)>a {min-height:var(--ga-control-lg);flex:1 1 auto}
   body.ui-final.is-app .ga-atlas-profile .ga-avatar-dialog__options {grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:6px}
 }
 @media(prefers-reduced-motion:reduce) {
