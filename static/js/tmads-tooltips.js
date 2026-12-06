@@ -53,6 +53,7 @@
     pop = document.createElement("div");
     pop.className = "ui-tip-pop ui-tip-surface";
     pop.setAttribute("role", "tooltip");
+    pop.id = "ga-shared-tooltip";
     pop.hidden = true;
     document.body.appendChild(pop);
     return pop;
@@ -88,6 +89,8 @@
     if (left + width > window.innerWidth - pad) {
       left = window.innerWidth - width - pad;
     }
+    top = Math.max(8, Math.min(top, window.innerHeight - height - 8));
+    left = Math.max(pad, left);
     pop.style.top = Math.round(top) + "px";
     pop.style.left = Math.round(left) + "px";
     pop.style.visibility = "";
@@ -101,7 +104,12 @@
     if (anchor && storedTitle) {
       anchor.setAttribute("title", storedTitle);
     }
-    if (anchor) setExpanded(anchor, false);
+    if (anchor) {
+      setExpanded(anchor, false);
+      var remaining = (anchor.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (id) { return id && id !== "ga-shared-tooltip"; });
+      if (remaining.length) anchor.setAttribute("aria-describedby", remaining.join(" "));
+      else anchor.removeAttribute("aria-describedby");
+    }
     anchor = null;
     storedTitle = "";
     if (!pop) return;
@@ -120,6 +128,9 @@
     setExpanded(hit.el, true);
     var node = ensurePop();
     node.textContent = hit.text;
+    var descriptions = (anchor.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    if (descriptions.indexOf(node.id) === -1) descriptions.push(node.id);
+    anchor.setAttribute("aria-describedby", descriptions.join(" "));
     node.classList.toggle("ui-tip-pop--rich", !!hit.rich);
     node.classList.toggle("ui-tip-pop--studio", !!hit.studio);
     node.hidden = false;
@@ -156,6 +167,7 @@
     if (!active) return;
     var to = e.relatedTarget;
     if (to && (active === to || active.contains(to))) return;
+    if (active.contains(document.activeElement)) return;
     clearTimeout(showTimer);
     pending = null;
     hideTimer = setTimeout(hide, HIDE_MS);
@@ -164,7 +176,7 @@
   function onFocusIn(e) {
     if (!isApp()) return;
     var hit = tipFrom(e.target);
-    if (!hit || !hit.studio) return;
+    if (!hit || pinned) return;
     scheduleShow(hit);
   }
 
@@ -172,7 +184,7 @@
     if (pinned) return;
     if (!anchor && !pending) return;
     var active = anchor || pending;
-    if (!active || !isStudioTip(active)) return;
+    if (!active) return;
     var to = e.relatedTarget;
     if (to && (active === to || active.contains(to))) return;
     clearTimeout(showTimer);
@@ -203,6 +215,7 @@
   }
 
   function onLayout() {
+    if (anchor && !anchor.isConnected) { hide(); return; }
     if (anchor && pop && !pop.hidden) position();
   }
 
