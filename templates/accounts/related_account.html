@@ -8,8 +8,8 @@
   <div class="ga-account-top ga-signature-managed-layout">
     <section class="ga-feature ga-signature-managed-status" aria-label="وضعیت حساب مدیریت‌شده">
       <div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}</span><span class="ga-account-label">حساب مدیریت‌شده</span></div>
-      <div><small>وضعیت درخواست</small><h2>{% if row %}{{ row.get_status_display }}{% else %}هنوز ایجاد نشده{% endif %}</h2></div>
-      {% if row %}<div class="ga-account-facts"><span>نام حساب <strong>{{ row.title }}</strong></span>{% if row.remote_account_id %}<span>شناسه حساب <strong><bdi>{{ row.remote_account_id }}</bdi></strong></span>{% endif %}</div>{% else %}<p>برای دریافت حساب مرتبط، مشخصات کسب‌وکار خود را ثبت کنید.</p>{% endif %}
+      <div role="status"><small>وضعیت درخواست</small><h2>{% if row %}{{ row.get_status_display }}{% else %}هنوز ایجاد نشده{% endif %}</h2></div>
+      {% if row %}<div class="ga-account-facts"><span>نام حساب <strong dir="auto">{{ row.title }}</strong></span>{% if row.remote_account_id %}<span>شناسه حساب <strong><bdi>{{ row.remote_account_id }}</bdi></strong></span>{% endif %}</div>{% else %}<p>برای دریافت حساب مرتبط، مشخصات کسب‌وکار خود را ثبت کنید.</p>{% endif %}
       {% if row and row.note %}<p class="ga-account-note">{{ row.note }}</p>{% endif %}
     </section>
     <section class="ga-panel">
@@ -21,11 +21,11 @@
   </div>
   {% if not row or row.status == "rejected" %}
   <div class="ga-split">
-    <form method="post" class="ga-panel">{% csrf_token %}
-      <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" size="md" %}</span><div><h2>مشخصات کسب‌وکار</h2><p>اطلاعات واقعی حساب را ثبت کنید.</p></div></div></header>
+    <form method="post" class="ga-panel ga-managed-request" aria-labelledby="managed-request-title">{% csrf_token %}
+      <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" size="md" %}</span><div><h2 id="managed-request-title">مشخصات کسب‌وکار</h2><p>اطلاعات واقعی حساب را ثبت کنید.</p></div></div></header>
       <div class="ga-panel-body form-stack">
         {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
-        {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}{% if field.errors %}<div class="form-error" role="alert">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+        {% for field in form %}<div class="field{% if field.errors %} field--invalid{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}{% if field.errors %}<div class="form-error" role="alert">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
       </div>
       <footer class="ga-panel-foot"><small class="muted">ثبت درخواست به معنی ایجاد فوری حساب نیست.</small><button class="btn btn-primary" type="submit">{% include "includes/gramads_workspace_icon.html" with name="arrow-left" size="sm" %} ثبت درخواست</button></footer>
     </form>
