@@ -85,7 +85,7 @@ def test_signature_kpi_anatomy_and_missing_data(client, customer_user, route, co
     response = client.get(reverse(route))
     assert response.status_code == 200
     html = response.content.decode()
-    assert "ga-signature-heading" in html
+    assert ("ga-next-dashboard-heading" if route == "dashboard:home" else "campaigns-table__head-lead") in html
     assert html.count("ga-signature-kpi__value") == count
     assert html.count("ga-signature-kpi__note") == count
     assert 'data-kpi-state="missing"' in html
