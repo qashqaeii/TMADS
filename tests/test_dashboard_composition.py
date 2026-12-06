@@ -9,7 +9,7 @@ def test_dashboard_composition_markup(client, customer_user):
     assert "ga-command" in html
     assert "ga-home-metrics" in html
     assert "ga-home-workspace" in html
-    assert "ga-home-header" in html
+    assert "ga-next-dashboard-heading" in html
     assert "chart-box--dominant" not in html
     if 'id="dash-chart"' in html:
         assert "chart-box--dash-home" in html
@@ -25,7 +25,8 @@ def test_gramads_overview_layout(client, customer_user):
     assert html.count('role="listitem"') >= 4
     assert "ga-kpi-active" in html
     assert "ga-bottom-rail" in html
-    assert "ga-quick-nav" in html
+    assert "ga-dashboard-mobile-nav" in html
+    assert 'aria-label="ناوبری سریع موبایل"' in html
     assert reverse("campaigns:list") in html
     assert reverse("finance:wallet") in html
 
@@ -55,6 +56,7 @@ def test_overview_reference_design(client, customer_user):
     assert static("css/gramads-workspace-system.css") in html
     assert "ga-workspace-system" in html
     assert "ga-home-panel-heading" not in html
-    assert 'class="ga-ws-icon ga-ws-icon--' in html
+    assert 'data-lucide-host="eye"' in html
+    assert 'data-lucide="eye"' in html
     assert "فعالیت اخیر" in html
     assert html.count("ga-home-metric-icon") == 4
