@@ -154,6 +154,8 @@ html:has(body.ga-workspace-next) {scroll-padding-block-start:calc(var(--ga-shell
 @media (max-width:600px) {
  body.ui-final.is-app.ga-workspace-next .page-frame .field :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),select,textarea) {font-size:16px!important;}
  body.ui-final.is-app.ga-workspace-next .page-frame .campaign-detail__tabs .ga-signature-detail-tabs button {min-height:var(--ga-control-lg)!important;}
+}
+@media (max-width:767px) {
  body.ui-final.is-app.ga-workspace-next [data-ga-atlas-shell] > .app-main > main.app-content:has(.ga-dashboard-mobile-nav) {padding-block-end:calc(80px + env(safe-area-inset-bottom,0px))!important;}
 }
 @media (forced-colors:active) {
@@ -218,4 +220,7 @@ body.ga-workspace-next .ga-workbench {--wb-line:var(--gn-line);--wb-ink:var(--gn
  body.ga-workspace-next .ga-signature-detail-tabs .campaign-detail-tab__icon {display:none!important;}
  body.ui-final.is-app.ga-workspace-next .ga-atlas-dashboard.ga-command .ga-home-metric {padding:6px 12px!important;}
 }
-@media(prefers-reduced-motion:reduce) {body.ga-workspace-next .sidebar-link,body.ga-workspace-next .btn {transition:none!important;}}
+@media(prefers-reduced-motion:reduce) {
+ html:has(body.ga-workspace-next) {scroll-behavior:auto!important;}
+ body.ga-workspace-next *,body.ga-workspace-next *::before,body.ga-workspace-next *::after {scroll-behavior:auto!important;animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;}
+}
