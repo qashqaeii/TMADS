@@ -2,23 +2,24 @@
  * TMADS — Executive chart presets (ECharts 5)
  */
 (function (global) {
+  function token(name, fallback) {
+    const value = global.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+  }
   const COLORS = {
-    impressions: "#9676df",
-    clicks: "#6941c6",
-    actions: "#16866A",
-    spent: "#8794A7",
-    ctr: "#BA8229",
-    grid: "#e9eaf0",
-    muted: "#8794A7",
-    heading: "#14243A",
+    impressions: token("--ga-chart-1", "#2563eb"),
+    clicks: token("--ga-chart-3", "#7c3aed"),
+    actions: token("--ga-chart-2", "#047857"),
+    spent: token("--ga-color-muted", "#526174"),
+    ctr: token("--ga-chart-4", "#92400e"),
+    grid: token("--ga-color-border", "#e2e8f0"),
+    muted: token("--ga-color-muted", "#526174"),
+    heading: token("--ga-color-ink", "#0f172a"),
   };
-
   const FA_FONT = "Vazirmatn, Tahoma, sans-serif";
-
   const TOOLTIP_PREMIUM_CSS =
-    "backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);" +
-    "box-shadow:0 18px 48px rgba(16,29,48,0.11),0 1px 0 rgba(255,255,255,0.72) inset;" +
-    "direction:rtl;text-align:right;border-radius:12px;border:1px solid rgba(16,29,48,0.08);padding:10px 14px;";
+    "box-shadow:0 4px 16px rgba(15,23,42,.12);" +
+    "direction:rtl;text-align:right;border-radius:8px;padding:8px 12px;";
 
   function baseGrid(extra) {
     return Object.assign(
@@ -50,7 +51,7 @@
     if (v === null || v === undefined || v === "") return "—";
     const n = Number(v);
     if (Number.isNaN(n)) return "—";
-    return (Math.round(n * 10) / 10).toString().replace(".", "٫") + "٪";
+    return new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 }).format(n) + "٪";
   }
 
   function formatCountFull(v) {
@@ -291,7 +292,7 @@
       impressionsSeries.lineStyle = { width: analyticsMode ? 2.25 : 2.75, color: COLORS.impressions };
       impressionsSeries.itemStyle = { color: COLORS.impressions, borderWidth: 2, borderColor: "#fff" };
       impressionsSeries.areaStyle = {
-        color: areaFill("42, 171, 238"),
+        color: areaFill("37, 99, 235"),
         opacity: analyticsMode ? 0.85 : 1,
       };
     } else {
@@ -299,11 +300,11 @@
       impressionsSeries.barGap = portfolio ? "35%" : "22%";
       impressionsSeries.itemStyle = {
         borderRadius: [6, 6, 2, 2],
-        color: dashboardHome ? barFill("#c9b8f5", "#9676df") : barFill("#6CC8F6", "#2AABEE"),
+        color: COLORS.impressions,
       };
       impressionsSeries.emphasis = {
         itemStyle: {
-          color: barFill("#a88bea", "#6941c6"),
+          color: COLORS.impressions,
         },
       };
     }
@@ -318,11 +319,11 @@
       symbolSize: dashboardHome ? 5 : portfolio ? 7 : 6,
       lineStyle: {
         width: portfolio ? 2.5 : 2.25,
-        color: dashboardHome ? "#6941c6" : COLORS.clicks,
+        color: COLORS.clicks,
       },
       itemStyle: {
         color: "#fff",
-        borderColor: dashboardHome ? "#6941c6" : COLORS.clicks,
+        borderColor: COLORS.clicks,
         borderWidth: 2,
       },
       yAxisIndex: portfolio || analyticsMode ? 1 : 0,
@@ -333,7 +334,7 @@
     if (portfolio || analyticsMode) {
       clicksSeries.areaStyle = analyticsMode || dashboardHome
         ? undefined
-        : { color: areaFill("23, 125, 199") };
+        : { color: areaFill("124, 58, 237") };
     }
 
     const series = [impressionsSeries, clicksSeries];
@@ -397,8 +398,8 @@
     }
 
     if (dashboardHome && portfolio) {
-      yAxis[0].axisLabel.color = "#526982";
-      yAxis[1].axisLabel.color = "#6941c6";
+      yAxis[0].axisLabel.color = COLORS.muted;
+      yAxis[1].axisLabel.color = COLORS.clicks;
       yAxis.forEach(axis => { axis.splitNumber = 4; axis.min = 0; axis.minInterval = 1; });
       yAxis[0].splitLine.lineStyle = {color:"#e8eef5", type:"solid"};
     }
@@ -474,7 +475,7 @@
             textStyle: { color: COLORS.muted, fontFamily: FA_FONT, fontSize: overviewMini ? 10 : 11 },
             icon: "roundRect",
           },
-      xAxis: dashboardHome ? {...axisCategory(lbl, opts), axisLabel:{...axisCategory(lbl, opts).axisLabel, color:"#526982", rotate:0, fontSize:10, interval:Math.max(0,Math.ceil(lbl.length/7)-1)}} : axisCategory(lbl, opts),
+      xAxis: dashboardHome ? {...axisCategory(lbl, opts), axisLabel:{...axisCategory(lbl, opts).axisLabel, color:COLORS.muted, rotate:0, fontSize:10, interval:Math.max(0,Math.ceil(lbl.length/7)-1)}} : axisCategory(lbl, opts),
       yAxis,
       series,
       dataZoom: (() => {
