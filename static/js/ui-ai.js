@@ -58,7 +58,7 @@
   function renderAnalysis(root, payload) {
     if (typeof payload.summary !== "string" || !Array.isArray(payload.actions)) return;
     var summary = node("article", "tm-ai-option tm-ai-summary");
-    summary.append(node("strong", "", "خوانش استراتژیک"), node("p", "", payload.summary));
+    summary.append(node("strong", "", "جمع‌بندی عملکرد"), node("p", "", payload.summary));
     if (payload.as_of) {
       var date = new Date(payload.as_of);
       if (!isNaN(date.getTime())) {
@@ -143,7 +143,7 @@
   function renderOptimization(root, payload) {
     if (typeof payload.summary !== "string" || !Array.isArray(payload.recommendations)) return;
     var summary = node("article", "tm-ai-option tm-ai-summary");
-    summary.append(node("strong", "", "نقشهٔ اقدام"), node("p", "", payload.summary));
+    summary.append(node("strong", "", "اولویت‌های پیشنهادی"), node("p", "", payload.summary));
     root.append(summary);
     var recommendations = node("div", "tm-ai-actions tm-ai-optimization-list");
     payload.recommendations.forEach(function (item) {

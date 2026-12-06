@@ -10,6 +10,9 @@ from apps.campaigns.models import Campaign
 def campaign_advice(campaign, metrics):
     if not campaign.remote_ads.exclude(remote_ad_id="").exists():
         return []
+    if campaign.status == Campaign.Status.REJECTED:
+        return [{"tone": "warning", "title": "بررسی علت رد تبلیغ",
+                 "body": "دلیل رد را در مدیریت تبلیغ بررسی کنید و پیش از ارسال مجدد، محتوا و مقصد را اصلاح کنید."}]
     if metrics.get("stats_stale"):
         return [{
             "tone": "muted", "title": "داده به‌روز نیست",
@@ -18,11 +21,13 @@ def campaign_advice(campaign, metrics):
     if not metrics.get("has_stats"):
         return []
     suggestions = []
-    if campaign.status == Campaign.Status.REJECTED:
-        suggestions.append({
-            "tone": "warning", "title": "بررسی علت رد تبلیغ",
-            "body": "وضعیت ردشدن را در تلگرام بررسی کنید و پیش از ساخت نسخه جدید، قوانین محتوا و مقصد را مرور کنید.",
-        })
+    if campaign.status == Campaign.Status.PAUSED:
+        remaining = metrics.get("remaining_ton")
+        if metrics.get("currency") == "TON" and remaining == 0:
+            return [{"tone": "warning", "title": "بودجه تمام شده و تبلیغ متوقف است",
+                     "body": "اگر قصد ادامه دارید، ابتدا اعتبار را در مدیریت تبلیغ بررسی کنید. تا شروع مجدد، آمار تازه‌ای از نمایش انتظار نمی‌رود."}]
+        suggestions.append({"tone": "info", "title": "تبلیغ متوقف است",
+                            "body": "نتایج فعلی را مرور کنید و فقط در صورت تصمیم به ادامه، وضعیت انتشار را در مدیریت تبلیغ بررسی کنید."})
     if (metrics.get("has_ctr") and metrics.get("impressions", 0) >= 2000
             and metrics.get("ctr", 0) < 0.5):
         suggestions.append({

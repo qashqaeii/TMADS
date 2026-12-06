@@ -230,6 +230,8 @@ def campaign_detail(request, campaign_id):
     ai_ui = ai_ui_visible()
     ai_campaign_ready = ai_available() and analysis_eligible(campaign, metrics)
     has_linked_remote = remote_ads.exclude(remote_ad_id="").exists()
+    from .detail_workspace import campaign_preview
+    preview = campaign_preview(campaign, creative, remote_ads)
     return render(
         request,
         "campaigns/detail.html",
@@ -241,6 +243,8 @@ def campaign_detail(request, campaign_id):
             "performance_badges": performance_badges,
             "performance_recommendations": performance_recommendations,
             "ai_analysis_available": ai_ui or ai_campaign_ready,
+            "ai_campaign_ready": ai_campaign_ready,
+            "detail_preview": preview,
             "ai_optimization_available": ai_ui or ai_campaign_ready,
             "has_chart": has_chart,
             "chart_has_signal": chart_has_signal(chart),

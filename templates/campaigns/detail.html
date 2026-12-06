@@ -5,82 +5,31 @@
 {% block charts_head %}
 {% include "includes/charts_exec_scripts.html" %}
 {% endblock %}
-{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}">{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
-<div class="app-stack campaign-detail campaign-detail--luxe ui-campaign-detail ga-campaign-detail-workspace ga-atlas-detail ga-detail-polished">
+<div class="app-stack campaign-detail campaign-detail--luxe ui-campaign-detail ga-campaign-detail-workspace ga-atlas-detail ga-detail-polished ga-cockpit">
   <nav class="ui-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'campaigns:list' %}">کمپین‌ها</a>{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}<span aria-current="page">جزئیات کمپین</span></nav>
-  <article class="campaign-detail__brief campaign-detail__hero campaign-detail__hero--exec campaign-detail__hero--luxe campaign-detail__hero--ref campaign-detail__hero--minimal ga-signature-campaign-brief ga-compact-hero" aria-label="خلاصه کمپین">
-
-
-    <div class="campaign-detail__hero-body campaign-detail__hero-body--ref campaign-detail__hero-body--minimal">
-      <header class="campaign-detail__masthead campaign-detail__masthead--luxe campaign-detail__masthead--minimal">
-        
-        <div class="campaign-detail__title-row">
-          <span class="ga-symbol ga-campaign-detail-avatar">{% include "includes/gramads_workspace_icon.html" with name="megaphone" size="md" %}</span><h1 class="campaign-detail__title">{{ campaign.name|default:"بدون نام" }}</h1>
-          <span class="status status--pill status--compact {{ campaign.status|campaign_status_class }}" role="status">{{ campaign.get_status_display }}</span>
+  <header class="ga-cockpit-header" aria-label="خلاصه کمپین">
+    <div class="ga-cockpit-identity">
+      <span class="ga-cockpit-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="megaphone" size="md" %}</span>
+      <div class="ga-cockpit-title">
+        <div class="ga-cockpit-title-line"><h1>{{ campaign.name|default:"بدون نام" }}</h1><span class="status status--pill status--compact {{ campaign.status|campaign_status_class }}" role="status">{{ campaign.get_status_display }}</span></div>
+        <div class="ga-cockpit-meta">
+          {% if campaign.placement %}<span>{{ campaign.get_placement_display }}</span>{% endif %}
+          {% if destination_link %}<a href="{{ destination_link }}" target="_blank" rel="noopener noreferrer" dir="ltr" title="{{ campaign.destination }}">{{ campaign.destination|shorten_url:38 }}</a>{% endif %}
+          {% if last_sync %}<span>آخرین دریافت از تلگرام: <time datetime="{{ last_sync|date:'c' }}">{{ last_sync|jalali_datetime }}</time></span>{% endif %}
+          {% if metrics.stats_stale %}<span class="ga-cockpit-warning">آمار نیازمند به‌روزرسانی</span>{% endif %}
         </div>
-        <div class="campaign-detail__masthead-foot">
-          <p class="campaign-detail__meta-bar">
-            {% if destination_link %}
-            <a class="campaign-detail__dest" href="{{ destination_link }}" target="_blank" rel="noopener noreferrer" dir="ltr" title="{{ campaign.destination }}">
-              {% include "includes/lucide_icon.html" with name="link-2" size="sm" %}
-              <span>{{ campaign.destination|shorten_url:42 }}</span>
-            </a>
-            {% elif campaign.destination %}
-            <span class="campaign-detail__dest" dir="ltr">{{ campaign.destination|shorten_url:42 }}</span>
-            {% endif %}
-            <span class="campaign-detail__meta-date">
-              {% include "includes/lucide_icon.html" with name="calendar" size="sm" %}
-              <time class="tabnums" datetime="{{ campaign.created_at|date:'c' }}">{{ campaign.created_at|jalali_datetime }}</time>
-            </span>
-            {% if last_sync %}
-            <span class="campaign-detail__sync-compact" title="آخرین بروزرسانی آمار">
-              {% include "includes/lucide_icon.html" with name="clock-3" size="sm" %}
-              <time class="tabnums" datetime="{{ last_sync|date:'c' }}">{{ last_sync|jalali_datetime }}</time>
-            </span>
-            {% endif %}
-          </p>
-          {% if campaign.placement or budget.is_paused or metrics.stats_stale %}
-          <p class="campaign-detail__alerts campaign-detail__alerts--inline campaign-detail__alerts--minimal" role="status">
-            {% if campaign.placement %}<span class="campaign-detail__chip campaign-detail__chip--quiet">{{ campaign.get_placement_display }}</span>{% endif %}
-            {% if budget.is_paused %}<span class="campaign-detail__alert campaign-detail__alert--muted">متوقف در تلگرام</span>{% endif %}
-            {% if metrics.stats_stale %}<span class="campaign-detail__alert campaign-detail__alert--muted">آمار قدیمی</span>{% endif %}
-          </p>
-          {% endif %}
-        </div>
-      </header>
-      {% if budget.has_remote and budget.spent_percent is not None %}
-      <aside class="campaign-detail__hero-budget campaign-detail__hero-budget--ref campaign-detail__hero-budget--minimal" aria-label="بودجه تبلیغ">
-        <div class="ga-compact-budget"><span>بودجه باقی‌مانده</span><strong>{% ton_amount budget.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</strong><small>مصرف: {{ budget.spent_percent|floatformat:1|persian_digits }}٪</small></div>
-      </aside>
-      {% endif %}
-    </div>
-    <header class="campaign-detail__hero-toolbar campaign-detail__toolbar campaign-detail__toolbar--luxe campaign-detail__toolbar--ref campaign-detail__toolbar--minimal" aria-label="عملیات کمپین">
-      <div class="campaign-detail__toolbar-track" role="group" aria-label="میانبرهای عملیاتی">
-        {% if budget.has_remote %}
-        <a class="campaign-detail__action campaign-detail__action--primary campaign-detail__toolbar-item" href="{% url 'campaigns:remote_management' campaign.id %}">
-          <span class="campaign-detail__action-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="sliders-horizontal" size="sm" %}</span>
-          <span class="campaign-detail__action-label">مدیریت تبلیغ</span>
-        </a>
-        <a class="campaign-detail__action campaign-detail__toolbar-item" href="{% url 'campaigns:intraday' campaign.id %}"><span class="campaign-detail__action-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="line-chart" size="sm" %}</span><span class="campaign-detail__action-label">آمار درون‌روزی</span></a>
-        {% endif %}
-        {% if can_edit_campaign %}
-        <a class="campaign-detail__action campaign-detail__toolbar-item" href="{% url 'campaigns:wizard' campaign.id %}">
-          <span class="campaign-detail__action-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="pencil" size="sm" %}</span>
-          <span class="campaign-detail__action-label">ویرایش</span>
-        </a>
-        {% endif %}
-        <a class="campaign-detail__action campaign-detail__action--support campaign-detail__toolbar-item" href="{% url 'support:create' %}?campaign={{ campaign.id }}">
-          <span class="campaign-detail__action-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="headphones" size="sm" %}</span>
-          <span class="campaign-detail__action-label">پشتیبانی</span>
-        </a>
-        <span class="campaign-detail__toolbar-sep" aria-hidden="true"></span>
-        {% include "includes/campaign_actions_menu.html" %}
       </div>
-    </header>
-  </article>
-
+    </div>
+    <div class="ga-cockpit-actions" aria-label="عملیات کمپین">
+      {% if budget.has_remote %}<a class="btn btn-primary" href="{% url 'campaigns:remote_management' campaign.id %}">{% include "includes/lucide_icon.html" with name="sliders-horizontal" size="sm" %} مدیریت تبلیغ</a>
+      <a class="btn btn-ghost" href="{% url 'campaigns:intraday' campaign.id %}">{% include "includes/lucide_icon.html" with name="line-chart" size="sm" %} آمار درون‌روزی</a>{% elif can_edit_campaign %}<a class="btn btn-primary" href="{% url 'campaigns:wizard' campaign.id %}">ادامه ساخت</a>{% endif %}
+      <a class="btn btn-ghost ga-cockpit-support" href="{% url 'support:create' %}?campaign={{ campaign.id }}" aria-label="پشتیبانی" title="پشتیبانی">{% include "includes/lucide_icon.html" with name="headphones" size="sm" %}</a>
+      {% include "includes/campaign_actions_menu.html" %}
+    </div>
+  </header>
 
   {% if campaign.status == "awaiting_telegram" %}
   <section class="ga-detail-notice" role="status"><span class="ga-detail-notice__icon">{% include "includes/lucide_icon.html" with name="clock" size="md" %}</span><div><strong>تبلیغ در انتظار بررسی تلگرام است</strong><p class="muted">پس از تأیید تلگرام، نمایش تبلیغ آغاز می‌شود. نیازی به پرداخت یا ارسال مجدد نیست.</p></div></section>
@@ -90,7 +39,6 @@
   <div class="ga-live-panel" data-ga-live-panel>
   {% include "includes/campaign_metrics_strip.html" with kpi_ribbon_mode="ref" %}
   </div>
-  {% include "campaigns/includes/performance_badges.html" %}
 
   <div class="detail-tabs campaign-detail__tabs" x-data="{ tab: 'overview' }">
     <div class="tab-bar tab-bar--exec tab-bar--ref ga-signature-detail-tabs" role="tablist" aria-label="بخش‌های کمپین" data-ga-keyboard-tabs>
@@ -101,6 +49,9 @@
       <button type="button" role="tab" id="campaign-tab-analytics" aria-controls="campaign-panel-analytics" :aria-selected="tab === 'analytics'" :tabindex="tab === 'analytics' ? 0 : -1" :class="{ 'is-active': tab === 'analytics' }" @click="tab = 'analytics'; $nextTick(() => { window.tmadsRevealIn && window.tmadsRevealIn(document.getElementById('campaign-panel-analytics')); window.dispatchEvent(new Event('tmads-charts-resize')); })">
         <span class="campaign-detail-tab__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="line-chart" size="sm" %}</span>
         <span class="campaign-detail-tab__label">تحلیل</span>
+      </button>
+      <button type="button" role="tab" id="campaign-tab-advisor" aria-controls="campaign-panel-advisor" :aria-selected="tab === 'advisor'" :tabindex="tab === 'advisor' ? 0 : -1" :class="{ 'is-active': tab === 'advisor' }" @click="tab = 'advisor'">
+        <span class="campaign-detail-tab__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="sparkles" size="sm" %}</span><span class="campaign-detail-tab__label">راهنمای هوشمند</span>
       </button>
       <button type="button" role="tab" id="campaign-tab-creative" aria-controls="campaign-panel-creative" :aria-selected="tab === 'creative'" :tabindex="tab === 'creative' ? 0 : -1" :class="{ 'is-active': tab === 'creative' }" @click="tab = 'creative'; $nextTick(() => { window.tmadsRevealIn && window.tmadsRevealIn(document.getElementById('campaign-panel-creative')); })">
         <span class="campaign-detail-tab__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="megaphone" size="sm" %}</span>
@@ -121,21 +72,73 @@
     </div>
 
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-overview" aria-labelledby="campaign-tab-overview" x-show="tab === 'overview'" x-cloak>
-      {% if ai_analysis_available %}{% include "campaigns/includes/ai_analysis.html" %}{% endif %}
-      {% if ai_optimization_available %}{% include "campaigns/includes/ai_optimization.html" %}{% endif %}
+      <div class="ga-cockpit-main">
+        {% include "campaigns/includes/detail_preview.html" %}
+        <section class="ga-cockpit-card ga-cockpit-budget" aria-label="وضعیت بودجه">
+          <div class="ga-cockpit-card-head"><h2>بودجه تبلیغ</h2><button type="button" class="ga-cockpit-link" @click="tab = 'finance'">جزئیات بودجه</button></div>
+          {% if budget.has_remote and budget.spent_percent is not None %}
+          <span class="ga-cockpit-muted">باقی‌مانده اعتبار</span>
+          <strong class="ga-cockpit-balance">{% ton_amount budget.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</strong>
+          <progress class="ga-cockpit-progress" value="{{ budget.spent_percent|floatformat:'1u' }}" max="100" aria-label="درصد مصرف بودجه"></progress>
+          <div class="ga-cockpit-budget-caption"><span>{{ budget.spent_percent|floatformat:1|persian_digits }}٪ مصرف شده</span><span>{% ton_amount budget.total_ton exchange_rate_id=order_exchange_rate_id hint=0 %} کل</span></div>
+          {% if budget.consumption_tone == "depleted" %}<p class="ga-cockpit-state ga-cockpit-state--warning">اعتبار تبلیغ به پایان رسیده است.</p>{% elif budget.status_label %}<p class="ga-cockpit-state">{{ budget.status_label }}</p>{% endif %}
+          {% else %}<p class="ga-cockpit-muted">اطلاعات معتبر بودجه هنوز در دسترس نیست.</p>{% endif %}
+          {% if budget.has_remote %}<a class="btn btn-ghost" href="{% url 'campaigns:remote_management' campaign.id %}">مدیریت بودجه و انتشار</a>{% endif %}
+        </section>
+      </div>
       {% if performance_recommendations %}
-      <section class="ui-performance-advice" aria-label="راهنمای عملکرد کمپین">
-        <header><span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="lightbulb" size="md" %}</span><div><h2>پیشنهادهای مبتنی بر داده</h2><p>تحلیل قاعده‌محور بر پایه آمار دریافتی از تلگرام؛ بدون تغییر خودکار تبلیغ</p></div></header>
-        <div class="ui-performance-advice__grid">
-          {% for item in performance_recommendations %}
-          <article class="ui-performance-advice__item ui-performance-advice__item--{{ item.tone }}">
-            <h3>{{ item.title }}</h3><p>{{ item.body }}</p>
-          </article>
-          {% endfor %}
-        </div>
+      <section class="ga-cockpit-next" aria-label="اقدام پیشنهادی">
+        <span class="ga-cockpit-symbol">{% include "includes/lucide_icon.html" with name="lightbulb" size="md" %}</span>
+        <div><h2>{{ performance_recommendations.0.title }}</h2><p>{{ performance_recommendations.0.body }}</p></div>
+        <button type="button" class="btn btn-ghost" @click="tab = 'advisor'">راهنمای کمپین</button>
       </section>
       {% endif %}
-      <div class="panel-grid panel-2 campaign-detail__split">
+            {% if has_chart %}
+      <section class="campaign-trend-card detail-panel detail-panel--chart campaign-detail__trend motion-reveal" aria-labelledby="campaign-trend-title">
+        <header class="campaign-trend-card__head">
+          <div class="campaign-trend-card__lead">
+            <span class="campaign-trend-card__glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="line-chart" size="sm" %}</span>
+            <div class="campaign-trend-card__titles">
+              <h2 id="campaign-trend-title" class="campaign-trend-card__title">روند کمپین</h2>
+              <p class="campaign-trend-card__caption muted" data-chart-range-caption>۳۰ روز اخیر</p>
+            </div>
+          </div>
+          {% include "includes/chart_range.html" with range_group="campaign-detail" range_variant="luxe" %}
+        </header>
+        {% if chart_has_signal %}
+        <dl class="campaign-trend-card__stats" aria-label="خلاصه بازهٔ انتخاب‌شده">
+          <div class="campaign-trend-card__stat campaign-trend-card__stat--imp">
+            <dt>نمایش</dt>
+            <dd class="tabnums" data-period-kpi="impressions">—</dd>
+          </div>
+          <div class="campaign-trend-card__stat campaign-trend-card__stat--clk">
+            <dt>کلیک</dt>
+            <dd class="tabnums" data-period-kpi="clicks">—</dd>
+          </div>
+          <div class="campaign-trend-card__stat campaign-trend-card__stat--act">
+            <dt>اقدام</dt>
+            <dd class="tabnums" data-period-kpi="actions">—</dd>
+          </div>
+          <div class="campaign-trend-card__stat campaign-trend-card__stat--ctr">
+            <dt>نرخ کلیک</dt>
+            <dd class="tabnums" data-period-kpi="ctr">—</dd>
+          </div>
+        </dl>
+        <div class="campaign-trend-card__canvas">
+          <div id="campaign-chart-mini" class="chart-box chart-box--short" role="img" aria-label="نمودار خلاصه روند کمپین"></div>
+        </div>
+        {% else %}
+        <div class="campaign-trend-card__empty">
+          <span class="campaign-trend-card__empty-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chart-column" size="kpi" %}</span>
+          <p class="campaign-trend-card__empty-title">روند روزانه هنوز ذخیره نشده</p>
+          <p class="campaign-trend-card__empty-text muted">پس از اتصال تبلیغ، آمار روزانه به‌صورت خودکار هنگام باز کردن صفحه همگام می‌شود.</p>
+        </div>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      {% if not has_chart %}<section class="ga-cockpit-card"><h2>روند کمپین</h2><p class="ga-cockpit-muted">هنوز داده روزانه‌ای برای نمایش دریافت نشده است.</p></section>{% endif %}
+            <div class="panel-grid panel-2 campaign-detail__split">
         <section class="info-module info-module--lift campaign-overview-card">
           <header class="campaign-overview-card__head">
             <span class="campaign-overview-card__glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="trending-up" size="sm" %}</span>
@@ -157,11 +160,7 @@
               <span class="campaign-overview-metrics__label">هزینه هر اقدام</span>
               <span class="campaign-overview-metrics__value">{% ton_amount metrics.cost_per_action exchange_rate_id=order_exchange_rate_id hint=0 %}</span>
             </li>
-            <li class="campaign-overview-metrics__item">
-              <span class="campaign-overview-metrics__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %}</span>
-              <span class="campaign-overview-metrics__label">بودجه باقی‌مانده</span>
-              <span class="campaign-overview-metrics__value">{% ton_amount metrics.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</span>
-            </li>
+            
           </ul>
         </section>
         <section class="info-module info-module--lift campaign-overview-card campaign-overview-card--connection">
@@ -218,49 +217,30 @@
           </div>
         </section>
       </div>
-      {% if has_chart %}
-      <section class="campaign-trend-card detail-panel detail-panel--chart campaign-detail__trend motion-reveal" aria-labelledby="campaign-trend-title">
-        <header class="campaign-trend-card__head">
-          <div class="campaign-trend-card__lead">
-            <span class="campaign-trend-card__glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="line-chart" size="sm" %}</span>
-            <div class="campaign-trend-card__titles">
-              <h2 id="campaign-trend-title" class="campaign-trend-card__title">روند کمپین</h2>
-              <p class="campaign-trend-card__caption muted" data-chart-range-caption>۳۰ روز اخیر</p>
-            </div>
-          </div>
-          {% include "includes/chart_range.html" with range_group="campaign-detail" range_variant="luxe" %}
-        </header>
-        {% if chart_has_signal %}
-        <dl class="campaign-trend-card__stats" aria-label="خلاصه بازهٔ انتخاب‌شده">
-          <div class="campaign-trend-card__stat campaign-trend-card__stat--imp">
-            <dt>نمایش</dt>
-            <dd class="tabnums" data-period-kpi="impressions">—</dd>
-          </div>
-          <div class="campaign-trend-card__stat campaign-trend-card__stat--clk">
-            <dt>کلیک</dt>
-            <dd class="tabnums" data-period-kpi="clicks">—</dd>
-          </div>
-          <div class="campaign-trend-card__stat campaign-trend-card__stat--act">
-            <dt>اقدام</dt>
-            <dd class="tabnums" data-period-kpi="actions">—</dd>
-          </div>
-          <div class="campaign-trend-card__stat campaign-trend-card__stat--ctr">
-            <dt>نرخ کلیک</dt>
-            <dd class="tabnums" data-period-kpi="ctr">—</dd>
-          </div>
-        </dl>
-        <div class="campaign-trend-card__canvas">
-          <div id="campaign-chart-mini" class="chart-box chart-box--short" role="img" aria-label="نمودار خلاصه روند کمپین"></div>
+
+      {% include "campaigns/includes/performance_badges.html" %}
+    </div>
+    <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-advisor" aria-labelledby="campaign-tab-advisor" x-show="tab === 'advisor'" x-cloak>
+      <section class="ga-cockpit-card ga-cockpit-advisor-intro"><h2>راهنمای تصمیم‌گیری</h2><p class="ga-cockpit-muted">پیشنهادها بر اساس آخرین آمار ثبت‌شده و وضعیت انتشار هستند؛ هیچ تغییری خودکار اعمال نمی‌شود.</p></section>
+            {% if performance_recommendations %}
+      <section class="ui-performance-advice" aria-label="راهنمای عملکرد کمپین">
+        <header><span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="lightbulb" size="md" %}</span><div><h2>پیشنهادهای مبتنی بر داده</h2><p>تحلیل قاعده‌محور بر پایه آمار دریافتی از تلگرام؛ بدون تغییر خودکار تبلیغ</p></div></header>
+        <div class="ui-performance-advice__grid">
+          {% for item in performance_recommendations %}
+          <article class="ui-performance-advice__item ui-performance-advice__item--{{ item.tone }}">
+            <h3>{{ item.title }}</h3><p>{{ item.body }}</p>
+          </article>
+          {% endfor %}
         </div>
-        {% else %}
-        <div class="campaign-trend-card__empty">
-          <span class="campaign-trend-card__empty-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chart-column" size="kpi" %}</span>
-          <p class="campaign-trend-card__empty-title">روند روزانه هنوز ذخیره نشده</p>
-          <p class="campaign-trend-card__empty-text muted">پس از اتصال تبلیغ، آمار روزانه به‌صورت خودکار هنگام باز کردن صفحه همگام می‌شود.</p>
-        </div>
-        {% endif %}
       </section>
       {% endif %}
+
+      {% if ai_campaign_ready %}
+      <div class="ga-cockpit-ai-grid">
+        {% include "campaigns/includes/ai_analysis.html" %}
+        {% include "campaigns/includes/ai_optimization.html" %}
+      </div>
+      {% elif ai_analysis_available %}<section class="ga-cockpit-card"><h2>تحلیل هوشمند</h2><p class="ga-cockpit-muted">{% if metrics.stats_stale %}آمار برای تحلیل نیاز به به‌روزرسانی دارد.{% else %}برای تحلیل هوشمند، دسترسی به سرویس و حداقل ۵۰ نمایش معتبر لازم است.{% endif %}</p></section>{% endif %}
     </div>
 
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-analytics" aria-labelledby="campaign-tab-analytics" x-show="tab === 'analytics'" x-cloak>
@@ -415,23 +395,7 @@
         {% if creative %}
         {% if creative.ad_text or creative.title or creative.media %}
         <div class="campaign-creative-luxe">
-          <div class="campaign-creative-luxe__preview" aria-label="پیش‌نمایش">
-            {% if creative.media %}
-            <figure class="campaign-creative-luxe__media">
-              <img src="{{ creative.media.url }}" alt="رسانهٔ تبلیغ" loading="lazy" decoding="async">
-            </figure>
-            {% endif %}
-            <div class="campaign-creative-luxe__frame">
-              <div class="tg-preview tg-preview--detail tg-preview--premium campaign-creative-luxe__bubble">
-                <div class="bubble">
-                  {% if creative.title %}<strong class="tg-preview__title">{{ creative.title }}</strong>{% endif %}
-                  <p class="tg-preview__text">{{ creative.ad_text|default:"متن تبلیغ" }}</p>
-                  {% if campaign.placement != "bot_banner" %}{% if creative.cta_label %}<span class="cta">{{ creative.cta_label }}</span>{% elif campaign.destination %}<span class="cta">باز کردن</span>{% endif %}{% endif %}
-                </div>
-              </div>
-            </div>
-            {% if campaign.placement %}<p class="campaign-creative-luxe__chip muted">{{ campaign.get_placement_display }}</p>{% endif %}
-          </div>
+          {% include "campaigns/includes/detail_preview.html" %}
           <aside class="campaign-creative-luxe__aside" aria-label="مشخصات متن">
             <ul class="campaign-detail-spec" role="list">
               <li class="campaign-detail-spec__row">

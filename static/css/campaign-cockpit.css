@@ -1,0 +1,68 @@
+/* Campaign workspace: intentionally scoped to the detail route. */
+.ga-cockpit { --cp-line:#e1e9f0; --cp-ink:#183247; --cp-muted:#586c7e; --cp-blue:#176f9f; }
+.ga-cockpit .ga-cockpit-header,.ga-cockpit .ga-cockpit-card,.ga-cockpit .ga-cockpit-next { background:var(--surface,#fff); border:1px solid var(--cp-line); border-radius:14px; padding:16px; min-width:0; color:var(--cp-ink); }
+.ga-cockpit .ga-cockpit-header { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.ga-cockpit-identity,.ga-cockpit-title-line,.ga-cockpit-actions,.ga-cockpit-meta,.ga-cockpit-card-head,.ga-preview-footer { display:flex; align-items:center; gap:9px; flex-wrap:wrap; min-width:0; }
+.ga-cockpit-identity { flex:1; flex-wrap:nowrap; }
+.ga-cockpit-title { min-width:0; }
+.ga-cockpit-title-line h1 { font-size:clamp(1.05rem,2vw,1.35rem); line-height:1.55; margin:0; overflow-wrap:anywhere; }
+.ga-cockpit-symbol { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:12px; background:#edf5fa; color:var(--cp-blue); }
+.ga-cockpit-meta { color:var(--cp-muted); font-size:.75rem; margin-top:5px; gap:6px 12px; }
+.ga-cockpit-meta a { color:var(--cp-blue); overflow-wrap:anywhere; }
+.ga-cockpit-warning { color:#925b15; }
+.ga-cockpit-actions { justify-content:flex-start; flex-shrink:0; }
+.ga-cockpit-actions .btn { min-height:40px; padding:8px 12px; white-space:nowrap; }
+.ga-cockpit .ga-cockpit-actions .exec-menu { position:relative; }
+.ga-cockpit.ga-detail-polished .campaign-detail__tabs .tab-bar { grid-template-columns:repeat(7,minmax(0,1fr)); }
+.ga-cockpit .tab-panel { display:grid; gap:12px; }
+.ga-cockpit-main { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:stretch; gap:12px; }
+.ga-cockpit-card-head { justify-content:space-between; margin-bottom:12px; }
+.ga-cockpit h2 { font-size:1rem; line-height:1.6; margin:0; }
+.ga-cockpit-muted,.ga-preview-footer small { color:var(--cp-muted); font-size:.79rem; line-height:1.7; }
+.ga-cockpit-link { border:0; background:none; color:var(--cp-blue); cursor:pointer; font:inherit; font-size:.8rem; }
+.ga-cockpit-budget { display:flex; flex-direction:column; gap:10px; align-items:stretch; }
+.ga-cockpit-balance { font-size:1.7rem; line-height:1.5; }
+.ga-cockpit-progress { display:block; width:100%; height:9px; accent-color:var(--cp-blue); }
+.ga-cockpit-budget-caption { display:flex; justify-content:space-between; gap:10px; font-size:.76rem; color:var(--cp-muted); }
+.ga-cockpit-state { padding:8px 10px; margin:0; background:#f3f7fa; border-radius:8px; font-size:.82rem; }
+.ga-cockpit-state--warning { color:#80500d; background:#fff6e6; }
+.ga-cockpit-budget > .btn { margin-top:auto; align-self:flex-start; }
+.ga-preview-stage { direction:ltr; background:#e2eddf; border:1px solid #d5e0d4; border-radius:12px; padding:10px; display:grid; gap:8px; min-width:0; }
+.ga-preview-stage--search_result { background:#edf3f7; border-color:#dbe5ed; }
+.ga-preview-stage--video_banner { background:#263c49; border-color:#263c49; }
+.ga-preview-chrome { display:flex; justify-content:space-between; gap:8px; font:600 11px/1.5 system-ui,sans-serif; color:#4f6b61; }
+.ga-preview-chrome span:first-child { display:flex; align-items:center; gap:4px; }
+.ga-preview-stage--video_banner .ga-preview-chrome { color:#e4edf4; }
+.ga-preview-ad { display:grid; gap:4px; background:#fff; border:1px solid #d4dfd9; border-radius:10px; padding:10px 12px; color:#203340; min-width:0; overflow-wrap:anywhere; }
+.ga-preview-ad-label { color:#177ca8; font:700 11px/1.4 system-ui,sans-serif; }
+.ga-preview-ad strong { font-size:.95rem; }
+.ga-preview-ad p { white-space:pre-wrap; margin:0; font-size:.86rem; line-height:1.8; unicode-bidi:plaintext; }
+.ga-preview-ad small { color:#526878; font-size:.72rem; }
+.ga-preview-cta { text-align:center; color:#1679a8; font-size:.8rem; border-top:1px solid #e7eef1; padding-top:5px; }
+.ga-preview-skeleton { display:grid; gap:6px; justify-items:start; }
+.ga-preview-skeleton i { width:46%; height:12px; border-radius:8px; background:#fff9; }
+.ga-preview-skeleton i:nth-child(2) { width:32%; justify-self:end; background:#badfba; }
+.ga-preview-footer { justify-content:space-between; margin-top:9px; }
+.ga-preview-footer a { display:inline-flex; align-items:center; gap:5px; font-size:.76rem; color:var(--cp-blue); }
+.ga-preview-media { margin-top:10px; font-size:.8rem; }
+.ga-preview-media img { display:block; max-width:100%; max-height:220px; object-fit:contain; margin-top:8px; }
+.ga-cockpit-next { display:flex; align-items:center; gap:12px; }
+.ga-cockpit-next > div { flex:1; min-width:0; }
+.ga-cockpit-next p { margin:3px 0 0; font-size:.82rem; color:var(--cp-muted); line-height:1.7; }
+.ga-cockpit-ai-grid { display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+.ga-cockpit .ga-cockpit-ai-grid .tm-ai { background:var(--surface,#fff); border:1px solid var(--cp-line); border-radius:14px; padding:16px; min-width:0; box-shadow:none; }
+.ga-cockpit .ga-cockpit-ai-grid .tm-ai-head { display:flex; align-items:center; gap:10px; padding:0; margin:0 0 10px; min-height:0; }
+.ga-cockpit .ga-cockpit-ai-grid .tm-ai-body { display:grid; gap:8px; padding:0; }
+.ga-cockpit .ga-cockpit-ai-grid .tm-ai-hint { margin:0; font-size:.78rem; line-height:1.7; }
+.ga-cockpit .ga-cockpit-ai-grid .tm-ai-actions { display:grid; grid-template-columns:1fr; gap:8px; }
+.ga-cockpit .ga-cockpit-ai-grid .tm-ai-option { padding:12px; border-radius:10px; box-shadow:none; min-height:0; }
+.ga-cockpit .ga-cockpit-ai-grid .tm-ai-option p { font-size:.85rem; line-height:1.75; margin:5px 0; }
+.ga-cockpit .ga-cockpit-ai-grid .tm-ai-status:empty { display:none; }
+.ga-cockpit .ga-cockpit-ai-grid .tm-ai-inline-form { margin:0; }
+.ga-cockpit .ga-cockpit-ai-grid .tm-ai-button { min-height:42px; }
+.ga-cockpit-advisor-intro p { margin:4px 0 0; }
+.ga-cockpit .campaign-overview-card__brand-deco { display:none; }
+.ga-cockpit .campaign-overview-facts__row,.ga-cockpit .campaign-overview-metrics__item { min-height:48px; }
+.ga-cockpit :focus-visible { outline:2px solid #2381b3; outline-offset:3px; }
+@media(max-width:1100px) { .ga-cockpit .ga-cockpit-header { flex-wrap:wrap; } .ga-cockpit-actions { flex-shrink:1; } }
+@media(max-width:760px) { .ga-cockpit-main,.ga-cockpit-ai-grid { grid-template-columns:minmax(0,1fr); } .ga-cockpit .ga-cockpit-header { padding:12px; gap:10px; } .ga-cockpit-actions { width:100%; gap:5px; } .ga-cockpit-actions .btn { font-size:.78rem; padding:7px 9px; } .ga-cockpit-next { flex-wrap:wrap; } .ga-cockpit-next > div { flex:1 1 70%; } .ga-cockpit-next > button { margin-inline-start:auto; } .ga-cockpit .campaign-detail__tabs .tab-bar { display:flex!important; overflow-x:auto; } .ga-cockpit .ga-cockpit-card { padding:12px; } }

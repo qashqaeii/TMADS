@@ -234,7 +234,7 @@ Hard rules
 - Null means unavailable, not zero. Do not invent, recompute, or quote numerical values, benchmarks, ROI, or causal certainty.
 - Select up to three actions from allowed_actions that the evidence actually supports.
 - Summary: 1–2 polished Persian sentences, qualitative only, no digits, no URLs/phones/prices.
-- Distinguish observed signals from hypotheses. Stay advisory.
+- Distinguish observed signals from hypotheses. Stay advisory. If delivery is paused or ended, do not recommend collecting new impressions until delivery resumes. Never describe a conversion rate as good or bad without a supported benchmark.
 
 Output only JSON:
 {"summary":"...","actions":["action_id", ...]}
@@ -258,6 +258,7 @@ ACTION_LABELS = {
         "مرور دلیل رد تبلیغ",
         "دلیل ثبت‌شده در تلگرام را با متن و سیاست‌های رسمی تطبیق دهید و نسخهٔ اصلاحی بسازید.",
     ),
+    "review_paused": ("بازبینی قبل از ادامه", "نتایج ثبت‌شده را بررسی کنید؛ تا فعال شدن دوباره تبلیغ، انتظار نمایش تازه نداشته باشید."),
     "observe": (
         "ادامهٔ پایش هوشمند",
         "قبل از تغییر هم‌زمان چند متغیر، دادهٔ تازه جمع کنید تا سیگنال از نویز جدا شود.",
@@ -297,7 +298,7 @@ def analyze_campaign(customer, campaign):
     for key in ("spent_ton", "remaining_ton", "cpm", "cost_per_action"):
         value = metrics.get(key)
         facts[key] = str(value) if metrics.get("currency") == "TON" and value is not None else None
-    allowed = ["observe"]
+    allowed = ["review_paused"] if campaign.status in {Campaign.Status.PAUSED, Campaign.Status.COMPLETED, Campaign.Status.CANCELLED, Campaign.Status.REJECTED, Campaign.Status.FAILED} else ["observe"]
     if facts["ctr"] is not None and facts["impressions"] >= 2000 and facts["ctr"] < 0.5:
         allowed.append("creative_test")
     if facts["actions"] == 0 and (facts["clicks"] or 0) >= 30 and facts["action_type"]:
@@ -497,7 +498,7 @@ Hard rules
 - Select 1–3 actions only from allowed_actions.
 - Prioritize by practical leverage: high / medium / low.
 - Reasons must be qualitative evidence-based Persian (no digits, URLs, phones, account IDs).
-- Do not claim you changed the campaign.
+- Do not claim you changed the campaign. If delivery is paused or ended, recommend reviewing historical results before any decision to resume, not waiting for new impressions. Do not call a rate good or bad without a supported benchmark.
 
 Output only JSON:
 {"summary":"...","recommendations":[{"action":"allowed_action_id","priority":"high|medium|low","reason":"..."}]}
@@ -525,6 +526,7 @@ OPTIMIZATION_ACTIONS = {
         "title": "رفع مانع تأیید",
         "next_step": "دلیل رد را با متن و سیاست‌های تلگرام تطبیق دهید و نسخهٔ اصلاح‌شده بسازید.",
     },
+    "review_paused": {"title": "بازبینی قبل از ادامه", "next_step": "در صورت تصمیم به ادامه، وضعیت انتشار و اعتبار را در مدیریت تبلیغ بررسی کنید."},
     "observe": {
         "title": "ادامهٔ پایش کنترل‌شده",
         "next_step": "تا رسیدن دادهٔ تازه، از تغییر هم‌زمان چند عامل خودداری کنید.",
@@ -586,7 +588,7 @@ def optimize_campaign(customer, campaign):
         },
     }
 
-    allowed = ["observe"]
+    allowed = ["review_paused"] if campaign.status in {Campaign.Status.PAUSED, Campaign.Status.COMPLETED, Campaign.Status.CANCELLED, Campaign.Status.REJECTED, Campaign.Status.FAILED} else ["observe"]
     ctr = metrics.get("ctr") if metrics.get("has_ctr") else None
     impressions = metrics.get("impressions") if metrics.get("has_impressions") else 0
     clicks = metrics.get("clicks") if metrics.get("has_clicks") else 0

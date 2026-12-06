@@ -1,0 +1,20 @@
+{% load static %}
+<section class="ga-cockpit-card ga-cockpit-preview" aria-label="پیش‌نمایش تبلیغ">
+  <header class="ga-cockpit-card-head"><h2>پیش‌نمایش تبلیغ</h2><span class="ga-cockpit-muted">{{ campaign.get_placement_display }}</span></header>
+  {% if detail_preview.text or detail_preview.destination_label %}
+  <div class="ga-preview-stage ga-preview-stage--{{ detail_preview.mode }}">
+    <div class="ga-preview-chrome"><span>{% include "includes/lucide_icon.html" with name="send" size="sm" %} Telegram</span><span>{% if detail_preview.mode == "search_result" %}Search{% elif detail_preview.mode == "video_banner" %}Video{% elif detail_preview.mode == "bot_banner" %}Bot chat{% else %}Channel{% endif %}</span></div>
+    {% if detail_preview.mode == "channel_post" or detail_preview.mode == "video_banner" %}<div class="ga-preview-skeleton" aria-hidden="true"><i></i><i></i></div>{% endif %}
+    <article class="ga-preview-ad">
+      <span class="ga-preview-ad-label" lang="en" dir="ltr">Ad</span>
+      {% if detail_preview.destination_label %}<strong dir="auto">{{ detail_preview.destination_label }}</strong>{% endif %}
+      {% if detail_preview.mode != "search_result" %}<p dir="auto">{{ detail_preview.text|default:"متن تبلیغ در دسترس نیست" }}</p>{% endif %}
+      {% if detail_preview.mode == "search_result" and campaign.destination %}<small dir="ltr">{{ campaign.destination }}</small>{% endif %}
+      {% if detail_preview.mode == "channel_post" or detail_preview.mode == "video_banner" %}{% if creative.cta_label %}<span class="ga-preview-cta">{{ creative.cta_label }}</span>{% endif %}{% endif %}
+    </article>
+    {% if detail_preview.mode == "bot_banner" %}<div class="ga-preview-skeleton" aria-hidden="true"><i></i><i></i></div>{% endif %}
+  </div>
+  <footer class="ga-preview-footer"><small>{{ detail_preview.source }}{% if detail_preview.multiple %} · چند تبلیغ متصل؛ پیش‌نمایش محتوای ثبت‌شده{% endif %} · بازسازی تقریبی نمایش</small>{% if destination_link %}<a href="{{ destination_link }}" target="_blank" rel="noopener noreferrer">مشاهده مقصد {% include "includes/lucide_icon.html" with name="external-link" size="sm" %}</a>{% endif %}</footer>
+  {% else %}<p class="ga-cockpit-muted">محتوای قابل پیش‌نمایش هنوز ثبت یا دریافت نشده است.</p>{% endif %}
+  {% if creative.media %}<details class="ga-preview-media"><summary>رسانه تبلیغ</summary><img src="{{ creative.media.url }}" alt="رسانهٔ ثبت‌شده تبلیغ" loading="lazy" decoding="async"></details>{% endif %}
+</section>
