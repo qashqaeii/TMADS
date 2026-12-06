@@ -11,7 +11,7 @@ body.ui-final.is-app {
   --atlas-control:8px;
   --atlas-gap:12px;
   --atlas-shadow:0 1px 2px rgb(18 42 67 / .035);
-  --refined-tint:#edf5fd;
+  --refined-tint:var(--ga-color-brand-soft);
   --refined-pad:clamp(var(--ga-space-3),1.35vw,var(--ga-space-5));
 }
 /* Glasswave: original GramAds artwork, local optimized WebP.
@@ -306,8 +306,8 @@ body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .sidebar-s
    table rows or the plotting canvas. Existing geometry and data hooks stay intact.
    Light scrims preserve dark text; dark scrims preserve the white text on feature cards. */
 body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head) {
-  background-color:#f5f9ff;
-  background-image:linear-gradient(270deg,rgba(255,255,255,.90) 0%,rgba(255,255,255,.74) 48%,rgba(255,255,255,.30) 100%),url("../img/backgrounds/glass-header.webp");
+  background-color:var(--ga-color-surface);
+  background-image:none;
   background-size:cover;
   background-repeat:no-repeat;
   background-position:center;
@@ -316,8 +316,8 @@ body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-
 /* Only the leading KPI carries artwork; other KPIs remain quiet white. */
 body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-metric--primary,
 body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell.campaign-kpi-ribbon__cell--lead {
-  background-color:#edf5fd;
-  background-image:linear-gradient(270deg,rgba(248,252,255,.91),rgba(248,252,255,.80)),url("../img/backgrounds/glass-kpi.webp");
+  background-color:var(--ga-color-brand-soft);
+  background-image:none;
   background-size:cover;
   background-repeat:no-repeat;
   background-position:center;
@@ -333,8 +333,8 @@ body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell.campaign-kpi-ribbon_
 }
 /* Analysis: only the chart heading has a texture. The plotting surface is solid. */
 body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-chart .ga-home-panel-head {
-  background-color:#f8fbff;
-  background-image:linear-gradient(270deg,rgba(255,255,255,.96),rgba(255,255,255,.84)),url("../img/backgrounds/glass-analytics.webp");
+  background-color:var(--ga-color-surface);
+  background-image:none;
   background-size:cover;
   background-repeat:no-repeat;
   background-position:center;
@@ -348,8 +348,8 @@ body.ui-final.is-app .ga-atlas-dashboard .ga-home-chart-body {
 }
 /* Wallet: compact light balance on the dashboard, full dark art on finance. */
 body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-wallet-available {
-  background-color:#edf5fd;
-  background-image:linear-gradient(270deg,rgba(248,252,255,.93),rgba(248,252,255,.83)),url("../img/backgrounds/glass-wallet.webp");
+  background-color:var(--ga-color-brand-soft);
+  background-image:none;
   background-size:cover;
   background-repeat:no-repeat;
   background-position:center;
@@ -390,7 +390,7 @@ body.ui-final.is-app .ga-atlas-help .ga-help-aside .ga-feature :is(p,small) {col
 body.ui-final.is-app .page-frame :is(.ga-wallet-balance,.ga-help-aside .ga-feature)::after {content:none}
 @media(max-width:600px) {
   body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head) {
-    background-image:linear-gradient(270deg,rgba(255,255,255,.94),rgba(255,255,255,.68)),url("../img/backgrounds/glass-header.webp");
+    background-image:none;
     background-position:center;
   }
   body.ui-final.is-app .ga-atlas-profile .ga-profile-hero {background-position:center top}
@@ -407,16 +407,16 @@ body.ui-final.is-app .page-frame :is(.ga-wallet-balance,.ga-help-aside .ga-featu
 /* Signature phase 1–3: quieter canvas, genuine two-line headers and unified KPI anatomy.
    Selectors target the existing semantic components, not arbitrary cards. */
 body.ui-final.is-app {
-  --signature-line:#d8e3ee;
-  --signature-muted:#52657b;
-  --signature-shadow:0 2px 5px rgb(24 44 66 / .035);
+  --signature-line:var(--ga-color-border);
+  --signature-muted:var(--ga-color-muted);
+  --signature-shadow:var(--ga-shadow-card);
 }
 body.ui-final.is-app .page-frame .ga-signature-heading:is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head,.ga-policy-hero) {
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
   min-block-size:80px;gap:10px 18px;padding:13px 18px;
   border:1px solid var(--signature-line);border-radius:12px;
-  background-color:#f8fbff;
-  background-image:linear-gradient(270deg,rgba(255,255,255,.94),rgba(255,255,255,.76) 62%,rgba(255,255,255,.54)),url("../img/backgrounds/glass-header.webp");
+  background-color:var(--ga-color-surface);
+  background-image:none;
   background-size:cover;background-position:center;background-repeat:no-repeat;
   box-shadow:var(--signature-shadow);color:var(--atlas-ink);margin:0;
 }
@@ -480,8 +480,8 @@ body.ui-final.is-app .page-frame .ga-signature-kpis > :is(.ga-home-metric,.campa
   margin:0;text-align:start;transform:none;
 }
 body.ui-final.is-app .page-frame .ga-signature-kpis > :is(.ga-home-metric--primary,.campaign-kpi-ribbon__cell--lead) {
-  background-color:#edf5fd;
-  background-image:linear-gradient(270deg,rgba(248,252,255,.92),rgba(248,252,255,.78)),url("../img/backgrounds/glass-kpi.webp");
+  background-color:var(--ga-color-brand-soft);
+  background-image:none;
   border-color:#c8dcef;
 }
 body.ui-final.is-app .page-frame .ga-signature-kpis :is(.ga-home-metric-label,.campaign-kpi-ribbon__meta) {
@@ -729,11 +729,11 @@ body.ui-final.is-app .ga-atlas-campaigns .ga-signature-inventory .campaigns-mobi
 /* Signature phase 6 — consistent controls, native semantics and keyboard focus.
    The existing payment, auth, studio and confirmation controllers stay in charge. */
 body.ui-final.is-app {
-  --signature-control-border:#cbd9e7;
-  --signature-control-bg:#fff;
-  --signature-control-radius:9px;
-  --signature-focus:#176db5;
-  --signature-control-muted:#52657b;
+  --signature-control-border:var(--ga-color-control-border);
+  --signature-control-bg:var(--ga-color-surface);
+  --signature-control-radius:var(--ga-radius-control);
+  --signature-focus:var(--ga-color-focus);
+  --signature-control-muted:var(--ga-color-muted);
 }
 body.ui-final.is-app .page-frame :is(.field,.pay-amount-field) {
   min-inline-size:0;gap:6px;
@@ -901,7 +901,7 @@ body.ui-final.is-app .ga-signature-home-recent .ga-home-activity-list {padding:8
 body.ui-final.is-app .ga-signature-home-recent .ga-home-activity-list__body {min-width:0;overflow-wrap:anywhere}
 /* Campaign identity and action rail. */
 body.ui-final.is-app .ga-atlas-detail .ga-signature-campaign-brief {
-  background-color:#f8fbff;background-image:linear-gradient(270deg,#fffffff2,#ffffffb8),url("../img/backgrounds/glass-header.webp");
+  background-color:var(--ga-color-surface);background-image:none;
   background-size:cover;background-position:center;border:1px solid var(--signature-line);
   border-radius:12px;box-shadow:var(--signature-panel-shadow);min-width:0;padding:0;
 }
@@ -929,7 +929,7 @@ body.ui-final.is-app .ga-atlas-budget .ui-finance-guide {background:#f8fbff;bord
 body.ui-final.is-app .ga-atlas-budget .ui-quote-total {background:#edf5fd;padding:10px;border-radius:8px}
 /* Studio: preserve stepper, preview and submission hooks. */
 body.ui-final.is-app #campaign-studio .ga-signature-studio-header {
-  background-color:#f8fbff;background-image:linear-gradient(270deg,#fffffff0,#ffffffb8),url("../img/backgrounds/glass-header.webp");
+  background-color:var(--ga-color-surface);background-image:none;
   background-size:cover;background-position:center;border:1px solid var(--signature-line);
   padding:13px 16px;gap:8px;min-height:0;border-radius:12px;box-shadow:none;color:var(--atlas-ink)
 }
