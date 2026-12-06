@@ -41,7 +41,10 @@ def test_workspace_summary_preserves_real_data(client, customer_user):
     client.force_login(customer_user)
     html = client.get(reverse("dashboard:home")).content.decode()
     assert html.count("ga-home-metric-icon") == 4
-    assert "ga-home-coverage" in html
+    assert "ga-refined-kpi-hint" in html
+    assert 'data-kpi-state="missing"' in html
+    assert 'data-kpi-state="ready"' in html
+    assert "هنوز داده‌ای دریافت نشده" in html
 
 @pytest.mark.django_db
 def test_public_page_does_not_opt_in_to_workspace(client):
