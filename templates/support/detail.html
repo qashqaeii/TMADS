@@ -8,7 +8,7 @@
 <header class="dash-header ui-page-heading dash-header--luxe dash-header--rich ga-page-head ga-signature-heading">
   <div class="dash-header__main ga-signature-heading__copy">
     <div class="dash-header__title-row">
-      <span class="ga-page-heading-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="message-square" size="md" %}</span><h1>{{ ticket.subject }}</h1>
+      <span class="ga-page-heading-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="message-square" size="md" %}</span><h1 dir="auto">{{ ticket.subject }}</h1>
     </div>
     <div class="dash-header__meta">
       <span class="status status--compact {% if ticket.status == "closed" or ticket.status == "resolved" %}status-draft{% else %}status-info{% endif %}">{{ ticket.get_status_display }}</span>
@@ -32,7 +32,7 @@
   <p class="ui-conversation-closed">این گفتگو پایان یافته است. <a href="{% url 'support:create' %}">ثبت درخواست جدید</a></p>
   {% else %}
   <form method="post" class="chat-compose">{% csrf_token %}
-    <div class="field"><label for="ticket-reply">پاسخ شما</label><textarea id="ticket-reply" name="body" rows="4" maxlength="5000" required placeholder="پیام شما…"></textarea></div>
+    <div class="field"><label for="ticket-reply">پاسخ شما</label><textarea id="ticket-reply" dir="auto" aria-describedby="ticket-reply-help" name="body" rows="4" maxlength="5000" required placeholder="پیام شما…"></textarea><p class="field-help" id="ticket-reply-help">رمز عبور یا اطلاعات بانکی را در پاسخ وارد نکنید.</p></div>
     <button class="btn btn-primary btn-sm" type="submit">ارسال پاسخ</button>
   </form>
   {% endif %}
