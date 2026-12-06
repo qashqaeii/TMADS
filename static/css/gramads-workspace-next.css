@@ -145,10 +145,19 @@ body.ui-final.is-app.ga-workspace-next .page-frame .btn-primary:not(:disabled):h
 body.ui-final.is-app.ga-workspace-next .page-frame :is(.btn-ghost,.btn-secondary,.btn-outline) {background:var(--ga-color-surface);border-color:var(--ga-color-control-border);color:var(--gn-ink);}
 body.ga-workspace-next .page-frame :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),select,textarea) {border-radius:var(--ga-radius-control)!important;border-color:var(--ga-color-control-border);max-inline-size:100%;font-size:var(--ga-font-sm);}
 body.ga-workspace-next :is(button,a,input,select,textarea,summary):focus-visible {outline:2px solid var(--ga-color-focus)!important;outline-offset:3px!important;}
-body.ga-workspace-next .page-frame table {border-collapse:collapse;font-size:.85rem;}
-body.ga-workspace-next .page-frame table th {background:#f7f9fc!important;color:var(--gn-muted)!important;font-weight:650;}
-body.ga-workspace-next .page-frame table :is(th,td) {border-color:var(--gn-line)!important;padding-block:12px;}
-body.ga-workspace-next .page-frame table tbody tr:hover {background:#f8fafc;}
+/* Data tables only: keep scheduling grids and other interactive tables independent. */
+body.ga-workspace-next .page-frame :is(.data-table,.ga-signature-table,.campaigns-table,.table) {
+ border-collapse:collapse;font-size:var(--ga-font-sm);font-variant-numeric:tabular-nums;
+}
+body.ga-workspace-next .page-frame :is(.data-table,.ga-signature-table,.campaigns-table,.table) thead th {
+ background:var(--ga-color-soft)!important;color:var(--ga-color-muted)!important;font-weight:var(--ga-font-weight-bold);
+}
+body.ga-workspace-next .page-frame :is(.data-table,.ga-signature-table,.campaigns-table,.table) :is(th,td) {
+ border-color:var(--ga-color-border)!important;padding-block:var(--ga-space-3);vertical-align:middle;
+}
+body.ga-workspace-next .page-frame :is(.data-table,.ga-signature-table,.campaigns-table,.table) tbody tr:is(:hover,:focus-within) {
+ background:var(--ga-color-canvas);
+}
 body.ga-workspace-next .page-frame .ga-home-metric-grid {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;background:white!important;border:1px solid var(--gn-line)!important;border-radius:12px!important;padding:15px 0!important;}
 body.ui-final.is-app.ga-workspace-next .ga-atlas-dashboard.ga-command .ga-home-metric {min-width:0!important;min-height:0!important;height:auto!important;border:0!important;border-radius:0!important;padding:6px 18px!important;box-shadow:none!important;background:transparent!important;background-image:none!important;display:grid!important;gap:6px!important;}
 body.ui-final.is-app.ga-workspace-next .ga-atlas-dashboard.ga-command .ga-home-metric + .ga-home-metric {border-inline-start:1px solid var(--gn-line)!important;}
