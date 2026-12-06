@@ -16,26 +16,28 @@ body.ui-final.is-app.ga-workspace-next {
 body.ga-workspace-next [data-ga-atlas-shell] > .app-main > main.app-content {background:var(--gn-canvas)!important; padding-block:20px!important;}
 body.ga-workspace-next [data-ga-atlas-shell] .page-frame {max-inline-size:var(--ga-content-max);min-inline-size:0;width:100%;margin-inline:auto;}
 body.ga-workspace-next .page-frame > :is(.app-stack,.ga-atlas-dashboard,.wizard-shell) {gap:16px!important;}
-body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium {
- background:var(--ga-color-surface)!important; background-image:none!important; border-inline-end:1px solid var(--gn-line)!important; box-shadow:none!important;
+body.ui-final.is-app.ga-workspace-next .ui-shell[data-ga-atlas-shell] #app-sidebar.sidebar--premium {
+ background:var(--ga-color-surface)!important; background-image:none!important; color:var(--ga-color-ink)!important; border-inline-end:1px solid var(--gn-line)!important; box-shadow:none!important;
 }
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium::before,
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium::after {display:none!important;}
-body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .sidebar-head {min-height:var(--ga-shell-topbar)!important;border-bottom:1px solid var(--gn-line)!important;padding:12px 4px!important;}
+body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .sidebar-head {min-height:var(--ga-shell-topbar)!important;border-bottom:0!important;padding:var(--ga-space-3) var(--ga-space-2)!important;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .sidebar-brand-text strong {color:var(--gn-ink)!important;font-size:1.1rem;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .sidebar-brand-text small {color:var(--gn-muted)!important;font-size:.73rem;letter-spacing:0;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .sidebar-brand .gramads-mark {filter:none!important;width:36px;height:36px;flex-basis:36px;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .sidebar-scroll {padding:var(--ga-space-3)!important;scrollbar-width:none;overflow-y:auto;min-block-size:0;flex:1 1 auto;overscroll-behavior:contain;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .sidebar-scroll::-webkit-scrollbar {display:none;}
-body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium :is(.ga-atlas-nav-section,.ga-customer-nav-section) {display:grid;gap:3px;padding:0 0 12px!important;margin:0 0 10px!important;border-bottom:1px solid var(--gn-line)!important;}
-body.ga-workspace-next .ga-next-nav-caption {display:block;color:var(--gn-muted);font-size:.72rem;font-weight:650;padding:3px 10px 5px;}
-body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium a.sidebar-link {min-height:var(--ga-control-md)!important;gap:var(--ga-space-2)!important;padding:7px 10px!important;border:0!important;border-radius:8px!important;color:var(--gn-muted)!important;background:none!important;box-shadow:none!important;font-size:.87rem!important;font-weight:550;transform:none!important;}
+body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium :is(.ga-atlas-nav-section,.ga-customer-nav-section) {display:grid;gap:3px;padding:0!important;margin:0!important;border:0!important;}
+body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .ga-customer-nav {display:grid;gap:var(--ga-space-2);}
+body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium :is(.ga-atlas-ops-nav-heading,.ga-next-nav-caption) {display:none!important;}
+
+body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium a.sidebar-link {min-height:var(--ga-control-md)!important;gap:var(--ga-space-2)!important;padding:6px 10px!important;border:0!important;border-radius:8px!important;color:var(--gn-muted)!important;background:none!important;box-shadow:none!important;font-size:.87rem!important;font-weight:550;transform:none!important;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium a.sidebar-link .nav-icon {color:inherit!important;background:none!important;border:0!important;flex-basis:22px!important;width:22px!important;height:22px!important;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium a.sidebar-link .nav-icon svg {width:19px!important;height:19px!important;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium a.sidebar-link:hover {background:var(--ga-color-soft)!important;color:var(--gn-ink)!important;}
-body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium a.sidebar-link.active {background:var(--gn-tint)!important;color:var(--gn-blue)!important;font-weight:750;}
-body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium a.sidebar-link.active::before {background:var(--gn-blue)!important;box-shadow:none!important;inset-block:9px!important;}
-body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .sidebar-foot--compact {background:#fff!important;border-top:1px solid var(--gn-line)!important;padding:12px!important;}
+body.ui-final.is-app.ga-workspace-next .ui-shell[data-ga-atlas-shell] #app-sidebar a.sidebar-link.active {background:var(--gn-tint)!important;color:var(--gn-blue)!important;font-weight:750;}
+body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium a.sidebar-link.active::before {content:none!important;display:none!important;}
+body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .sidebar-foot--compact {background:var(--ga-color-surface)!important;border-top:0!important;padding:var(--ga-space-3)!important;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium .sidebar-foot__row {background:var(--ga-color-soft)!important;border:1px solid var(--gn-line)!important;border-radius:10px!important;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium :is(.sidebar-foot__balance-label,.sidebar-foot__role,.sidebar-group-label,.ga-atlas-ops-nav-heading) {color:var(--gn-muted)!important;}
 body.ui-final.is-app.ga-workspace-next .ui-shell .sidebar--premium :is(.sidebar-foot__balance-value,.sidebar-foot__name,.sidebar-foot__user,.atlas-sidebar-user-arrow) {color:var(--gn-ink)!important;}
