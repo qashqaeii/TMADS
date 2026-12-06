@@ -278,15 +278,25 @@
 
     document.addEventListener("keydown", function (e) {
       if (!shell || shell.hidden) return;
-      if (e.key === "Escape") { e.preventDefault(); close(); }
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      var items = Array.from(shell.querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex]')).filter(function (node) { return node.tabIndex >= 0 && node.getClientRects().length; });
+      if (!items.length) { e.preventDefault(); return; }
+      var current = items.indexOf(document.activeElement);
+      if (e.shiftKey && current <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && (current < 0 || current === items.length - 1)) { e.preventDefault(); items[0].focus(); }
     });
 
     document.body.appendChild(shell);
     return shell;
   }
 
+  var pickerFocus = null;
+  var pickerInert = [];
   function open(host) {
     ensureShell();
+    if (!shell.hidden) return;
+    pickerFocus = document.activeElement;
     activeHost = host;
     var input = host.querySelector("[data-jalali-input]");
     var parsed = parseValue(input && input.value);
@@ -298,21 +308,27 @@
     state.viewJm = base.jm;
     render();
     shell.hidden = false;
+    pickerInert = Array.from(document.body.children).filter(function (node) { return node !== shell && !node.matches('script,style,link,template'); }).map(function (node) { return [node,node.inert]; });
+    pickerInert.forEach(function (pair) { pair[0].inert = true; });
     document.documentElement.classList.add("studio-jdp-open");
     var done = shell.querySelector("[data-jdp-done]");
     if (done) done.focus();
   }
 
   function close() {
-    if (!shell) return;
+    if (!shell || shell.hidden) return;
     shell.hidden = true;
+    pickerInert.forEach(function (pair) { pair[0].inert = pair[1]; });
+    pickerInert = [];
     document.documentElement.classList.remove("studio-jdp-open");
     var host = activeHost;
     activeHost = null;
-    if (host) {
+    if (pickerFocus && pickerFocus.isConnected && pickerFocus.getClientRects().length) pickerFocus.focus();
+    else if (host) {
       var input = host.querySelector("[data-jalali-input]");
-      if (input) input.focus();
+      if (input && input.isConnected) input.focus();
     }
+    pickerFocus = null;
   }
 
   function initHost(host) {
