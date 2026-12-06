@@ -9,11 +9,11 @@ from apps.campaigns.models import Campaign
 @pytest.mark.parametrize(
     ("step", "heading", "field"),
     [
-        (1, "کجا می‌خوای تبلیغ نمایش داده بشه؟", 'name="target_type"'),
-        (2, "می‌خوای کی این تبلیغ رو ببینه؟", 'data-field="language_codes"'),
-        (3, "متن تبلیغ‌ت چی باشه؟", 'name="ad_text"'),
-        (4, "چقدر می‌خوای هزینه کنی و از کی شروع بشه؟", 'name="budget_toman"'),
-        (5, "همه‌چی درسته؟ یه نگاه آخر بنداز", 'name="terms_accepted"'),
+        (1, "تبلیغ کجا نمایش داده شود؟", 'name="target_type"'),
+        (2, "تبلیغ در کدام کانال‌ها نمایش داده شود؟", 'data-field="language_codes"'),
+        (3, "محتوای تبلیغ را آماده کنید", 'name="ad_text"'),
+        (4, "بودجه و زمان نمایش را تعیین کنید", 'name="budget_toman"'),
+        (5, "بررسی و ثبت تبلیغ", 'name="terms_accepted"'),
     ],
 )
 @override_settings(DEBUG=True, APP_ENV="LOCAL", ARVAN_AI_ENABLED=False)
