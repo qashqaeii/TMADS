@@ -74,8 +74,8 @@ def test_glasswave_surface_artworks_are_local_valid():
         assert int.from_bytes(data[4:8], "little") + 8 == len(data), relative
         if name != "profile":
             assert f'url("../{relative}")' in css
-    assert 'url("../img/backgrounds/glass-profile.webp")' not in css
         total_bytes += len(data)
+    assert 'url("../img/backgrounds/glass-profile.webp")' not in css
     assert total_bytes < 40_000
     assert "@media(forced-colors:active)" in css
 
