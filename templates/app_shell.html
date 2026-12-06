@@ -21,7 +21,7 @@
     <div class="sidebar-scroll">
       <nav class="sidebar-nav{% if user.role == 'customer' %} ga-customer-nav{% endif %}" aria-label="منوی اصلی">
         {% if user.role == "customer" %}
-        <div class="ga-atlas-nav-section ga-customer-nav-section" role="group" aria-label="فضای کار"><span class="ga-next-nav-caption" aria-hidden="true">فضای کار</span>
+        <div class="ga-atlas-nav-section ga-customer-nav-section" role="group" aria-label="فضای کار">
         <a href="{% url 'dashboard:home' %}" class="sidebar-link {% if request.path == '/app/' or request.path == '/app' %}active{% endif %}"{% if request.path == '/app/' or request.path == '/app' %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="dashboard" %}</span>
           <span class="nav-label">داشبورد</span>
@@ -34,7 +34,7 @@
         <a href="{% url 'accounts:telegram_connection' %}" class="sidebar-link {% if '/accounts/advertiser-account' in request.path or '/accounts/telegram-connections' in request.path %}active{% endif %}"{% if '/accounts/advertiser-account' in request.path or '/accounts/telegram-connections' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="account" %}</span><span class="nav-label">حساب تبلیغاتی</span></a>
         <a href="{% url 'accounts:advertiser_assets' %}" class="sidebar-link {% if '/accounts/advertiser-assets' in request.path %}active{% endif %}"{% if '/accounts/advertiser-assets' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="audience" %}</span><span class="nav-label">مخاطبان و تبدیل</span></a>
         </div>
-        <div class="ga-atlas-nav-section ga-customer-nav-section" role="group" aria-label="امور مالی"><span class="ga-next-nav-caption" aria-hidden="true">امور مالی</span>
+        <div class="ga-atlas-nav-section ga-customer-nav-section" role="group" aria-label="امور مالی">
         <a href="{% url 'finance:wallet' %}" class="sidebar-link {% if '/finance/wallet' in request.path or '/finance/topup' in request.path or '/finance/transactions' in request.path %}active{% endif %}"{% if '/finance/wallet' in request.path or '/finance/topup' in request.path or '/finance/transactions' in request.path %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="wallet" %}</span>
           <span class="nav-label">کیف پول</span>
@@ -49,7 +49,7 @@
         </a>
 
         </div>
-        <div class="ga-atlas-nav-section ga-customer-nav-section" role="group" aria-label="حساب و راهنما"><span class="ga-next-nav-caption" aria-hidden="true">حساب و راهنما</span>
+        <div class="ga-atlas-nav-section ga-customer-nav-section" role="group" aria-label="حساب و راهنما">
         <a href="{% url 'policies:ad_policies' %}" class="sidebar-link {% if '/app/ad-policies' in request.path %}active{% endif %}"{% if '/app/ad-policies' in request.path %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="policy" %}</span>
           <span class="nav-label">قوانین تبلیغ</span>
