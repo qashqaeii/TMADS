@@ -1,10 +1,11 @@
 /* Shared confirmation dialog. Backend authorization and CSRF remain unchanged. */
 (function () {
   "use strict";
-  var dialog = document.getElementById("ui-confirmation");
+  var dialog = null;
   var pending = null;
   var bypass = null;
   function boot() {
+    dialog = document.getElementById("ui-confirmation");
     document.querySelectorAll("[data-dismiss-notice]").forEach(function (button) {
       button.hidden = false;
       button.addEventListener("click", function () {
@@ -22,6 +23,7 @@
       if (!source.confirmMessage) return;
       event.preventDefault();
       if (dialog.open) return;
+      if (!form.isConnected) return;
       pending = { form:form, submitter:event.submitter, focus:document.activeElement };
       dialog.querySelector("#ui-confirm-title").textContent = source.confirmTitle || "تأیید عملیات";
       dialog.querySelector("#ui-confirm-description").textContent = source.confirmMessage;
@@ -32,7 +34,7 @@
       confirmButton.classList.toggle("btn-danger", !primary);
       dialog.classList.toggle("ui-dialog--primary", primary);
       dialog.returnValue = "cancel";
-      dialog.showModal();
+      try { dialog.showModal(); } catch (error) { pending = null; throw error; }
     }, true);
     dialog.addEventListener("cancel", function () { dialog.returnValue = "cancel"; });
     dialog.addEventListener("close", function () {
