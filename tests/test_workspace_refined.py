@@ -58,7 +58,7 @@ def test_glasswave_canvas_uses_local_optimized_webp():
     assert "background-attachment:scroll" in css
 
 
-def test_glasswave_surface_artworks_are_local_valid_and_used():
+def test_glasswave_surface_artworks_are_local_valid():
     from pathlib import Path
     names = ("analytics", "feature", "header", "kpi", "operations", "profile", "wallet")
     css_path = finders.find("css/gramads-workspace-refined.css")
@@ -72,7 +72,9 @@ def test_glasswave_surface_artworks_are_local_valid_and_used():
         data = Path(asset).read_bytes()
         assert data[:4] == b"RIFF" and data[8:12] == b"WEBP", relative
         assert int.from_bytes(data[4:8], "little") + 8 == len(data), relative
-        assert f'url("../{relative}")' in css
+        if name != "profile":
+            assert f'url("../{relative}")' in css
+    assert 'url("../img/backgrounds/glass-profile.webp")' not in css
         total_bytes += len(data)
     assert total_bytes < 40_000
     assert "@media(forced-colors:active)" in css
