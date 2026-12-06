@@ -43,6 +43,8 @@
       panel.style.bottom = '';
       panel.style.width = '';
       panel.style.minWidth = '';
+      panel.style.maxHeight = '';
+      panel.style.maxWidth = '';
       panel.style.zIndex = '';
       panel.style.insetInlineEnd = '';
     }
@@ -55,22 +57,30 @@
       var rtl = getComputedStyle(document.documentElement).direction === 'rtl'
         || getComputedStyle(menu).direction === 'rtl';
       panel.style.position = 'fixed';
-      panel.style.zIndex = '5000';
+      panel.style.zIndex = 'var(--ga-layer-dropdown)';
       panel.style.insetInlineEnd = 'auto';
       panel.style.right = 'auto';
       panel.style.bottom = 'auto';
-      panel.style.minWidth = Math.max(rect.width, 176) + 'px';
+      panel.style.minWidth = Math.min(Math.max(rect.width, 176), Math.max(0, window.innerWidth - 16)) + 'px';
+      panel.style.maxWidth = Math.max(0, window.innerWidth - 16) + 'px';
+      panel.style.maxHeight = Math.max(0, window.innerHeight - 16) + 'px';
       panel.style.top = '0px';
       panel.style.left = '0px';
       var width = panel.offsetWidth || 176;
       var height = panel.offsetHeight || 0;
       var gap = 4;
       var top = rect.bottom + gap;
-      if (top + height > window.innerHeight - 8 && rect.top - gap - height > 8) {
-        top = rect.top - gap - height;
+      var below = Math.max(0, window.innerHeight - rect.bottom - gap - 8);
+      var above = Math.max(0, rect.top - gap - 8);
+      if (height > below && above > below) {
+        panel.style.maxHeight = above + 'px';
+        top = Math.max(8, rect.top - gap - Math.min(height, above));
+      } else {
+        panel.style.maxHeight = below + 'px';
+        top = Math.max(8, top);
       }
       var left = rtl ? rect.left : rect.right - width;
-      left = Math.min(Math.max(8, left), window.innerWidth - width - 8);
+      left = Math.max(8, Math.min(left, window.innerWidth - width - 8));
       panel.style.top = top + 'px';
       panel.style.left = left + 'px';
     }
@@ -105,8 +115,10 @@
     window.addEventListener('resize', function () {
       document.querySelectorAll('[data-disclosure-menu][open]').forEach(placeDisclosurePanel);
     });
-    document.addEventListener('scroll', function () {
+    document.addEventListener('scroll', function (event) {
       document.querySelectorAll('[data-disclosure-menu][open]').forEach(function (menu) {
+        var panel = disclosurePanel(menu);
+        if (panel && event.target instanceof Node && panel.contains(event.target)) return;
         menu.open = false;
       });
     }, true);
@@ -143,6 +155,8 @@
       function sync() {
         var next = mobile.matches && drawer.classList.contains('is-open');
         drawer.inert = mobile.matches && !next;
+        if (next) { drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); }
+        else { drawer.removeAttribute('role'); drawer.removeAttribute('aria-modal'); }
         if (drawer.id === 'app-sidebar') document.documentElement.classList.toggle('app-nav-open', next);
         if (next === active) return;
         active = next;
@@ -172,7 +186,7 @@
       });
       sync();
       // Existing Alpine handlers remain the sole source of open/closed state.
-      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      if (trigger) trigger.setAttribute('aria-expanded', active ? 'true' : 'false');
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
