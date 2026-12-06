@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch, MagicMock
 
 import requests
-from django.test import SimpleTestCase
+from django.test import TestCase
 from apps.telegram_ads.services.telegram_ads_web import TelegramAdsWebClient, WebDiscoveryUnavailable
 
 OLD = "0123456789abcdef"
@@ -13,7 +13,7 @@ NEW = "fedcba9876543210"
 PAGE = "https://ads.telegram.org/account/ad/new"
 
 
-class WebDiscoveryTests(SimpleTestCase):
+class WebDiscoveryTests(TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
