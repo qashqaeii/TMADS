@@ -381,20 +381,20 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 
 /* Compact, RTL bot targeting rows; preserve eligibility and removal behavior. */
 #campaign-studio .bot-target-studio .bot-target-list{display:flex;flex-direction:column;gap:6px;margin:12px 0 0;padding:0;list-style:none}
-#campaign-studio .bot-target-studio :is(.bot-target-card,.bot-target-preview){display:grid;grid-template-columns:40px minmax(0,1fr) 36px;align-items:center;gap:12px;padding:10px 12px;margin:0;min-height:64px;border:1px solid #e5e7ee;border-radius:10px;background:#fff;box-shadow:none;text-align:start}
+#campaign-studio .bot-target-studio :is(.bot-target-card,.bot-target-preview){display:grid;grid-template-columns:40px minmax(0,1fr) 36px;align-items:center;gap:12px;padding:10px 12px;margin:0;min-height:64px;border:1px solid var(--ga-color-border);border-radius:10px;background:#fff;box-shadow:none;text-align:start}
 #campaign-studio .bot-target-studio .bot-target-preview{grid-template-columns:40px minmax(0,1fr);margin-top:8px}
 #campaign-studio .bot-target-studio .bot-target-preview[hidden]{display:none!important}
 #campaign-studio .bot-target-studio :is(.bot-target-card__avatar,.bot-target-preview__avatar){width:40px;height:40px;border-radius:50%;object-fit:cover;align-self:center;margin:0}
 #campaign-studio .bot-target-studio :is(.bot-target-card__body,.bot-target-preview__body){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 12px;min-width:0;text-align:start}
 #campaign-studio .bot-target-studio :is(.bot-target-card__title,.bot-target-preview__title){grid-column:1;grid-row:1;min-width:0;font-size:.9rem;line-height:1.5;text-align:start;overflow-wrap:anywhere}
-#campaign-studio .bot-target-studio :is(.bot-target-card__user,.bot-target-preview__user){grid-column:1;grid-row:2;justify-self:start;min-width:0;max-width:100%;font-size:.76rem;line-height:1.5;color:#667085;overflow-wrap:anywhere;text-align:start}
+#campaign-studio .bot-target-studio :is(.bot-target-card__user,.bot-target-preview__user){grid-column:1;grid-row:2;justify-self:start;min-width:0;max-width:100%;font-size:.76rem;line-height:1.5;color:var(--ga-color-muted);overflow-wrap:anywhere;text-align:start}
 #campaign-studio .bot-target-studio :is(.bot-target-card__status,.bot-target-preview__status){grid-column:2;grid-row:1 / span 2;margin:0;font-size:.75rem;line-height:1.65;max-width:230px;text-align:start;overflow-wrap:anywhere}
-#campaign-studio .bot-target-studio .bot-target-card--eligible :is(.bot-target-card__status,.bot-target-preview__status){color:#28775b}
-#campaign-studio .bot-target-studio :is(.bot-target-card--blocked,.bot-target-card--invalid){border-color:#ecd0d0;background:#fffafa}
-#campaign-studio .bot-target-studio :is(.bot-target-card--blocked,.bot-target-card--invalid) :is(.bot-target-card__status,.bot-target-preview__status){color:#a63d42}
-#campaign-studio .bot-target-studio .bot-target-card__remove{position:static;display:grid;place-items:center;width:36px;height:36px;padding:0;margin:0;border:0;background:transparent;box-shadow:none;color:#667085;font-size:1.3rem;cursor:pointer}
-#campaign-studio .bot-target-studio .bot-target-card__remove:hover{color:#b42318}
-#campaign-studio .bot-target-studio .bot-target-card__remove:focus-visible{outline:2px solid #6941c6;outline-offset:2px}
+#campaign-studio .bot-target-studio .bot-target-card--eligible :is(.bot-target-card__status,.bot-target-preview__status){color:var(--ga-color-success)}
+#campaign-studio .bot-target-studio :is(.bot-target-card--blocked,.bot-target-card--invalid){border-color:var(--ga-color-danger);background:var(--ga-color-danger-soft)}
+#campaign-studio .bot-target-studio :is(.bot-target-card--blocked,.bot-target-card--invalid) :is(.bot-target-card__status,.bot-target-preview__status){color:var(--ga-color-danger)}
+#campaign-studio .bot-target-studio .bot-target-card__remove{position:static;display:grid;place-items:center;width:36px;height:36px;padding:0;margin:0;border:0;background:transparent;box-shadow:none;color:var(--ga-color-muted);font-size:1.3rem;cursor:pointer}
+#campaign-studio .bot-target-studio .bot-target-card__remove:hover{color:var(--ga-color-danger)}
+#campaign-studio .bot-target-studio .bot-target-card__remove:focus-visible{outline:2px solid var(--ga-color-focus);outline-offset:2px}
 @media(max-width:900px){#campaign-studio .bot-target-studio :is(.bot-target-card__body,.bot-target-preview__body){grid-template-columns:minmax(0,1fr)}#campaign-studio .bot-target-studio :is(.bot-target-card__status,.bot-target-preview__status){grid-column:1;grid-row:3;max-width:none}#campaign-studio .bot-target-studio .bot-target-card__remove{width:44px;height:44px}#campaign-studio .bot-target-studio .bot-target-card{grid-template-columns:36px minmax(0,1fr) 44px;gap:8px;padding:8px}#campaign-studio .bot-target-studio :is(.bot-target-card__avatar,.bot-target-preview__avatar){width:36px;height:36px}}
 
 /* Bot list: explicit RTL identity alignment, independent of title bidi direction. */
@@ -402,7 +402,7 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .bot-target-studio :is(.bot-target-card__body,.bot-target-preview__body){direction:rtl;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:2px;align-items:center}
 #campaign-studio .bot-target-studio :is(.bot-target-card__title,.bot-target-preview__title,.bot-target-card__user,.bot-target-preview__user){justify-self:stretch;text-align:right;width:100%;margin:0}
 #campaign-studio .bot-target-studio :is(.bot-target-card__user,.bot-target-preview__user){direction:ltr}
-#campaign-studio .bot-target-studio .bot-target-card--eligible :is(.bot-target-card__status,.bot-target-preview__status){display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;white-space:nowrap;color:#28775b;font-weight:500;background:none;border:0;padding:0}
+#campaign-studio .bot-target-studio .bot-target-card--eligible :is(.bot-target-card__status,.bot-target-preview__status){display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;white-space:normal;color:var(--ga-color-success);font-weight:500;background:none;border:0;padding:0}
 #campaign-studio .bot-target-studio .bot-target-check{display:inline-grid;place-items:center;width:16px;height:16px;border:1.4px solid currentColor;border-radius:50%;font-size:11px;line-height:1;background:none}
 @media(max-width:600px){
 #campaign-studio .bot-target-studio :is(.bot-target-card__body,.bot-target-preview__body){grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
@@ -475,7 +475,7 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .creative-advanced:not([open])>*:not(summary){display:none}
 #campaign-studio .creative-declarations{margin:8px 0 0;padding:0;border:0;display:grid;gap:5px}
 #campaign-studio .creative-declarations .choice-card{min-height:40px;padding:8px 10px;font-size:.76rem;border-radius:8px}
-#campaign-studio .tm-ai--creative .tm-ai-dialog{width:min(560px,calc(100% - 24px));max-height:85dvh;overflow:auto;padding:16px;border:1px solid #e5e7ee;border-radius:16px;background:#fff;color:#202338}
+#campaign-studio .tm-ai--creative .tm-ai-dialog{width:min(560px,calc(100% - 24px));max-height:85dvh;overflow:auto;padding:16px;border:1px solid var(--ga-color-border);border-radius:16px;background:#fff;color:#202338}
 #campaign-studio .tm-ai--creative .tm-ai-dialog::backdrop{background:rgba(15,23,42,.48)}
 #campaign-studio .creative-voice{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #campaign-studio .creative-voice [data-ai-mic][aria-pressed=true]{color:#a83d4d;background:#fff1f2;box-shadow:0 0 0 3px #fce1e5}
@@ -502,7 +502,7 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .creative-editor .template-pills button{min-height:30px;padding:4px 9px;font-size:.72rem}
 #campaign-studio .creative-advanced{min-height:0;padding:10px 12px;background:#fff}
 #campaign-studio .creative-advanced>summary{cursor:pointer;line-height:1.6;font-size:.8rem}
-#campaign-studio .creative-declarations{min-width:0;gap:0;border:1px solid #e5e7ee;border-radius:10px;padding:0 10px 4px;margin-block:8px}
+#campaign-studio .creative-declarations{min-width:0;gap:0;border:1px solid var(--ga-color-border);border-radius:10px;padding:0 10px 4px;margin-block:8px}
 #campaign-studio .creative-declarations>legend{padding-inline:6px}
 #campaign-studio .creative-declarations>label.choice-card{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:40px;padding:8px 4px;margin:0;border:0;border-bottom:1px solid #edf0f4;border-radius:0;background:transparent;box-shadow:none;line-height:1.65}
 #campaign-studio .creative-declarations>label.choice-card:last-child{border-bottom:0}
@@ -540,20 +540,20 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
 #campaign-studio .tm-ai--creative .tm-ai-head{padding:0 0 14px;border-bottom:1px solid #edf0f5;gap:12px}
 #campaign-studio .tm-ai--creative .tm-ai-heading strong{font-size:1rem}
 #campaign-studio .tm-ai--creative .tm-ai-icon{color:#7951c4;background:none}
-#campaign-studio .tm-ai--creative [data-ai-close]{border:0;background:transparent;box-shadow:none;color:#667085}
+#campaign-studio .tm-ai--creative [data-ai-close]{border:0;background:transparent;box-shadow:none;color:var(--ga-color-muted)}
 #campaign-studio .tm-ai--creative .tm-ai-body{gap:9px;padding-top:16px}
 #campaign-studio .creative-composer{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;border:1px solid #dce1ea;border-radius:14px;padding:8px 10px;background:#fff;min-width:0;transition:border-color .18s,box-shadow .18s}
 #campaign-studio .creative-composer:focus-within{border-color:#7951c4;box-shadow:0 0 0 3px #7951c414}
 #campaign-studio .tm-ai--creative .creative-composer textarea{grid-column:1/-1;min-height:100px;height:110px;border:0!important;outline:none!important;box-shadow:none!important;background:transparent;padding:6px;resize:vertical}
 #campaign-studio .creative-composer .creative-voice{grid-column:2;grid-row:2;display:flex;gap:4px;justify-content:flex-end;margin:0}
-#campaign-studio .creative-composer .tm-ai-counter{grid-column:1;grid-row:2;margin:0;color:#667085;font-size:.72rem}
+#campaign-studio .creative-composer .tm-ai-counter{grid-column:1;grid-row:2;margin:0;color:var(--ga-color-muted);font-size:.72rem}
 #campaign-studio .creative-composer [data-ai-mic]{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;box-shadow:none;color:#7951c4;position:relative}
 #campaign-studio .creative-composer [data-ai-mic] svg{width:21px;height:21px;transition:transform .18s}
 #campaign-studio .creative-composer [data-ai-mic]:hover svg{transform:scale(1.12)}
 #campaign-studio .creative-composer [data-ai-mic][aria-pressed=true]{color:#b42345;background:#fff1f3;border-radius:50%;animation:creative-voice-pulse 1.5s ease-out infinite}
 @keyframes creative-voice-pulse{0%,100%{box-shadow:0 0 0 0 #e85a7930}60%{box-shadow:0 0 0 7px #e85a7900}}
 #campaign-studio .creative-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#campaign-studio .tm-ai--creative [data-ai-voice-status]{font-size:.75rem;color:#667085;overflow-wrap:anywhere}
+#campaign-studio .tm-ai--creative [data-ai-voice-status]{font-size:.75rem;color:var(--ga-color-muted);overflow-wrap:anywhere}
 #campaign-studio .tm-ai--creative [data-ai-voice-status]:empty{display:none}
 #campaign-studio .tm-ai--creative .tm-ai-hint{font-size:.72rem;line-height:1.75;margin:0}
 #campaign-studio .tm-ai--creative [data-ai-generate]{min-height:46px;border-radius:10px}
@@ -638,3 +638,5 @@ body.ui-final #campaign-studio.studio-compact .studio-stepper__item.is-complete 
  #campaign-studio .studio-finance__col{padding:14px;gap:16px}
  #campaign-studio .studio-finance__status-item{font-size:.76rem;padding:8px}
 }
+
+@media(max-width:600px){#campaign-studio .bot-target-studio :is(.bot-target-card__body,.bot-target-preview__body){grid-template-columns:minmax(0,1fr)}#campaign-studio .bot-target-studio .bot-target-card--eligible :is(.bot-target-card__status,.bot-target-preview__status){grid-column:1;grid-row:3;max-width:100%;white-space:normal}}
