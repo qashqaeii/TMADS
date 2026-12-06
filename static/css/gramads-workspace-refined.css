@@ -12,7 +12,7 @@ body.ui-final.is-app {
   --atlas-gap:12px;
   --atlas-shadow:0 1px 2px rgb(18 42 67 / .035);
   --refined-tint:#edf5fd;
-  --refined-pad:clamp(12px,1.35vw,18px);
+  --refined-pad:clamp(var(--ga-space-3),1.35vw,var(--ga-space-5));
 }
 /* Glasswave: original GramAds artwork, local optimized WebP.
    Wash only the canvas, never the content cards or the fixed navigation. */
@@ -113,7 +113,7 @@ body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell:not(:first-child) {
 }
 body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-home-metric--primary,
 body.ui-final.is-app .page-frame .campaign-kpi-ribbon__cell--lead {
-  background:var(--refined-tint);border-color:#c9def1;color:var(--atlas-ink);
+  background:var(--ga-color-brand-soft);border-color:var(--ga-color-border);color:var(--atlas-ink);
 }
 body.ui-final.is-app .ga-atlas-dashboard .ga-home-metric::before,
 body.ui-final.is-app .ga-atlas-dashboard .ga-home-metric::after,
@@ -175,7 +175,7 @@ body.ui-final.is-app .page-frame .data-table th {font-size:.73rem;font-weight:65
 body.ui-final.is-app .page-frame .data-table tbody td {vertical-align:middle}
 body.ui-final.is-app .page-frame :is(.table-wrap,.table-scroll) {min-inline-size:0;max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
 body.ui-final.is-app .ga-atlas-account .ga-atlas-account-paths {gap:10px}
-body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card {padding:14px;gap:7px;background:#fff;border-radius:12px;box-shadow:none}
+body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card {padding:var(--ga-space-4);gap:var(--ga-space-2);background:var(--ga-color-surface);border-radius:var(--ga-radius-card);box-shadow:none}
 body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card--primary {background:var(--refined-tint);border-color:#c9def1}
 body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card h2 {font-size:1rem;line-height:1.6}
 body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card .btn {min-height:38px}
@@ -388,11 +388,8 @@ body.ui-final.is-app .ga-atlas-ops .ops-lead :is(h1,p,.ops-lead__meta,.ops-lead_
 body.ui-final.is-app .ga-atlas-ops .ops-lead .btn-ghost {background:#173756;color:#fff;border-color:#7195b8}
 /* Account choice and help: a single highlighted surface, no competing textures. */
 body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card--primary {
-  background-color:#edf5fd;
-  background-image:linear-gradient(270deg,rgba(248,252,255,.95),rgba(248,252,255,.84)),url("../img/backgrounds/glass-feature.webp");
-  background-size:cover;
-  background-repeat:no-repeat;
-  background-position:center;
+  background-color:var(--ga-color-brand-soft);
+  background-image:none;
 }
 body.ui-final.is-app .ga-atlas-help .ga-help-aside .ga-feature {
   background-color:#102c56;
@@ -547,19 +544,19 @@ body.ui-final.is-app .page-frame .ga-home-coverage {color:var(--signature-muted)
 /* Signature phases 4–5: panel rhythm and data workbench.
    Keep semantic states, native tables, form controls and existing JS hooks. */
 body.ui-final.is-app {
-  --signature-panel-pad:clamp(12px,1.15vw,16px);
-  --signature-panel-line:#e4ebf3;
-  --signature-panel-shadow:0 2px 5px rgb(24 44 66 / .04),0 8px 20px rgb(24 44 66 / .025);
-  --signature-surface:#fff;
+  --signature-panel-pad:clamp(var(--ga-space-3),1.15vw,var(--ga-space-4));
+  --signature-panel-line:var(--ga-color-border);
+  --signature-panel-shadow:var(--ga-shadow-card);
+  --signature-surface:var(--ga-color-surface);
   --signature-table-head:#f2f6fa;
 }
 body.ui-final.is-app .page-frame :is(.ga-panel,.ga-home-panel,.ga-profile-card,.campaigns-table-board,.ga-signature-insights) {
   min-inline-size:0;background-color:var(--signature-surface);
-  border:1px solid var(--signature-line);border-radius:12px;box-shadow:var(--signature-panel-shadow);
+  border:1px solid var(--signature-panel-line);border-radius:var(--ga-radius-card);box-shadow:var(--signature-panel-shadow);
 }
 body.ui-final.is-app .page-frame :is(.ga-panel-head,.ga-home-panel-head,.ga-profile-card__head) {
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
-  gap:8px;min-height:52px;padding:11px var(--signature-panel-pad);
+  gap:var(--ga-space-2);min-height:0;padding:var(--ga-space-3) var(--signature-panel-pad);
   border-bottom:1px solid var(--signature-panel-line);
   border-start-start-radius:11px;border-start-end-radius:11px;
 }
@@ -575,7 +572,7 @@ body.ui-final.is-app .page-frame .ga-panel-head>small {font-size:.72rem;color:va
 body.ui-final.is-app .page-frame :is(.ga-panel-body,.ga-profile-card__body) {min-width:0;padding:var(--signature-panel-pad)}
 body.ui-final.is-app .page-frame .ga-panel-body.form-stack {gap:11px}
 body.ui-final.is-app .page-frame :is(.ga-panel-foot,.ga-profile-card__foot) {
-  padding:10px var(--signature-panel-pad);gap:8px;background:#f9fbfd;
+  padding:var(--ga-space-3) var(--signature-panel-pad);gap:var(--ga-space-2);background:var(--ga-color-canvas);
   border-top:1px solid var(--signature-panel-line);
   border-end-start-radius:11px;border-end-end-radius:11px;
 }
