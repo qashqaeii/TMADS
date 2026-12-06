@@ -1,28 +1,28 @@
 /* TMADS final UI contract: shared controls, surfaces, feedback and dialog.
    Loaded after legacy executive styles; page-specific layouts live in the ui-* modules.
-   Keep the existing Executive Blue identity and use these tokens for new work. */
+   Legacy ui-* aliases consume the canonical GramAds design foundation. */
 :root {
-  --ui-action: #146ca8;
-  --ui-action-hover: #105687;
-  --ui-ink: #18283b;
-  --ui-muted: #526479;
-  --ui-border: #dce4ee;
-  --ui-panel: #fff;
-  --ui-canvas: #f5f7fb;
-  --ui-soft: #f3f6fa;
-  --ui-focus: #187bb8;
-  --ui-danger: #b42341;
-  --ui-danger-soft: #fff1f3;
-  --ui-success: #126c54;
-  --ui-success-soft: #e8f5ef;
-  --ui-warning: #895710;
-  --ui-warning-soft: #fff6e5;
-  --ui-radius: 14px;
-  --ui-control-radius: 10px;
-  --ui-control: 42px;
-  --ui-shadow: 0 1px 3px rgb(21 41 64 / .035), 0 4px 14px rgb(21 41 64 / .025);
-  --ui-overlay-shadow: 0 20px 70px rgb(16 29 48 / .16);
-  --ui-motion: 150ms ease;
+  --ui-action: var(--ga-color-brand);
+  --ui-action-hover: var(--ga-color-brand-hover);
+  --ui-ink: var(--ga-color-ink);
+  --ui-muted: var(--ga-color-muted);
+  --ui-border: var(--ga-color-border);
+  --ui-panel: var(--ga-color-surface);
+  --ui-canvas: var(--ga-color-canvas);
+  --ui-soft: var(--ga-color-soft);
+  --ui-focus: var(--ga-color-focus);
+  --ui-danger: var(--ga-color-danger);
+  --ui-danger-soft: var(--ga-color-danger-soft);
+  --ui-success: var(--ga-color-success);
+  --ui-success-soft: var(--ga-color-success-soft);
+  --ui-warning: var(--ga-color-warning);
+  --ui-warning-soft: var(--ga-color-warning-soft);
+  --ui-radius: var(--ga-radius-card);
+  --ui-control-radius: var(--ga-radius-control);
+  --ui-control: var(--ga-control-md);
+  --ui-shadow: var(--ga-shadow-card);
+  --ui-overlay-shadow: var(--ga-shadow-overlay);
+  --ui-motion: var(--ga-motion);
   --brand-action: var(--ui-action);
   --brand-hover: var(--ui-action-hover);
   --text-heading: var(--ui-ink);
@@ -53,7 +53,7 @@
 .ui-final :is(button,.btn,input,select,textarea,summary)[disabled],.ui-final [aria-disabled="true"] { opacity:.55;cursor:not-allowed;transform:none;box-shadow:none; }
 .ui-final :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:2px solid var(--ui-focus);outline-offset:3px; }
 .ui-final :is(.field,.catalog-row,.filter-exec) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),select,textarea) {
-  min-height:var(--ui-control);max-width:100%;min-width:0;border:1px solid #cbd8e5;border-radius:var(--ui-control-radius);background:#fff;color:var(--ui-ink);
+  min-height:var(--ui-control);max-width:100%;min-width:0;border:1px solid var(--ga-color-control-border);border-radius:var(--ui-control-radius);background:#fff;color:var(--ui-ink);
   padding:9px 12px;font-size:.9rem;box-shadow:none;line-height:1.6;
 }
 .ui-final .field textarea:not([hidden]) { min-height:100px;resize:vertical; }
