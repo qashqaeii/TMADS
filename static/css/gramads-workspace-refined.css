@@ -368,30 +368,25 @@ body.ui-final.is-app .ga-atlas-profile .ga-profile-hero {
   border-radius:var(--ga-radius-card);box-shadow:none;
 }
 body.ui-final.is-app .ga-atlas-profile .ga-profile-hero__copy {position:relative;min-width:0}
-/* Operations hero: dark architectural texture, restrained highlights. */
+/* Operations uses the same workspace hierarchy and keeps action queues prominent. */
 body.ui-final.is-app .ga-atlas-ops .ops-lead {
-  background-color:#101f34;
-  background-image:linear-gradient(270deg,rgba(8,25,49,.72),rgba(8,25,49,.54)),url("../img/backgrounds/glass-operations.webp");
-  background-size:cover;
-  background-repeat:no-repeat;
-  background-position:center;
-  border-color:#2a4463;
+  background:var(--ga-color-surface);border:1px solid var(--ga-color-border);
+  border-radius:var(--ga-radius-card);box-shadow:none;
 }
-body.ui-final.is-app .ga-atlas-ops .ops-lead :is(h1,p,.ops-lead__meta,.ops-lead__eyebrow) {color:#f0f6ff}
-body.ui-final.is-app .ga-atlas-ops .ops-lead .btn-ghost {background:#173756;color:#fff;border-color:#7195b8}
+body.ui-final.is-app .ga-atlas-ops .ops-lead h1 {color:var(--ga-color-ink)}
+body.ui-final.is-app .ga-atlas-ops .ops-lead :is(p,.ops-lead__meta,.ops-lead__eyebrow) {color:var(--ga-color-muted)}
+body.ui-final.is-app .ga-atlas-ops .ops-lead .btn-ghost {background:var(--ga-color-surface);color:var(--ga-color-ink);border-color:var(--ga-color-control-border)}
 /* Account choice and help: a single highlighted surface, no competing textures. */
 body.ui-final.is-app .ga-atlas-account .ga-atlas-path-card--primary {
   background-color:var(--ga-color-brand-soft);
   background-image:none;
 }
 body.ui-final.is-app .ga-atlas-help .ga-help-aside .ga-feature {
-  background-color:#102c56;
-  background-image:linear-gradient(270deg,rgba(8,27,55,.79),rgba(8,27,55,.55)),url("../img/backgrounds/glass-feature.webp");
-  background-size:cover;
-  background-repeat:no-repeat;
-  background-position:center;
-  border:1px solid #25466b;
+  background:var(--ga-color-surface);border:1px solid var(--ga-color-border);color:var(--ga-color-ink);
 }
+body.ui-final.is-app .ga-atlas-help .ga-help-aside .ga-feature :is(h2,.ga-signature-help-note) {color:var(--ga-color-ink)}
+body.ui-final.is-app .ga-atlas-help .ga-help-aside .ga-feature :is(p,small) {color:var(--ga-color-muted)}
+
 body.ui-final.is-app .page-frame :is(.ga-wallet-balance,.ga-help-aside .ga-feature)::after {content:none}
 @media(max-width:600px) {
   body.ui-final.is-app .page-frame :is(.ga-page-head,.ga-atlas-masthead,.ga-atlas-list-head) {
