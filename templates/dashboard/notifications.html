@@ -46,10 +46,10 @@
         </span>
         <div class="ga-notify-item__body">
           <div class="ga-notify-item__top">
-            <strong>{{ n.title }}</strong>
+            <strong dir="auto">{{ n.title }}</strong>
             {% if not n.is_read %}<span class="ga-notify-item__badge">خوانده‌نشده</span>{% endif %}
           </div>
-          {% if n.body %}<p>{{ n.body }}</p>{% endif %}
+          {% if n.body %}<p dir="auto">{{ n.body }}</p>{% endif %}
           <time datetime="{{ n.created_at|date:'c' }}">{{ n.created_at|jalali_datetime }}</time>
         </div>
       </li>
