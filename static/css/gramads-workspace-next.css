@@ -132,13 +132,18 @@ body.ga-workspace-next .ga-next-dashboard-heading {display:flex;align-items:cent
 body.ga-workspace-next .ga-next-dashboard-heading h1 {margin:0;color:var(--gn-ink);font-size:clamp(1.35rem,2vw,1.7rem);font-weight:750;line-height:1.5;}
 body.ga-workspace-next .ga-next-dashboard-heading p {margin:3px 0 0;color:var(--gn-muted);font-size:.85rem;}
 body.ui-final.is-app.ga-workspace-next .page-frame :is(.ga-panel,.ga-home-panel,.ga-profile-card,.campaigns-table-board,.table-card,.detail-panel,.info-module,.card,.campaign-detail-panel,.ga-cockpit-card,.campaign-trend-card,.campaign-analytics-trend,.campaign-analytics-spend,.campaign-analytics-funnel) {background:var(--gn-paper)!important;border:1px solid var(--gn-line)!important;border-radius:var(--gn-radius)!important;box-shadow:none!important;min-inline-size:0;}
-body.ga-workspace-next .page-frame :is(.ga-panel-head,.ga-home-panel-head,.ga-profile-card__head,.campaign-detail-panel__head) {min-height:0!important;gap:8px!important;border-color:var(--gn-line)!important;}
-body.ga-workspace-next .page-frame :is(.ga-panel-title h2,.ga-home-panel-title,.section-title,.campaign-detail-panel__title) {font-size:1rem!important;line-height:1.6!important;font-weight:720!important;color:var(--gn-ink)!important;}
-body.ui-final.is-app.ga-workspace-next .page-frame .btn {border-radius:8px!important;box-shadow:none!important;font-size:.85rem!important;font-weight:650;min-height:var(--ga-control-md);padding-inline:14px;line-height:1.5;}
+body.ga-workspace-next .page-frame :is(.ga-panel-head,.ga-home-panel-head,.ga-profile-card__head,.campaign-detail-panel__head) {min-height:0!important;gap:var(--ga-space-2)!important;border-color:var(--gn-line)!important;}
+body.ga-workspace-next .page-frame :is(.ga-panel-title h2,.ga-home-panel-title,.section-title,.campaign-detail-panel__title) {font-size:var(--ga-font-base)!important;line-height:var(--ga-leading-tight)!important;font-weight:var(--ga-font-weight-bold)!important;color:var(--gn-ink)!important;}
+body.ui-final.is-app.ga-workspace-next .page-frame .btn {border-radius:var(--ga-radius-control)!important;box-shadow:none!important;font-size:var(--ga-font-sm)!important;font-weight:var(--ga-font-weight-bold);min-height:var(--ga-button-height,var(--ga-control-md));padding-inline:var(--ga-space-3);line-height:var(--ga-leading-tight);}
+body.ui-final.is-app.ga-workspace-next .page-frame .btn.btn-sm {--ga-button-height:var(--ga-control-sm);font-size:var(--ga-font-xs)!important;}
+body.ui-final.is-app.ga-workspace-next .page-frame .btn.btn-lg {--ga-button-height:var(--ga-control-lg);padding-inline:var(--ga-space-5);}
+@media(max-width:600px) {
+ body.ui-final.is-app.ga-workspace-next .page-frame .btn {min-height:var(--ga-control-lg);}
+}
 body.ui-final.is-app.ga-workspace-next .page-frame .btn-primary:not(:disabled) {background:var(--gn-blue)!important;border-color:var(--gn-blue)!important;color:white!important;}
 body.ui-final.is-app.ga-workspace-next .page-frame .btn-primary:not(:disabled):hover {background:var(--gn-blue-hover)!important;border-color:var(--gn-blue-hover)!important;}
-body.ui-final.is-app.ga-workspace-next .page-frame :is(.btn-ghost,.btn-secondary) {background:#fff;border-color:var(--gn-line);color:var(--gn-ink);}
-body.ga-workspace-next .page-frame :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button]),select,textarea) {border-radius:8px!important;border-color:var(--ga-color-control-border);max-inline-size:100%;font-size:.9rem;}
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.btn-ghost,.btn-secondary,.btn-outline) {background:var(--ga-color-surface);border-color:var(--ga-color-control-border);color:var(--gn-ink);}
+body.ga-workspace-next .page-frame :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),select,textarea) {border-radius:var(--ga-radius-control)!important;border-color:var(--ga-color-control-border);max-inline-size:100%;font-size:var(--ga-font-sm);}
 body.ga-workspace-next :is(button,a,input,select,textarea,summary):focus-visible {outline:2px solid var(--ga-color-focus)!important;outline-offset:3px!important;}
 body.ga-workspace-next .page-frame table {border-collapse:collapse;font-size:.85rem;}
 body.ga-workspace-next .page-frame table th {background:#f7f9fc!important;color:var(--gn-muted)!important;font-weight:650;}
