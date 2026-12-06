@@ -96,11 +96,11 @@
 
 /* Published ad management */
 .ui-remote-summary { display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap; }
-.ui-remote-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start; }
+.ui-remote-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ga-space-4);align-items:stretch; }
 .ui-remote-grid p { margin:0;font-size:.85rem;line-height:1.8; }
 .ui-remote-history { display:grid;gap:0; }
-.ui-remote-history > div { display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid var(--ui-border);padding:12px 0; }
-.ui-remote-history time { margin-inline-start:auto;color:var(--ui-muted);font-size:.8rem; }
+.ui-remote-history > div { display:flex;flex-wrap:wrap;align-items:center;gap:var(--ga-space-3);border-top:1px solid var(--ga-color-border);padding:var(--ga-space-3) 0;min-width:0;overflow-wrap:anywhere; }
+.ui-remote-history time { margin-inline-start:auto;color:var(--ga-color-muted);font-size:var(--ga-font-xs);font-variant-numeric:tabular-nums; }
 .ui-remote-history p { flex-basis:100%;margin:0;color:var(--ui-muted);font-size:.85rem; }
 @media(max-width:700px) { .ui-remote-grid { grid-template-columns:minmax(0,1fr); } }
 
@@ -140,3 +140,8 @@
 .ui-final .ui-campaign-detail .campaign-detail__toolbar--minimal { flex-wrap:wrap;justify-content:space-between; }
 .ui-final .ui-campaign-detail .ui-budget-alert-card { border-radius:var(--ui-radius);box-shadow:var(--ui-shadow); }
 @media(max-width:650px){.ui-final .ui-campaign-list .campaigns-table__tools{width:100%}}
+
+.ui-remote-grid > article > form:not(.hero-actions) > .btn {align-self:stretch;white-space:normal;}
+.ui-remote-grid .hero-actions > .btn {flex:1 1 120px;white-space:normal;}
+.ui-remote-history > .ui-empty {border-top:0;display:grid;justify-items:center;}
+@media(max-width:600px){.ui-remote-history time{margin-inline-start:0;flex-basis:100%}.ui-remote-grid .btn{min-height:var(--ga-control-lg)}}
