@@ -1048,10 +1048,6 @@ body.ui-final.is-app .ga-signature-policy-layout summary:focus-visible {outline:
 
 
 /* Dashboard editorial layout — deliberately after the shared signature rules. */
-body.ui-final.is-app:has(.ga-atlas-dashboard) .ui-shell > .app-main > main.app-content{background:#f6f7fa!important;background-image:none!important}
-body.ui-final.is-app:has(.ga-atlas-dashboard) .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2{background:#202039!important;background-image:none!important}
-body.ui-final.is-app:has(.ga-atlas-dashboard) .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link.active{background:#393353!important;color:#fff!important}
-body.ui-final.is-app:has(.ga-atlas-dashboard) .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 a.sidebar-link.active::before{background:#a78bfa!important}
 body.ui-final.is-app .ga-atlas-dashboard.ga-command{--ga-brand:#6941c6;--ga-ink:#202338;--ga-muted:#667085;display:grid;gap:18px;max-width:1440px;margin-inline:auto;min-width:0}
 body.ui-final.is-app .ga-atlas-dashboard.ga-command .ga-violet-hero{min-height:0!important;padding:4px 0 8px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;gap:16px}
 body.ui-final.is-app .ga-atlas-dashboard .ga-violet-welcome h1{font-size:1.65rem;color:#202338;line-height:1.4;margin:0 0 4px}
