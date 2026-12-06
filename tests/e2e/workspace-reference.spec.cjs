@@ -62,10 +62,10 @@ async function assertGlobalIconSystem(page, route, requireIcons=true) {
 for (const role of Object.keys(routes)) {
   test(role+' workspace reference — responsive route sweep', async ({page},testInfo) => {
     test.skip(!users[role].every(Boolean),'Requires disposable local '+role+' credentials');
-    test.setTimeout(300000);
+    test.setTimeout(600000);
     await login(page,users[role]);
     await page.emulateMedia({reducedMotion:'reduce'});
-    for(const width of [375,768,1440]){
+    for(const width of [320,360,375,600,768,900,901,1024,1440,1920]){
       await page.setViewportSize({width,height:900});
       for(const route of routes[role]){
         const response=await page.goto(route,{waitUntil:'domcontentloaded'});
@@ -526,6 +526,10 @@ test('Atlas sidebar V2 — static glyph geometry, active route and mobile drawer
         await trigger.click();
         await expect(sidebar).toHaveClass(/is-open/);
         await expect(sidebar.locator('.sidebar-close')).toBeFocused();
+        await expect(sidebar).toHaveAttribute('role','dialog');
+        await expect(sidebar).toHaveAttribute('aria-modal','true');
+        await expect(trigger).toHaveAttribute('aria-expanded','true');
+        expect(await page.locator('.app-main').evaluate(el=>el.inert)).toBe(true);
       }
       await expect(sidebar.locator('.sidebar-link[aria-current="page"]')).toHaveCount(1);
       await expect(sidebar.locator('.sidebar-link.active')).toHaveCount(1);
@@ -559,7 +563,31 @@ test('Atlas sidebar V2 — static glyph geometry, active route and mobile drawer
         await page.keyboard.press('Escape');
         await expect(sidebar).not.toHaveClass(/is-open/);
         await expect(trigger).toBeFocused();
+        await expect(trigger).toHaveAttribute('aria-expanded','false');
+        expect(await page.locator('.app-main').evaluate(el=>el.inert)).toBe(false);
       }
     }
   }
+});
+
+
+test('keyboard tooltip remains described and dismissible',async({page})=>{
+  test.skip(!users.customer.every(Boolean),'Requires disposable local customer credentials');
+  await login(page,users.customer);
+  await page.goto('/accounts/profile/');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.evaluate(()=>{
+    const b=document.createElement('button');b.id='a11y-tip-test';b.type='button';b.textContent='راهنمای آزمایشی';b.dataset.tip='توضیح آزمایشی';
+    document.querySelector('#main-content').prepend(b);
+  });
+  const trigger=page.locator('#a11y-tip-test');
+  await trigger.focus();
+  const tip=page.locator('#ga-shared-tooltip');
+  await expect(tip).toBeVisible();
+  await expect(trigger).toHaveAttribute('aria-describedby',/ga-shared-tooltip/);
+  await expect(tip).toHaveAttribute('role','tooltip');
+  await page.keyboard.press('Escape');
+  await expect(tip).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+  await expect(trigger).not.toHaveAttribute('aria-describedby',/ga-shared-tooltip/);
 });
