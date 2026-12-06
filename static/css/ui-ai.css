@@ -122,29 +122,29 @@
 #campaign-studio .tm-ai-launch{width:100%;text-align:start;border:0;background:transparent;color:#202338;cursor:pointer;font:inherit;min-height:56px;padding:10px 14px}
 #campaign-studio .tm-ai-launch:hover{background:#faf8ff}
 #campaign-studio .tm-ai--planner .tm-ai-icon{background:none;border:0;box-shadow:none;width:28px;height:28px}
-#campaign-studio .tm-ai-dialog{position:fixed;inset:0;margin:auto;width:min(720px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 40px);padding:0;border:1px solid #e5e7ee;border-radius:16px;background:#fff;color:#202338;overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 70px #17152b30;direction:rtl}
-#campaign-studio .tm-ai-dialog::backdrop{background:#17152b80;backdrop-filter:blur(3px)}
+#campaign-studio .tm-ai-dialog{position:fixed;inset:0;margin:auto;width:min(720px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 40px);padding:0;border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-dialog);background:var(--ga-color-surface);color:var(--ga-color-ink);overflow:auto;overscroll-behavior:contain;box-shadow:var(--ga-shadow-overlay);direction:rtl}
+#campaign-studio .tm-ai-dialog::backdrop{background:rgb(15 23 42 / .52)}
 #campaign-studio .tm-ai-dialog[open]{animation:tm-ai-in .2s ease-out}
-#campaign-studio .tm-ai-dialog-head{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #e5e7ee;padding:18px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#campaign-studio .tm-ai-dialog-head{position:sticky;top:0;z-index:2;background:var(--ga-color-surface);border-bottom:1px solid var(--ga-color-border);padding:18px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 #campaign-studio .tm-ai-dialog-head h2{font-size:1.15rem;margin:0 0 6px}
-#campaign-studio .tm-ai-dialog-head p{font-size:.83rem;color:#667085;margin:0;line-height:1.8}
-#campaign-studio .tm-ai-close{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#667085;cursor:pointer}
+#campaign-studio .tm-ai-dialog-head p{font-size:.83rem;color:var(--ga-color-muted);margin:0;line-height:1.8}
+#campaign-studio .tm-ai-close{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--ga-color-muted);cursor:pointer}
 #campaign-studio .tm-ai-dialog .tm-ai-body{padding:20px 22px;gap:16px}
 #campaign-studio .tm-ai-dialog .tm-ai-fields{gap:16px}
 #campaign-studio .tm-ai-dialog textarea{min-height:110px}
 #campaign-studio .tm-ai-counter{font-size:.75rem;color:#667085;text-align:end}
-#campaign-studio .tm-ai-dialog .tm-ai-button{background:#6941c6!important;color:#fff!important;border:0!important;width:100%;justify-content:center;min-height:46px}
-#campaign-studio .tm-ai-dialog .tm-ai-plan-target{background:#f3eefc;color:#6941c6;border:0;white-space:normal}
-#campaign-studio .tm-ai-dialog .tm-ai-plan-item{background:#f8f8fb;border-color:#e5e7ee}
-#campaign-studio .tm-ai-dialog .tm-ai-plan-item strong{color:#202338}
+#campaign-studio .tm-ai-dialog .tm-ai-button{background:var(--ga-color-brand)!important;color:#fff!important;border:0!important;width:100%;justify-content:center;min-height:46px}
+#campaign-studio .tm-ai-dialog .tm-ai-plan-target{background:var(--ga-color-brand-soft);color:var(--ga-color-brand);border:0;white-space:normal}
+#campaign-studio .tm-ai-dialog .tm-ai-plan-item{background:#f8f8fb;border-color:var(--ga-color-border)}
+#campaign-studio .tm-ai-dialog .tm-ai-plan-item strong{color:var(--ga-color-ink)}
 #campaign-studio .tm-ai-dialog .tm-ai-plan-missing{background:#faf8f3}
 #campaign-studio .tm-ai-dialog .tm-ai-plan .btn{width:100%;justify-content:center}
-#campaign-studio .tm-ai-dialog .tm-ai-status{color:#6941c6}
-@media(max-width:767px){#campaign-studio .tm-ai-dialog{inset:auto 0 0;margin:0;width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}#campaign-studio .tm-ai-dialog-head{padding:14px 16px}#campaign-studio .tm-ai-dialog .tm-ai-body{padding:16px}#campaign-studio .tm-ai-dialog :is(.tm-ai-fields,.tm-ai-plan-grid){grid-template-columns:minmax(0,1fr)}}
+#campaign-studio .tm-ai-dialog .tm-ai-status{color:var(--ga-color-brand)}
+@media(max-width:767px){#campaign-studio .tm-ai-dialog{inset:auto 0 0;margin:0;width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);border-radius:var(--ga-radius-dialog) 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}#campaign-studio .tm-ai-dialog-head{padding:14px 16px}#campaign-studio .tm-ai-dialog .tm-ai-body{padding:16px}#campaign-studio .tm-ai-dialog :is(.tm-ai-fields,.tm-ai-plan-grid){grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#campaign-studio .tm-ai-dialog[open]{animation:none}}
 
 /* Voice-first assistant: responsive composer and accessible recording states. */
-#campaign-studio .tm-ai-dialog{width:min(640px,calc(100vw - 32px));border-radius:20px}
+#campaign-studio .tm-ai-dialog{width:min(640px,calc(100vw - 32px));border-radius:var(--ga-radius-dialog)}
 #campaign-studio .tm-ai-dialog-head{align-items:center;padding:12px 20px}
 #campaign-studio .tm-ai-dialog-head p{display:none}
 #campaign-studio .tm-ai-dialog .tm-ai-body{padding:18px 24px;gap:12px}
@@ -168,15 +168,15 @@
 .tm-ai-goals button:disabled{opacity:.55;cursor:wait}
 #campaign-studio .tm-ai-dialog .tm-ai-fields{gap:10px}
 #campaign-studio .tm-ai-dialog .tm-ai-plan-grid{grid-template-columns:minmax(0,1fr)}
-#campaign-studio .tm-ai-dialog .tm-ai-plan-item{border:0;border-bottom:1px solid #e5e7ee;background:#fff;border-radius:0}
-@media(max-width:767px){#campaign-studio .tm-ai-dialog{width:100%;border-radius:20px 20px 0 0}#campaign-studio .tm-ai-dialog .tm-ai-body{padding:14px 16px}.tm-ai-goals{grid-template-columns:repeat(2,minmax(0,1fr))}.tm-ai-welcome h3{font-size:1.05rem}.tm-ai-orb{width:48px;height:48px}}
+#campaign-studio .tm-ai-dialog .tm-ai-plan-item{border:0;border-bottom:1px solid var(--ga-color-border);background:var(--ga-color-surface);border-radius:0}
+@media(max-width:767px){#campaign-studio .tm-ai-dialog{width:100%;border-radius:var(--ga-radius-dialog) 20px 0 0}#campaign-studio .tm-ai-dialog .tm-ai-body{padding:14px 16px}.tm-ai-goals{grid-template-columns:repeat(2,minmax(0,1fr))}.tm-ai-welcome h3{font-size:1.05rem}.tm-ai-orb{width:48px;height:48px}}
 
 /* Compact assistant dialog: one composer border, responsive internal scrolling. */
-#campaign-studio .tm-ai-dialog{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:18px;overflow:hidden}
+#campaign-studio .tm-ai-dialog{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:var(--ga-radius-dialog);overflow:hidden}
 #campaign-studio .tm-ai-dialog[open]{display:flex;flex-direction:column}
 #campaign-studio .tm-ai-dialog-head{position:static;flex:none;padding:8px 20px;align-items:center}
 #campaign-studio .tm-ai-dialog-head h2{display:flex;align-items:center;gap:8px;margin:0;font-size:1rem}
-#campaign-studio .tm-ai-dialog-head h2 .df-decor-icon{color:#6941c6}
+#campaign-studio .tm-ai-dialog-head h2 .df-decor-icon{color:var(--ga-color-brand)}
 #campaign-studio .tm-ai-dialog .tm-ai-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px;gap:10px}
 #campaign-studio .tm-ai-welcome{text-align:start;justify-items:start;gap:3px}
 #campaign-studio .tm-ai-welcome h3{font-size:1.08rem}
@@ -190,8 +190,11 @@
 #campaign-studio .tm-ai-dialog .tm-ai-hint{font-size:.73rem;line-height:1.65}
 #campaign-studio .tm-ai-dialog .tm-ai-button{border-radius:10px;min-height:46px}
 @media(max-width:767px){
-#campaign-studio .tm-ai-dialog{width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);border-radius:18px 18px 0 0}
+#campaign-studio .tm-ai-dialog{width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);border-radius:var(--ga-radius-dialog) 18px 0 0}
 #campaign-studio .tm-ai-dialog-head{padding:8px 14px}
 #campaign-studio .tm-ai-dialog .tm-ai-body{padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
 #campaign-studio .tm-ai-dialog .tm-ai-goals button{min-height:44px}
 }
+
+#campaign-studio .tm-ai-dialog .tm-ai-composer:focus-within {outline:2px solid var(--ga-color-focus);outline-offset:2px;}
+#campaign-studio .tm-ai-dialog .tm-ai-close:focus-visible {outline:2px solid var(--ga-color-focus);outline-offset:2px;}
