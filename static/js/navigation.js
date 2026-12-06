@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var mobile = window.matchMedia("(max-width: 900px)");
-  var focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]';
+  var focusable = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex="0"]';
 
   function boot() {
     document.querySelectorAll('.sidebar-link.active').forEach(function (link) {
@@ -130,6 +130,7 @@
           return !tab.disabled && tab.getAttribute('aria-disabled') !== 'true';
         });
         var index = tabs.indexOf(current);
+        if (!tabs.length || index < 0 || current.closest('[role="tablist"]') !== list) return;
         var rtl = getComputedStyle(list).direction === 'rtl';
         if (event.key === 'Home') index = 0;
         else if (event.key === 'End') index = tabs.length - 1;
@@ -145,6 +146,8 @@
     document.querySelectorAll('[data-mobile-drawer]').forEach(function (drawer) {
       var trigger = document.querySelector('[aria-controls="' + drawer.id + '"]');
       var close = drawer.querySelector('.sidebar-close, .public-nav-sheet__close');
+      var originalRole = drawer.getAttribute('role');
+      var originalModal = drawer.getAttribute('aria-modal');
       var active = false;
       var previousFocus = null;
       var inertStates = [];
@@ -156,7 +159,11 @@
         var next = mobile.matches && drawer.classList.contains('is-open');
         drawer.inert = mobile.matches && !next;
         if (next) { drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); }
-        else { drawer.removeAttribute('role'); drawer.removeAttribute('aria-modal'); }
+        else {
+          if (originalRole === null) drawer.removeAttribute('role'); else drawer.setAttribute('role', originalRole);
+          if (originalModal === null) drawer.removeAttribute('aria-modal'); else drawer.setAttribute('aria-modal', originalModal);
+        }
+        if (trigger) trigger.setAttribute('aria-expanded', String(next));
         if (drawer.id === 'app-sidebar') document.documentElement.classList.toggle('app-nav-open', next);
         if (next === active) return;
         active = next;
@@ -168,12 +175,14 @@
         } else {
           inertStates.forEach(function (pair) { pair[0].inert = pair[1]; });
           inertStates = [];
-          if (previousFocus && previousFocus.isConnected && mobile.matches) previousFocus.focus();
+          var restore = previousFocus && previousFocus.isConnected && previousFocus.getClientRects().length && !previousFocus.closest('[inert]') ? previousFocus : trigger;
+          if (restore && mobile.matches) restore.focus();
+          previousFocus = null;
         }
       }
       drawer.addEventListener('keydown', function (event) {
         if (!active || event.key !== 'Tab') return;
-        var items = Array.from(drawer.querySelectorAll(focusable)).filter(function (node) { return node.getClientRects().length > 0; });
+        var items = Array.from(drawer.querySelectorAll(focusable)).filter(function (node) { return node.tabIndex >= 0 && node.getClientRects().length > 0 && getComputedStyle(node).visibility === 'visible' && !node.closest('[inert]'); });
         if (!items.length) return;
         var first = items[0], last = items[items.length - 1];
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
