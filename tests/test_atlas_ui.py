@@ -26,9 +26,10 @@ def test_atlas_dashboard_uses_existing_data_contract(client, customer_user):
     assert response.status_code == 200
     html = response.content.decode()
     assert "ga-atlas-dashboard" in html
-    assert "ga-atlas-masthead" in html
+    assert "ga-next-dashboard-heading" in html
     assert html.count("ga-home-metric-icon") == 4
-    assert "ga-home-coverage" in html
+    assert "ga-refined-kpi-hint" in html
+    assert 'data-kpi-state="missing"' in html
     assert "ga-home-wallet-available" in html
     assert "data-ga-live-rate" in html
 
@@ -214,9 +215,9 @@ def test_atlas_final_assets_precede_icon_reset(client, customer_user):
         assert html.index(static("css/gramads-atlas-final.css")) < html.index(static("css/gramads-icon-system.css"))
     client.force_login(customer_user)
     html = client.get(reverse("dashboard:home")).content.decode()
-    assert 'data-atlas-motion="split"' in html
-    assert 'data-atlas-motion="progressive"' in html
-    assert 'data-atlas-motion="cta"' in html
+    assert 'class="ga-next-dashboard-heading" data-atlas-motion="progressive"' in html
+    assert html.count('data-atlas-motion="progressive"') >= 2
+    assert reverse("campaigns:wizard_new") in html
     assert 'id="ui-confirmation"' in html
 
 @pytest.mark.django_db
