@@ -281,34 +281,33 @@
 }
 #campaign-studio .studio-form .schedule-editor__open:hover{text-decoration:underline}
 #campaign-studio .studio-form .schedule-modal{
-  position:fixed;inset:0;z-index:1180;display:grid;place-items:center;padding:16px
+  position:fixed;inset:0;z-index:1180;display:grid;place-items:center;padding:var(--ga-space-4)
 }
 #campaign-studio .studio-form .schedule-modal[hidden]{display:none!important}
 #campaign-studio .studio-form .schedule-modal__backdrop{
-  position:absolute;inset:0;background:rgba(20,32,44,.36);
-  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)
+  position:absolute;inset:0;background:rgb(15 23 42 / .52)
 }
 #campaign-studio .studio-form .schedule-modal__dialog{
-  position:relative;z-index:1;width:min(100%,760px);max-height:min(92vh,820px)
+  position:relative;z-index:1;width:min(100%,760px);max-height:min(calc(100dvh - 32px),820px);min-width:0
 }
 #campaign-studio .studio-form .schedule-modal__card{
-  display:grid;gap:14px;padding:16px;border:1px solid #e5ebf2;border-radius:14px;
-  background:#fff;box-shadow:0 18px 48px rgba(20,36,54,.18);max-height:inherit;overflow:auto
+  display:grid;gap:var(--ga-space-4);padding:var(--ga-space-4);border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-dialog);
+  background:var(--ga-color-surface);box-shadow:var(--ga-shadow-overlay);max-height:inherit;overflow:auto;overscroll-behavior:contain
 }
 #campaign-studio .studio-form .schedule-modal__head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
 }
 #campaign-studio .studio-form .schedule-modal__head strong{
-  font-size:.95rem;font-weight:750;color:#1c2e3f
+  font-size:.95rem;font-weight:750;color:var(--ga-color-ink)
 }
 #campaign-studio .studio-form .schedule-presets{display:flex;gap:4px 12px;flex-wrap:wrap;margin:0}
 #campaign-studio .studio-form .schedule-presets__link{
   appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;
-  color:#2481cc;font-size:.72rem;font-weight:650
+  color:var(--ga-color-brand);font-size:.72rem;font-weight:650
 }
 #campaign-studio .studio-form .schedule-presets__link:hover{text-decoration:underline}
 #campaign-studio .studio-form .schedule-grid-wrap{
-  max-width:100%;overflow:auto;border:1px solid #e5ebf2;border-radius:12px;background:#fff
+  max-width:100%;overflow:auto;border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-card);background:var(--ga-color-surface)
 }
 #campaign-studio .studio-form .schedule-grid{
   min-width:720px;width:100%;border-collapse:separate;border-spacing:0;font-size:.62rem
@@ -365,8 +364,8 @@
 }
 #campaign-studio .studio-form .schedule-modal__link:hover{text-decoration:underline}
 #campaign-studio .studio-form .schedule-modal__save{
-  appearance:none;border:0;cursor:pointer;min-height:40px;padding:0 16px;border-radius:10px;
-  background:#2481cc;color:#fff;font-size:.84rem;font-weight:750
+  appearance:none;border:0;cursor:pointer;min-height:var(--ga-control-lg);padding:0 var(--ga-space-4);border-radius:var(--ga-radius-control);
+  background:var(--ga-color-brand);color:var(--ga-color-on-brand);font-size:.84rem;font-weight:750
 }
 #campaign-studio .studio-form .schedule-modal__save:hover{filter:brightness(1.04)}
 html.schedule-modal-open{overflow:hidden}
@@ -1553,3 +1552,10 @@ html.studio-jdp-open{overflow:hidden}
 @keyframes ga-bot-scan-sweep{from{transform:translateX(-100%)}to{transform:translateX(325%)}}
 @media(max-width:480px){.bot-target-preview--scanning>.bot-scan__details{grid-template-columns:minmax(0,1fr)}.bot-scan__username{text-align:start}}
 @media(prefers-reduced-motion:reduce){.bot-scan__avatar::after,.bot-scan__track::after{animation:none}.bot-scan__track::after{transform:translateX(70%)}}
+
+@media(max-width:600px){
+ #campaign-studio .studio-form .schedule-modal{padding:0;align-items:end;}
+ #campaign-studio .studio-form .schedule-modal__dialog{max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px));}
+ #campaign-studio .studio-form .schedule-modal__card{border-radius:var(--ga-radius-dialog) var(--ga-radius-dialog) 0 0;padding-bottom:calc(var(--ga-space-4) + env(safe-area-inset-bottom,0px));}
+ #campaign-studio .studio-form .schedule-modal__foot > button{min-height:var(--ga-control-lg);flex:1;}
+}
