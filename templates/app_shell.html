@@ -4,7 +4,7 @@
 {% block workspace_design %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-next.css' %}">{% endblock %}
 {% block body_class %}is-app ga-workspace-system ga-workspace-next{% endblock %}
 {% block body %}
-<div class="app-layout ui-shell" data-ga-atlas-shell x-data="{ open: false, accountOpen: false }" @keydown.escape.window="open = false; accountOpen = false">
+<div class="app-layout ui-shell" data-ga-atlas-shell x-data="{ open: false, accountOpen: false }" @keydown.escape.window="if (accountOpen) { accountOpen = false; $refs.accountTrigger.focus(); } else { open = false; }">
   <div class="sidebar-backdrop mobile-only" x-show="open" x-transition.opacity @click="open = false" x-cloak aria-hidden="true"></div>
   <aside class="sidebar sidebar--premium atlas-sidebar-v2" :class="{ 'is-open': open }" id="app-sidebar" aria-label="ناوبری پنل" data-mobile-drawer>
     <header class="sidebar-head">
@@ -137,11 +137,11 @@
   <div class="app-main">
     <header class="topbar topbar--utility topbar--premium ga-header-clean">
       <div class="topbar__cluster topbar__cluster--start">
-        <button type="button" class="topbar-menu mobile-only" @click="open = !open" :aria-expanded="open" aria-controls="app-sidebar" aria-label="باز و بسته کردن منو">
+        <button type="button" class="topbar-menu mobile-only" @click="accountOpen = false; open = !open" :aria-expanded="open" aria-controls="app-sidebar" aria-label="منوی اصلی">
           <span class="topbar-menu__bars" aria-hidden="true"></span>
         </button>
         <span class="ui-workspace-label">{% include "includes/lucide_icon.html" with name="layout-grid" size="sm" %}<span>{% if user.is_platform_manager %}مرکز عملیات گرام‌ادز{% else %}فضای کار گرام‌ادز{% endif %}</span></span>
-        <span class="ga-atlas-breadcrumb-separator" aria-hidden="true">/</span><span class="topbar-title">{% block page_title %}داشبورد{% endblock %}</span>
+        <span class="ga-atlas-breadcrumb-separator" aria-hidden="true">/</span><span class="topbar-title" aria-current="page">{% block page_title %}داشبورد{% endblock %}</span>
       </div>
       <div class="topbar__cluster topbar__cluster--end topbar-actions" role="group" aria-label="میانبرهای حساب">
         <div class="ga-header-rate" data-ga-live-rate data-ga-header-rate-url="{% url 'dashboard:live_gram_rate' %}">{% include "includes/live_gram_rate_chip.html" with ton_rate_display=header_gram_rate %}</div>
@@ -159,7 +159,7 @@
         </a>
         {% endif %}
         <span class="topbar-account-wrap">
-          <button type="button" class="topbar-account" @click="accountOpen = !accountOpen" :aria-expanded="accountOpen" aria-controls="account-navigation" aria-label="منوی حساب">
+          <button type="button" class="topbar-account" x-ref="accountTrigger" @click="open = false; accountOpen = !accountOpen" :aria-expanded="accountOpen" aria-controls="account-navigation" aria-label="منوی حساب">
             {% if customer_profile %}
             {% include "includes/user_avatar.html" with avatar=customer_profile.avatar class_name="topbar-account__avatar ui-user-avatar" size=28 %}
             {% else %}
