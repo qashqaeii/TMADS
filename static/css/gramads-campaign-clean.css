@@ -1,39 +1,39 @@
 
 /* Campaign inventory — shared dashboard visual language, scoped to this page. */
-html body.ui-final.is-app .app-main:has(.ga-campaign-clean) main.app-content{background:#f6f7fa!important;background-image:none!important}
-html body.ui-final.is-app .ga-campaign-clean{--campaign-accent:#6941c6;--campaign-ink:#202338;--campaign-muted:#667085;--campaign-border:#e5e7ee;display:grid;gap:16px;max-width:1440px;margin-inline:auto;min-width:0}
-html body.ui-final.is-app .ga-campaign-clean :is(.campaign-kpi-board,.campaigns-table-board,.campaigns-insights,.campaign-portfolio-disclosure){background:#fff!important;background-image:none!important;border:1px solid var(--campaign-border)!important;border-radius:12px!important;box-shadow:none!important;min-width:0}
+html body.ui-final.is-app .app-main:has(.ga-campaign-clean) main.app-content{background:var(--ga-color-canvas)!important;background-image:none!important}
+html body.ui-final.is-app .ga-campaign-clean{--campaign-accent:var(--ga-color-brand);--campaign-ink:var(--ga-color-ink);--campaign-muted:var(--ga-color-muted);--campaign-border:var(--ga-color-border);display:grid;gap:16px;max-width:var(--ga-content-max);margin-inline:auto;min-width:0}
+html body.ui-final.is-app .ga-campaign-clean :is(.campaign-kpi-board,.campaigns-table-board,.campaigns-insights,.campaign-portfolio-disclosure){background:var(--ga-color-surface)!important;background-image:none!important;border:1px solid var(--campaign-border)!important;border-radius:var(--ga-radius-card)!important;box-shadow:none!important;min-width:0}
 html body.ui-final.is-app .ga-campaign-clean .campaign-kpi-board{background:transparent!important;border:0!important;padding:0!important}
 html body.ui-final.is-app .ga-campaign-clean .campaign-kpi-ribbon__head{display:none!important}
-html body.ui-final.is-app .ga-campaign-clean .campaign-kpi-ribbon__track{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:16px!important;background:transparent!important;border:0!important;padding:0!important}
-html body.ui-final.is-app .ga-campaign-clean .campaign-kpi-ribbon__cell{display:flex!important;flex-direction:column;justify-content:space-between;gap:10px;padding:16px!important;min-height:120px!important;min-width:0;background:#fff!important;border:1px solid var(--campaign-border)!important;border-radius:12px!important;box-shadow:none!important}
+html body.ui-final.is-app .ga-campaign-clean .campaign-kpi-ribbon__track{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--ga-space-3)!important;background:transparent!important;border:0!important;padding:0!important}
+html body.ui-final.is-app .ga-campaign-clean .campaign-kpi-ribbon__cell{display:flex!important;flex-direction:column;justify-content:space-between;gap:var(--ga-space-2);padding:var(--ga-space-4)!important;min-height:104px!important;min-width:0;background:var(--ga-color-surface)!important;border:1px solid var(--campaign-border)!important;border-radius:var(--ga-radius-card)!important;box-shadow:none!important}
 html body.ui-final.is-app .ga-campaign-clean .campaign-kpi-ribbon__meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;color:var(--campaign-muted)}
 html body.ui-final.is-app .ga-campaign-clean .campaign-kpi-ribbon__value{font-size:clamp(1.25rem,2vw,1.8rem)!important;color:var(--campaign-ink)!important;margin:0;line-height:1.4;overflow-wrap:anywhere}
 html body.ui-final.is-app .ga-campaign-clean .ga-signature-kpi__note{font-size:.75rem;color:var(--campaign-muted);margin:0}
 html body.ui-final.is-app .ga-campaign-clean :is(.campaign-kpi-ribbon__glyph,.ga-campaign-avatar,.campaigns-empty__icon,.campaign-portfolio-disclosure__glyph,.campaigns-insights__tile-icon,.campaigns-insights__hero-mark){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--campaign-accent)}
-html body.ui-final.is-app .ga-campaign-clean .campaigns-table__head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px!important;background:#fff!important;border-bottom:1px solid var(--campaign-border)}
+html body.ui-final.is-app .ga-campaign-clean .campaigns-table__head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px!important;background:var(--ga-color-surface)!important;border-bottom:1px solid var(--campaign-border)}
 html body.ui-final.is-app .ga-campaign-clean .campaigns-table__head-lead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 html body.ui-final.is-app .ga-campaign-clean .campaigns-table__title{font-size:1rem;margin:0;color:var(--campaign-ink)}
 html body.ui-final.is-app .ga-campaign-clean .campaigns-table__tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-html body.ui-final.is-app .ga-campaign-clean :is(.ga-campaign-create,.campaigns-filter__btn--apply,.btn-primary){background:var(--campaign-accent)!important;border-color:var(--campaign-accent)!important;color:#fff!important;box-shadow:none!important;border-radius:9px!important;min-height:42px}
-html body.ui-final.is-app .ga-campaign-clean .campaigns-filter{padding:16px!important;background:#fff!important;border:0!important;border-bottom:1px solid var(--campaign-border)!important}
+html body.ui-final.is-app .ga-campaign-clean :is(.ga-campaign-create,.campaigns-filter__btn--apply,.btn-primary){background:var(--campaign-accent)!important;border-color:var(--campaign-accent)!important;color:#fff!important;box-shadow:none!important;border-radius:var(--ga-radius-control)!important;min-height:var(--ga-control-md)}
+html body.ui-final.is-app .ga-campaign-clean .campaigns-filter{padding:var(--ga-space-3) var(--ga-space-4)!important;background:var(--ga-color-canvas)!important;border:0!important;border-bottom:1px solid var(--campaign-border)!important}
 html body.ui-final.is-app .ga-campaign-clean .campaigns-filter__bar{display:grid!important;grid-template-columns:minmax(160px,2fr) repeat(2,minmax(110px,1fr)) auto;gap:12px;align-items:end}
 html body.ui-final.is-app .ga-campaign-clean .campaigns-filter__field{min-width:0}
-html body.ui-final.is-app .ga-campaign-clean .campaigns-filter__control{width:100%;min-height:44px;background:#fff!important;border:1px solid #dfe3eb!important;border-radius:9px!important;box-shadow:none!important}
+html body.ui-final.is-app .ga-campaign-clean .campaigns-filter__control{width:100%;min-height:44px;background:var(--ga-color-surface)!important;border:1px solid var(--ga-color-control-border)!important;border-radius:var(--ga-radius-control)!important;box-shadow:none!important}
 html body.ui-final.is-app .ga-campaign-clean .campaigns-filter__actions{display:flex;gap:8px;flex-wrap:wrap}
 html body.ui-final.is-app .ga-campaign-clean .campaigns-table__sort-track{display:flex;gap:4px;flex-wrap:wrap}
 html body.ui-final.is-app .ga-campaign-clean .sort-pill{border-radius:7px!important;background:transparent!important;color:var(--campaign-muted)}
-html body.ui-final.is-app .ga-campaign-clean .sort-pill.is-active{background:#f1ebfc!important;color:var(--campaign-accent)!important}
+html body.ui-final.is-app .ga-campaign-clean .sort-pill.is-active{background:var(--ga-color-brand-soft)!important;color:var(--campaign-accent)!important}
 html body.ui-final.is-app .ga-campaign-clean .campaign-table-desktop{overflow-x:auto;max-width:100%}
-html body.ui-final.is-app .ga-campaign-clean .data-table--campaigns{border-collapse:collapse;width:100%;background:#fff}
-html body.ui-final.is-app .ga-campaign-clean .data-table--campaigns th{background:#f8f9fc!important;color:var(--campaign-muted);font-weight:600;white-space:nowrap;padding:12px!important}
-html body.ui-final.is-app .ga-campaign-clean .data-table--campaigns td{padding:14px 12px!important;border-bottom:1px solid #edf0f4;vertical-align:middle}
-html body.ui-final.is-app .ga-campaign-clean .data-table--campaigns tbody tr:hover td{background:#faf9fd!important}
+html body.ui-final.is-app .ga-campaign-clean .data-table--campaigns{border-collapse:collapse;width:100%;background:var(--ga-color-surface)}
+html body.ui-final.is-app .ga-campaign-clean .data-table--campaigns th{background:var(--ga-color-soft)!important;color:var(--campaign-muted);font-weight:600;white-space:nowrap;padding:12px!important}
+html body.ui-final.is-app .ga-campaign-clean .data-table--campaigns td{padding:var(--ga-space-3)!important;border-bottom:1px solid var(--ga-color-border);vertical-align:middle}
+html body.ui-final.is-app .ga-campaign-clean .data-table--campaigns tbody tr:is(:hover,:focus-within) td{background:var(--ga-color-brand-soft)!important}
 html body.ui-final.is-app .ga-campaign-clean .campaign-title{font-weight:700;color:var(--campaign-ink);overflow-wrap:anywhere}
-html body.ui-final.is-app .ga-campaign-clean .campaigns-portfolio-note{margin:0;padding:10px 12px;background:#fff!important;border:1px solid var(--campaign-border)!important;border-radius:9px;color:var(--campaign-muted);font-size:.8rem}
-html body.ui-final.is-app .ga-campaign-clean :is(.campaigns-insights__hero,.campaigns-insights__tile){background:#fff!important;background-image:none!important;border:1px solid var(--campaign-border)!important;border-radius:10px!important;box-shadow:none!important;color:var(--campaign-ink)!important}
+html body.ui-final.is-app .ga-campaign-clean .campaigns-portfolio-note{margin:0;padding:10px 12px;background:var(--ga-color-surface)!important;border:1px solid var(--campaign-border)!important;border-radius:9px;color:var(--campaign-muted);font-size:.8rem}
+html body.ui-final.is-app .ga-campaign-clean :is(.campaigns-insights__hero,.campaigns-insights__tile){background:var(--ga-color-surface)!important;background-image:none!important;border:1px solid var(--campaign-border)!important;border-radius:10px!important;box-shadow:none!important;color:var(--campaign-ink)!important}
 html body.ui-final.is-app .ga-campaign-clean .campaigns-insights__mosaic{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));grid-auto-rows:1fr;gap:12px}
-html body.ui-final.is-app .ga-campaign-clean .campaign-portfolio-disclosure__summary{padding:16px!important;background:#fff!important}
+html body.ui-final.is-app .ga-campaign-clean .campaign-portfolio-disclosure__summary{padding:16px!important;background:var(--ga-color-surface)!important}
 html body.ui-final.is-app .ga-campaign-clean .campaign-portfolio-disclosure__chart{height:300px!important}
 html body.ui-final.is-app .ga-campaign-clean :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--campaign-accent);outline-offset:3px}
 @media(max-width:1100px){
@@ -54,12 +54,12 @@ html body.ui-final.is-app .ga-campaign-clean :is(a,button,input,select,summary):
  html body.ui-final.is-app .ga-campaign-clean .campaigns-filter__btn--apply{flex:1}
  html body.ui-final.is-app .ga-campaign-clean .campaign-table-desktop{display:none!important}
  html body.ui-final.is-app .ga-campaign-clean .campaign-cards-mobile{display:grid!important;gap:10px;padding:12px}
- html body.ui-final.is-app .ga-campaign-clean .campaigns-mobile-card{background:#fff!important;border:1px solid var(--campaign-border)!important;border-radius:10px!important;box-shadow:none!important;min-width:0}
+ html body.ui-final.is-app .ga-campaign-clean .campaigns-mobile-card{background:var(--ga-color-surface)!important;border:1px solid var(--campaign-border)!important;border-radius:10px!important;box-shadow:none!important;min-width:0}
  html body.ui-final.is-app .ga-campaign-clean .campaigns-mobile-card__content{min-width:0}
  html body.ui-final.is-app .ga-campaign-clean .campaigns-mobile-card__head{flex-wrap:wrap;gap:8px}
  html body.ui-final.is-app .ga-campaign-clean .campaigns-mobile-card__title{overflow-wrap:anywhere;min-width:0}
  html body.ui-final.is-app .ga-campaign-clean .campaigns-mobile-card__kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- html body.ui-final.is-app .ga-campaign-clean .campaigns-mobile-kpi{background:#f8f9fc!important;border:0!important;border-radius:8px;padding:10px;min-width:0}
+ html body.ui-final.is-app .ga-campaign-clean .campaigns-mobile-kpi{background:var(--ga-color-soft)!important;border:0!important;border-radius:8px;padding:10px;min-width:0}
  html body.ui-final.is-app .ga-campaign-clean .campaign-portfolio-disclosure__chart{height:240px!important}
 }
 @media(prefers-reduced-motion:reduce){html body.ui-final.is-app .ga-campaign-clean *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
