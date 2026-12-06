@@ -45,6 +45,7 @@
   {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-refined.css' %}">{% endif %}
   {# Global icon rules must be last so every page uses the same glyph-only treatment. #}
   <link rel="stylesheet" href="{% static 'css/gramads-icon-system.css' %}">
+  {% block workspace_design %}{% endblock %}
   <script defer src="{% static 'js/ga-live-panels.js' %}"></script>
 </head>
 <body class="app-body ui-final {% block body_class %}{% endblock %}">

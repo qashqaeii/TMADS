@@ -11,6 +11,7 @@
 <div class="dash-home--premium gramads-overview ga-command ga-workspace-system ga-atlas-dashboard ga-dashboard-clean">
 
 
+  <header class="ga-next-dashboard-heading"><div><h1>نمای کلی تبلیغات</h1><p>عملکرد، اعتبار و فعالیت کمپین‌ها در یک نگاه</p></div><a class="btn btn-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} ساخت کمپین</a></header>
   <div class="ga-live-panel" data-ga-live-panel>
   {% include "dashboard/includes/overview_metrics.html" with active_count=active_count total_campaigns=total_campaigns impressions=impressions clicks=clicks ctr=ctr %}
   </div>
