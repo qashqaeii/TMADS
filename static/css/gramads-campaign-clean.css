@@ -63,3 +63,30 @@ html body.ui-final.is-app .ga-campaign-clean :is(a,button,input,select,summary):
  html body.ui-final.is-app .ga-campaign-clean .campaign-portfolio-disclosure__chart{height:240px!important}
 }
 @media(prefers-reduced-motion:reduce){html body.ui-final.is-app .ga-campaign-clean *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Portfolio reporting: shared surfaces, metric selection and responsive chart. */
+html body.ui-final.is-app .ga-campaign-clean .campaign-portfolio-report{padding:var(--ga-space-5);display:grid;gap:var(--ga-space-4);min-width:0}
+.portfolio-report-head,.portfolio-report-chart-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--ga-space-3)}
+.portfolio-report-head h2,.portfolio-report-chart-head h3{margin:0;color:var(--ga-color-ink);font-size:var(--ga-font-base)}
+.portfolio-report-head p,.portfolio-report-note,.portfolio-report-chart-head span{margin:4px 0 0;color:var(--ga-color-muted);font-size:var(--ga-font-xs);line-height:var(--ga-leading-body)}
+.portfolio-range{display:flex;gap:4px;padding:4px;background:var(--ga-color-soft);border-radius:var(--ga-radius-control)}
+.portfolio-range button,.portfolio-report-metrics button{font:inherit;cursor:pointer;color:var(--ga-color-ink);background:var(--ga-color-surface);border:1px solid transparent;border-radius:var(--ga-radius-control);min-height:44px}
+.portfolio-range button{padding:6px 12px;background:transparent}
+.portfolio-range button[aria-pressed=true]{background:var(--ga-color-surface);border-color:var(--ga-color-border);color:var(--ga-color-brand);font-weight:700}
+.portfolio-report-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ga-space-3)}
+.portfolio-report-metrics button{display:grid;text-align:start;gap:var(--ga-space-2);padding:var(--ga-space-4);border-color:var(--ga-color-border);min-width:0}
+.portfolio-report-metrics button[aria-pressed=true]{border-color:var(--ga-color-brand);background:var(--ga-color-brand-soft)}
+.portfolio-report-metrics button span{font-size:var(--ga-font-xs);color:var(--ga-color-muted)}
+.portfolio-report-metrics button strong{font-size:var(--ga-font-xl);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.portfolio-report :is(button,summary,.table-scroll):focus-visible{outline:2px solid var(--ga-color-focus);outline-offset:2px}
+html body.ui-final.is-app .ga-campaign-clean .portfolio-report-chart{height:360px!important;min-width:0;width:100%}
+.portfolio-daily{border-block-start:1px solid var(--ga-color-border);padding-block-start:var(--ga-space-2)}
+.portfolio-daily summary{cursor:pointer;min-height:44px;display:list-item;padding:12px 0;font-weight:650}
+.portfolio-daily .table-scroll{overflow:auto;max-width:100%;max-height:420px}
+.portfolio-daily table{min-width:560px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ html body.ui-final.is-app .ga-campaign-clean .campaign-portfolio-report{padding:var(--ga-space-3)}
+ .portfolio-report-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ga-space-2)}
+ .portfolio-report-metrics button{padding:var(--ga-space-3)}
+ html body.ui-final.is-app .ga-campaign-clean .portfolio-report-chart{height:280px!important}
+}
