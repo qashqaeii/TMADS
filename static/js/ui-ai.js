@@ -340,7 +340,6 @@
   var walletAnimation = 0, debitAudio;
   function prepareDebitAudio() {
     try {
-      if (localStorage.getItem("ga-ai-sound") === "off") return;
       var Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return;
       debitAudio = debitAudio || new Audio();
@@ -349,7 +348,7 @@
   }
   function playDebitAudio() {
     try {
-      if (!debitAudio || debitAudio.state !== "running" || localStorage.getItem("ga-ai-sound") === "off") return;
+      if (!debitAudio || debitAudio.state !== "running") return;
       var t = debitAudio.currentTime;
       [660, 440].forEach(function (frequency, i) {
         var oscillator = debitAudio.createOscillator(), gain = debitAudio.createGain();
@@ -362,32 +361,6 @@
         oscillator.start(start); oscillator.stop(start + .19);
       });
     } catch (_) {}
-  }
-  function debitNotice(host, amount, format) {
-    var notice = node("div", "ga-ai-debit-notice");
-    var copy = node("div", "ga-ai-debit-copy");
-    copy.append(node("strong", "", "درخواست هوشمند انجام شد"), node("small", "", "هزینه استفاده از هوش مصنوعی"));
-    var sound = node("button", "ga-ai-debit-control");
-    sound.type = "button";
-    function syncSound() {
-      var enabled = true;
-      try { enabled = localStorage.getItem("ga-ai-sound") !== "off"; } catch (_) {}
-      sound.textContent = enabled ? "صدا روشن" : "صدا خاموش";
-      sound.setAttribute("aria-pressed", String(enabled));
-    }
-    syncSound();
-    sound.addEventListener("click", function () {
-      try { localStorage.setItem("ga-ai-sound", sound.getAttribute("aria-pressed") === "true" ? "off" : "on"); } catch (_) {}
-      syncSound();
-    });
-    var close = node("button", "ga-ai-debit-control", "×");
-    close.type = "button"; close.setAttribute("aria-label", "بستن اعلان");
-    close.addEventListener("click", function () { notice.remove(); });
-    notice.append(copy, node("bdi", "ga-ai-debit-amount", "−" + format.format(amount) + " تومان"), sound, close);
-    host.append(notice);
-    var timer = setTimeout(function () { notice.remove(); }, 6500);
-    notice.addEventListener("focusin", function () { clearTimeout(timer); });
-    notice.addEventListener("focusout", function () { clearTimeout(timer); timer = setTimeout(function () { notice.remove(); }, 6500); });
   }
   function showWalletReceipt(billing, root) {
     if (!billing || !Number.isSafeInteger(billing.available_irr) || billing.available_irr < 0 ||
@@ -427,7 +400,6 @@
     }
     receipt.setAttribute("aria-hidden", "true");
     (dialog || document.body).append(receipt);
-    debitNotice(dialog || document.body, amount, format);
     setTimeout(function () { receipt.remove(); }, reduced ? 4500 : 4800);
     var live = document.getElementById("ga-ai-wallet-announcement");
     if (!live) { live = node("div", "sr-only"); live.id = "ga-ai-wallet-announcement"; live.setAttribute("role", "status"); (dialog || document.body).append(live); }
