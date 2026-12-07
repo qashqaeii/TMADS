@@ -222,26 +222,35 @@
       {% include "campaigns/includes/performance_badges.html" %}
     </div>
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-advisor" aria-labelledby="campaign-tab-advisor" x-show="tab === 'advisor'" x-cloak>
-      <header class="ga-workbench-intro"><h2>راهنمای تصمیم‌گیری</h2><p>پیشنهادهای مبتنی بر داده؛ بدون تغییر خودکار تبلیغ.</p></header>
-            {% if performance_recommendations %}
-      <section class="ui-performance-advice" aria-label="راهنمای عملکرد کمپین">
-        <header><span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="lightbulb" size="md" %}</span><div><h2>پیشنهادهای مبتنی بر داده</h2><p>تحلیل قاعده‌محور بر پایه آمار دریافتی از تلگرام؛ بدون تغییر خودکار تبلیغ</p></div></header>
-        <div class="ui-performance-advice__grid">
+      <section class="ga-advisor" aria-label="مشاور کمپین">
+        <header class="ga-advisor-head"><div><h2>برای نتیجه بهتر، قدم بعدی چیه؟</h2><p>نتیجه این کمپین رو مرور کن و برای اجرای بعدی تصمیم بگیر.</p></div><span class="status {{ campaign.status|campaign_status_class }}">{{ campaign.get_status_display }}</span></header>
+        <dl class="ga-advisor-metrics">
+          <div><dt>نمایش</dt><dd>{% if metrics.has_impressions %}{{ metrics.impressions|format_count }}{% else %}—{% endif %}</dd></div>
+          <div><dt>کلیک</dt><dd>{% if metrics.has_clicks %}{{ metrics.clicks|format_count }}{% else %}—{% endif %}</dd></div>
+          <div><dt>نرخ کلیک</dt><dd>{% if metrics.has_ctr %}{{ metrics.ctr|persian_digits }}٪{% else %}—{% endif %}</dd></div>
+          <div><dt>اقدام ثبت‌شده</dt><dd>{% if metrics.has_actions and metrics.action_type %}{{ metrics.actions|format_count }}{% else %}—{% endif %}</dd></div>
+        </dl>
+        <p class="ga-advisor-source">آمار کل دوره از تلگرام{% if metrics.last_updated %} · آخرین دریافت: {{ metrics.last_updated|jalali_datetime }}{% endif %} · خط تیره یعنی داده ناموجود</p>
+        <section class="ga-advisor-plan">
+          <h3>پیشنهادهای عملی برای تو</h3>
           {% for item in performance_recommendations %}
-          <article class="ui-performance-advice__item ui-performance-advice__item--{{ item.tone }}">
-            <h3>{{ item.title }}</h3><p>{{ item.body }}</p>
+          <article class="ga-advisor-step ga-advisor-step--{{ item.tone }}">
+            <span class="ga-advisor-number" aria-hidden="true">{{ forloop.counter|persian_digits }}</span>
+            <div><h4>{{ item.title }}</h4><p>{{ item.body }}</p><p class="ga-advisor-next"><strong>قدم بعدی:</strong> {{ item.next_step }}</p>
+            {% if item.target == "budget" and budget.has_remote %}<a class="btn btn-ghost btn-sm" data-remote-modal-open="budget" aria-haspopup="dialog" href="{% url 'campaigns:remote_management' campaign.id %}?scope=budget">مدیریت بودجه</a>{% endif %}
+            {% if item.target == "management" and budget.has_remote %}<a class="btn btn-ghost btn-sm" data-remote-modal-open="management" aria-haspopup="dialog" href="{% url 'campaigns:remote_management' campaign.id %}">مدیریت تبلیغ</a>{% endif %}
+            </div>
           </article>
-          {% endfor %}
-        </div>
+          {% empty %}<p class="muted">پس از اتصال تبلیغ به تلگرام، پیشنهادهای متناسب با آمار اینجا نمایش داده می‌شن.</p>{% endfor %}
+        </section>
+        {% if ai_campaign_ready %}
+        <details class="ga-advisor-deep"><summary>تحلیل تکمیلی با هوش مصنوعی</summary><div class="ga-cockpit-ai-grid">
+          {% include "campaigns/includes/ai_analysis.html" %}
+          {% include "campaigns/includes/ai_optimization.html" %}
+        </div></details>
+        {% elif ai_analysis_available %}<p class="ga-advisor-source">تحلیل تکمیلی هوش مصنوعی به حداقل ۵۰ نمایش معتبر و دسترسی به سرویس نیاز داره.</p>{% endif %}
+        <p class="ga-advisor-source">این پیشنهادها راهنمای تصمیم‌گیری هستن؛ هیچ تغییری خودکار روی تبلیغ اعمال نمی‌شه.</p>
       </section>
-      {% endif %}
-
-      {% if ai_campaign_ready %}
-      <div class="ga-cockpit-ai-grid">
-        {% include "campaigns/includes/ai_analysis.html" %}
-        {% include "campaigns/includes/ai_optimization.html" %}
-      </div>
-      {% elif ai_analysis_available %}<section class="ga-cockpit-card"><h2>تحلیل هوشمند</h2><p class="ga-cockpit-muted">{% if metrics.stats_stale %}آمار برای تحلیل نیاز به به‌روزرسانی دارد.{% else %}برای تحلیل هوشمند، دسترسی به سرویس و حداقل ۵۰ نمایش معتبر لازم است.{% endif %}</p></section>{% endif %}
     </div>
 
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-analytics" aria-labelledby="campaign-tab-analytics" x-show="tab === 'analytics'" x-cloak>
