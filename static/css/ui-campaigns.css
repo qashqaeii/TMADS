@@ -145,3 +145,40 @@
 .ui-remote-grid .hero-actions > .btn {flex:1 1 120px;white-space:normal;}
 .ui-remote-history > .ui-empty {border-top:0;display:grid;justify-items:center;}
 @media(max-width:600px){.ui-remote-history time{margin-inline-start:0;flex-basis:100%}.ui-remote-grid .btn{min-height:var(--ga-control-lg)}}
+
+/* Campaign management stays on the detail page. Native dialog provides top-layer
+   isolation and keyboard containment; only its content region scrolls. */
+body.ui-final .campaign-remote-dialog{
+  width:min(760px,calc(100vw - 32px));max-width:100%;
+  max-height:calc(100dvh - 32px);padding:0;
+  border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-dialog);
+  background:var(--ga-color-surface);color:var(--ga-color-ink);box-shadow:var(--ga-shadow-overlay);
+  overflow:hidden;direction:rtl;
+}
+body.ui-final .campaign-remote-dialog[open]{display:flex;flex-direction:column}
+.campaign-remote-dialog .remote-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ga-space-3);padding:var(--ga-space-4) var(--ga-space-5);border-bottom:1px solid var(--ga-color-border);flex:none}
+.campaign-remote-dialog .remote-modal-header h2{margin:0;font-size:var(--ga-font-lg);line-height:var(--ga-leading-tight)}
+.campaign-remote-dialog .remote-modal-header p{margin:var(--ga-space-1) 0 0;color:var(--ga-color-muted);font-size:var(--ga-font-sm);overflow-wrap:anywhere}
+.campaign-remote-dialog .remote-modal-close{flex:none;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}
+.campaign-remote-dialog .remote-modal-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:var(--ga-space-4) var(--ga-space-5)}
+.campaign-remote-dialog .remote-modal-live:not(:empty){padding:var(--ga-space-3) var(--ga-space-5);color:var(--ga-color-muted);font-size:var(--ga-font-sm)}
+.campaign-remote-dialog .remote-modal-content{display:grid;gap:var(--ga-space-3);min-width:0}
+.campaign-remote-dialog .remote-modal-content :is(.ui-remote-grid,.ui-finance-flow){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ga-space-3);align-items:stretch}
+.campaign-remote-dialog .remote-modal-content :is(.card,.ui-finance-guide){min-width:0;padding:var(--ga-space-4);border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-card);box-shadow:none;background:var(--ga-color-surface)}
+.campaign-remote-dialog .remote-modal-content .ui-module-heading{display:flex;flex-wrap:wrap;gap:var(--ga-space-2);align-items:center;justify-content:space-between}
+.campaign-remote-dialog .remote-modal-content :is(h2,h3){font-size:var(--ga-font-base);margin:0}
+.campaign-remote-dialog .remote-modal-content p{font-size:var(--ga-font-sm);line-height:var(--ga-leading-body);margin:0}
+.campaign-remote-dialog .remote-modal-content .form-stack{gap:var(--ga-space-3)}
+.campaign-remote-dialog .remote-modal-content .hero-actions{display:flex;flex-wrap:wrap;gap:var(--ga-space-2)}
+.campaign-remote-dialog .remote-modal-content .hero-actions .btn{flex:1 1 112px}
+.campaign-remote-dialog .remote-modal-content .ui-invoice-total{background:var(--ga-color-brand-soft);padding:var(--ga-space-3);border-radius:var(--ga-radius-control)}
+.campaign-remote-dialog .remote-modal-feedback{padding:var(--ga-space-3);border-radius:var(--ga-radius-control);overflow-wrap:anywhere}
+.campaign-remote-dialog .remote-modal-feedback--error{background:var(--ga-color-danger-soft);color:var(--ga-color-danger)}
+.campaign-remote-dialog .remote-modal-feedback--success{background:var(--ga-color-success-soft);color:var(--ga-color-success)}
+@media(max-width:600px){
+ body.ui-final .campaign-remote-dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:calc(100dvh - 12px);border-radius:var(--ga-radius-dialog) var(--ga-radius-dialog) 0 0}
+ .campaign-remote-dialog .remote-modal-body{padding:var(--ga-space-3) var(--ga-space-4) max(var(--ga-space-4),env(safe-area-inset-bottom))}
+ .campaign-remote-dialog .remote-modal-content :is(.ui-remote-grid,.ui-finance-flow){grid-template-columns:minmax(0,1fr)}
+ .campaign-remote-dialog .remote-modal-content input{font-size:16px;min-height:44px}
+ .campaign-remote-dialog .remote-modal-content .btn{min-height:44px}
+}
