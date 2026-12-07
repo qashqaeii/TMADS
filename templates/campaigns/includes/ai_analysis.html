@@ -1,17 +1,16 @@
-<section class="tm-ai tm-ai--analysis" data-tm-ai="analysis" data-ai-url="{% url 'campaigns:ai_analysis' campaign.id %}" hidden aria-label="تحلیل هوشمند عملکرد">
+<section class="tm-ai tm-ai--analysis" data-tm-ai="analysis" data-ai-url="{% url 'campaigns:ai_analysis' campaign.id %}" hidden aria-label="مشاور هوشمند کمپین">
   <div class="tm-ai-head">
     <span class="tm-ai-icon" aria-hidden="true">{% include "includes/ai_icon.html" with size="md" %}</span>
     <span class="tm-ai-heading">
-      <strong>تحلیل هوشمند عملکرد</strong>
-      <small>نتیجه چه می‌گوید؟</small>
+      <strong>مشاور هوشمند کمپین</strong>
+      <small>تحلیل اختصاصی و راهکارهای بهبود تبلیغت</small>
     </span>
   </div>
   <div class="tm-ai-body">
-    <p class="tm-ai-hint">تحلیل نتیجه واقعی تبلیغت، هزینه هر نتیجه و پیشنهاد برای قدم بعدی.</p>
     <form method="post" class="tm-ai-inline-form">
       {% csrf_token %}
-      <button type="button" class="btn btn-ghost tm-ai-button" data-ai-generate>
-        <span data-ai-label>دریافت تحلیل</span>
+      <button type="button" class="btn btn-primary tm-ai-button" data-ai-generate>
+        <span data-ai-label>تحلیل هوشمند کمپین</span>
         {% include "includes/ai_icon.html" with size="sm" %}
       </button>
     </form>
