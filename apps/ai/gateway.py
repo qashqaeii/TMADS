@@ -5,13 +5,13 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.db import transaction
-from django.db.models import Q
 from django.utils import timezone
 
 from .models import AiDay, AiRun
+from .billing import rates, price, lock_wallet, settle
 from .provider import AiError, available, complete
 
-VERSION = "3"
+VERSION = "4"
 PENDING_TTL = timedelta(minutes=2)
 
 
@@ -49,9 +49,6 @@ def run(
         day, _ = AiDay.objects.get_or_create(day=today)
         AiDay.objects.select_for_update().get(pk=day.pk)
         rows = AiRun.objects.filter(day=today)
-        counted = rows.filter(
-            Q(state="ok") | Q(state="pending", created_at__gte=pending_since)
-        )
         same = rows.filter(customer=customer, feature=feature, fingerprint=fingerprint)
 
         cached = None
@@ -61,24 +58,16 @@ def run(
                 created_at__gte=now - timedelta(seconds=cache_ttl),
             ).order_by("-created_at").first()
         if cached:
-            return cached.result, True
+            return {**cached.result, "billing": {"charged_irr": 0, "available_irr": lock_wallet(customer).available_irr}}, True
 
         if same.filter(state="pending", created_at__gte=pending_since).exists():
             raise AiError("busy")
 
-        global_limit = max(0, int(getattr(settings, "ARVAN_AI_GLOBAL_DAILY_LIMIT", 200)))
-        user_limit = max(0, int(getattr(settings, "ARVAN_AI_USER_DAILY_LIMIT", 10)))
-        feature_limits = getattr(settings, "ARVAN_AI_FEATURE_DAILY_LIMITS", {}) or {}
-        feature_limit = max(0, int(feature_limits.get(feature, 0) or 0))
-
-        if global_limit and counted.count() >= global_limit:
-            raise AiError("quota")
-        customer_runs = counted.filter(customer=customer)
-        if user_limit and customer_runs.count() >= user_limit:
-            raise AiError("quota")
-        if feature_limit and customer_runs.filter(feature=feature).count() >= feature_limit:
-            raise AiError("feature_quota")
-        if customer_runs.filter(created_at__gte=now - timedelta(seconds=5)).exists():
+        tariff = rates()
+        wallet = lock_wallet(customer)
+        if wallet.available_irr <= 0:
+            raise AiError("insufficient_balance")
+        if AiRun.objects.filter(customer=customer, state="pending", created_at__gte=pending_since).exists():
             raise AiError("busy")
 
         job = AiRun.objects.create(
@@ -98,13 +87,21 @@ def run(
         result = validate(raw)
         if not isinstance(result, dict):
             raise AiError("invalid_output")
-        AiRun.objects.filter(pk=job.pk).update(
-            state="ok",
-            result=result,
-            input_tokens=input_tokens,
-            output_tokens=output_tokens,
-            error="",
-        )
+        amount = price(input_tokens, output_tokens, tariff)
+        with transaction.atomic():
+            wallet = lock_wallet(customer)
+            locked_job = AiRun.objects.select_for_update().get(pk=job.pk)
+            if locked_job.state != "pending":
+                raise AiError("billing_conflict")
+            entry = settle(wallet, locked_job, amount)
+            AiRun.objects.filter(pk=job.pk).update(
+                state="ok", result=result, input_tokens=input_tokens,
+                output_tokens=output_tokens, error="",
+            )
+            result = {**result, "billing": {
+                "charged_irr": amount, "available_irr": wallet.available_irr,
+                "transaction_id": str(entry.pk) if entry else None,
+            }}
     except AiError as exc:
         AiRun.objects.filter(pk=job.pk).update(state="failed", error=str(exc)[:32])
         raise
