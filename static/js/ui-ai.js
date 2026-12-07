@@ -55,6 +55,96 @@
     });
   }
 
+  function advisorAction(root, item) {
+    var surface = root.closest("[data-tm-ai]");
+    if (!surface) return null;
+    var routes = {
+      creative_test: ["ساخت نسخه آزمایشی", "creative"],
+      targeting_review: ["بازبینی هدف‌گیری", "targeting"],
+      delivery_review: ["تنظیم نسخه آزمایشی", "finance"],
+      policy_review: ["بازبینی محتوا", "creative"],
+      destination_review: ["بررسی مقصد تبلیغ", "creative"],
+      outcome_review: ["بررسی آمار نتیجه", "analytics"],
+      observe: ["مشاهده روند عملکرد", "analytics"],
+      budget_review: ["مدیریت بودجه", "finance"],
+      review_paused: ["بررسی وضعیت انتشار", "overview"]
+    };
+    if (!Object.prototype.hasOwnProperty.call(routes, item.id)) return null;
+    var route = routes[item.id];
+    var remote = surface.dataset.advisorManageUrl;
+    if (remote && ["budget_review", "review_paused"].includes(item.id)) {
+      var link = node("a", "btn btn-ghost btn-sm ga-advisor-execute", route[0]);
+      link.href = remote + (item.id === "budget_review" ? "?scope=budget" : "");
+      link.dataset.remoteModalOpen = item.id === "budget_review" ? "budget" : "management";
+      link.setAttribute("aria-haspopup", "dialog");
+      return link;
+    }
+    var button = node("button", "btn btn-ghost btn-sm ga-advisor-execute", route[0]);
+    button.type = "button";
+    var experiment = ["creative_test", "targeting_review", "delivery_review", "policy_review"].includes(item.id);
+    button.addEventListener("click", function () {
+      if (!experiment) {
+        var tab = document.getElementById("campaign-tab-" + route[1]);
+        if (tab) { tab.click(); tab.focus(); }
+        return;
+      }
+      var dialog = node("dialog", "ui-dialog ga-advisor-experiment");
+      dialog.setAttribute("aria-label", "آماده‌سازی نسخه آزمایشی");
+      var heading = node("h3", "", route[0]);
+      var explanation = node("p", "", "یک پیش‌نویس از کمپین فعلی ساخته می‌شود. تبلیغ اصلی، اعتبار و وضعیت انتشار آن تغییر نمی‌کند.");
+      var steps = node("ol", "ga-advisor-experiment-steps");
+      ["بررسی پیشنهاد", "اعتبارسنجی و ذخیره پیش‌نویس", "بازبینی و تکمیل در استودیو"].forEach(function (name) { steps.append(node("li", "", name)); });
+      var proposed = null;
+      if (item.id === "creative_test") {
+        var field = node("label", "", "متن پیشنهادی تبلیغ");
+        proposed = node("textarea", ""); proposed.maxLength = 160; proposed.rows = 4;
+        proposed.value = typeof item.proposed_text === "string" ? item.proposed_text : "";
+        proposed.placeholder = "متن تازه را وارد کن یا بعداً در استودیو تکمیل کن.";
+        field.append(proposed);
+        dialog.append(heading, explanation, field, steps);
+      } else {
+        dialog.append(heading, explanation, node("p", "", item.body), steps);
+      }
+      var status = node("p", "tm-ai-status"); status.setAttribute("role", "status");
+      var footer = node("div", "ga-advisor-experiment-footer");
+      var confirm = node("button", "btn btn-primary", "تأیید و ساخت پیش‌نویس");
+      var cancel = node("button", "btn btn-ghost", "انصراف");
+      confirm.type = cancel.type = "button";
+      footer.append(confirm, cancel); dialog.append(status, footer);
+      document.body.append(dialog);
+      dialog.addEventListener("close", function () { dialog.remove(); button.focus(); });
+      cancel.addEventListener("click", function () { dialog.close(); });
+      dialog.addEventListener("cancel", function (event) { if (confirm.disabled) event.preventDefault(); });
+      confirm.addEventListener("click", async function () {
+        if (confirm.disabled) return;
+        var csrf = surface.querySelector("[name=csrfmiddlewaretoken]");
+        if (!csrf || !surface.dataset.advisorDuplicateUrl) { status.textContent = "مسیر ثبت در دسترس نیست."; return; }
+        confirm.disabled = cancel.disabled = true;
+        steps.children[0].dataset.state = "done"; steps.children[1].dataset.state = "active";
+        status.textContent = "در حال اعتبارسنجی و ذخیره نسخه آزمایشی…";
+        try {
+          var data = new URLSearchParams({csrfmiddlewaretoken:csrf.value, advisor_action:item.id});
+          if (proposed) data.set("proposed_text", proposed.value);
+          var response = await fetch(surface.dataset.advisorDuplicateUrl, {method:"POST", body:data, credentials:"same-origin",headers:{Accept:"application/json"}});
+          var result = await response.json();
+          if (!response.ok || !result.ok) { status.textContent = result.message || "ثبت پیش‌نویس ناموفق بود."; confirm.disabled = cancel.disabled = false; return; }
+          steps.children[1].dataset.state = "done"; steps.children[2].dataset.state = "active";
+          status.textContent = result.message;
+          var url = new URL(result.url, location.origin);
+          if (url.origin !== location.origin) throw new Error("invalid redirect");
+          var next = node("a", "btn btn-primary", "ادامه در استودیو"); next.href = url.href;
+          footer.replaceChildren(next); cancel.disabled = false; footer.append(cancel); next.focus();
+        } catch (_) {
+          status.textContent = "نتیجه ثبت مشخص نیست؛ پیش از تلاش مجدد فهرست کمپین‌ها را بررسی کن.";
+          cancel.disabled = false;
+        }
+      });
+      dialog.showModal();
+      cancel.focus();
+    });
+    return button;
+  }
+
   function renderAnalysis(root, payload) {
     if (typeof payload.summary !== "string" || !Array.isArray(payload.actions)) return;
     var summary = node("article", "ga-unified-narrative");
@@ -82,12 +172,14 @@
       var priorities = {high:"اولویت بالا", medium:"اولویت متوسط", low:"اولویت پایین"};
       if (Object.prototype.hasOwnProperty.call(priorities, item.priority)) title.append(node("small", "ga-advisor-priority ga-advisor-priority--" + item.priority, priorities[item.priority]));
       body.append(title, node("p", "", item.body));
+      var action = advisorAction(root, item);
+      if (action) body.append(action);
       row.append(number, body);
       list.append(row);
     });
     actions.append(list);
     root.append(actions);
-    root.append(node("small", "ga-report-source", "این گزارش برای تصمیم‌گیریه؛ هیچ تغییری خودکار روی تبلیغت اعمال نمی‌شه."));
+    root.append(node("small", "ga-report-source", "پیشنهادها فقط با انتخاب و تأیید تو اجرا می‌شن؛ تبلیغ اصلی خودکار تغییر نمی‌کنه."));
   }
 
   function renderPlanner(root, payload, form, status) {
