@@ -245,7 +245,58 @@
   }
 
   var seenWalletReceipts = new Set();
-  var walletAnimation = 0;
+  var walletAnimation = 0, debitAudio;
+  function prepareDebitAudio() {
+    try {
+      if (localStorage.getItem("ga-ai-sound") === "off") return;
+      var Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      debitAudio = debitAudio || new Audio();
+      debitAudio.resume().catch(function () {});
+    } catch (_) {}
+  }
+  function playDebitAudio() {
+    try {
+      if (!debitAudio || debitAudio.state !== "running" || localStorage.getItem("ga-ai-sound") === "off") return;
+      var t = debitAudio.currentTime;
+      [660, 440].forEach(function (frequency, i) {
+        var oscillator = debitAudio.createOscillator(), gain = debitAudio.createGain();
+        var start = t + i * .085;
+        oscillator.type = "sine"; oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.001, start);
+        gain.gain.exponentialRampToValueAtTime(.035, start + .025);
+        gain.gain.exponentialRampToValueAtTime(.001, start + .18);
+        oscillator.connect(gain); gain.connect(debitAudio.destination);
+        oscillator.start(start); oscillator.stop(start + .19);
+      });
+    } catch (_) {}
+  }
+  function debitNotice(host, amount, format) {
+    var notice = node("div", "ga-ai-debit-notice");
+    var copy = node("div", "ga-ai-debit-copy");
+    copy.append(node("strong", "", "درخواست هوشمند انجام شد"), node("small", "", "هزینه استفاده از هوش مصنوعی"));
+    var sound = node("button", "ga-ai-debit-control");
+    sound.type = "button";
+    function syncSound() {
+      var enabled = true;
+      try { enabled = localStorage.getItem("ga-ai-sound") !== "off"; } catch (_) {}
+      sound.textContent = enabled ? "صدا روشن" : "صدا خاموش";
+      sound.setAttribute("aria-pressed", String(enabled));
+    }
+    syncSound();
+    sound.addEventListener("click", function () {
+      try { localStorage.setItem("ga-ai-sound", sound.getAttribute("aria-pressed") === "true" ? "off" : "on"); } catch (_) {}
+      syncSound();
+    });
+    var close = node("button", "ga-ai-debit-control", "×");
+    close.type = "button"; close.setAttribute("aria-label", "بستن اعلان");
+    close.addEventListener("click", function () { notice.remove(); });
+    notice.append(copy, node("bdi", "ga-ai-debit-amount", "−" + format.format(amount) + " تومان"), sound, close);
+    host.append(notice);
+    var timer = setTimeout(function () { notice.remove(); }, 6500);
+    notice.addEventListener("focusin", function () { clearTimeout(timer); });
+    notice.addEventListener("focusout", function () { clearTimeout(timer); timer = setTimeout(function () { notice.remove(); }, 6500); });
+  }
   function showWalletReceipt(billing, root) {
     if (!billing || !Number.isSafeInteger(billing.available_irr) || billing.available_irr < 0 ||
         !Number.isSafeInteger(billing.charged_irr) || billing.charged_irr < 0) return;
@@ -264,13 +315,14 @@
     else {
       var start = performance.now();
       function tick(now) {
-        var t = Math.min(1, (now - start) / 650);
+        var t = Math.min(1, (now - start) / 1200);
         update(Math.round(initial + (target - initial) * (1 - Math.pow(1 - t, 3))));
         if (t < 1) walletAnimation = requestAnimationFrame(tick);
       }
       walletAnimation = requestAnimationFrame(tick);
     }
     if (!amount) return;
+    playDebitAudio();
     var receipt = node("div", "ga-ai-wallet-receipt", "−" + format.format(amount) + " تومان");
     var balance = balances.find(function (el) { var r = el.getBoundingClientRect(); return r.width && r.height && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; });
     var dialog = root.closest("dialog[open]") || root.querySelector("dialog[open]");
@@ -283,7 +335,8 @@
     }
     receipt.setAttribute("aria-hidden", "true");
     (dialog || document.body).append(receipt);
-    setTimeout(function () { receipt.remove(); }, reduced ? 2400 : 2100);
+    debitNotice(dialog || document.body, amount, format);
+    setTimeout(function () { receipt.remove(); }, reduced ? 4500 : 4800);
     var live = document.getElementById("ga-ai-wallet-announcement");
     if (!live) { live = node("div", "sr-only"); live.id = "ga-ai-wallet-announcement"; live.setAttribute("role", "status"); (dialog || document.body).append(live); }
     live.textContent = format.format(amount) + " تومان بابت هوش مصنوعی کسر شد. موجودی جدید " + format.format(target) + " تومان.";
@@ -369,6 +422,7 @@
         return;
       }
 
+      prepareDebitAudio();
       delete label.dataset.retry;
       var original = label.textContent;
       var lockedFields = [brief, audience, goal].filter(function (field) { return field && !field.disabled; });
@@ -426,9 +480,7 @@
         if (dialog && dialog.open) results.scrollIntoView({block:"start", behavior:"auto"});
         if (kind !== "planner" || !status.textContent.includes("اعمال شد")) {
           status.textContent = payload.cached ? readyStatus(kind, true) : kind === "creative" ? results.childElementCount.toLocaleString("fa-IR") + " پیشنهاد آماده است؛ انتخاب و بازبینی کنید." : readyStatus(kind, false);
-          if (!payload.cached && payload.billing && payload.billing.charged_irr > 0) {
-            status.textContent += (status.textContent ? " · " : "") + new Intl.NumberFormat("fa-IR").format(payload.billing.charged_irr / 10) + " تومان از کیف پولت کم شد.";
-          }
+
         }
       } catch (error) {
         status.textContent = controller.signal.aborted
