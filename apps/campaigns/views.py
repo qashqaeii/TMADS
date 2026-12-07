@@ -586,7 +586,6 @@ def campaign_wizard(request, campaign_id=None):
             )
     except Exception:
         pass
-    from apps.telegram_ads.services.ad_write import dry_run_create_ad
     from apps.telegram_ads.targeting.compatibility import placement_choices_for_target
     from apps.telegram_ads.targeting.validators import validate_studio_config
 
@@ -601,12 +600,10 @@ def campaign_wizard(request, campaign_id=None):
         ad_settings=campaign.ad_settings or {},
         strict=False,
     )
+    # Strict dry-run validation can perform a remote eligibility request for
+    # every selected bot. Never run it implicitly when rendering a draft.
+    # The existing submission preflight still performs strict validation.
     dry_run = None
-    if campaign.budget_irr and campaign.target_type:
-        try:
-            dry_run = dry_run_create_ad(campaign)
-        except Exception:
-            dry_run = None
 
     from apps.policies.services.engine import evaluate_campaign
     from apps.policies.services.serialize import serialize_policy_finding
