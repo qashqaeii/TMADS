@@ -289,7 +289,8 @@ def _missing_secrets() -> list[str]:
 
 MISSING_PRODUCTION_SECRETS = _missing_secrets()
 
-# Actual provider tariffs in IRR per million tokens. Set from the provider panel.
-ARVAN_AI_BILLING_MODEL = env("ARVAN_AI_BILLING_MODEL", default="")
-ARVAN_AI_INPUT_IRR_PER_MILLION = env("ARVAN_AI_INPUT_IRR_PER_MILLION", default="")
-ARVAN_AI_OUTPUT_IRR_PER_MILLION = env("ARVAN_AI_OUTPUT_IRR_PER_MILLION", default="")
+# Provider tariff baseline (IRR per million tokens): supplied Arvan catalog + 20%.
+# Override in deployment when verified rates change; billing model must match.
+ARVAN_AI_BILLING_MODEL = env("ARVAN_AI_BILLING_MODEL", default="Gemini-2.5-Flash-lite")
+ARVAN_AI_INPUT_IRR_PER_MILLION = env("ARVAN_AI_INPUT_IRR_PER_MILLION", default="384000")
+ARVAN_AI_OUTPUT_IRR_PER_MILLION = env("ARVAN_AI_OUTPUT_IRR_PER_MILLION", default="1536000")
