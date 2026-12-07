@@ -347,3 +347,36 @@ html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="4"
 html body.ga-reference-studio #campaign-studio .ga-budget-reference [hidden]{display:none!important}
 @container(max-width:600px){html body.ga-reference-studio #campaign-studio .ga-budget-reference .ga-budget-grid{grid-template-columns:1fr!important}}
 @media(max-width:600px){html body.ga-reference-studio #campaign-studio .ga-budget-reference .ga-budget-grid{grid-template-columns:1fr!important}.ga-budget-step{width:42px;height:44px}.ga-budget-amount-line{grid-template-columns:minmax(0,1fr) 42px 42px}.ga-budget-presets button{min-height:40px}}
+
+/* Budget final finish: compact cards and viewport-safe help. */
+html body.ga-reference-studio #campaign-studio .ga-budget-card{padding:10px!important;gap:6px!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-card::before{opacity:.55;height:48px}
+html body.ga-reference-studio #campaign-studio .ga-budget-icon{width:34px;height:34px;border-radius:10px;background:#eee8ff;color:#7544e8}
+html body.ga-reference-studio #campaign-studio .ga-budget-card-head h3,html body.ga-reference-studio #campaign-studio .ga-budget-card-head h3 label{font-size:.87rem!important;font-weight:750!important;color:#111c33!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-card-head p{font-size:.72rem}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-field-tip{width:24px!important;height:24px!important;display:inline-grid!important;place-items:center;color:#5676aa!important;background:#edf3ff!important;border-radius:8px!important;flex:none}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-field-tip:hover{background:#dceaff!important;color:#1264ef!important}
+html body.ga-reference-studio .ui-tip-pop.ui-tip-pop--studio{position:fixed!important;z-index:10000!important;width:max-content;max-inline-size:min(280px,calc(100vw - 24px));padding:10px 12px!important;border:1px solid #dfe7f3!important;border-radius:12px!important;background:#fff!important;color:#26364e!important;box-shadow:0 8px 26px #233f7024!important;font-size:12px!important;line-height:1.85!important;white-space:normal!important;text-align:start;direction:rtl;overflow-wrap:anywhere}
+html body.ga-reference-studio .ui-tip-pop.ui-tip-pop--studio::before,html body.ga-reference-studio .ui-tip-pop.ui-tip-pop--studio::after{display:none!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-presets button{font-size:.76rem;min-height:30px}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__add-link{min-height:34px!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__status-item{font-weight:650}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__datetime:focus-within{border-color:#80a8ff!important;box-shadow:0 0 0 3px #1264ef12!important}
+html body.ga-reference-studio .studio-jdp__backdrop{background:#17244066!important;backdrop-filter:blur(4px)}
+html body.ga-reference-studio .studio-jdp__dialog{width:min(360px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:none;direction:rtl}
+html body.ga-reference-studio .studio-jdp__card{background:linear-gradient(155deg,#f1f5ff,#fff 40%)!important;border:1px solid #dce5f4!important;border-radius:20px!important;padding:14px!important;box-shadow:0 20px 60px #17244038!important;color:#111c33}
+html body.ga-reference-studio .studio-jdp__head{padding:4px 2px 12px!important;display:flex;align-items:center;justify-content:space-between}
+html body.ga-reference-studio .studio-jdp__title{font-size:1.05rem!important;font-weight:800}
+html body.ga-reference-studio .studio-jdp__nav-btn{width:34px!important;height:34px!important;border:1px solid #dce5f4!important;background:#fff!important;border-radius:10px!important;color:#1264ef!important}
+html body.ga-reference-studio .studio-jdp__grid,html body.ga-reference-studio .studio-jdp__weekdays{gap:4px!important}
+html body.ga-reference-studio .studio-jdp__day{height:36px!important;border-radius:10px!important;border:0!important;font-variant-numeric:tabular-nums}
+html body.ga-reference-studio .studio-jdp__day:hover{background:#e8f0ff!important;color:#1264ef!important}
+html body.ga-reference-studio .studio-jdp__day.is-today:not(.is-selected){box-shadow:inset 0 0 0 1px #80a8ff!important;color:#1264ef}
+html body.ga-reference-studio .studio-jdp__day.is-selected{background:linear-gradient(145deg,#238af9,#1264ef)!important;color:white!important;box-shadow:0 3px 8px #1264ef33!important}
+html body.ga-reference-studio .studio-jdp__day.is-outside:not(.is-selected){color:#9ba8bd}
+html body.ga-reference-studio .studio-jdp__time{margin-top:10px!important;padding:10px!important;background:#f1f5fc;border-radius:12px;border:1px solid #e1e8f4}
+html body.ga-reference-studio .studio-jdp__time-input{border:1px solid #cdd9ed!important;border-radius:9px!important;background:#fff!important}
+html body.ga-reference-studio .studio-jdp__foot{padding-top:10px!important;gap:8px}
+html body.ga-reference-studio .studio-jdp__link{padding:8px 12px!important;border-radius:10px!important}
+html body.ga-reference-studio .studio-jdp__link--strong{background:linear-gradient(145deg,#238af9,#1264ef)!important;color:#fff!important;text-decoration:none!important}
+@media(max-height:500px){html body.ga-reference-studio .studio-jdp__day{height:28px!important}}

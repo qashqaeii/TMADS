@@ -380,6 +380,7 @@ def campaign_wizard(request, campaign_id=None):
             customer=customer,
             telegram_connection=default_connection(customer),
             name="کمپین جدید",
+            cpm_bid=Decimal("0.5"),
             wizard_version=2,
         )
         return redirect("campaigns:wizard", campaign_id=campaign.id)
@@ -564,7 +565,7 @@ def campaign_wizard(request, campaign_id=None):
     ton_rate_display = None
     min_budget_toman = 0
     budget_field_tip = (
-        "کل پولی که برای این تبلیغ کنار می‌گذارید، به تومان. مثلاً ۵۰۰٬۰۰۰ یعنی پانصد هزار تومان. "
+        "بودجه کل، سقف مبلغی است که برای مصرف تبلیغ در نظر می‌گیرید. "
         "وقتی این مبلغ تمام شود، تبلیغ دیگر نمایش داده نمی‌شود. حداقل بودجه معادل ۱ گرام است."
     )
     try:
@@ -580,7 +581,7 @@ def campaign_wizard(request, campaign_id=None):
         if min_budget_toman:
             min_fa = to_persian_digits(f"{min_budget_toman:,}".replace(",", "٬"))
             budget_field_tip = (
-                "کل پولی که برای این تبلیغ کنار می‌گذارید، به تومان. مثلاً ۵۰۰٬۰۰۰ یعنی پانصد هزار تومان. "
+                "بودجه کل، سقف مبلغی است که برای مصرف تبلیغ در نظر می‌گیرید. "
                 "وقتی این مبلغ تمام شود، تبلیغ دیگر نمایش داده نمی‌شود. "
                 f"حداقل بودجه معادل ۱ گرام است (حدود {min_fa} تومان با نرخ روز)."
             )

@@ -100,9 +100,10 @@
   }
 
   function todayJalali() {
-    var now = new Date();
-    var j = g2j(now.getFullYear(), now.getMonth() + 1, now.getDate());
-    return { jy: j.jy, jm: j.jm, jd: j.jd, hour: now.getHours(), minute: now.getMinutes() };
+    var parts = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Tehran",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+    var v = {}; parts.forEach(function(p){v[p.type]=Number(p.value);});
+    var j = g2j(v.year,v.month,v.day);
+    return {jy:j.jy,jm:j.jm,jd:j.jd,hour:v.hour,minute:v.minute};
   }
 
   function weekdaySat0(jy, jm, jd) {
@@ -178,6 +179,8 @@
       btn.className = "studio-jdp__day";
       btn.textContent = toFa(cell.jd);
       btn.setAttribute("role", "gridcell");
+      btn.setAttribute("aria-label", toFa(cell.jd) + " " + MONTHS[cell.jm - 1] + " " + toFa(cell.jy));
+      btn.setAttribute("aria-selected", "false");
       if (cell.outside) btn.classList.add("is-outside");
       if (
         state.selected &&
@@ -190,6 +193,7 @@
       }
       if (today.jy === cell.jy && today.jm === cell.jm && today.jd === cell.jd) {
         btn.classList.add("is-today");
+        btn.setAttribute("aria-current", "date");
       }
       btn.addEventListener("click", function () {
         var hour = state.selected ? state.selected.hour : 12;
@@ -223,10 +227,10 @@
       '<strong class="studio-jdp__title" data-jdp-title></strong>' +
       '<div class="studio-jdp__nav">' +
       '<button type="button" class="studio-jdp__nav-btn" data-jdp-prev aria-label="ماه قبل">' +
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       "</button>" +
       '<button type="button" class="studio-jdp__nav-btn" data-jdp-next aria-label="ماه بعد">' +
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       "</button>" +
       "</div></header>" +
       '<div class="studio-jdp__weekdays" aria-hidden="true"></div>' +
@@ -239,7 +243,7 @@
       "</div>" +
       '<footer class="studio-jdp__foot">' +
       '<button type="button" class="studio-jdp__link" data-jdp-clear>پاک کردن</button>' +
-      '<button type="button" class="studio-jdp__link studio-jdp__link--strong" data-jdp-done>بستن</button>' +
+      '<button type="button" class="studio-jdp__link studio-jdp__link--strong" data-jdp-done>تأیید تاریخ</button>' +
       "</footer></div></div>";
 
     var week = shell.querySelector(".studio-jdp__weekdays");

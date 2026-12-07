@@ -2,7 +2,7 @@
 {% load core_filters humanize ton_display static %}
 {% block page_title %}ساخت کمپین{% endblock %}
 {% block body_class %}{{ block.super }} ga-reference-dashboard ga-reference-studio{% endblock %}
-{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=6">{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=7">{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block extra_head %}{{ block.super }}{% if ai_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
 {% block page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-studio-premium.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-studio-refinements.css' %}">{% endblock %}
@@ -398,16 +398,7 @@
 
       {% elif step == 4 %}
       <section class="studio-finance ga-budget-reference" aria-label="بودجه، پیشنهاد و زمان‌بندی">
-        {% if ton_rate_display %}
-        <aside class="studio-finance__live-rate" aria-label="قیمت لحظه‌ای گرام">
-          <span class="studio-finance__live-rate-kicker">
-            {% include "includes/gram_icon.html" with size="xs" decorative=1 %}
-            قیمت گرام
-            {% if ton_rate_display.is_fresh %}<em>زنده</em>{% else %}<em class="is-stale">آخرین نرخ</em>{% endif %}
-          </span>
-          <strong class="tabnums">{{ ton_rate_display.irr_per_ton|irr_to_toman|format_count }} <small>تومان</small></strong>
-        </aside>
-        {% endif %}
+        
 
         <div class="studio-finance__columns ga-budget-grid">
               <section class="field studio-finance__row ga-budget-card ga-budget-total">
@@ -424,7 +415,7 @@
               </section>
               <section class="field studio-finance__row ga-budget-card ga-budget-daily" data-daily-cap-wrap><header class="ga-budget-card-head"><span class="ga-budget-icon">{% include "includes/lucide_icon.html" with name="calendar" size="md" %}</span><div><h3>سقف روزانه <small>(اختیاری)</small></h3><p>حداکثر هزینه در هر روز</p></div></header>
                 <div class="studio-finance__label-row">
-                  <label for="studio-control-17">سقف روزانه <small class="studio-finance__optional">(اختیاری)</small></label>
+                  <label for="studio-control-17">مبلغ روزانه</label>
                   {% include "campaigns/includes/studio_field_tip.html" with label="سقف روزانه" tip="حداکثر مبلغ روزانه به تومان. خالی = بدون سقف روزانه." %}
                   <button type="button" class="studio-finance__text-action" data-daily-cap-clear {% if not campaign.daily_cap_irr %}hidden{% endif %}>حذف</button>
                 </div>
@@ -435,13 +426,13 @@
                 </div>
                 <button type="button" class="studio-finance__add-link" data-daily-cap-add {% if campaign.daily_cap_irr %}hidden{% endif %}>+ افزودن سقف روزانه</button>
               </section>
-              <section class="studio-finance__row ga-budget-card ga-budget-cpm" data-cpm-field><header class="ga-budget-card-head"><span class="ga-budget-icon">{% include "includes/lucide_icon.html" with name="target" size="md" %}</span><div><h3>پیشنهاد هر هزار نمایش (CPM)</h3><p>پیشنهاد هزینه نمایش تبلیغ</p></div></header>
+              <section class="studio-finance__row ga-budget-card ga-budget-cpm" data-cpm-field><header class="ga-budget-card-head"><span class="ga-budget-icon">{% include "includes/lucide_icon.html" with name="target" size="md" %}</span><div><h3>پیشنهاد هر هزار نمایش (CPM)</h3><p>مقادیر اعشاری مانند ۰٫۵ گرام نیز قابل ورود است.</p></div></header>
                 <div class="studio-finance__label-row">
-                  <label for="studio-control-18">پیشنهاد هر هزار نمایش (CPM)</label>
+                  <label for="studio-control-18">مبلغ پیشنهادی</label>
                   {% include "campaigns/includes/studio_field_tip.html" with label="هزینه پیشنهادی هر هزار نمایش" tip="برای هر هزار نمایش چند گرام حاضرید بپردازید. عدد بالاتر معمولاً شانس دیده شدن را بیشتر می‌کند." %}
                 </div>
                 <div class="ga-budget-amount-line"><div class="studio-finance__control studio-finance__control--bid">
-                  <input type="hidden" name="cpm_bid" value="{{ campaign.cpm_bid|default:'1' }}" data-money-raw>
+                  <input type="hidden" name="cpm_bid" value="{{ campaign.cpm_bid|default_if_none:'0.5' }}" data-money-raw>
                   <input id="studio-control-18" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" dir="ltr" data-money-input data-money-kind="decimal" data-cpm-input aria-describedby="studio-control-18-unit" placeholder="۰٫۵۰">
                   <span class="studio-finance__unit" id="studio-control-18-unit">گرام</span>
                 </div><button type="button" class="ga-budget-step" data-budget-target="studio-control-18" data-budget-delta="-0.1" aria-label="کاهش پیشنهاد هزینه">−</button><button type="button" class="ga-budget-step" data-budget-target="studio-control-18" data-budget-delta="0.1" aria-label="افزایش پیشنهاد هزینه">+</button></div>
@@ -702,7 +693,7 @@
     {% include "campaigns/includes/studio_preview.html" %}
   </div>
 </div>
-<script src="{% static 'js/studio-jalali-picker.js' %}"></script>
+<script src="{% static 'js/studio-jalali-picker.js' %}?v=2"></script>
 <script src="{% static 'js/ad-studio.js' %}"></script>
 {% if step == 3 %}<script defer src="{% static 'js/studio-emoji.js' %}"></script>{% endif %}
 <script defer src="{% static 'js/ui-studio.js' %}?v=2"></script>
