@@ -21,7 +21,7 @@
     </header>
     {% if row.kind == "chips" %}
     <textarea class="targeting-board__clipboard-src" hidden readonly aria-hidden="true">{{ row.copy_all }}</textarea>
-    <ul class="targeting-grid" role="list">
+    <div class="ga-target-tools" hidden data-target-tools><label><span class="sr-only">جستجو در {{ row.label }}</span><input type="search" data-target-search placeholder="جستجو در فهرست…" autocomplete="off"></label><span data-target-count aria-live="polite"></span></div><ul class="targeting-grid" role="list">
       {% for item in row.items %}
       <li class="targeting-grid__cell">
         <button type="button" class="targeting-card" data-targeting-copy-one="{{ item.copy|escape }}" title="کپی {{ item.copy }}">
@@ -42,7 +42,7 @@
         </button>
       </li>
       {% endfor %}
-    </ul>
+    </ul><div class="ga-target-pagination" data-target-pagination hidden><button type="button" class="btn btn-ghost btn-sm" data-target-more>نمایش موارد بیشتر</button><button type="button" class="btn btn-ghost btn-sm" data-target-less hidden>نمایش کمتر</button></div><p data-target-empty hidden class="muted">موردی مطابق جستجو یافت نشد.</p>
     {% else %}
     <p class="targeting-board__text" dir="auto">{{ row.value }}</p>
     {% endif %}

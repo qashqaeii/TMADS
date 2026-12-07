@@ -34,6 +34,31 @@
     }, 1400);
   }
 
+  function initTargetLists() {
+    document.querySelectorAll("#campaign-panel-targeting .targeting-board__section").forEach(function(section) {
+      var tools = section.querySelector("[data-target-tools]");
+      var items = Array.from(section.querySelectorAll(".targeting-grid__cell"));
+      if (!tools || !items.length || tools.dataset.ready) return;
+      tools.dataset.ready = "1";
+      var search = tools.querySelector("[data-target-search]"), count = tools.querySelector("[data-target-count]");
+      var pager = section.querySelector("[data-target-pagination]"), more = pager.querySelector("[data-target-more]"), less = pager.querySelector("[data-target-less]"), empty = section.querySelector("[data-target-empty]");
+      var limit = 12;
+      var normalize = function(s) { return s.toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").trim(); };
+      function render() {
+        var q = normalize(search.value), matches = items.filter(function(item) { return normalize(item.textContent).includes(q); });
+        var visible = new Set(matches.slice(0,limit));
+        items.forEach(function(item) { item.hidden = !visible.has(item); });
+        count.textContent = Math.min(limit,matches.length).toLocaleString("fa-IR") + " از " + matches.length.toLocaleString("fa-IR");
+        more.hidden = matches.length <= limit; less.hidden = limit <= 12; pager.hidden = more.hidden && less.hidden; empty.hidden = matches.length !== 0;
+      }
+      tools.hidden = false;
+      search.addEventListener("input",function(){limit=12;render();});
+      more.addEventListener("click",function(){limit+=12;render();});
+      less.addEventListener("click",function(){limit=12;render();search.focus();});
+      render();
+    });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded",initTargetLists); else initTargetLists();
   document.addEventListener("click", function (ev) {
     var allBtn = ev.target.closest("[data-targeting-copy-all-btn]");
     if (allBtn) {

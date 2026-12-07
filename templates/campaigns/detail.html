@@ -5,7 +5,7 @@
 {% block charts_head %}
 {% include "includes/charts_exec_scripts.html" %}
 {% endblock %}
-{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=4"><link rel="stylesheet" href="{% static 'css/gramads-budget-modal.css' %}?v=2">{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=4"><link rel="stylesheet" href="{% static 'css/gramads-budget-modal.css' %}?v=2"><link rel="stylesheet" href="{% static 'css/gramads-detail-secondary.css' %}?v=1">{% endblock %}
 {% block body_class %}{{ block.super }} ga-campaign-detail-page{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
@@ -489,9 +489,11 @@
               <p class="campaign-detail-panel__hint muted">بر اساس آخرین آمار دریافت‌شده از تلگرام</p>
             </div>
           </header>
-          <div class="campaign-finance-meter">
-            {% include "includes/campaign_budget_band.html" with slim=1 %}
-          </div>
+          <div class="ga-finance-meter-premium">
+<div class="ga-analysis-ring" style="--consumed:{{ budget.spent_percent|floatformat:'1u' }}%;" role="img" aria-label="{{ budget.spent_percent|floatformat:1|persian_digits }} درصد مصرف شده"><div><strong>{{ budget.spent_percent|floatformat:1|persian_digits }}٪</strong><small>مصرف شده</small></div></div>
+<dl><div><dt>کل اعتبار</dt><dd>{% ton_amount budget.total_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div><div><dt>مصرف‌شده</dt><dd>{% ton_amount budget.spent_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div><div><dt>باقی‌مانده</dt><dd>{% ton_amount budget.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div>{% if budget.daily_spent_budget is not None %}<div><dt>مصرف امروز</dt><dd>{% ton_amount budget.daily_spent_budget exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div>{% endif %}</dl>
+</div>{% if budget.consumption_tone == "depleted" %}<p class="ga-analysis-depleted">اعتبار تبلیغ به پایان رسیده است.</p>{% endif %}
+<a class="btn btn-primary ga-finance-manage" data-remote-modal-open="budget" aria-haspopup="dialog" href="{% url 'campaigns:remote_management' campaign.id %}?scope=budget">مدیریت بودجه</a>
         </section>
         {% endif %}
         <section class="campaign-detail-panel campaign-detail-panel--finance-order motion-reveal">
@@ -571,7 +573,7 @@
                 <span class="status status--pill status--compact {{ h.to_status|campaign_status_class }}">{{ h.to_status|campaign_status_label }}</span>
               </div>
               {% if h.note %}<p class="campaign-history-timeline__note">{% if "Operator recovery after central balance" in h.note %}نتیجه ارسال بررسی شد و کمپین برای ادامه آماده شد.{% else %}{{ h.note }}{% endif %}</p>{% endif %}
-              <time class="campaign-history-timeline__time muted tabnums">{{ h.created_at|jalali_datetime }}</time>
+              <time datetime="{{ h.created_at|date:'c' }}" class="campaign-history-timeline__time muted tabnums">{{ h.created_at|jalali_datetime }}</time>
             </div>
           </li>
           {% endfor %}
@@ -730,7 +732,7 @@
     {% endif %}
   })();
   </script>
-  <script src="{% static 'js/targeting-board.js' %}"></script>
+  <script src="{% static 'js/targeting-board.js' %}?v=2"></script>
   {% if budget.has_remote %}
   <dialog id="campaign-remote-dialog" class="ui-dialog campaign-remote-dialog" aria-labelledby="campaign-remote-dialog-title">
     <header class="remote-modal-header">
