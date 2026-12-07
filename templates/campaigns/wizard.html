@@ -2,7 +2,7 @@
 {% load core_filters humanize ton_display static %}
 {% block page_title %}ساخت کمپین{% endblock %}
 {% block body_class %}{{ block.super }} ga-reference-dashboard ga-reference-studio{% endblock %}
-{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=2">{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=3">{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block extra_head %}{{ block.super }}{% if ai_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
 {% block page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-studio-premium.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-studio-refinements.css' %}">{% endblock %}
@@ -144,15 +144,15 @@
       {% endif %}
 
       {% if campaign.target_type == 'search' %}
-      <div data-search-chips data-max="10">
-        <label for="studio-control-3">عبارت‌های جستجوی مشتریان</label><p class="field-help">هر عبارت را جداگانه وارد کنید و «افزودن» را بزنید؛ مثلاً خرید گوشی یا آموزش زبان.</p>
+      <section class="ga-studio-search-card" data-search-chips data-max="10" aria-labelledby="ga-studio-search-label">
+        <label id="ga-studio-search-label" for="studio-control-3">عبارت‌های جستجوی مشتریان</label><p class="field-help">هر عبارت را جداگانه وارد کنید و «افزودن» را بزنید؛ مثلاً خرید گوشی یا آموزش زبان.</p>
         <div class="catalog-row"><input id="studio-control-3" type="text" data-search-chip-input placeholder="مثلاً خرید گوشی" dir="auto" autocomplete="off"><button type="button" class="btn btn-ghost btn-sm" data-search-add>افزودن</button></div>
-        <p class="muted" data-search-counter style="margin:.35rem 0 0">۰ از ۱۰ کلمه</p>
+        <p class="muted" data-search-counter style="margin:.35rem 0 0">۰ از ۱۰ عبارت جستجو</p>
         <ul class="chip-list" data-search-chip-list></ul>
         <input type="hidden" name="search_queries_json" data-search-chip-hidden value="{{ search_queries_json|escape }}">
-      </div>
+      </section>
       {% elif campaign.target_type == 'bots' %}
-      <div class="field bot-target-studio" data-bot-selector>
+      <div class="field bot-target-studio ga-studio-catalog-card" data-bot-selector>
         <label class="sr-only" for="studio-bots">آدرس ربات محل نمایش تبلیغ</label>
         <div class="catalog-row">
           <input id="studio-bots" type="text" data-bot-input dir="ltr" placeholder="@examplebot / https://t.me/examplebot" autocomplete="off" spellcheck="false">
@@ -180,6 +180,7 @@
       </div>
       {% elif campaign.target_type == 'channels' %}
       <input type="hidden" name="channel_mode" value="{{ campaign.targeting.config.channel_mode|default:'language' }}" data-channel-mode-inferred>
+      <div class="ga-studio-audience-grid">
       <div class="field" data-channel-lang-field data-multiselect data-field="language_codes" data-catalog='{{ catalog_languages_json|escape }}' data-kind="language" data-default="{% if campaign.targeting and campaign.targeting.config.language_codes or campaign.targeting and campaign.targeting.config.channel_ids %}{% else %}fa{% endif %}">
         <label for="studio-control-5">زبان کانال‌ها (اختیاری)</label>
         <input id="studio-control-5" type="search" data-ms-search placeholder="انتخاب زبان…" dir="auto" aria-controls="catalog-options-5" aria-expanded="false" aria-describedby="catalog-status-5 channel-lang-exclusive-hint" autocomplete="off">
@@ -205,7 +206,8 @@
           {% if campaign.targeting %}{% for tid in campaign.targeting.config.topic_ids %}<input type="hidden" name="topic_ids" value="{{ tid }}">{% endfor %}{% endif %}
         </div>
       </div>
-      <div class="field" data-channel-selector>
+      </div>
+      <div class="field ga-studio-catalog-card" data-channel-selector>
         <label for="studio-channels">کانال‌های مشخص (اختیاری)</label>
         <span class="catalog-row"><input id="studio-channels" type="text" data-channel-input dir="ltr" placeholder="t.me/channel"><button type="button" class="btn btn-ghost btn-sm" data-channel-add>افزودن</button></span>
         <ul class="chip-list" data-channel-chip-list></ul>
@@ -227,6 +229,7 @@
         </section>
         <p class="field-help">اگر کانال مشخص انتخاب شود، فیلد زبان باید خالی باشد.</p>
       </div>
+      <div class="ga-studio-audience-grid">
       <div class="field field--compact" data-multiselect data-field="exclude_topic_ids" data-catalog='{{ catalog_topics_json|escape }}' data-kind="topic">
         <label for="excluded-channel-topic">موضوع‌های حذف‌شده (اختیاری)</label>
         <input id="excluded-channel-topic" type="search" data-ms-search placeholder="انتخاب موضوع برای حذف…" autocomplete="off">
@@ -240,7 +243,9 @@
         <textarea id="studio-control-7" name="exclude_channel_ids" rows="2" dir="ltr" placeholder="t.me/channel">{% if campaign.targeting %}{% for c in campaign.targeting.config.exclude_channel_ids %}{{ c }}
 {% endfor %}{% endif %}</textarea>
       </div>
+      </div>
       {% elif campaign.target_type == 'users' %}
+      <div class="ga-studio-audience-grid">
       <div class="field" data-multiselect data-field="country_codes" data-catalog='{{ catalog_countries_json|escape }}' data-kind="country">
         <label for="studio-control-8">کشور مخاطب</label>
         <input id="studio-control-8" type="search" data-ms-search placeholder="انتخاب کشور…" dir="auto" aria-controls="catalog-options-8" aria-expanded="false" aria-describedby="catalog-status-8" autocomplete="off">
@@ -298,10 +303,12 @@
           <option value="desktop" {% if campaign.targeting.config.device == 'desktop' %}selected{% endif %}>کامپیوتر</option>
         </select>
       </div>
+      </div>
       <label class="choice-card">
         <input type="checkbox" name="political_channels_only" value="1" {% if campaign.targeting.config.political_channels_only %}checked{% endif %}>
         فقط در کانال‌های مرتبط با سیاست و حوادث نمایش داده شود
       </label>
+      <div class="ga-studio-audience-grid">
       <div class="field" data-multiselect data-field="exclude_topic_ids" data-catalog='{{ catalog_topics_json|escape }}' data-kind="topic">
         <label for="excluded-user-topic">موضوع‌های حذف‌شده (اختیاری)</label>
         <input id="excluded-user-topic" type="search" data-ms-search placeholder="انتخاب موضوع برای حذف…" autocomplete="off">
@@ -314,6 +321,7 @@
         <label for="user-channel-excluded">حذف مخاطب کانال‌ها (اختیاری)</label>
         <textarea id="user-channel-excluded" name="exclude_channel_ids" rows="2" dir="ltr" placeholder="t.me/channel">{% if campaign.targeting %}{% for c in campaign.targeting.config.exclude_channel_ids %}{{ c }}
 {% endfor %}{% endif %}</textarea>
+      </div>
       </div>
       <label class="choice-card">
         <input type="checkbox" name="exclude_political_channels" value="1" {% if campaign.targeting.config.exclude_political_channels %}checked{% endif %}>
@@ -539,6 +547,7 @@
       <section class="studio-final" aria-label="نگاه آخر">
         <div class="studio-final__layout">
           <div class="studio-final__main">
+            <h3 class="ga-studio-section-title">{% include "includes/lucide_icon.html" with name="clipboard-check" size="sm" %} خلاصه کمپین</h3>
             <dl class="studio-review" aria-label="خلاصه تبلیغ">
               {% if campaign.name %}
               <div class="studio-review__row">

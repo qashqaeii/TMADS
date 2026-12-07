@@ -9,7 +9,7 @@ from apps.campaigns.models import Campaign
 @pytest.mark.parametrize(
     ("step", "heading", "field"),
     [
-        (1, "تبلیغ کجا نمایش داده شود؟", 'name="target_type"'),
+        (1, "نوع تبلیغ را انتخاب کنید", 'name="target_type"'),
         (2, "تبلیغ در کدام کانال‌ها نمایش داده شود؟", 'data-field="language_codes"'),
         (3, "محتوای تبلیغ را آماده کنید", 'name="ad_text"'),
         (4, "بودجه و زمان نمایش را تعیین کنید", 'name="budget_toman"'),
@@ -43,6 +43,12 @@ def test_campaign_studio_renders_premium_guided_steps(client, customer_user, ste
     assert "telegramWallpaper" in html
     assert "campaign-studio-premium" in html
     assert "campaign-studio-refinements" in html
+    assert "gramads-studio-reference.css" in html
+    assert "ga-reference-studio" in html
+    if step == 2:
+        assert "ga-studio-audience-grid" in html
+    if step == 5:
+        assert "ga-studio-section-title" in html
     assert heading in html
     assert field in html
     assert html.count('aria-current="step"') == 1
