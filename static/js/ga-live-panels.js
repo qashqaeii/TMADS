@@ -43,6 +43,9 @@
     if (t && title) t.textContent = title;
     if (d && text) d.textContent = text;
     el.classList.toggle("ga-live-overlay--passive", !!passive);
+    var host = passive && document.querySelector("#main-content");
+    if (el.parentNode !== (host || document.body)) (host || document.body).appendChild(el);
+    el.classList.toggle("ga-live-overlay--main", !!host);
     el.classList.add("is-active");
     el.setAttribute("aria-hidden", "false");
   }

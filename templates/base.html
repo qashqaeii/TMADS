@@ -47,6 +47,7 @@
   {% block workspace_design %}{% endblock %}
   {# Global icon rules must be last so every page uses the same glyph-only treatment. #}
   <link rel="stylesheet" href="{% static 'css/gramads-icon-system.css' %}">
+  {% block final_page_styles %}{% endblock %}
   <script defer src="{% static 'js/ga-live-panels.js' %}"></script>
 </head>
 <body class="app-body ui-final {% block body_class %}{% endblock %}">

@@ -171,3 +171,7 @@
     animation: none;
   }
 }
+
+/* Passive notifications are anchored to the main column, not the sidebar. */
+html body.ui-final #main-content{position:relative;}
+html body.ui-final #main-content > .ga-live-overlay--main.ga-live-overlay--passive{position:absolute!important;inset:12px auto auto 50%!important;transform:translateX(-50%);width:min(340px,calc(100% - 24px))!important;z-index:90;transition:opacity .15s ease,visibility .15s ease;pointer-events:none;}

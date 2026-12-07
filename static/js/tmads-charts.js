@@ -279,7 +279,7 @@
     const impressionsSeries = {
       name: "نمایش",
       type: useArea ? "line" : "bar",
-      smooth: dashboardHome ? 0.35 : true,
+      smooth: dashboardHome ? 0.45 : true,
       data: data.impressions,
       showSymbol: !portfolio && lbl.length <= 16,
       symbolSize: 7,
@@ -457,11 +457,11 @@
             data: legendItems,
             top: 2,
             left: "center",
-            itemGap: 18,
-            itemWidth: 16,
-            itemHeight: 8,
+            itemGap: 14,
+            itemWidth: 9,
+            itemHeight: 9,
             textStyle: { color: COLORS.muted, fontFamily: FA_FONT, fontSize: 11 },
-            icon: "roundRect",
+            icon: "circle",
           }
         : {
             type: overviewMini || analyticsMode ? "plain" : "scroll",
@@ -811,7 +811,7 @@
       portfolio: true,
       dashboardHome,
       grid: dashboardHome
-        ? { bottom: 26, top: 36, left: 8, right: 8 }
+        ? { bottom: 26, top: 36, left: 14, right: 14 }
         : { bottom: 48, top: 32, left: 8, right: 8 },
     });
   }

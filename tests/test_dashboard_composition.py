@@ -59,4 +59,7 @@ def test_overview_reference_design(client, customer_user):
     assert 'data-lucide-host="eye"' in html
     assert 'data-lucide="eye"' in html
     assert "فعالیت اخیر" in html
-    assert html.count("ga-home-metric-icon") == 4
+    assert html.count("ga-ref-kpi-icon") == 4
+    assert "ga-ref-kpis" in html
+    assert "wallet-reference.svg" in html
+    assert "gramads-dashboard-reference.css" in html

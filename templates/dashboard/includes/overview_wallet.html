@@ -1,45 +1,6 @@
-{% load core_filters %}
-{% load static %}
-<aside class="ga-home-panel ga-home-wallet ga-signature-wallet-card" aria-label="کیف پول">
-  <header class="ga-home-wallet-head">
-    <h2 class="ga-home-panel-title ga-home-wallet-title">
-      {% include "includes/gramads_workspace_icon.html" with name="wallet" size="sm" %}
-      <span>کیف پول</span>
-    </h2>
-    {% with total=wallet.available_irr|add:wallet.reserved_irr %}
-    {% if not total %}<span class="ga-home-wallet-badge">خالی</span>{% endif %}
-    {% endwith %}
-  </header>
-  {% with total=wallet.available_irr|add:wallet.reserved_irr %}
-  {% if total %}
-  <div class="ga-home-wallet-bar" role="img" aria-label="نسبت اعتبار قابل استفاده و اعتبار رزروشده">
-    <span class="ga-home-wallet-bar-seg ga-home-wallet-bar-seg--avail" style="flex: {% widthratio wallet.available_irr total 100 %}"></span>
-    <span class="ga-home-wallet-bar-seg ga-home-wallet-bar-seg--reserved" style="flex: {% widthratio wallet.reserved_irr total 100 %}"></span>
-  </div>
-  {% endif %}
-  {% endwith %}
-  <div class="ga-ref-wallet-visual" aria-hidden="true"><img src="{% static 'img/backgrounds/glass-wallet.webp' %}" alt=""></div>
-  <dl class="ga-home-wallet-rows">
-    <div class="ga-home-wallet-row ga-home-wallet-available">
-      <dt>موجودی قابل استفاده</dt>
-      <dd class="tabnums"><b>{{ wallet.available_irr|irr_to_toman|format_irr }}</b> <span class="ga-home-wallet-unit">تومان</span></dd>
-    </div>
-    <div class="ga-home-wallet-row">
-      <dt>رزرو سفارش‌ها</dt>
-      <dd class="tabnums">{{ wallet.reserved_irr|irr_to_toman|format_irr }} <span class="ga-home-wallet-unit">تومان</span></dd>
-    </div>
-  </dl>
-  {% with total=wallet.available_irr|add:wallet.reserved_irr %}
-  {% if not total %}
-  <p class="ga-home-wallet-zero">برای تبلیغات مدیریت‌شده می‌توانید کیف پول خود را شارژ کنید.</p>
-  {% endif %}
-  {% endwith %}
-  <div class="ga-home-wallet-actions">
-    <a class="btn btn-primary btn-sm" href="{% url 'finance:topup' %}">{% include "includes/gramads_workspace_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a>
-    <a class="btn btn-ghost btn-sm" href="{% url 'finance:wallet' %}">جزئیات</a>
-  </div>
-  <nav class="ga-home-wallet-links" aria-label="پیوندهای مالی">
-    <a href="{% url 'finance:transactions' %}">{% include "includes/gramads_workspace_icon.html" with name="credit-card" %} تراکنش‌ها</a>
-    <a href="{% url 'finance:invoices' %}">{% include "includes/gramads_workspace_icon.html" with name="file-text" %} فاکتورها</a>
-  </nav>
+{% load core_filters static %}
+<aside class="ga-ref-card ga-ref-wallet" aria-label="کیف پول">
+<header class="ga-ref-card-head"><div><h2 class="ga-ref-card-title">{% include "includes/lucide_icon.html" with name="wallet" size="md" %} کیف پول</h2><p class="ga-ref-subtitle">موجودی قابل استفاده</p></div></header>
+<div class="ga-ref-wallet-body"><img class="ga-ref-wallet-art" src="{% static 'img/dashboard/wallet-reference.svg' %}" alt="" aria-hidden="true"><div class="ga-ref-wallet-balance"><bdi>{{ wallet.available_irr|irr_to_toman|format_irr }}</bdi><small>تومان</small>{% if wallet.reserved_irr %}<p>رزرو سفارش‌ها: {{ wallet.reserved_irr|irr_to_toman|format_irr }} تومان</p>{% endif %}</div></div>
+<div class="ga-ref-wallet-actions"><a class="ga-ref-primary" href="{% url 'finance:topup' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a><a class="ga-ref-secondary" href="{% url 'finance:wallet' %}">{% include "includes/lucide_icon.html" with name="list" size="sm" %} جزئیات</a></div>
 </aside>
