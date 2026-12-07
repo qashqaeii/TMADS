@@ -160,9 +160,9 @@ def test_creative_variants_accept_angled_objects_and_legacy_strings(monkeypatch,
         captured.update({"feature": feature, "context": context, "system": system})
         return validate({
             "variants": [
-                {"text": "یادگیری زبان را با تمرین روزانه کوتاه شروع کنید.", "angle": "benefit"},
-                "نسخه شفاف و مستقیم برای مخاطب هدف.",
-                {"text": "همین امروز مسیر یادگیری خودتان را بسازید.", "angle": "action"},
+                {"text": "یادگیری زبان را با دوره فشرده ویژه مبتدی‌ها آغاز کنید 📚 تمرین‌های کوتاه روزانه را در برنامه خود جای دهید و برای آشنایی با شیوه آموزش و جزئیات دوره اقدام کنید 🎯", "angle": "benefit"},
+                "دوره فشرده زبان برای مبتدی‌ها فرصتی برای تمرین کوتاه روزانه است 📚 با شیوه آموزش و جزئیات برنامه آشنا شوید و مسیر یادگیری زبان را با تمرین منظم دنبال کنید 🎯",
+                {"text": "برای شروع یادگیری زبان، جزئیات دوره فشرده ویژه مبتدی‌ها را بررسی کنید 📚 با برنامه تمرین کوتاه روزانه آشنا شوید و برای انتخاب مسیر آموزشی خود اقدام کنید 🎯", "angle": "action"},
                 {"text": "این متن باید رد شود چون https://bad.example دارد", "angle": "trust"},
             ]
         }), False
@@ -171,7 +171,7 @@ def test_creative_variants_accept_angled_objects_and_legacy_strings(monkeypatch,
     result, cached = features.creative_variants(
         customer_profile,
         campaign,
-        "دوره فشرده زبان برای مبتدی‌ها",
+        "دوره فشرده زبان برای مبتدی‌ها با تمرین کوتاه روزانه",
         "",
     )
 
@@ -179,7 +179,7 @@ def test_creative_variants_accept_angled_objects_and_legacy_strings(monkeypatch,
     assert captured["feature"] == "creative"
     assert "senior Persian copy chief" in captured["system"]
     assert result["variants"][0]["angle"] == "مزیت‌محور"
-    assert result["variants"][1]["text"] == "نسخه شفاف و مستقیم برای مخاطب هدف."
+    assert result["variants"][1]["text"] == "دوره فشرده زبان برای مبتدی‌ها فرصتی برای تمرین کوتاه روزانه است 📚 با شیوه آموزش و جزئیات برنامه آشنا شوید و مسیر یادگیری زبان را با تمرین منظم دنبال کنید 🎯"
     assert "angle" not in result["variants"][1]
     assert result["variants"][2]["angle"] == "دعوت به اقدام"
     assert all("http" not in item["text"] for item in result["variants"])
@@ -324,3 +324,19 @@ def test_campaign_planner_endpoint_is_explicit_and_step_scoped(client, customer_
         {"brief": "معرفی محصول"},
     )
     assert response.status_code == 409
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("یادگیری زبان را با دوره فشرده ویژه مبتدی‌ها آغاز کنید 📚 تمرین‌های کوتاه روزانه را در برنامه خود جای دهید و برای آشنایی با شیوه آموزش و جزئیات دوره اقدام کنید 🎯", True),
+    ("متن کوتاه 📚 برای یادگیری 🎯", False),
+    ("📚 یادگیری زبان را با دوره فشرده ویژه مبتدی‌ها آغاز کنید تمرین‌های کوتاه روزانه را در برنامه خود جای دهید و برای آشنایی با شیوه آموزش و جزئیات دوره اقدام کنید 🎯", False),
+    ("یادگیری زبان را با دوره فشرده ویژه مبتدی‌ها آغاز کنید تمرین‌های کوتاه روزانه را در برنامه خود جای دهید و برای آشنایی با شیوه آموزش و جزئیات دوره اقدام کنید 🎯", False),
+    ("یادگیری زبان را با دوره فشرده ویژه مبتدی‌ها آغاز کنید 📚 تمرین‌های کوتاه روزانه را در برنامه خود جای دهید و برای آشنایی با شیوه آموزش و جزئیات دوره اقدام کنید 📚", False),
+    ("یادگیری زبان را با دوره فشرده ویژه مبتدی‌ها آغاز کنید 📚 🎁 🎯 تمرین‌های کوتاه روزانه را در برنامه خود جای دهید و برای آشنایی با شیوه آموزش و جزئیات دوره اقدام کنید 🎯", False),
+    ("یادگیری زبان را با دوره فشرده ویژه مبتدی‌ها آغاز کنید؟ 📚 تمرین‌های کوتاه روزانه را در برنامه خود جای دهید و برای آشنایی با شیوه آموزش و جزئیات دوره اقدام کنید 🎯", False),
+    ("یادگیری زبان را با دوره فشرده ویژه مبتدی‌ها آغاز کنید 📚 تمرین‌های کوتاه روزانه را در برنامه خود جای دهید و برای آشنایی با شیوه آموزش و جزئیات دوره اقدام کنید 🎯 توضیحات بسیار طولانی و اضافی", False),
+])
+def test_creative_copy_format_contract(text, expected):
+    from apps.ai.features import creative_copy_format_ok
+
+    assert creative_copy_format_ok(text) is expected
