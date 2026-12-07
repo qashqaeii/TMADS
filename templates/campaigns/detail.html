@@ -222,36 +222,14 @@
       {% include "campaigns/includes/performance_badges.html" %}
     </div>
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-advisor" aria-labelledby="campaign-tab-advisor" x-show="tab === 'advisor'" x-cloak>
-      <section class="ga-advisor" aria-label="مشاور کمپین">
-        <header class="ga-advisor-head"><div><h2>برای نتیجه بهتر، قدم بعدی چیه؟</h2><p>نتیجه این کمپین رو مرور کن و برای اجرای بعدی تصمیم بگیر.</p></div><span class="status {{ campaign.status|campaign_status_class }}">{{ campaign.get_status_display }}</span></header>
-        <dl class="ga-advisor-metrics">
-          <div><dt>نمایش</dt><dd>{% if metrics.has_impressions %}{{ metrics.impressions|format_count }}{% else %}—{% endif %}</dd></div>
-          <div><dt>کلیک</dt><dd>{% if metrics.has_clicks %}{{ metrics.clicks|format_count }}{% else %}—{% endif %}</dd></div>
-          <div><dt>نرخ کلیک</dt><dd>{% if metrics.has_ctr %}{{ metrics.ctr|persian_digits }}٪{% else %}—{% endif %}</dd></div>
-          <div><dt>اقدام ثبت‌شده</dt><dd>{% if metrics.has_actions and metrics.action_type %}{{ metrics.actions|format_count }}{% else %}—{% endif %}</dd></div>
-        </dl>
-        <p class="ga-advisor-source">آمار کل دوره از تلگرام{% if metrics.last_updated %} · آخرین دریافت: {{ metrics.last_updated|jalali_datetime }}{% endif %} · خط تیره یعنی داده ناموجود</p>
-        {% if ai_campaign_ready %}
-        <div class="ga-advisor-deep"><div class="ga-cockpit-ai-grid">
-          {% include "campaigns/includes/ai_analysis.html" %}
-        </div></div>
-        {% elif ai_analysis_available %}<p class="ga-advisor-source">برای تحلیل هوشمند، آمار معتبر کمپین و دسترسی به سرویس لازمه.</p>{% endif %}
-        <section class="ga-advisor-plan">
-          <h3>پیشنهادهای عملی برای تو</h3>
-          {% for item in performance_recommendations %}
-          <article class="ga-advisor-step ga-advisor-step--{{ item.tone }}">
-            <span class="ga-advisor-number" aria-hidden="true">{{ forloop.counter|persian_digits }}</span>
-            <div><h4>{{ item.title }}</h4><p>{{ item.body }}</p><p class="ga-advisor-next"><strong>قدم بعدی:</strong> {{ item.next_step }}</p>
-            {% if item.target == "budget" and budget.has_remote %}<a class="btn btn-ghost btn-sm" data-remote-modal-open="budget" aria-haspopup="dialog" href="{% url 'campaigns:remote_management' campaign.id %}?scope=budget">مدیریت بودجه</a>{% endif %}
-            {% if item.target == "management" and budget.has_remote %}<a class="btn btn-ghost btn-sm" data-remote-modal-open="management" aria-haspopup="dialog" href="{% url 'campaigns:remote_management' campaign.id %}">مدیریت تبلیغ</a>{% endif %}
-            </div>
-          </article>
-          {% empty %}<p class="muted">پس از اتصال تبلیغ به تلگرام، پیشنهادهای متناسب با آمار اینجا نمایش داده می‌شن.</p>{% endfor %}
+      {% if ai_campaign_ready %}
+        {% include "campaigns/includes/ai_analysis.html" %}
+      {% else %}
+        <section class="ga-advisor ga-advisor-unavailable" aria-label="مشاور هوشمند کمپین">
+          <h2>مشاور هوشمند کمپین</h2>
+          <p>برای دریافت تحلیل اختصاصی، آمار معتبر کمپین و دسترسی به سرویس هوش مصنوعی لازمه.</p>
         </section>
-
-        {% if ai_campaign_ready %}<details class="ga-advisor-deep"><summary>پیشنهادهای تکمیلی و اولویت‌بندی</summary>{% include "campaigns/includes/ai_optimization.html" %}</details>{% endif %}
-        <p class="ga-advisor-source">این پیشنهادها راهنمای تصمیم‌گیری هستن؛ هیچ تغییری خودکار روی تبلیغ اعمال نمی‌شه.</p>
-      </section>
+      {% endif %}
     </div>
 
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-analytics" aria-labelledby="campaign-tab-analytics" x-show="tab === 'analytics'" x-cloak>
