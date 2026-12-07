@@ -5,7 +5,7 @@
 {% block charts_head %}
 {% include "includes/charts_exec_scripts.html" %}
 {% endblock %}
-{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=2">{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=3">{% endblock %}
 {% block body_class %}{{ block.super }} ga-campaign-detail-page{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
@@ -226,7 +226,19 @@
 
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-analytics" aria-labelledby="campaign-tab-analytics" x-show="tab === 'analytics'" x-cloak>
       <div class="ga-atlas-analysis-intro"><div><h2>تحلیل عملکرد تبلیغ</h2><p>روند نمایش، نرخ تبدیل و مصرف بودجه بر اساس آمار دریافتی از تلگرام.</p></div><span class="ga-atlas-source-note">خط تیره: داده در دسترس نیست</span></div>
-      <div class="campaign-analytics-suite{% if not chart_has_signal %} ga-detail-no-trend{% endif %}">
+      <div class="ga-analysis-financial">
+<section class="ga-analysis-settings">
+<header><h2>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} وضعیت و تنظیمات بودجه</h2></header>
+<dl><div><dt>بودجه کل تبلیغ</dt><dd>{% if budget.has_remote %}{% ton_amount budget.total_ton exchange_rate_id=order_exchange_rate_id hint=0 %}{% else %}—{% endif %}</dd></div>
+<div><dt>هزینهٔ هزار نمایش</dt><dd>{% if metrics.cpm is not None %}{% ton_amount metrics.cpm exchange_rate_id=order_exchange_rate_id hint=0 %}{% else %}—{% endif %}</dd></div>
+<div><dt>هزینه هر اقدام</dt><dd>{% if metrics.cost_per_action is not None %}{% ton_amount metrics.cost_per_action exchange_rate_id=order_exchange_rate_id hint=0 %}{% else %}—{% endif %}</dd></div>
+{% if campaign.daily_cap_irr %}<div><dt>سقف روزانه</dt><dd>{{ campaign.daily_cap_irr|irr_to_toman|format_irr }} تومان</dd></div>{% endif %}</dl>
+{% if budget.has_remote %}<a class="btn btn-ghost" data-remote-modal-open="budget" aria-haspopup="dialog" href="{% url 'campaigns:remote_management' campaign.id %}?scope=budget">مدیریت بودجه</a>{% else %}<button type="button" class="btn btn-ghost" @click="tab = 'finance'">جزئیات بودجه</button>{% endif %}
+</section>
+<section class="ga-analysis-consumption"><header><h2>{% include "includes/lucide_icon.html" with name="pie-chart" size="sm" %} مصرف بودجه</h2><p>آخرین اعتبار ثبت‌شده در تلگرام</p></header>
+{% if budget.has_remote and budget.spent_percent is not None %}
+<div class="ga-analysis-consumption-body"><dl><div><dt>اعتبار کل</dt><dd>{% ton_amount budget.total_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div><div><dt>مصرف‌شده</dt><dd>{% ton_amount metrics.spent_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div><div><dt>باقی‌مانده</dt><dd>{% ton_amount budget.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div></dl><div class="ga-analysis-ring" style="--consumed:{{ budget.spent_percent|floatformat:'1u' }}%;" role="img" aria-label="{{ budget.spent_percent|floatformat:1|persian_digits }} درصد مصرف شده"><div><strong>{{ budget.spent_percent|floatformat:1|persian_digits }}٪</strong><small>مصرف شده</small></div></div><span class="ga-analysis-wallet-art" aria-hidden="true"></span></div>
+{% else %}<p class="muted">اطلاعات معتبر بودجه هنوز در دسترس نیست.</p>{% endif %}</section></div><div class="campaign-analytics-suite{% if not chart_has_signal %} ga-detail-no-trend{% endif %}">
         <section class="campaign-analytics-trend motion-reveal" aria-labelledby="campaign-analytics-trend-title">
           <header class="campaign-analytics-trend__head">
             <div class="campaign-analytics-trend__lead">
@@ -695,11 +707,12 @@
           TMADSCharts.performanceChart(main, slice, {
             showCtr: true,
             analyticsMode: true,
-            grid: { bottom: 58, right: 24, top: 40, left: 18 },
+            detailReference: true,
+            grid: { bottom: 30, right: 56, top: 10, left: 4 },
           });
         }
         if (spend && !spend.hidden) {
-          TMADSCharts.spendChart(spend, slice, { compact: true, premium: true });
+          TMADSCharts.spendChart(spend, slice, { compact: true, premium: true, detailReference: true });
         }
         updatePeriodKpis(slice);
         setRangeUi(days);

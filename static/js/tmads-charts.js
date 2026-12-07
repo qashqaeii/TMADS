@@ -573,7 +573,7 @@
         min: 0,
         max: peakSpent * (premium ? 1.08 : 1.15),
         splitLine: { show: true, lineStyle: { type: "dashed", color: COLORS.grid, opacity: premium ? 0.85 : 1 } },
-        axisLabel: { show: !premium || !compact, color: COLORS.muted, fontFamily: FA_FONT, formatter: formatCountAxis },
+        axisLabel: { show: Boolean(opts.detailReference) || !premium || !compact, color: COLORS.muted, fontFamily: FA_FONT, formatter: formatCountAxis },
       },
       series: [
         {
@@ -583,7 +583,7 @@
           barMaxWidth: compact ? (luxeSpend ? 14 : premium ? 12 : 14) : 22,
           itemStyle: {
             borderRadius: luxeSpend ? [6, 6, 0, 0] : premium ? [5, 5, 0, 0] : [4, 4, 1, 1],
-            color: COLORS.spent,
+            color: opts.detailReference ? new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:"#247df5"},{offset:1,color:"#a6c8ff"}]) : COLORS.spent,
           },
           emphasis: {
             itemStyle: {
@@ -593,7 +593,7 @@
         },
       ],
       dataZoom:
-        many && compact
+        many && compact && !opts.detailReference
           ? [{ type: "inside", start: Math.max(0, 100 - (18 / data.dates.length) * 100), end: 100 }]
           : undefined,
     });
