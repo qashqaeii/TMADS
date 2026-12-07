@@ -57,7 +57,7 @@
 
   function renderAnalysis(root, payload) {
     if (typeof payload.summary !== "string" || !Array.isArray(payload.actions)) return;
-    var summary = node("article", "tm-ai-option tm-ai-summary");
+    var summary = node("article", "tm-ai-summary ga-unified-narrative");
     summary.append(node("strong", "", "تبلیغت چطور عمل کرده؟"));
     var paragraphs = Array.isArray(payload.paragraphs) ? payload.paragraphs : [payload.summary];
     paragraphs.forEach(function (paragraph) { if (typeof paragraph === "string") summary.append(node("p", "tm-ai-narrative-paragraph", paragraph)); });
@@ -72,17 +72,23 @@
       }
     }
     root.append(summary);
-    var actions = node("div", "tm-ai-actions");
-    payload.actions.forEach(function (item, index) {
+    var actions = node("div", "tm-ai-actions ga-unified-actions");
+    actions.append(node("h3", "", "برای نتیجه بهتر، این کارها رو انجام بده"));
+    payload.actions.slice(0, 3).forEach(function (item, index) {
       if (!item || typeof item.title !== "string" || typeof item.body !== "string") return;
-      var row = node("article", "tm-ai-option tm-ai-action");
+      var row = node("article", "tm-ai-action ga-unified-action");
       var number = node("span", "tm-ai-action-number", (index + 1).toLocaleString("fa-IR"));
       var body = node("div", "");
-      body.append(node("strong", "", item.title), node("p", "", item.body));
+      var title = node("div", "ga-unified-action-heading");
+      title.append(node("strong", "", item.title));
+      var priorities = {high:"اولویت بالا", medium:"اولویت متوسط", low:"اولویت پایین"};
+      if (Object.prototype.hasOwnProperty.call(priorities, item.priority)) title.append(node("small", "ga-advisor-priority ga-advisor-priority--" + item.priority, priorities[item.priority]));
+      body.append(title, node("p", "", item.body));
       row.append(number, body);
       actions.append(row);
     });
     root.append(actions);
+    root.append(node("small", "tm-ai-hint", "این گزارش برای تصمیم‌گیریه؛ هیچ تغییری خودکار روی تبلیغت اعمال نمی‌شه."));
   }
 
   function renderPlanner(root, payload, form, status) {
@@ -177,7 +183,7 @@
     if (cached) return "نتیجه ذخیره‌شده نمایش داده شد.";
     if (kind === "planner") return "استراتژی آماده است؛ قبل از اعمال بررسی کنید.";
     if (kind === "creative") return "سه زاویهٔ متن آماده است؛ یکی را انتخاب و بازبینی کنید.";
-    if (kind === "analysis") return "تحلیل آماده است؛ اقدام‌ها را به‌عنوان راهنما ببینید.";
+    if (kind === "analysis") return "";
     if (kind === "optimization") return "فرصت‌های بهینه‌سازی آماده است.";
     return "پیشنهاد آماده است؛ پیش از استفاده بررسی کنید.";
   }
