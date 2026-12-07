@@ -60,3 +60,56 @@ html body .ga-account-reference .data-table th{background:#eef3fc!important}
 html body .ga-account-reference .ga-panel-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:900px){html body .ga-account-reference :is(.ga-account-top,.ga-split,.ga-account-reference-grid){grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){html body .ga-account-reference>.dash-header{background:linear-gradient(110deg,#e7efff,#f1f5ff)!important;min-height:80px!important;padding:12px!important}html body .ga-account-reference :is(.ga-atlas-account-paths,.ga-managed-request>.ga-panel-body){grid-template-columns:minmax(0,1fr)}html body .ga-account-reference .ga-atlas-account-nav a{font-size:.72rem;flex-direction:column;gap:4px;min-height:48px!important}html body .ga-account-reference .ga-panel-foot>.btn{width:100%}html body .ga-account-reference :is(input:not([type=hidden],[type=checkbox],[type=radio]),textarea,select){font-size:16px!important}}
+
+/* Reference v2: final cascade, shared hero artwork, independent responsive grid. */
+html body.ui-final.is-app.ga-workspace-next.ga-account-reference-page [data-ga-atlas-shell]>.app-main>main.app-content{background:linear-gradient(145deg,#f3f6fe,#edf2fb)!important;padding:0 20px 16px!important}
+html body.ga-account-reference-page .app-content .page-frame{max-width:none!important;width:100%!important;padding:0!important}
+html body.ui-final.ga-account-reference-page .ga-account-reference{gap:14px!important;align-content:start;margin:0!important}
+.ga-account-reference *, .ga-account-reference *::before,.ga-account-reference *::after{box-sizing:border-box}
+html body.ui-final.ga-account-reference-page .ga-ar-hero{display:flex;align-items:center;min-height:110px;padding:12px 20px;margin:0;background:url("../img/dashboard/hero-reference.svg") left center/74% 100% no-repeat,linear-gradient(100deg,#e9f1ff,#eff3fd);border:0;border-radius:0}
+.ga-ar-hero-copy{display:flex;align-items:center;gap:12px;min-width:0}
+.ga-ar-hero-icon{display:grid;place-items:center;flex:none;width:49px;height:49px;background:#e6eeff;color:#0961ff;border:1px solid #cbdcff;border-radius:12px}
+html body.ui-final.ga-account-reference-page .ga-ar-hero h1{font-size:clamp(1.35rem,1.9vw,1.8rem)!important;font-weight:800!important;line-height:1.4;margin:0;color:#111b34}
+.ga-ar-hero p{font-size:.82rem;color:#45516a;margin:5px 0 0}
+html body.ui-final.ga-account-reference-page .ga-account-reference .ga-atlas-account-nav{border-radius:14px!important;background:#fafbff!important;padding:5px!important}
+html body.ui-final.ga-account-reference-page .ga-account-reference .ga-atlas-account-nav a[aria-current=page]{background:#dce7ff!important;color:#075bff!important}
+html body.ui-final.ga-account-reference-page .ga-account-reference :is(.ga-panel,.ga-atlas-path-card,.ga-feature,.card){border-radius:14px!important;border:1px solid #dfe7f5!important;box-shadow:0 3px 12px #4167a00b!important}
+html body.ui-final.ga-account-reference-page .ga-account-reference .ga-atlas-path-card{position:relative;isolation:isolate;overflow:hidden;padding:15px 18px!important;gap:12px!important;background:linear-gradient(145deg,#fff,#f8faff)!important;min-height:158px!important}
+.ga-atlas-path-card::after,.ga-ar-resource::after,.ga-ar-steps::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:40%;background:url("../img/dashboard/account-wave.svg") center bottom/100% 100% no-repeat;pointer-events:none;opacity:.8}
+.ga-atlas-path-card:first-child::after,.ga-ar-resource:last-child::after{filter:hue-rotate(35deg)}
+html body.ui-final.ga-account-reference-page .ga-refined-path-label{font-size:1.05rem!important;color:#111b34!important;gap:9px!important}
+.ga-refined-path-label>svg{color:#0961ff}
+html body.ui-final.ga-account-reference-page .ga-signature-path-state{font-size:.72rem!important}
+html body.ui-final.ga-account-reference-page .ga-atlas-path-card p{font-size:.85rem!important;max-width:65ch}
+html body.ui-final.ga-account-reference-page .ga-account-reference-grid{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);align-items:stretch!important}
+html body.ui-final.ga-account-reference-page .ga-atlas-connected-panel{display:flex;flex-direction:column}
+.ga-atlas-connected-panel>.ga-panel-body{flex:1;display:grid;align-content:center}
+html body.ui-final.ga-account-reference-page .ga-ar-connected-empty{padding:18px 10px!important;gap:10px!important}
+.ga-ar-connected-empty .ui-empty__icon{width:62px!important;height:62px!important;background:linear-gradient(135deg,#dce7ff,#cbdcff)!important;border-radius:18px!important}
+.ga-ar-empty-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ga-account-managed-note>summary{cursor:pointer;padding:12px 15px;font-weight:700;color:#45516a}
+.ga-account-managed-note>header{display:none!important}
+html body.ui-final.ga-account-reference-page .ga-ar-managed-grid{display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px;align-items:start}
+.ga-ar-managed-grid>.ga-signature-managed-status{grid-column:1;grid-row:1}
+.ga-ar-managed-grid>.ga-ar-capabilities{grid-column:2;grid-row:1}
+.ga-ar-managed-grid>.ga-managed-request{grid-column:1;grid-row:2}
+.ga-ar-managed-grid>.ga-ar-steps{grid-column:2;grid-row:2}
+html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status{position:relative;isolation:isolate;overflow:hidden;min-height:150px!important;background:url("../img/dashboard/detail-telegram-glass.svg") left 20px center/112px auto no-repeat,radial-gradient(ellipse at 10% 110%,#315fa4,transparent 58%),linear-gradient(120deg,#173b73,#101f3c)!important;padding:16px 18px!important;padding-inline-end:140px!important;border:0!important;align-self:stretch}
+html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status :is(h2,p,small,span,strong,bdi){color:#fff!important;opacity:1!important}
+html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status .ga-symbol{background:#ffffff18!important;color:#fff!important}
+html body.ui-final.ga-account-reference-page .ga-managed-request>.ga-panel-body{gap:10px 14px!important}
+html body.ui-final.ga-account-reference-page .ga-managed-request :is(.ga-ar-optional,.ga-account-consent){grid-column:1/-1}
+html body.ui-final.ga-account-reference-page .ga-ar-steps{position:relative;isolation:isolate;overflow:hidden;align-self:stretch}
+html body.ui-final.ga-account-reference-page .ga-ar-steps .ga-steps{display:grid;gap:18px!important}
+html body.ui-final.ga-account-reference-page .ga-ar-gated-grid{grid-template-columns:minmax(0,2.7fr) minmax(0,1fr)!important;align-items:stretch!important}
+html body.ui-final.ga-account-reference-page .ga-signature-gated-state{padding:20px!important;min-height:255px!important;background:url("../img/dashboard/account-wave.svg") center bottom/100% 55% no-repeat,linear-gradient(145deg,#fff,#f8faff)!important;gap:10px!important}
+.ga-ar-access-art{display:block;width:112px;height:94px;object-fit:contain}
+.ga-ar-resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html body.ui-final.ga-account-reference-page .ga-ar-resource{position:relative;isolation:isolate;overflow:hidden;min-height:112px;padding:14px;display:grid;grid-template-columns:40px 1fr;align-items:center;gap:8px}
+.ga-ar-resource h2{font-size:.95rem;margin:0;color:#111b34}
+.ga-ar-resource p{grid-column:1/-1;font-size:.81rem;line-height:1.8;color:#59677e;margin:0}
+.ga-ar-resource:nth-child(2)::after{filter:hue-rotate(310deg)}
+html body.ui-final.ga-account-reference-page .ga-account-reference .btn-primary{background:linear-gradient(155deg,#2695ff,#0756e9 74%)!important}
+@media(min-width:1051px){html body.ui-final.is-app.ga-workspace-next.ga-account-reference-page [data-ga-atlas-shell]{--ga-shell-sidebar:260px;--sidebar-width:260px}html body.ui-final.is-app.ga-workspace-next.ga-account-reference-page [data-ga-atlas-shell]>.sidebar--premium{width:260px!important;inline-size:260px!important}}
+@media(max-width:900px){html body.ui-final.ga-account-reference-page .ga-account-reference :is(.ga-ar-managed-grid,.ga-ar-gated-grid,.ga-account-reference-grid){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto} .ga-ar-managed-grid>*{grid-column:auto!important;grid-row:auto!important}.ga-ar-resources{grid-template-columns:1fr}}
+@media(max-width:600px){html body.ui-final.is-app.ga-workspace-next.ga-account-reference-page [data-ga-atlas-shell]>.app-main>main.app-content{padding:0 12px 85px!important}html body.ui-final.ga-account-reference-page .ga-ar-hero{min-height:86px;padding:10px;background:linear-gradient(100deg,#e9f1ff,#eff3fd)}.ga-ar-hero-icon{width:38px;height:38px}html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status{padding-inline-end:18px!important;background:linear-gradient(120deg,#173b73,#101f3c)!important}.ga-ar-empty-actions>a{flex:1 1 100%}}

@@ -1,15 +1,15 @@
 {% extends "app_shell.html" %}
 {% load core_filters static %}
-{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-account-reference.css' %}?v=1">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-account-reference.css' %}?v=2">{% endblock %}
 {% block body_class %}{{ block.super }} ga-account-reference-page{% endblock %}
 {% block page_title %}حساب‌های تبلیغاتی{% endblock %}
 {% block content %}
 <div class="app-stack ui-account-page ga-account-workspace ga-atlas-account ga-account-reference ga-atlas-connections">
-  {% include "includes/dash_header.html" with page_icon="plug-zap" title="حساب‌های تبلیغاتی تلگرام" subtitle="اتصال، مشاهده و انتخاب حساب پیش‌فرض کمپین‌های جدید" with_sub=1 %}
+  <header class="ga-ar-hero"><div class="ga-ar-hero-copy"><span class="ga-ar-hero-icon">{% include "includes/gramads_workspace_icon.html" with name="plug-zap" size="md" %}</span><div><h1>حساب‌های تبلیغاتی تلگرام</h1><p>اتصال، مشاهده و انتخاب حساب پیش‌فرض کمپین‌های جدید</p></div></div></header>
   {% include "accounts/includes/atlas_account_nav.html" %}
   <section class="ga-atlas-account-paths" aria-label="روش‌های استفاده از تبلیغات">
-    <article class="ga-atlas-path-card ga-signature-path{% if customer_owned_enabled and encryption_ready %} ga-atlas-path-card--primary{% else %} ga-signature-path--unavailable{% endif %}" data-atlas-motion="scale"><div class="ga-refined-path-label">{% include "includes/gramads_workspace_icon.html" with name="key-round" size="md" %}<span>حساب شخصی</span><span class="ga-signature-path-state {% if customer_owned_enabled and encryption_ready %}is-ready{% endif %}">{% if customer_owned_enabled and encryption_ready %}آماده اتصال{% else %}فعلاً غیرفعال{% endif %}</span></div><h2>از حساب خودتان استفاده کنید</h2><p>کمپین‌ها و اعتبار حساب تبلیغاتی خود را مدیریت کنید.</p><a class="btn {% if customer_owned_enabled and encryption_ready %}btn-primary{% else %}btn-ghost{% endif %}" href="#atlas-connect-personal">{% if customer_owned_enabled and encryption_ready %}اتصال حساب شخصی{% else %}مشاهده شرایط اتصال{% endif %} {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></article>
-    <article class="ga-atlas-path-card ga-signature-path{% if not customer_owned_enabled or not encryption_ready %} ga-atlas-path-card--primary{% endif %}" data-atlas-motion="reveal"><div class="ga-refined-path-label">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}<span>حساب مدیریت‌شده</span><span class="ga-signature-path-state">نیازمند تأیید</span></div><h2>بدون حساب شخصی شروع کنید</h2><p>درخواست ایجاد حساب مرتبط ثبت کنید؛ دسترسی و اجرای تبلیغ منوط به تأیید قابلیت‌هاست.</p><a class="btn {% if not customer_owned_enabled or not encryption_ready %}btn-primary{% else %}btn-ghost{% endif %}" href="{% url 'accounts:related_account' %}">درخواست حساب {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></article>
+    <article class="ga-atlas-path-card ga-signature-path{% if customer_owned_enabled and encryption_ready %} ga-atlas-path-card--primary{% else %} ga-signature-path--unavailable{% endif %}" data-atlas-motion="scale"><div class="ga-refined-path-label">{% include "includes/gramads_workspace_icon.html" with name="key-round" size="md" %}<span>حساب شخصی</span><span class="ga-signature-path-state {% if customer_owned_enabled and encryption_ready %}is-ready{% endif %}">{% if customer_owned_enabled and encryption_ready %}آماده اتصال{% else %}فعلاً غیرفعال{% endif %}</span></div><p>از حساب خودتان استفاده کنید و کمپین‌ها و اعتبار حساب تبلیغاتی خود را مدیریت کنید.</p><a class="btn {% if customer_owned_enabled and encryption_ready %}btn-primary{% else %}btn-ghost{% endif %}" href="#atlas-connect-personal">{% if customer_owned_enabled and encryption_ready %}اتصال حساب شخصی{% else %}مشاهده شرایط اتصال{% endif %} {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></article>
+    <article class="ga-atlas-path-card ga-signature-path{% if not customer_owned_enabled or not encryption_ready %} ga-atlas-path-card--primary{% endif %}" data-atlas-motion="reveal"><div class="ga-refined-path-label">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}<span>حساب مدیریت‌شده</span><span class="ga-signature-path-state">نیازمند تأیید</span></div><p>درخواست ایجاد حساب مرتبط ثبت کنید؛ دسترسی و اجرای تبلیغ منوط به تأیید قابلیت‌هاست.</p><a class="btn {% if not customer_owned_enabled or not encryption_ready %}btn-primary{% else %}btn-ghost{% endif %}" href="{% url 'accounts:related_account' %}">درخواست حساب {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></article>
   </section>
   <div class="ga-account-reference-grid">
   <section class="ga-panel ga-atlas-connect-panel" id="atlas-connect-personal">
@@ -61,14 +61,14 @@
         </div>
       </article>
       {% empty %}
-      <div class="ui-empty"><span class="ui-empty__icon">{% include "includes/lucide_icon.html" with name="plug-zap" size="md" %}</span><h2>هنوز حسابی متصل نشده است</h2><p>حساب شخصی خود را متصل کنید یا درخواست حساب مدیریت‌شده گرام‌ادز را ثبت کنید.</p></div>
+      <div class="ui-empty ga-ar-connected-empty"><span class="ui-empty__icon">{% include "includes/lucide_icon.html" with name="plug-zap" size="md" %}</span><h2>هنوز حسابی متصل نشده است</h2><p>حساب شخصی خود را متصل کنید یا درخواست حساب مدیریت‌شده گرام‌ادز را ثبت کنید.</p><div class="ga-ar-empty-actions"><a class="btn {% if customer_owned_enabled and encryption_ready %}btn-primary{% else %}btn-ghost{% endif %}" href="#atlas-connect-personal">{% if customer_owned_enabled and encryption_ready %}اتصال حساب شخصی{% else %}مشاهده شرایط اتصال{% endif %}</a><a class="btn {% if customer_owned_enabled and encryption_ready %}btn-ghost{% else %}btn-primary{% endif %}" href="{% url 'accounts:related_account' %}">درخواست حساب مدیریت‌شده</a></div></div>
       {% endfor %}
     </div>
   </section>
   </div>
-  <section class="ga-panel ga-account-managed-note">
+  <details class="ga-panel ga-account-managed-note"><summary>راهنمای حساب مدیریت‌شده</summary>
     <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}</span><div><h2>حساب مدیریت‌شده گرام‌ادز</h2><p>بدون نیاز به داشتن حساب تبلیغاتی شخصی</p></div></div></header>
     <div class="ga-panel-body"><p>در این روش، ایجاد حساب مرتبط مستقل نیازمند تأیید اپراتور و مجوز تلگرام است. تأمین اعتبار از کیف پول گرام‌ادز و اجرای تبلیغ فقط در صورت فعال بودن قابلیت‌های مربوط امکان‌پذیر است.</p><a class="btn btn-ghost" href="{% url 'accounts:related_account' %}">درخواست حساب مدیریت‌شده</a></div>
-  </section>
+  </details>
 </div>
 {% endblock %}
