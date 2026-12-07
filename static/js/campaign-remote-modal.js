@@ -55,6 +55,7 @@
     event.preventDefault();
     if (dialog.open) return;
     opener = trigger;
+    dialog.classList.toggle("ga-budget-premium", trigger.dataset.remoteModalOpen === "budget");
     heading.textContent = trigger.dataset.remoteModalOpen === "budget" ? "مدیریت بودجه کمپین" : "مدیریت تبلیغ";
     content.replaceChildren(); feedback.textContent = "";
     dialog.showModal(); heading.focus();
@@ -64,6 +65,19 @@
     const back = event.target.closest("[data-remote-modal-back]");
     if (!back) return;
     event.preventDefault(); if (!busy) load(back.href);
+  });
+  content.addEventListener("invalid", event => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !["increase-budget", "decrease-budget"].includes(input.id)) return;
+    input.setCustomValidity("");
+    const v = input.validity;
+    if (v.badInput) input.setCustomValidity("لطفاً یک عدد معتبر وارد کنید.");
+    else if (v.valueMissing) input.setCustomValidity("لطفاً مبلغ موردنظر را وارد کنید.");
+    else if (v.rangeUnderflow) input.setCustomValidity(input.id === "increase-budget" ? "حداقل مبلغ ۱۰۰ هزار تومان است." : "حداقل اعتبار ۰٫۰۱ تون است.");
+    else if (v.stepMismatch) input.setCustomValidity(input.id === "increase-budget" ? "مبلغ تومان باید عدد صحیح باشد." : "مقدار اعتبار را با حداکثر دو رقم اعشار وارد کنید.");
+  }, true);
+  content.addEventListener("input", event => {
+    if (event.target instanceof HTMLInputElement) event.target.setCustomValidity("");
   });
   content.addEventListener("submit", event => {
     const form = event.target;

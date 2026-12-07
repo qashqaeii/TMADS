@@ -1,0 +1,47 @@
+/* Budget-only dialog, isolated from general ad management. */
+html body #campaign-remote-dialog.ga-budget-premium{box-sizing:border-box;width:min(900px,calc(100vw - 32px))!important;max-width:none!important;max-height:calc(100dvh - 28px)!important;padding:0!important;border:1px solid #fff!important;border-radius:22px!important;background:linear-gradient(145deg,#e9f1ff,#f5f8ff 55%,#e9effb)!important;box-shadow:0 24px 80px #173a6438!important;overflow:hidden!important;direction:rtl}
+#campaign-remote-dialog.ga-budget-premium[open]{display:flex!important;flex-direction:column}
+#campaign-remote-dialog.ga-budget-premium::backdrop{background:#263b6266;backdrop-filter:blur(4px)}
+html body #campaign-remote-dialog.ga-budget-premium .remote-modal-header{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:14px 20px!important;min-height:84px;flex-shrink:0;background:linear-gradient(120deg,#d9e8ff,#eff4ff 70%);border:0!important}
+#campaign-remote-dialog.ga-budget-premium .remote-modal-header::before{content:"";position:absolute;inset:0 auto 0 72px;width:135px;background:url("../img/backgrounds/glass-wallet.webp") center/contain no-repeat;z-index:-1;pointer-events:none}
+#campaign-remote-dialog.ga-budget-premium .remote-modal-header h2{font-size:1.15rem;margin:0;color:#142340;font-weight:800}
+#campaign-remote-dialog.ga-budget-premium .remote-modal-header p{margin:4px 0 0;color:#60718a;font-size:.8rem}
+#campaign-remote-dialog .ga-budget-header-icon{display:none}
+#campaign-remote-dialog.ga-budget-premium .ga-budget-header-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#ffffffa8;color:#1264ef;border:1px solid #fff;flex:none}
+#campaign-remote-dialog.ga-budget-premium .remote-modal-close{margin-inline-start:auto;min-width:36px;width:36px;height:36px;min-height:36px!important;border-radius:10px!important;background:#ffffffb5!important;border:1px solid #dce5f5!important;padding:0!important}
+#campaign-remote-dialog.ga-budget-premium .remote-modal-live:empty{display:none}
+html body #campaign-remote-dialog.ga-budget-premium .remote-modal-body{padding:10px 18px 16px!important;min-height:0;overflow:auto!important;scrollbar-width:none;overscroll-behavior:contain}
+#campaign-remote-dialog.ga-budget-premium .remote-modal-body::-webkit-scrollbar{display:none}
+#campaign-remote-dialog .ga-budget-fragment{display:flex!important;flex-direction:column;gap:10px!important;min-width:0}
+#campaign-remote-dialog .ga-budget-fragment .card{padding:12px 14px!important;border-radius:15px!important;border:1px solid #fff!important;box-shadow:0 3px 12px #315e9910!important;background:#ffffffb8!important;margin:0!important;min-width:0}
+#campaign-remote-dialog .ga-budget-fragment .ui-remote-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(120deg,#edf4ff,#e2edfc)!important}
+#campaign-remote-dialog .ga-budget-fragment .ui-form-intro{display:flex;align-items:center;gap:9px;margin:0!important}
+#campaign-remote-dialog .ga-budget-fragment .ui-form-intro h2{font-size:.95rem;margin:0}
+#campaign-remote-dialog .ga-budget-fragment .ui-form-intro p{font-size:.75rem;margin:3px 0 0}
+#campaign-remote-dialog .ga-budget-fragment .ui-target-symbol{width:36px;height:36px;background:#ffffffa8;border-radius:10px;color:#1264ef}
+#campaign-remote-dialog .ga-budget-section-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 0!important;padding:0!important}
+#campaign-remote-dialog .ga-budget-section-heading h2,#campaign-remote-dialog .ga-budget-history>.section-title{display:flex;align-items:center;gap:7px;font-size:.94rem;margin:0}
+#campaign-remote-dialog .ga-budget-section-heading p{font-size:.72rem;margin:0;color:#64748b}
+#campaign-remote-dialog .ga-budget-fragment .ui-remote-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch}
+#campaign-remote-dialog .ga-budget-fragment :is(.ga-budget-increase,.ga-budget-decrease){display:flex!important;flex-direction:column;gap:8px!important;position:relative;isolation:isolate;overflow:hidden}
+#campaign-remote-dialog .ga-budget-fragment .ga-budget-increase{background:linear-gradient(140deg,#e6f8f0,#fff 58%,#f1faf6)!important}
+#campaign-remote-dialog .ga-budget-fragment .ga-budget-decrease{background:linear-gradient(140deg,#eee7ff,#fff 58%,#f5f1ff)!important}
+#campaign-remote-dialog .ga-budget-fragment .section-title{font-size:.95rem;margin:0;display:flex;align-items:center;gap:8px}
+#campaign-remote-dialog .ga-budget-action-icon{display:grid;place-items:center;width:28px;height:28px;border:1px solid currentColor;border-radius:8px;color:#15976a;background:#ffffff80}
+#campaign-remote-dialog .ga-budget-decrease .ga-budget-action-icon{color:#7850e8}
+#campaign-remote-dialog .ga-budget-fragment article>p{font-size:.76rem;line-height:1.8;margin:0!important;color:#53647d}
+#campaign-remote-dialog .ga-budget-fragment article form{display:flex!important;flex-direction:column;gap:8px!important;margin-top:auto}
+#campaign-remote-dialog .ga-budget-fragment .field{gap:4px!important;margin:0!important}
+#campaign-remote-dialog .ga-budget-fragment label{font-size:.78rem;font-weight:650}
+#campaign-remote-dialog .ga-budget-fragment input[type=number]{height:40px!important;min-height:40px!important;border:1px solid #ccd8e9!important;border-radius:10px!important;background:#ffffffd9!important;padding:8px 12px!important;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+#campaign-remote-dialog .ga-budget-fragment input[type=number]::-webkit-inner-spin-button,#campaign-remote-dialog .ga-budget-fragment input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+#campaign-remote-dialog .ga-budget-fragment input:focus-visible{outline:2px solid #4d86ef;outline-offset:1px}
+#campaign-remote-dialog .ga-budget-fragment article button[type=submit]{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px!important;border-radius:10px!important;font-size:.8rem;font-weight:700}
+#campaign-remote-dialog .ga-budget-increase button{background:linear-gradient(135deg,#2585f7,#0754e8)!important;color:white!important;border:0!important}
+#campaign-remote-dialog .ga-budget-decrease button{background:#f8f5ff!important;color:#6840cb!important;border:1px solid #c9b9f4!important}
+#campaign-remote-dialog .ga-budget-history .ui-remote-history{margin-top:5px!important}
+#campaign-remote-dialog .ga-budget-history .ui-empty{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px!important;padding:7px 8px!important;min-height:0!important;border:0!important}
+#campaign-remote-dialog .ga-budget-history .ui-empty__icon{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:#e6efff;color:#5689e7}
+#campaign-remote-dialog .ga-budget-history .ui-empty h2{font-size:.85rem;margin:0!important}
+#campaign-remote-dialog .ga-budget-history .ui-empty p{font-size:.72rem;margin:0!important;text-align:center;color:#64748b}
+@media(max-width:600px){html body #campaign-remote-dialog.ga-budget-premium{width:calc(100vw - 16px)!important;border-radius:16px!important}html body #campaign-remote-dialog.ga-budget-premium .remote-modal-header{padding:10px 12px!important;min-height:64px}#campaign-remote-dialog.ga-budget-premium .remote-modal-header::before{display:none}html body #campaign-remote-dialog.ga-budget-premium .remote-modal-body{padding:8px 10px 12px!important}#campaign-remote-dialog .ga-budget-fragment .ui-remote-grid{grid-template-columns:minmax(0,1fr)!important}}

@@ -5,7 +5,7 @@
 {% block charts_head %}
 {% include "includes/charts_exec_scripts.html" %}
 {% endblock %}
-{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=4">{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=4"><link rel="stylesheet" href="{% static 'css/gramads-budget-modal.css' %}?v=1">{% endblock %}
 {% block body_class %}{{ block.super }} ga-campaign-detail-page{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
@@ -734,13 +734,13 @@
   {% if budget.has_remote %}
   <dialog id="campaign-remote-dialog" class="ui-dialog campaign-remote-dialog" aria-labelledby="campaign-remote-dialog-title">
     <header class="remote-modal-header">
-      <div><h2 id="campaign-remote-dialog-title" tabindex="-1">مدیریت بودجه کمپین</h2><p>{{ campaign.name|default:"کمپین" }}</p></div>
+      <span class="ga-budget-header-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="sliders-horizontal" size="md" %}</span><div><h2 id="campaign-remote-dialog-title" tabindex="-1">مدیریت بودجه کمپین</h2><p>{{ campaign.name|default:"کمپین" }}</p></div>
       <button type="button" class="btn btn-ghost remote-modal-close" data-remote-modal-close aria-label="بستن مودال">{% include "includes/lucide_icon.html" with name="x" size="sm" %}</button>
     </header>
     <div class="remote-modal-live" data-remote-modal-feedback role="status" aria-live="polite"></div>
     <div class="remote-modal-body" data-remote-modal-content aria-busy="false"></div>
   </dialog>
-  <script defer src="{% static 'js/campaign-remote-modal.js' %}"></script>
+  <script defer src="{% static 'js/campaign-remote-modal.js' %}?v=2"></script>
   {% endif %}
   <script defer src="{% static 'js/budget-hero-tip.js' %}"></script>
   {% if ai_analysis_available %}<script defer src="{% static 'js/ui-ai.js' %}"></script>{% endif %}
