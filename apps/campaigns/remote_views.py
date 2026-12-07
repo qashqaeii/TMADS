@@ -9,42 +9,70 @@ from apps.campaigns.models import RemoteAdOperation
 from apps.telegram_ads.services.manage_ad import request_operation, execute_operation, reject_operation, withdraw_operation, reconcile_operation_readonly
 from apps.telegram_ads.exceptions import TelegramAdsError
 from django.shortcuts import get_object_or_404
+from django.views.decorators.vary import vary_on_headers
 
 
 @login_required
 @customer_required
 @require_http_methods(["GET","POST"])
+@vary_on_headers("X-GramAds-Modal")
 def remote_management(request, campaign_id):
     campaign=get_customer_campaign(request.user.customer_profile,campaign_id)
+    modal = request.headers.get("X-GramAds-Modal") == "remote-management"
+    budget_only = modal and request.GET.get("scope") == "budget"
+
+    def management(*, error="", success=""):
+        ads=list(campaign.remote_ads.exclude(remote_ad_id="")[:2])
+        operations=RemoteAdOperation.objects.filter(advertisement__campaign=campaign)
+        if budget_only:
+            operations=operations.filter(action__in=("increase_budget","decrease_budget"))
+        response=render(request,
+            "campaigns/includes/remote_management_content.html" if modal else "campaigns/remote_management.html",
+            {"campaign":campaign,"ad":ads[0] if len(ads)==1 else None,
+             "operations":operations[:30],"budget_only":budget_only,
+             "modal_error":error,"modal_success":success},
+            status=422 if error else 200)
+        if modal:
+            response["Cache-Control"]="private, no-store"
+        return response
+
+    def completed(message):
+        if modal:
+            return management(success=message)
+        messages.success(request,message)
+        return redirect("campaigns:remote_management",campaign_id=campaign.pk)
+
     if request.method=="POST":
         try:
-            if request.POST.get("action")=="withdraw":
+            action=request.POST.get("action","")
+            if action=="withdraw":
                 withdraw_operation(campaign.pk,uuid.UUID(request.POST.get("operation_id","")),actor=request.user)
-                messages.success(request,"درخواست پیش از اجرا پس گرفته شد.")
-                return redirect("campaigns:remote_management",campaign_id=campaign.pk)
-            if request.POST.get("action") in {"increase_budget","decrease_budget"}:
+                return completed("درخواست پیش از اجرا پس گرفته شد.")
+            if action in {"increase_budget","decrease_budget"}:
                 from apps.finance.budget_management import preview_budget
                 from apps.finance.exceptions import PricingError
                 try:
-                    proposal,token=preview_budget(campaign,actor=request.user,action=request.POST["action"],value=request.POST.get("value",""))
+                    proposal,token=preview_budget(campaign,actor=request.user,action=action,value=request.POST.get("value",""))
                 except PricingError:
                     raise ValueError("نرخ معتبر برای ارائه پیش‌فاکتور در دسترس نیست.") from None
-                return render(request,"campaigns/budget_proposal.html",{"campaign":campaign,"proposal":proposal,"token":token})
-            if request.POST.get("action")=="confirm_budget_proposal":
+                response=render(request,
+                    "campaigns/includes/budget_proposal_content.html" if modal else "campaigns/budget_proposal.html",
+                    {"campaign":campaign,"proposal":proposal,"token":token,"budget_only":budget_only})
+                response["Cache-Control"]="private, no-store"
+                return response
+            if action=="confirm_budget_proposal":
                 from apps.finance.budget_management import submit_budget_proposal
                 submit_budget_proposal(campaign.pk,actor=request.user,token=request.POST.get("token",""))
-                messages.success(request,"درخواست بررسی بودجه ثبت شد؛ هیچ مبلغی کسر یا منتقل نشده است.")
-                return redirect("campaigns:remote_management",campaign_id=campaign.pk)
-            request_operation(campaign.pk,actor=request.user,action=request.POST.get("action",""),value=request.POST.get("value",""))
-            messages.success(request,"درخواست ثبت شد؛ هنوز تغییری در تلگرام انجام نشده است.")
+                return completed("درخواست بررسی بودجه ثبت شد؛ هیچ مبلغی کسر یا منتقل نشده است.")
+            request_operation(campaign.pk,actor=request.user,action=action,value=request.POST.get("value",""))
+            return completed("درخواست ثبت شد؛ هنوز تغییری در تلگرام انجام نشده است.")
         except ValueError as exc:
+            if modal:
+                return management(error=str(exc))
             messages.error(request,str(exc))
         return redirect("campaigns:remote_management",campaign_id=campaign.pk)
-    ads=list(campaign.remote_ads.exclude(remote_ad_id="")[:2])
-    return render(request,"campaigns/remote_management.html",{
-        "campaign":campaign,"ad":ads[0] if len(ads)==1 else None,
-        "operations":RemoteAdOperation.objects.filter(advertisement__campaign=campaign)[:30],
-    })
+    return management()
+
 
 
 @login_required
