@@ -219,3 +219,30 @@
 @media(prefers-reduced-motion:reduce) {
   .ga-ai-wallet-receipt {animation:none;transform:translate(-50%,-12px)}
 }
+
+/* Unified campaign report: a single reading column, compact evidence and actions. */
+#campaign-panel-advisor .tm-ai--analysis{border-radius:var(--ga-radius-card);background:var(--ga-color-surface)}
+#campaign-panel-advisor .tm-ai--analysis .tm-ai-head{padding:var(--ga-space-5);gap:var(--ga-space-3)}
+#campaign-panel-advisor .tm-ai--analysis .tm-ai-heading strong{font-size:var(--ga-font-lg);color:var(--ga-color-ink)}
+#campaign-panel-advisor .tm-ai--analysis .tm-ai-body{padding:0 var(--ga-space-5) var(--ga-space-5);gap:var(--ga-space-3)}
+#campaign-panel-advisor .tm-ai--analysis .tm-ai-results{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ga-space-5);border-block-start:1px solid var(--ga-color-border);padding-block-start:var(--ga-space-4)}
+#campaign-panel-advisor .ga-unified-narrative,#campaign-panel-advisor .ga-unified-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ga-space-3);min-width:0;background:none;border:0;padding:0;max-inline-size:85ch;inline-size:100%;margin-inline:auto}
+#campaign-panel-advisor .ga-report-title{margin:0;font-size:var(--ga-font-base);color:var(--ga-color-ink);line-height:1.6}
+#campaign-panel-advisor .ga-report-evidence{margin:0;padding:var(--ga-space-4);border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-control);background:var(--ga-color-soft)}
+#campaign-panel-advisor .ga-unified-narrative p{margin:0;font-size:var(--ga-font-sm);line-height:2;color:var(--ga-color-ink);overflow-wrap:anywhere;text-align:start}
+#campaign-panel-advisor .ga-report-source{display:block;color:var(--ga-color-muted);font-size:var(--ga-font-xs);line-height:1.8}
+#campaign-panel-advisor .ga-report-action-list{display:grid;gap:var(--ga-space-2);list-style:none;padding:0;margin:0}
+#campaign-panel-advisor .ga-unified-action{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:start;gap:var(--ga-space-3);padding:var(--ga-space-3);border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-control);background:var(--ga-color-surface)}
+#campaign-panel-advisor .ga-report-action-copy{min-width:0}
+#campaign-panel-advisor .ga-unified-action-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--ga-space-2);color:var(--ga-color-ink)}
+#campaign-panel-advisor .ga-unified-action-heading strong{font-size:var(--ga-font-sm)}
+#campaign-panel-advisor .ga-unified-action p{margin:var(--ga-space-2) 0 0;font-size:var(--ga-font-sm);line-height:1.9;color:var(--ga-color-muted);overflow-wrap:anywhere}
+#campaign-panel-advisor .ga-advisor-priority{display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--ga-radius-sm);background:var(--ga-color-soft);color:var(--ga-color-muted);font-size:var(--ga-font-xs);white-space:nowrap}
+#campaign-panel-advisor .ga-advisor-priority--high{background:var(--ga-color-warning-soft);color:var(--ga-color-warning)}
+#campaign-panel-advisor .ga-advisor-priority--medium{background:var(--ga-color-brand-soft);color:var(--ga-color-brand)}
+@media(max-width:600px){
+ #campaign-panel-advisor .tm-ai--analysis .tm-ai-head{padding:var(--ga-space-3)}
+ #campaign-panel-advisor .tm-ai--analysis .tm-ai-body{padding:0 var(--ga-space-3) var(--ga-space-3)}
+ #campaign-panel-advisor .tm-ai--analysis .tm-ai-button{width:100%}
+ #campaign-panel-advisor .ga-report-evidence{padding:var(--ga-space-3)}
+}
