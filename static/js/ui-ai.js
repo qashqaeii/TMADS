@@ -57,38 +57,37 @@
 
   function renderAnalysis(root, payload) {
     if (typeof payload.summary !== "string" || !Array.isArray(payload.actions)) return;
-    var summary = node("article", "tm-ai-summary ga-unified-narrative");
-    summary.append(node("strong", "", "تبلیغت چطور عمل کرده؟"));
+    var summary = node("article", "ga-unified-narrative");
+    summary.append(node("h3", "ga-report-title", "تبلیغت چطور عمل کرده؟"));
     var paragraphs = Array.isArray(payload.paragraphs) ? payload.paragraphs : [payload.summary];
-    paragraphs.forEach(function (paragraph) { if (typeof paragraph === "string") summary.append(node("p", "tm-ai-narrative-paragraph", paragraph)); });
+    paragraphs.forEach(function (paragraph, index) {
+      if (typeof paragraph === "string") summary.append(node("p", index === 0 ? "ga-report-evidence" : "tm-ai-narrative-paragraph", paragraph));
+    });
     if (payload.as_of) {
       var date = new Date(payload.as_of);
-      if (!isNaN(date.getTime())) {
-        summary.append(node(
-          "small",
-          "tm-ai-hint",
-          "مرجع آمار: " + date.toLocaleString("fa-IR", { calendar: "persian", numberingSystem: "arabext", timeZone: "Asia/Tehran" })
-        ));
-      }
+      if (!isNaN(date.getTime())) summary.append(node("small", "ga-report-source", "مرجع آمار: " + date.toLocaleString("fa-IR", {calendar:"persian",numberingSystem:"arabext",timeZone:"Asia/Tehran"})));
     }
     root.append(summary);
-    var actions = node("div", "tm-ai-actions ga-unified-actions");
-    actions.append(node("h3", "", "برای نتیجه بهتر، این کارها رو انجام بده"));
+    var actions = node("section", "ga-unified-actions");
+    actions.append(node("h3", "ga-report-title", "برای نتیجه بهتر، این کارها رو انجام بده"));
+    var list = node("ol", "ga-report-action-list");
     payload.actions.slice(0, 3).forEach(function (item, index) {
       if (!item || typeof item.title !== "string" || typeof item.body !== "string") return;
-      var row = node("article", "tm-ai-action ga-unified-action");
+      var row = node("li", "ga-unified-action");
       var number = node("span", "tm-ai-action-number", (index + 1).toLocaleString("fa-IR"));
-      var body = node("div", "");
+      number.setAttribute("aria-hidden", "true");
+      var body = node("div", "ga-report-action-copy");
       var title = node("div", "ga-unified-action-heading");
       title.append(node("strong", "", item.title));
       var priorities = {high:"اولویت بالا", medium:"اولویت متوسط", low:"اولویت پایین"};
       if (Object.prototype.hasOwnProperty.call(priorities, item.priority)) title.append(node("small", "ga-advisor-priority ga-advisor-priority--" + item.priority, priorities[item.priority]));
       body.append(title, node("p", "", item.body));
       row.append(number, body);
-      actions.append(row);
+      list.append(row);
     });
+    actions.append(list);
     root.append(actions);
-    root.append(node("small", "tm-ai-hint", "این گزارش برای تصمیم‌گیریه؛ هیچ تغییری خودکار روی تبلیغت اعمال نمی‌شه."));
+    root.append(node("small", "ga-report-source", "این گزارش برای تصمیم‌گیریه؛ هیچ تغییری خودکار روی تبلیغت اعمال نمی‌شه."));
   }
 
   function renderPlanner(root, payload, form, status) {
@@ -180,7 +179,7 @@
   }
 
   function readyStatus(kind, cached) {
-    if (cached) return "نتیجه ذخیره‌شده نمایش داده شد.";
+    if (cached) return "نتیجه ذخیره‌شده نمایش داده شد؛ هزینه‌ای از کیف پولت کم نشد.";
     if (kind === "planner") return "استراتژی آماده است؛ قبل از اعمال بررسی کنید.";
     if (kind === "creative") return "سه زاویهٔ متن آماده است؛ یکی را انتخاب و بازبینی کنید.";
     if (kind === "analysis") return "";
@@ -258,7 +257,7 @@
     var balances = Array.from(document.querySelectorAll("[data-ai-wallet-balance]"));
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     cancelAnimationFrame(walletAnimation);
-    var initial = balances.length ? Number(balances[0].textContent.replace(/[۰-۹٠-٩]/g, function (x) { return String(x.charCodeAt(0) % 16); }).replace(/[^0-9]/g, "")) : target;
+    var initial = balances.length ? Number(balances[0].textContent.replace(/[۰-۹٠-٩]/g, function (x) { return String(x.charCodeAt(0) - (x >= "۰" && x <= "۹" ? 0x06f0 : 0x0660)); }).replace(/[^0-9]/g, "")) : target;
     if (!Number.isSafeInteger(initial)) initial = target;
     function update(value) { balances.forEach(function (el) { el.textContent = format.format(value); }); }
     if (reduced || !amount) update(target);
@@ -276,9 +275,9 @@
     var balance = balances.find(function (el) { var r = el.getBoundingClientRect(); return r.width && r.height && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; });
     var dialog = root.closest("dialog[open]") || root.querySelector("dialog[open]");
     if (balance && !dialog) {
-      var rect = balance.getBoundingClientRect();
+      var rect = (balance.closest(".sidebar-foot__balance") || balance).getBoundingClientRect();
       receipt.style.left = (rect.left + rect.width / 2) + "px";
-      receipt.style.top = rect.top + "px";
+      receipt.style.top = Math.max(90, rect.top) + "px";
     } else {
       receipt.classList.add("ga-ai-wallet-receipt--fallback");
     }
@@ -426,7 +425,10 @@
         results.hidden = false;
         if (dialog && dialog.open) results.scrollIntoView({block:"start", behavior:"auto"});
         if (kind !== "planner" || !status.textContent.includes("اعمال شد")) {
-          status.textContent = kind === "creative" ? results.childElementCount.toLocaleString("fa-IR") + " پیشنهاد آماده است؛ انتخاب و بازبینی کنید." : readyStatus(kind, payload.cached);
+          status.textContent = payload.cached ? readyStatus(kind, true) : kind === "creative" ? results.childElementCount.toLocaleString("fa-IR") + " پیشنهاد آماده است؛ انتخاب و بازبینی کنید." : readyStatus(kind, false);
+          if (!payload.cached && payload.billing && payload.billing.charged_irr > 0) {
+            status.textContent += (status.textContent ? " · " : "") + new Intl.NumberFormat("fa-IR").format(payload.billing.charged_irr / 10) + " تومان از کیف پولت کم شد.";
+          }
         }
       } catch (error) {
         status.textContent = controller.signal.aborted
