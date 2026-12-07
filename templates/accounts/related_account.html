@@ -1,6 +1,6 @@
 {% extends "app_shell.html" %}
 {% load core_filters static %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-account-reference.css' %}?v=2">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-account-reference.css' %}?v=3">{% endblock %}
 {% block body_class %}{{ block.super }} ga-account-reference-page{% endblock %}
 {% block page_title %}حساب تبلیغاتی{% endblock %}
 {% block content %}
@@ -9,8 +9,8 @@
   {% include "accounts/includes/atlas_account_nav.html" %}
   <div class="ga-ar-managed-grid">
     <section class="ga-feature ga-signature-managed-status" aria-label="وضعیت حساب مدیریت‌شده">
-      <div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}</span><span class="ga-account-label">حساب مدیریت‌شده</span></div>
-      <div role="status"><small>وضعیت درخواست</small><h2>{% if row %}{{ row.get_status_display }}{% else %}هنوز ایجاد نشده{% endif %}</h2></div>
+      <div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}</span></div>
+      <div role="status"><small>وضعیت درخواست حساب</small><h2>{% if row %}{{ row.get_status_display }}{% else %}هنوز ایجاد نشده{% endif %}</h2></div>
       {% if row %}<div class="ga-account-facts"><span>نام حساب <strong dir="auto">{{ row.title }}</strong></span>{% if row.remote_account_id %}<span>شناسه حساب <strong><bdi>{{ row.remote_account_id }}</bdi></strong></span>{% endif %}</div>{% else %}<p>برای دریافت حساب مرتبط، مشخصات کسب‌وکار خود را ثبت کنید.</p>{% endif %}
       {% if row and row.note %}<p class="ga-account-note">{{ row.note }}</p>{% endif %}
     </section>

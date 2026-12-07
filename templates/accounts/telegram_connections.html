@@ -1,6 +1,6 @@
 {% extends "app_shell.html" %}
 {% load core_filters static %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-account-reference.css' %}?v=2">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-account-reference.css' %}?v=3">{% endblock %}
 {% block body_class %}{{ block.super }} ga-account-reference-page{% endblock %}
 {% block page_title %}حساب‌های تبلیغاتی{% endblock %}
 {% block content %}
@@ -15,7 +15,7 @@
   <section class="ga-panel ga-atlas-connect-panel" id="atlas-connect-personal">
     <header class="ga-panel-head">
       <div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="key-round" size="md" %}</span><div><h2>اتصال حساب شخصی</h2><p>استفاده از API و موجودی حساب خودتان</p></div></div>
-      <span class="status {% if customer_owned_enabled and encryption_ready %}status-active{% else %}status-draft{% endif %}">{% if customer_owned_enabled and encryption_ready %}آماده اتصال{% else %}غیرفعال در تنظیمات سرور{% endif %}</span>
+      <span class="status {% if customer_owned_enabled and encryption_ready %}status-active{% else %}status-draft{% endif %}">{% if customer_owned_enabled and encryption_ready %}آماده اتصال{% else %}اتصال غیرفعال{% endif %}</span>
     </header>
     <div class="ga-panel-body form-stack">
       <p>توکن API را از بخش API Access حساب Telegram Ads خود دریافت کنید. توکن روی سرور به‌صورت رمزنگاری‌شده نگهداری می‌شود و پس از ثبت، در این صفحه نمایش داده نمی‌شود.</p>
@@ -31,7 +31,7 @@
         <button class="btn btn-primary" type="submit">اتصال و بررسی حساب</button>
       </form>
       {% else %}
-      <p class="ui-studio-warning" role="note">برای فعال‌شدن این امکان، مدیر سامانه باید قابلیت حساب شخصی و کلید رمزنگاری سرور را تنظیم کند.</p>
+      <p class="ui-studio-warning" role="note">اتصال حساب شخصی فعلاً در دسترس نیست. برای شروع می‌توانید درخواست حساب مدیریت‌شده ثبت کنید.</p>
       {% endif %}
     </div>
   </section>
@@ -61,7 +61,7 @@
         </div>
       </article>
       {% empty %}
-      <div class="ui-empty ga-ar-connected-empty"><span class="ui-empty__icon">{% include "includes/lucide_icon.html" with name="plug-zap" size="md" %}</span><h2>هنوز حسابی متصل نشده است</h2><p>حساب شخصی خود را متصل کنید یا درخواست حساب مدیریت‌شده گرام‌ادز را ثبت کنید.</p><div class="ga-ar-empty-actions"><a class="btn {% if customer_owned_enabled and encryption_ready %}btn-primary{% else %}btn-ghost{% endif %}" href="#atlas-connect-personal">{% if customer_owned_enabled and encryption_ready %}اتصال حساب شخصی{% else %}مشاهده شرایط اتصال{% endif %}</a><a class="btn {% if customer_owned_enabled and encryption_ready %}btn-ghost{% else %}btn-primary{% endif %}" href="{% url 'accounts:related_account' %}">درخواست حساب مدیریت‌شده</a></div></div>
+      <div class="ui-empty ga-ar-connected-empty"><span class="ui-empty__icon">{% include "includes/lucide_icon.html" with name="plug-zap" size="md" %}</span><h2>هنوز حسابی متصل نشده است</h2><p>حساب شخصی خود را متصل کنید یا درخواست حساب مدیریت‌شده گرام‌ادز را ثبت کنید.</p></div>
       {% endfor %}
     </div>
   </section>
