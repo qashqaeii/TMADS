@@ -270,6 +270,7 @@
     const reduceMotion = global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const analyticsMode = Boolean(opts.analyticsMode);
     const overviewMini = Boolean(opts.overviewMini);
+    const detailReference = Boolean(opts.detailReference);
     const compact = Boolean(opts.compact);
     const useArea = dashboardHome || analyticsMode || (!compact && !portfolio);
     const showCtr = Boolean(opts.showCtr) && !portfolio;
@@ -317,7 +318,7 @@
       smooth: dashboardHome ? 0.35 : 0.35,
       smoothMonotone: dashboardHome ? "x" : undefined,
       data: data.clicks,
-      showSymbol: !dashboardHome || lbl.length <= 16,
+      showSymbol: !detailReference && (!dashboardHome || lbl.length <= 16),
       symbol: "circle",
       symbolSize: dashboardHome ? 5 : portfolio ? 7 : 6,
       lineStyle: {
@@ -476,8 +477,8 @@
         : {
             type: overviewMini || analyticsMode ? "plain" : "scroll",
             data: legendItems,
-            top: analyticsMode ? 0 : overviewMini ? 0 : undefined,
-            bottom: analyticsMode || overviewMini ? undefined : 2,
+            top: detailReference ? undefined : analyticsMode ? 0 : overviewMini ? 0 : undefined,
+            bottom: detailReference ? 0 : analyticsMode || overviewMini ? undefined : 2,
             left: analyticsMode || overviewMini ? "center" : undefined,
             itemGap: overviewMini ? 12 : analyticsMode ? 14 : 18,
             itemWidth: 18,
@@ -485,11 +486,12 @@
             textStyle: { color: COLORS.muted, fontFamily: FA_FONT, fontSize: overviewMini ? 10 : 11 },
             icon: "roundRect",
           },
-      xAxis: dashboardHome ? {...axisCategory(lbl, opts), axisLabel:{...axisCategory(lbl, opts).axisLabel, color:COLORS.muted, rotate:0, fontSize:11, hideOverlap:true, interval:Math.max(0,Math.ceil(lbl.length/9)-1)}} : axisCategory(lbl, opts),
+      xAxis: (dashboardHome || detailReference) ? {...axisCategory(lbl, opts), axisLabel:{...axisCategory(lbl, opts).axisLabel, color:COLORS.muted, rotate:0, fontSize:11, hideOverlap:true, interval:Math.max(0,Math.ceil(lbl.length/9)-1)}} : axisCategory(lbl, opts),
       yAxis,
       series,
       dataZoom: (() => {
         const n = data.dates.length;
+        if (detailReference) return [];
         if (analyticsMode && n > 28) {
           const tailPct = Math.min(100, Math.max(18, (28 / n) * 100));
           const start = 100 - tailPct;

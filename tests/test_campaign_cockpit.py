@@ -48,4 +48,7 @@ def test_detail_workspace_preserves_management_and_preview(client, customer_user
     assert reverse("campaigns:remote_management", args=[campaign.pk]) in content
 
     assert "campaign-kpi-ribbon--workbench" in content
-    assert content.index('id="campaign-chart-mini"') < content.index('aria-label="پیش‌نمایش تبلیغ"') if "id=\"campaign-chart-mini\"" in content else content.index("روند کمپین") < content.index('aria-label="پیش‌نمایش تبلیغ"')
+    assert "ga-detail-reference-top" in content
+    assert "ga-detail-reference-bottom" in content
+    assert content.index('aria-label="پیش‌نمایش تبلیغ"') < content.index("روند کمپین" if 'id="campaign-chart-mini"' not in content else 'id="campaign-chart-mini"')
+    assert content.count('id="campaign-tab-overview"') == 1
