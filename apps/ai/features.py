@@ -152,8 +152,7 @@ def creative_variants(customer, campaign, brief, current, field="ad_text", style
                 continue
             if not isinstance(text, str):
                 continue
-            if field == "ad_text" and ("
-" in text or "\r" in text):
+            if field == "ad_text" and ("\n" in text or "\r" in text):
                 continue
             text = " ".join(text.split())
             key = text.casefold()
@@ -164,8 +163,7 @@ def creative_variants(customer, campaign, brief, current, field="ad_text", style
                 or key in seen_texts
                 or PRIVATE.search(text)
                 or "[حذف‌شده]" in text
-                or "
-" in text
+                or "\n" in text
                 or "\r" in text
             ):
                 continue
@@ -216,9 +214,7 @@ def creative_variants(customer, campaign, brief, current, field="ad_text", style
     return run(
         customer,
         "creative",
-        (CREATIVE_SYSTEM + "
-All candidates must follow the selected style_direction. Vary hooks and structure, not the selected tone. The style applies to every candidate.") if field == "ad_text" else CREATIVE_SYSTEM + "
-For this request generate only the requested field: a short preview CTA or truthful website display name, respecting max_chars. Never invent a brand name or claim. Follow the selected style_direction for all candidates.",
+        (CREATIVE_SYSTEM + "\nAll candidates must follow the selected style_direction. Vary hooks and structure, not the selected tone. The style applies to every candidate.") if field == "ad_text" else CREATIVE_SYSTEM + "\nFor this request generate only the requested field: a short preview CTA or truthful website display name, respecting max_chars. Never invent a brand name or claim. Follow the selected style_direction for all candidates.",
         context,
         validate,
         max_tokens=1400 if field == "ad_text" else 700,
@@ -445,8 +441,7 @@ def plan_campaign(customer, campaign, brief, audience="", goal=""):
             or not isinstance(name, str)
             or not 3 <= len(name.strip()) <= 100
             or PRIVATE.search(name)
-            or "
-" in name
+            or "\n" in name
             or "\r" in name
         ):
             raise AiError("invalid_output")
@@ -455,8 +450,7 @@ def plan_campaign(customer, campaign, brief, audience="", goal=""):
             if not isinstance(value, str):
                 return ""
             value = value.strip()
-            if not value or len(value) > limit or PRIVATE.search(value) or "
-" in value or "\r" in value:
+            if not value or len(value) > limit or PRIVATE.search(value) or "\n" in value or "\r" in value:
                 return ""
             return value
 
@@ -664,8 +658,7 @@ def optimize_campaign(customer, campaign):
                 or not 8 <= len(reason.strip()) <= 220
                 or PRIVATE.search(reason)
                 or any(ch.isdecimal() for ch in reason)
-                or "
-" in reason
+                or "\n" in reason
                 or "\r" in reason
             ):
                 continue
