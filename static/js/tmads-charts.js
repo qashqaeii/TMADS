@@ -547,7 +547,7 @@
     const spentSeries = (data.spent || []).filter((v) => v !== null && v !== undefined && Number.isFinite(Number(v))).map(Number);
     const peakSpent = Math.max(...spentSeries, 0.0001);
     chart.setOption({
-      color: [COLORS.spent],
+      color: [opts.detailReference ? "#247df5" : COLORS.spent],
       grid: baseGrid({
         bottom: compact ? (premium ? 26 : 28) : 40,
         left: premium ? 4 : compact ? 6 : 10,
@@ -567,13 +567,14 @@
           );
         },
       }),
-      xAxis: axisCategory(labels(data), { many }),
+      xAxis: opts.detailReference ? {...axisCategory(labels(data), {many}), axisLabel:{...axisCategory(labels(data), {many}).axisLabel, rotate:0, hideOverlap:true, interval:Math.max(0,Math.ceil(data.dates.length/7)-1)}} : axisCategory(labels(data), { many }),
       yAxis: {
         ...axisCount(""),
         min: 0,
-        max: peakSpent * (premium ? 1.08 : 1.15),
-        splitLine: { show: true, lineStyle: { type: "dashed", color: COLORS.grid, opacity: premium ? 0.85 : 1 } },
-        axisLabel: { show: Boolean(opts.detailReference) || !premium || !compact, color: COLORS.muted, fontFamily: FA_FONT, formatter: formatCountAxis },
+        max: opts.detailReference ? undefined : peakSpent * (premium ? 1.08 : 1.15),
+        ...(opts.detailReference ? {splitNumber:4,minInterval:0.0001} : {}),
+        splitLine: { show: true, lineStyle: { type: opts.detailReference ? "solid" : "dashed", color: COLORS.grid, opacity: premium ? 0.85 : 1 } },
+        axisLabel: { show: Boolean(opts.detailReference) || !premium || !compact, color: COLORS.muted, fontFamily: FA_FONT, formatter: opts.detailReference ? (v) => Number(v).toLocaleString("fa-IR",{maximumFractionDigits:4}) : formatCountAxis },
       },
       series: [
         {

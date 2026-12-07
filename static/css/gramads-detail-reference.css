@@ -124,3 +124,56 @@ html body .ga-detail-reference .campaign-performance-badges__card{padding:6px 9p
 .ga-detail-reference #campaign-panel-analytics .campaign-analytics-spend>p{font-size:.72rem;margin:3px 0!important}
 @container(max-width:850px){.ga-detail-reference .ga-analysis-consumption-body{grid-template-columns:minmax(0,1fr) 100px}.ga-analysis-wallet-art{display:none}.ga-analysis-ring{width:100px}}
 @container(max-width:620px){.ga-detail-reference .ga-analysis-financial,.ga-detail-reference #campaign-panel-analytics .campaign-analytics-suite__col{grid-template-columns:minmax(0,1fr)!important}.ga-detail-reference #campaign-panel-analytics .campaign-analytics-trend__stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Analytics final layout: the old polished suite forced align-items:start,
+   shrinking the trend card to its intrinsic width inside the column flexbox. */
+html body .ga-detail-reference #campaign-panel-analytics {width:100%;min-width:0;gap:10px!important}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-suite {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  align-items:stretch!important;justify-items:stretch!important;width:100%!important;
+  min-width:0!important;gap:10px!important
+}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-suite>.campaign-analytics-trend,
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-suite>.campaign-analytics-suite__col {
+  width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box;
+  align-self:stretch!important;grid-column:1/-1!important
+}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-suite__col {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important;align-items:stretch!important
+}
+html body .ga-detail-reference #campaign-panel-analytics :is(.campaign-analytics-funnel,.campaign-analytics-spend) {
+  display:flex!important;flex-direction:column!important;gap:6px!important;height:100%!important;box-sizing:border-box
+}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-trend__head{
+  display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;flex-wrap:wrap;gap:8px
+}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-trend__stats{width:100%;gap:8px!important;margin-block:5px!important}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-trend__stat{border:0!important;padding:8px 12px!important}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-trend__stat dt{font-size:.76rem!important}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-trend__stat dd{font-size:1.24rem!important}
+html body .ga-detail-reference #campaign-panel-analytics #campaign-chart{width:100%!important;height:clamp(190px,19vw,250px)!important}
+html body .ga-detail-reference #campaign-panel-analytics #campaign-spend-chart{width:100%!important;height:172px!important}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-funnel__body{display:grid!important;place-items:center!important;flex:1;min-height:0!important;padding:6px!important}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-funnel__host:not([hidden]){display:grid!important;place-items:center;height:145px!important;min-height:0!important;width:100%!important}
+html body .ga-detail-reference #campaign-panel-analytics .funnel-viz{width:100%;height:auto!important;display:grid;place-items:center}
+html body .ga-detail-reference #campaign-panel-analytics .funnel-svg{height:140px!important;width:100%!important;max-width:280px}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-funnel__rates{margin-top:auto!important}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-spend__canvas{margin-top:auto!important}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-spend__legend-swatch{background:#247df5!important}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-spend__total{background:#edf4ff!important;border-color:#dbe8fb!important;color:#1559c2!important}
+html body .ga-detail-reference #campaign-panel-analytics .ga-analysis-financial{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+.ga-analysis-financial header{margin-bottom:5px}
+.ga-analysis-financial dl>div{padding:5px 2px;font-size:.78rem}
+.ga-analysis-financial .ga-analysis-settings .btn{min-height:30px!important;margin-top:6px;border-color:#d6e4f9;background:#f0f6ff;color:#185dc5}
+.ga-analysis-consumption-body{grid-template-columns:minmax(0,1fr) 100px minmax(55px,.55fr);gap:10px}
+.ga-analysis-ring{width:100px;padding:8px}.ga-analysis-ring strong{font-size:1.12rem}
+.ga-analysis-wallet-art{height:90px}
+.ga-analysis-depleted{display:flex;align-items:center;gap:5px;color:#94620c;background:#fff5e3;border-radius:8px;padding:5px 9px;margin:6px 0 0;font-size:.72rem}
+.ga-analysis-financial>section{position:relative;overflow:hidden}
+.ga-analysis-financial header h2 svg{color:#1767e5}
+@container(max-width:850px){.ga-analysis-consumption-body{grid-template-columns:minmax(0,1fr) 100px}}
+@container(max-width:620px){
+html body .ga-detail-reference #campaign-panel-analytics .ga-analysis-financial,
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-suite__col{grid-template-columns:minmax(0,1fr)!important}
+html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-trend__stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}

@@ -5,7 +5,7 @@
 {% block charts_head %}
 {% include "includes/charts_exec_scripts.html" %}
 {% endblock %}
-{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=3">{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=4">{% endblock %}
 {% block body_class %}{{ block.super }} ga-campaign-detail-page{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
@@ -225,7 +225,7 @@
     </div>
 
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-analytics" aria-labelledby="campaign-tab-analytics" x-show="tab === 'analytics'" x-cloak>
-      <div class="ga-atlas-analysis-intro"><div><h2>تحلیل عملکرد تبلیغ</h2><p>روند نمایش، نرخ تبدیل و مصرف بودجه بر اساس آمار دریافتی از تلگرام.</p></div><span class="ga-atlas-source-note">خط تیره: داده در دسترس نیست</span></div>
+      <div class="ga-atlas-analysis-intro"><div><h2>تحلیل عملکرد تبلیغ</h2><p>روند نمایش، نرخ تبدیل و مصرف بودجه بر اساس آمار دریافتی از تلگرام.</p></div><span class="ga-atlas-source-note">— داده ناموجود</span></div>
       <div class="ga-analysis-financial">
 <section class="ga-analysis-settings">
 <header><h2>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} وضعیت و تنظیمات بودجه</h2></header>
@@ -237,7 +237,7 @@
 </section>
 <section class="ga-analysis-consumption"><header><h2>{% include "includes/lucide_icon.html" with name="pie-chart" size="sm" %} مصرف بودجه</h2><p>آخرین اعتبار ثبت‌شده در تلگرام</p></header>
 {% if budget.has_remote and budget.spent_percent is not None %}
-<div class="ga-analysis-consumption-body"><dl><div><dt>اعتبار کل</dt><dd>{% ton_amount budget.total_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div><div><dt>مصرف‌شده</dt><dd>{% ton_amount metrics.spent_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div><div><dt>باقی‌مانده</dt><dd>{% ton_amount budget.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div></dl><div class="ga-analysis-ring" style="--consumed:{{ budget.spent_percent|floatformat:'1u' }}%;" role="img" aria-label="{{ budget.spent_percent|floatformat:1|persian_digits }} درصد مصرف شده"><div><strong>{{ budget.spent_percent|floatformat:1|persian_digits }}٪</strong><small>مصرف شده</small></div></div><span class="ga-analysis-wallet-art" aria-hidden="true"></span></div>
+<div class="ga-analysis-consumption-body"><dl><div><dt>اعتبار کل</dt><dd>{% ton_amount budget.total_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div><div><dt>مصرف‌شده</dt><dd>{% ton_amount metrics.spent_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div><div><dt>باقی‌مانده</dt><dd>{% ton_amount budget.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</dd></div></dl><div class="ga-analysis-ring" style="--consumed:{{ budget.spent_percent|floatformat:'1u' }}%;" role="img" aria-label="{{ budget.spent_percent|floatformat:1|persian_digits }} درصد مصرف شده"><div><strong>{{ budget.spent_percent|floatformat:1|persian_digits }}٪</strong><small>مصرف شده</small></div></div><span class="ga-analysis-wallet-art" aria-hidden="true"></span></div>{% if budget.consumption_tone == "depleted" %}<p class="ga-analysis-depleted">{% include "includes/lucide_icon.html" with name="alert-circle" size="sm" %} اعتبار تبلیغ به پایان رسیده است.</p>{% endif %}
 {% else %}<p class="muted">اطلاعات معتبر بودجه هنوز در دسترس نیست.</p>{% endif %}</section></div><div class="campaign-analytics-suite{% if not chart_has_signal %} ga-detail-no-trend{% endif %}">
         <section class="campaign-analytics-trend motion-reveal" aria-labelledby="campaign-analytics-trend-title">
           <header class="campaign-analytics-trend__head">
@@ -355,7 +355,7 @@
               </div>
             </header>
             {% if has_spend_chart and chart_has_signal %}
-            <p class="muted">روزهای فاقد هزینه تأییدشده به گرام، بدون مقدار نمایش داده می‌شوند.</p>
+            <p class="muted">روزهای بدون هزینه تأییدشده، خالی نمایش داده می‌شوند.</p>
             <div class="campaign-analytics-spend__legend" aria-hidden="true">
               <span class="campaign-analytics-spend__legend-swatch"></span>
               <span class="campaign-analytics-spend__legend-text">مصرف روزانه (گرام)</span>
