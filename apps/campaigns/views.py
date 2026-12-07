@@ -110,7 +110,8 @@ def campaign_list(request):
 
     kpis = aggregate_portfolio_kpis(rows)
     performance_insights = build_portfolio_performance_insights(rows)
-    portfolio_chart = portfolio_timeseries(request.user.customer_profile, days=30,
+    from .analytics import portfolio_daily_report
+    portfolio_chart = portfolio_daily_report(customer, days=90,
         campaign_ids=[row.campaign.pk for row in rows])
     paginator = Paginator(rows, 20)
     page_obj = paginator.get_page(request.GET.get("page"))
@@ -125,8 +126,8 @@ def campaign_list(request):
             "campaign_rows": page_obj.object_list,
             "kpis": kpis,
             "performance_insights": performance_insights,
-            "portfolio_chart_json": json.dumps(portfolio_chart, ensure_ascii=False),
-            "has_portfolio_chart": bool(portfolio_chart.get("dates")),
+            "portfolio_chart_json": portfolio_chart,
+            "has_portfolio_chart": any(portfolio_chart["coverage"]),
             "sort": sort,
             "placement_choices": Campaign.Placement.choices,
             "status_choices": Campaign.Status.choices,
