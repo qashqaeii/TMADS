@@ -1,0 +1,60 @@
+/* Wallet-only reference skin. Financial values and routes remain server rendered. */
+html body.ga-wallet-reference .app-main .app-content{background:linear-gradient(145deg,#f3f6fe,#edf2fb)!important;padding:0 20px 20px!important}
+html body.ga-wallet-reference .ga-wallet-workspace{display:grid!important;gap:12px!important;min-width:0;--gw-ink:#111b34;--gw-muted:#68738a;--gw-border:#e1e7f2;--gw-blue:#0961ff;color:var(--gw-ink)}
+.ga-wallet-reference .ga-wallet-workspace *{box-sizing:border-box}
+.ga-wallet-reference .ga-wallet-workspace :is(h1,h2,p,ul){margin:0}
+.ga-wallet-reference .gw-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:94px;padding:12px 20px;background:url("../img/dashboard/hero-reference.svg") left center/74% 100% no-repeat,linear-gradient(100deg,#e9f1ff,#eff3fd)}
+.ga-wallet-reference .gw-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.ga-wallet-reference .gw-heading h1{font-size:clamp(1.35rem,1.9vw,1.8rem);font-weight:800;line-height:1.4;color:var(--gw-ink)}
+.ga-wallet-reference .gw-heading p{font-size:.82rem;color:#45516a;margin-top:3px}
+.ga-wallet-reference .gw-icon{display:grid;place-items:center;width:49px;height:49px;flex:none;border:1px solid #cbdcff;border-radius:12px;background:#e6eeff;color:#0961ff}
+.ga-wallet-reference .gw-primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 15px;border-radius:9px;color:white!important;background:linear-gradient(155deg,#2695ff,#0756e9 74%);border:1px solid #1769f5;box-shadow:0 4px 10px #1266ff23;font-size:.85rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.ga-wallet-reference .gw-primary:hover{filter:brightness(.96)}
+html body.ga-wallet-reference .ga-wallet-workspace .ga-atlas-finance-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px!important;background:#fff;border:1px solid var(--gw-border);border-radius:12px;margin:0!important}
+.ga-wallet-reference .ga-atlas-finance-nav a{min-width:0;min-height:36px!important;font-size:.82rem!important;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;text-align:center}
+.ga-wallet-reference .ga-atlas-finance-nav a[aria-current=page]{background:#e5efff!important;color:#095dec!important;font-weight:700}
+.ga-wallet-reference .ga-atlas-finance-section{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0!important;padding:2px 2px}
+.ga-wallet-reference .ga-atlas-finance-section h2{font-size:.98rem;font-weight:800}
+.ga-wallet-reference .ga-atlas-finance-section span{font-size:.73rem;color:var(--gw-muted)}
+html body.ga-wallet-reference .ga-wallet-workspace .ga-wallet-summary{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.82fr)!important;gap:12px!important;align-items:stretch!important;margin:0!important}
+html body.ga-wallet-reference .ga-wallet-workspace :is(.ga-wallet-balance,.ga-wallet-reserved,.ga-wallet-nav,.ga-wallet-transactions,.pay-history){min-width:0;min-height:0!important;height:auto!important;border:1px solid var(--gw-border)!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#fafbfe)!important;box-shadow:0 4px 16px #4167a00d!important;color:var(--gw-ink)!important;margin:0!important;overflow:hidden}
+html body.ga-wallet-reference .ga-wallet-workspace .ga-wallet-balance{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px!important;position:relative;isolation:isolate;padding:15px!important;background:radial-gradient(ellipse at 15% 50%,#dceaff,transparent 58%),linear-gradient(145deg,#fff,#f2f7ff)!important}
+.ga-wallet-reference .ga-wallet-balance::before,.ga-wallet-reference .ga-wallet-balance::after{display:none!important}
+.ga-wallet-reference .gw-wallet-art{position:absolute;inset:auto auto 40px 10px;width:32%;max-height:115px;object-fit:contain;pointer-events:none;z-index:-1}
+.ga-wallet-reference .ga-wallet-balance .ga-feature-head{display:flex;align-items:center;gap:8px;color:var(--gw-ink)!important}
+.ga-wallet-reference .ga-wallet-balance .ga-feature-head small{font-weight:700;color:var(--gw-ink)!important}
+.ga-wallet-reference .ga-wallet-balance .ga-amount{max-width:70%;color:var(--gw-ink)!important}
+.ga-wallet-reference .ga-wallet-workspace .ga-amount bdi{font-size:clamp(1.45rem,2.4vw,2.1rem)!important;font-weight:800;line-height:1.3}
+.ga-wallet-reference .ga-wallet-workspace .ga-unit{font-size:.74rem;color:var(--gw-muted)!important}
+.ga-wallet-reference .ga-wallet-balance p{max-width:68%;font-size:.74rem!important;color:var(--gw-muted)!important;line-height:1.7}
+.ga-wallet-reference .ga-wallet-reserved{position:relative;isolation:isolate}
+.ga-wallet-reference .ga-wallet-reserved::after{content:"";position:absolute;z-index:-1;bottom:-1px;left:0;width:75%;height:44px;background:#e7defc;clip-path:ellipse(68% 100% at 15% 100%);opacity:.65}
+.ga-wallet-reference .ga-wallet-reserved .ga-panel-body{display:grid;align-content:center;gap:12px;padding:15px!important;height:100%}
+.ga-wallet-reference .ga-wallet-reserved p{font-size:.76rem;line-height:1.8;color:var(--gw-muted)}
+.ga-wallet-reference .ga-wallet-workspace .ga-panel-title{display:flex;align-items:center;gap:8px}
+.ga-wallet-reference .ga-wallet-workspace h2{font-size:.95rem!important;font-weight:800;color:var(--gw-ink)}
+.ga-wallet-reference .ga-wallet-workspace .ga-symbol{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:9px;background:#e8f1ff;color:#0961ff}
+.ga-wallet-reference .ga-wallet-reserved .ga-symbol{background:#eee8fc;color:#8053d8}
+.ga-wallet-reference .ga-wallet-workspace .ga-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px!important;border-bottom:1px solid #edf1f7}
+.ga-wallet-reference .ga-wallet-nav .ga-panel-body{display:grid;gap:6px;padding:9px 12px!important}
+.ga-wallet-reference .ga-wallet-nav .ga-link-tile{display:flex;align-items:center;gap:7px;padding:6px 9px!important;min-height:37px!important;background:#f3f7fd;border:1px solid #e6edf7;border-radius:8px;font-size:.8rem;color:#33445f}
+.ga-wallet-reference .ga-wallet-nav .ga-link-tile>span:nth-child(2){flex:1}
+.ga-wallet-reference .ga-wallet-nav .ga-symbol{width:26px;height:26px}
+html body.ga-wallet-reference .ga-wallet-workspace .ga-wallet-ledgers{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important;gap:12px!important;align-items:stretch!important;margin:0!important}
+.ga-wallet-reference .ga-wallet-ledgers>*{display:flex!important;flex-direction:column;padding:0!important}
+.ga-wallet-reference .pay-history>header{padding:12px 14px!important;border-bottom:1px solid #edf1f7}
+.ga-wallet-reference .pay-history>header p{font-size:.74rem;color:var(--gw-muted);margin-top:3px}
+.ga-wallet-reference .ga-wallet-ledgers ul{list-style:none;padding:0 12px!important;margin:0!important}
+.ga-wallet-reference .ga-wallet-ledgers li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px!important;padding:7px 2px!important;border-bottom:1px solid #e8edf5;font-size:.79rem}
+.ga-wallet-reference .ga-wallet-ledgers li:last-child{border-bottom:0}
+.ga-wallet-reference .ga-wallet-ledgers li small{display:block;color:var(--gw-muted);font-size:.7rem;margin-top:3px}
+.ga-wallet-reference .ga-row-identity{display:flex;align-items:center;gap:8px;min-width:0}
+.ga-wallet-reference .ga-wallet-ledgers .gw-entry-deposit,.ga-wallet-reference .ga-wallet-ledgers .gw-entry-reservation_release,.ga-wallet-reference .ga-wallet-ledgers .gw-entry-refund{background:#e2f5eb;color:#16865d}
+.ga-wallet-reference .ga-wallet-ledgers .gw-entry-reservation{background:#eee8fc;color:#8053d8}
+.ga-wallet-reference .ga-wallet-ledgers .tabnums{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ga-wallet-reference .gw-panel-footer{margin-top:auto;padding:12px 14px;font-size:.78rem;color:#095dec}
+.ga-wallet-reference .gw-empty{justify-content:center!important;color:var(--gw-muted)}
+.ga-wallet-reference .ga-wallet-workspace a:focus-visible{outline:2px solid #0961ff;outline-offset:2px}
+@media(max-width:1050px){html body.ga-wallet-reference .ga-wallet-workspace .ga-wallet-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ga-wallet-reference .ga-wallet-nav{grid-column:1/-1}.ga-wallet-reference .ga-wallet-nav .ga-panel-body{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){html body.ga-wallet-reference .ga-wallet-workspace :is(.ga-wallet-summary,.ga-wallet-ledgers){grid-template-columns:minmax(0,1fr)!important}.ga-wallet-reference .ga-wallet-nav .ga-panel-body{grid-template-columns:1fr}.ga-wallet-reference .gw-hero{flex-wrap:wrap;background-size:85% 100%,100% 100%}.ga-wallet-reference .ga-atlas-finance-nav a{flex-direction:column;font-size:.7rem!important;gap:3px}.ga-wallet-reference .ga-wallet-ledgers li{flex-wrap:wrap}.ga-wallet-reference .ga-atlas-finance-section span{font-size:.68rem}}
+@media(max-width:420px){html body.ga-wallet-reference .app-main .app-content{padding-inline:10px!important}.ga-wallet-reference .gw-heading{gap:7px}.ga-wallet-reference .gw-icon{width:38px;height:38px}.ga-wallet-reference .gw-hero{padding:10px}.ga-wallet-reference .ga-atlas-finance-nav a{font-size:.64rem!important}}
