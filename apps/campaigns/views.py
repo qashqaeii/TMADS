@@ -569,11 +569,14 @@ def campaign_wizard(request, campaign_id=None):
     )
     try:
         from apps.core.dates import to_persian_digits
-        from apps.finance.services.money import minimum_advertising_budget_toman
+        from apps.finance.services.money import MIN_CAMPAIGN_BUDGET_TON, ceil_irr, irr_to_toman_int
         from apps.finance.services.ton_exchange_rate import get_ui_rate_snapshot
 
-        ton_rate_display = get_ui_rate_snapshot()
-        min_budget_toman = minimum_advertising_budget_toman()
+        # Rendering a draft must never wait for a live exchange-rate request.
+        # Actual quote and submission validation remain authoritative.
+        ton_rate_display = get_ui_rate_snapshot(refresh=False)
+        if ton_rate_display and ton_rate_display.irr_per_ton > 0:
+            min_budget_toman = irr_to_toman_int(ceil_irr(MIN_CAMPAIGN_BUDGET_TON * Decimal(ton_rate_display.irr_per_ton)))
         if min_budget_toman:
             min_fa = to_persian_digits(f"{min_budget_toman:,}".replace(",", "٬"))
             budget_field_tip = (
