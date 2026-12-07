@@ -419,3 +419,31 @@ html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"
 html body.ga-reference-studio #campaign-studio:has(.ga-final-reference) .studio-preview__meta-line,html body.ga-reference-studio #campaign-studio:has(.ga-final-reference) .studio-preview__dest{background:#edf3ff;border-radius:9px;padding:7px 8px;margin:6px 0!important;overflow-wrap:anywhere}
 @container(max-width:570px){html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__layout{grid-template-columns:1fr!important}}
 @media(max-width:600px){html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .studio-actions-bar{grid-template-columns:repeat(2,minmax(0,1fr))}html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .ga-final-save{grid-column:1/-1}html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__quote-btn{min-height:44px!important}}
+
+/* Compact composer toolbar and Telegram-inspired paged emoji picker. */
+html body.ga-reference-studio #campaign-studio .ga-creative-destination{grid-template-columns:minmax(0,1fr)!important}
+html body.ga-reference-studio #campaign-studio .studio-emoji-toolbar{display:flex!important;align-items:center;justify-content:flex-start;gap:6px!important;direction:ltr}
+html body.ga-reference-studio #campaign-studio .studio-emoji-toolbar .tm-ai--creative{margin:0!important;padding:0!important;min-width:0;display:block}
+html body.ga-reference-studio #campaign-studio .studio-emoji-toolbar .tm-ai--creative[hidden]{display:none!important}
+html body.ga-reference-studio #campaign-studio .studio-emoji-toolbar .tm-ai-launch{display:inline-flex!important;align-items:center;gap:6px;min-height:32px!important;padding:4px 9px!important;border:1px solid #e4dcfa!important;border-radius:9px!important;background:#f4efff!important;color:#7044ce!important;font-size:.73rem!important;direction:rtl}
+html body.ga-reference-studio #campaign-studio .studio-emoji-toolbar .tm-ai-launch span{white-space:nowrap}
+html body.ga-reference-studio #campaign-studio .studio-emoji-toolbar [data-ad-text-count]{margin-inline-start:auto!important;direction:rtl}
+html body.ga-reference-studio #campaign-studio .studio-emoji-toggle{display:grid!important;place-items:center;min-height:32px!important;width:32px!important;padding:0!important;border:0!important;background:#edf3ff!important}
+html body.ga-reference-studio #campaign-studio .studio-emoji-panel{position:fixed!important;inset:auto;z-index:1100!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box;padding:10px!important;border:1px solid #e1e7f0!important;border-radius:16px!important;background:#fff!important;box-shadow:0 12px 40px #17244026!important;overflow:visible!important;direction:rtl;display:flex;flex-direction:column;gap:7px;max-height:none!important}
+html body.ga-reference-studio #campaign-studio .studio-emoji-panel[hidden],html body.ga-reference-studio #campaign-studio .studio-emoji-footer[hidden]{display:none!important}
+html body.ga-reference-studio #campaign-studio .studio-emoji-panel .studio-emoji-search{width:100%;height:34px!important;min-height:34px!important;border:0!important;border-radius:9px!important;background:#f2f5f9!important;padding:6px 12px!important;font-size:.78rem!important}
+html body.ga-reference-studio #campaign-studio .studio-emoji-tabs{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px!important;overflow:hidden!important;padding:0 0 6px!important;border-bottom:1px solid #edf0f5}
+html body.ga-reference-studio #campaign-studio .studio-emoji-grid{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px!important;max-height:none!important;height:auto!important;overflow:hidden!important;padding:0!important}
+html body.ga-reference-studio #campaign-studio :is(.studio-emoji-tab,.studio-emoji-item){display:grid!important;place-items:center;min-width:0!important;width:100%!important;height:34px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;font-variant-emoji:emoji;font-size:23px!important;line-height:1!important;cursor:pointer}
+html body.ga-reference-studio #campaign-studio .studio-emoji-tab{height:30px!important;font-size:18px!important;filter:grayscale(.8)}
+html body.ga-reference-studio #campaign-studio .studio-emoji-tab[aria-pressed=true]{background:#e8f1ff!important;filter:none}
+html body.ga-reference-studio #campaign-studio .studio-emoji-item:hover{background:#edf4ff!important}
+html body.ga-reference-studio #campaign-studio .studio-emoji-panel button:focus-visible{outline:2px solid #1264ef;outline-offset:-2px}
+html body.ga-reference-studio #campaign-studio .studio-emoji-footer{display:flex;align-items:center;justify-content:center;gap:12px;border-top:1px solid #edf0f5;padding-top:5px;direction:ltr}
+html body.ga-reference-studio #campaign-studio .studio-emoji-page{border:0;border-radius:7px;background:#edf3ff;color:#1264ef;width:30px;height:26px;cursor:pointer}
+html body.ga-reference-studio #campaign-studio .studio-emoji-page:disabled{opacity:.35;cursor:default}
+html body.ga-reference-studio #campaign-studio .studio-emoji-page-label{font-size:.72rem;color:#596780}
+html body.ga-reference-studio #campaign-studio .studio-emoji-status{margin:0;font-size:.72rem;color:#596780}
+html body.ga-reference-studio #campaign-studio .studio-emoji-status:empty{display:none}
+@media(max-height:360px){html body.ga-reference-studio #campaign-studio .studio-emoji-item{height:27px!important;font-size:19px!important}}
+@media(max-width:480px){html body.ga-reference-studio #campaign-studio .studio-emoji-toolbar .tm-ai-launch span{display:none}html body.ga-reference-studio #campaign-studio .studio-emoji-toolbar .tm-ai-launch{min-width:36px}}

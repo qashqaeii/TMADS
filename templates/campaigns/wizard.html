@@ -2,7 +2,7 @@
 {% load core_filters humanize ton_display static %}
 {% block page_title %}ساخت کمپین{% endblock %}
 {% block body_class %}{{ block.super }} ga-reference-dashboard ga-reference-studio{% endblock %}
-{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=8">{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=9">{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block extra_head %}{{ block.super }}{% if ai_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
 {% block page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-studio-premium.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-studio-refinements.css' %}">{% endblock %}
@@ -340,11 +340,11 @@
       
       
       <div class="field creative-editor" id="field-ad_text"><div class="creative-field-head"><label for="studio-control-12">متن تبلیغ (حداکثر ۱۶۰ حرف)</label></div><div class="studio-emoji-editor"><textarea id="studio-control-12" name="ad_text" rows="3" maxlength="160" data-ad-text-counter placeholder="متن تبلیغ را بنویسید یا با هوش مصنوعی پیشنهاد اختصاصی بسازید">{% if creative %}{{ creative.ad_text }}{% endif %}</textarea>
-      <div class="studio-emoji-toolbar"><button type="button" class="studio-emoji-toggle" aria-label="انتخاب ایموجی" title="انتخاب ایموجی" aria-expanded="false" aria-controls="studio-emoji-panel">☺</button><p class="muted" data-ad-text-count aria-live="polite"></p></div><div id="studio-emoji-panel" class="studio-emoji-panel" hidden></div></div></div>
+      <div class="studio-emoji-toolbar"><button type="button" class="studio-emoji-toggle" aria-label="انتخاب ایموجی" title="انتخاب ایموجی" aria-expanded="false" aria-controls="studio-emoji-panel">{% include "includes/lucide_icon.html" with name="smile" size="sm" %}</button>{% if ai_available and campaign.target_type != 'search' %}{% include "campaigns/includes/ai_creative.html" %}{% endif %}<p class="muted" data-ad-text-count aria-live="polite"></p></div><div id="studio-emoji-panel" class="studio-emoji-panel" hidden></div></div></div>
       {% else %}
       <p class="muted">برای تبلیغ جستجو متن جداگانه لازم نیست؛ عنوان و لینک مقصد تو پیش‌نمایش نشون داده می‌شه.</p>
       {% endif %}
-      <div class="ga-creative-destination"><div class="field"><label for="studio-control-14">لینک مقصد تبلیغ</label><input id="studio-control-14" name="destination" value="{{ campaign.destination }}" dir="ltr"></div>{% if ai_available and campaign.target_type != 'search' %}{% include "campaigns/includes/ai_creative.html" %}{% endif %}</div>
+      <div class="ga-creative-destination"><div class="field"><label for="studio-control-14">لینک مقصد تبلیغ</label><input id="studio-control-14" name="destination" value="{{ campaign.destination }}" dir="ltr"></div></div>
       <details class="card-muted card-pad form-stack creative-advanced" {% if campaign.ad_settings.website_name %}open{% endif %}><summary><span class="ga-creative-option-icon">{% include "includes/lucide_icon.html" with name="image" size="sm" %}</span><span>تنظیمات مقصد وب‌سایت<small>نام، تصویر و دکمه مقصد (اختیاری)</small></span><span class="ga-creative-chevron">{% include "includes/lucide_icon.html" with name="chevron-down" size="sm" %}</span></summary><p class="field-help">فقط وقتی لینک خارج از تلگرام می‌ذاری. بستگی به مجوز حسابت داره.</p><div class="field"><div class="creative-field-head"><label for="website-name">نام سایت (حداکثر ۴۰ حرف)</label>{% if ai_available and campaign.target_type != 'search' %}<button type="button" class="btn btn-ghost creative-ai-field" data-creative-ai-field="website_name" data-ai-tooltip="پیشنهاد نام سایت" aria-label="پیشنهاد نام سایت (حداکثر ۴۰ حرف) با هوش مصنوعی">{% include "includes/ai_icon.html" with size="sm" %}</button>{% endif %}</div><input id="website-name" name="website_name" maxlength="40" value="{{ campaign.ad_settings.website_name|default:'' }}"></div><div class="field">
         <label for="website-photo">عکس سایت (اختیاری)</label>
         <input id="website-photo" type="file" name="website_photo" accept="image/jpeg,image/png" aria-describedby="website-photo-hint">
@@ -695,7 +695,7 @@
 </div>
 <script src="{% static 'js/studio-jalali-picker.js' %}?v=2"></script>
 <script src="{% static 'js/ad-studio.js' %}"></script>
-{% if step == 3 %}<script defer src="{% static 'js/studio-emoji.js' %}"></script>{% endif %}
+{% if step == 3 %}<script defer src="{% static 'js/studio-emoji.js' %}?v=2"></script>{% endif %}
 <script defer src="{% static 'js/ui-studio.js' %}?v=2"></script>
 {% if ai_available %}<script defer src="{% static 'js/ui-ai.js' %}"></script>{% endif %}
 {% endblock %}
