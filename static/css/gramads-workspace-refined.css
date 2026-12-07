@@ -264,7 +264,7 @@ body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-custom
   gap:3px;min-inline-size:0;
 }
 body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-customer-nav-section + .ga-customer-nav-section {
-  margin-block-start:7px;padding-block-start:7px;border-block-start:1px solid #283b50;
+  margin-block-start:var(--ga-space-2);padding-block-start:0;border-block-start:0;
 }
 body.ui-final.is-app .ui-shell[data-ga-atlas-shell] .atlas-sidebar-v2 .ga-customer-nav a.sidebar-link {
   min-height:40px;padding:6px 10px;gap:10px;
