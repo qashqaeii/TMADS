@@ -60,3 +60,50 @@ html body.ga-reference-studio #campaign-studio .studio-actions-bar .btn-ghost{bo
 @media(max-width:1050px){html body.ga-reference-studio #campaign-studio .ga-ref-studio-grid{grid-template-columns:minmax(0,1fr)}html body.ga-reference-studio #campaign-studio.studio-compact .studio-aside{position:static!important;max-width:420px!important;justify-self:center}html body.ga-reference-studio #campaign-studio.studio-compact .studio-form .target-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){html body.ga-reference-studio #campaign-studio.studio-compact .studio-stepper__list{gap:4px!important}html body.ga-reference-studio #campaign-studio.studio-compact .studio-stepper__btn{flex-direction:column!important;min-height:64px!important;gap:3px!important;padding:5px 2px!important}html body.ga-reference-studio #campaign-studio.studio-compact .studio-stepper__number{width:25px!important;height:25px!important;min-width:25px!important}html body.ga-reference-studio #campaign-studio.studio-compact .studio-form{padding:12px!important}html body.ga-reference-studio #campaign-studio .tm-ai--planner .tm-ai-launch{flex-wrap:wrap}html body.ga-reference-studio #campaign-studio .ga-ref-ai-cta{margin-inline-start:auto}html body.ga-reference-studio #campaign-studio .studio-action-primary{width:100%;margin:0!important}}
 @media(prefers-reduced-motion:reduce){html body.ga-reference-studio #campaign-studio *{transition:none!important}}
+
+/* Compact studio finish — one selection indicator, keyboard focus distinct from selection. */
+html body.ga-reference-studio #campaign-studio.ga-ref-studio{gap:10px!important}
+html body.ga-reference-studio #campaign-studio.ga-ref-studio .ga-ref-hero{min-height:72px!important;padding-block:6px!important}
+html body.ga-reference-studio #campaign-studio .ga-ref-hero h1{font-size:clamp(1.3rem,1.8vw,1.75rem)!important}
+html body.ga-reference-studio #campaign-studio .ga-ref-studio-grid,html body.ga-reference-studio #campaign-studio .ga-ref-studio-main{gap:10px}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-stepper__item,html body.ga-reference-studio #campaign-studio.studio-compact .studio-stepper__btn{min-height:46px!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-stepper__btn{padding:5px 6px!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-stepper__number{width:28px!important;height:28px!important;min-width:28px!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-form{padding:12px 14px!important;gap:8px!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-form-topbar{padding:0 0 5px!important;min-height:0!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-step-heading{padding:0 0 7px!important;gap:2px!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-step-heading h2{font-size:1.08rem!important;line-height:1.5!important;margin:0!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-step-heading p{font-size:.77rem!important;line-height:1.55!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-form .target-card{min-height:104px!important;padding:9px 10px!important;gap:4px!important;border-radius:12px!important;outline:none!important;box-shadow:none!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-form .target-card::after,html body.ga-reference-studio #campaign-studio.studio-compact .studio-form .target-card::before{content:none!important;display:none!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-form .target-card input[type=radio]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;cursor:pointer;pointer-events:auto!important;appearance:none!important;margin:0!important;z-index:2}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-form .target-card:has(input:checked){border-color:#4986f5!important;background:linear-gradient(145deg,#f3f7ff,#eaf2ff)!important;box-shadow:0 2px 6px #1264ef0d!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-form .target-card:has(input:focus-visible){outline:2px solid #1264ef!important;outline-offset:3px}
+.ga-reference-studio #campaign-studio .ga-target-indicator{position:absolute;inset-block-start:11px;inset-inline-end:11px;width:17px;height:17px;display:grid;place-items:center;border:1.5px solid #aebbd0;border-radius:50%;background:#fff;pointer-events:none}
+.ga-reference-studio #campaign-studio .target-card input:checked + .ga-target-indicator{border-color:#1264ef;background:#1264ef;box-shadow:0 0 0 3px #1264ef15}
+.ga-reference-studio #campaign-studio .target-card input:checked + .ga-target-indicator::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+html body.ga-reference-studio #campaign-studio .studio-form .target-card .ui-target-symbol{width:29px!important;height:29px!important;border-radius:9px!important;background:#edf3ff!important}
+html body.ga-reference-studio #campaign-studio .studio-form .target-card:has(input:checked) .ui-target-symbol{background:#dceaff!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-form .target-card p{font-size:.71rem!important;line-height:1.55!important}
+html body.ga-reference-studio #campaign-studio .tm-ai--planner .tm-ai-launch{min-height:52px!important;padding:8px 11px!important;gap:9px!important}
+html body.ga-reference-studio #campaign-studio .ga-ref-ai-cta{padding:5px 9px!important}
+.ga-reference-studio #campaign-studio .ga-studio-destination-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+html body.ga-reference-studio #campaign-studio .ga-studio-destination-grid .field{gap:4px!important;min-width:0}
+html body.ga-reference-studio #campaign-studio .ga-studio-destination-grid .field label{font-size:.78rem!important}
+html body.ga-reference-studio #campaign-studio .ga-studio-destination-grid .field input{height:36px!important;min-height:36px!important;padding:6px 10px!important}
+html body.ga-reference-studio #campaign-studio .ga-studio-destination-grid .field p{font-size:.68rem!important;line-height:1.5!important;margin:0!important}
+html body.ga-reference-studio #campaign-studio .policy-declarations--step1{margin:0!important;padding:0!important;display:grid;gap:3px!important}
+html body.ga-reference-studio #campaign-studio .policy-declarations--step1 .choice-card{padding:7px 10px!important;min-height:34px!important}
+html body.ga-reference-studio #campaign-studio .policy-declarations--step1 .field-help{margin:0!important;font-size:.7rem!important;line-height:1.5!important}
+html body.ga-reference-studio #campaign-studio .policy-panel__summary{padding:8px 10px!important;min-height:42px!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-footer{position:sticky;bottom:0;gap:4px!important;padding:8px 0 0!important;margin:0!important;border-radius:0!important;border:0!important;border-top:1px solid #e6edf7!important;background:var(--ref-surface)!important;box-shadow:none!important}
+html body.ga-reference-studio #campaign-studio .studio-footer__hint{font-size:.69rem!important;line-height:1.5!important}
+html body.ga-reference-studio #campaign-studio .studio-actions-bar :is(.btn,.ga-studio-exit){min-height:35px!important;padding:5px 10px!important}
+html body.ga-reference-studio #campaign-studio.studio-compact .studio-aside{padding:11px!important}
+html body.ga-reference-studio #campaign-studio .studio-preview__disclaimer{font-size:.71rem!important;line-height:1.6!important;margin:4px 0 8px!important}
+html body.ga-reference-studio #campaign-studio .tg-ads-preview{--tg-preview-h:clamp(220px,32vh,300px);padding:7px!important}
+html body.ga-reference-studio #campaign-studio .tg-ads-preview__stage{height:var(--tg-preview-h)!important;min-height:var(--tg-preview-h)!important;max-height:var(--tg-preview-h)!important;padding:7px!important}
+html body.ga-reference-studio #campaign-studio .tg-ads-preview__feed{min-height:26px!important;gap:4px!important}
+html body.ga-reference-studio #campaign-studio .tg-ads-preview__skeleton{padding:7px 9px!important;gap:4px!important}
+html body.ga-reference-studio #campaign-studio .studio-preview__locus-chip{padding:7px!important;margin-top:8px!important}
+@media(max-width:600px){html body.ga-reference-studio #campaign-studio .ga-studio-destination-grid{grid-template-columns:1fr}html body.ga-reference-studio #campaign-studio.studio-compact .studio-stepper__btn{min-height:58px!important}html body.ga-reference-studio #campaign-studio .tg-ads-preview{--tg-preview-h:300px}html body.ga-reference-studio #campaign-studio .studio-actions-bar :is(.btn,.ga-studio-exit){min-height:44px!important}}
