@@ -85,6 +85,13 @@ def test_campaign_studio_renders_premium_guided_steps(client, customer_user, ste
         assert "data-ai-results" in html
         assert "ui-ai.css" in html
     if step == 4:
+        for cls in ("ga-budget-grid", "ga-budget-total", "ga-budget-daily", "ga-budget-cpm", "ga-budget-schedule", "ga-budget-presets"):
+            assert cls in html
+        assert html.count('name="budget_toman"') == 1
+        assert html.count('name="cpm_bid"') == 1
+        assert html.count('name="daily_cap_toman"') == 1
+        assert 'data-budget-delta="100000"' in html
+        assert 'data-budget-set="500000"' in html
         assert 'name="schedule_start"' in html
         assert 'name="schedule_end"' in html
         assert "data-jalali-datetime" in html

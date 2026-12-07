@@ -302,3 +302,48 @@ html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-use-
 }
 @media(max-height:650px){html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-head{padding-block:10px 5px!important}html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-body{gap:6px!important;padding-block:5px 10px!important}html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .creative-composer textarea#tm-ai-brief{height:68px!important;min-height:68px!important}}
 @media(prefers-reduced-motion:reduce){html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog{animation:none!important}}
+
+/* Step 4 — four-card premium budget workspace, independent of legacy columns. */
+html body.ga-reference-studio #campaign-studio .ga-budget-reference{gap:8px!important;container-type:inline-size}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .ga-budget-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch}
+html body.ga-reference-studio #campaign-studio .ga-budget-card{position:relative;isolation:isolate;display:flex!important;flex-direction:column;justify-content:flex-start;gap:8px!important;min-width:0;margin:0!important;padding:12px!important;border:1px solid #dfe5f4!important;border-radius:15px!important;background:linear-gradient(145deg,#fff,#f8faff)!important;box-shadow:0 3px 12px #294f8b09!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-total{border-color:#80a8ff!important;background:linear-gradient(145deg,#fff,#f0f4ff)!important;box-shadow:inset 0 0 0 1px #dce8ff,0 3px 12px #1264ef0d!important}
+.ga-budget-card::before{content:"";position:absolute;z-index:-1;inset:0 auto auto 0;width:58%;height:62px;border-radius:15px 0 60% 0;background:linear-gradient(145deg,#e6e7ff,transparent 80%);pointer-events:none;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 70' preserveAspectRatio='none'%3E%3Cpath d='M0 0H300V15C200 3 125 64 0 70Z'/%3E%3C/svg%3E");mask-size:100% 100%}
+.ga-budget-daily::before{background:linear-gradient(145deg,#dceeff,transparent 85%)}
+.ga-budget-card-head{display:flex;align-items:center;gap:9px;min-width:0;margin-bottom:2px}
+.ga-budget-card-head h3{margin:0;font-size:.95rem;font-weight:800;line-height:1.55;color:var(--ref-ink)}
+.ga-budget-card-head p{margin:2px 0 0;font-size:.71rem;color:var(--ref-muted);line-height:1.55}
+.ga-budget-card-head small{font-size:.72rem;font-weight:500;color:var(--ref-muted)}
+.ga-budget-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border:1px solid #e6ddfa;border-radius:12px;background:linear-gradient(145deg,#fff,#ede6ff);color:#7544e8;box-shadow:0 3px 8px #7544e810}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__heading{margin:0!important;padding:0!important;border:0!important;gap:9px}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__section-icon{width:39px;height:39px;border-radius:12px;background:#eee7ff;color:#7544e8}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__label-row{gap:5px!important;margin:0!important;font-size:.76rem}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .ga-budget-tip-row{position:absolute;inset:12px auto auto 10px}
+.ga-budget-amount-line{display:grid;grid-template-columns:minmax(0,1fr) 34px 34px;gap:6px;align-items:center;direction:rtl}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__control{min-width:0;max-width:none!important;min-height:36px!important;border-color:#cddaf0!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__control input[data-money-input]{min-width:0;width:100%;height:34px!important;min-height:34px!important;font-weight:700;font-size:.88rem!important}
+.ga-budget-step{display:grid;place-items:center;width:34px;height:36px;border:1px solid #c8dafa;border-radius:9px;background:#edf4ff;color:#1264ef;font-size:1.2rem;line-height:1;cursor:pointer}
+.ga-budget-step:hover{background:#dceaff}
+.ga-budget-presets{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:.68rem;color:var(--ref-muted)}
+.ga-budget-presets button{border:1px solid #e0dcef;background:#f1eefb;color:#384560;border-radius:8px;padding:4px 8px;font-size:.72rem;cursor:pointer;min-height:28px}
+.ga-budget-presets button[aria-pressed=true]{color:white;background:linear-gradient(145deg,#238af9,#1264ef);border-color:#1264ef}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__add-link{min-height:36px!important;padding:6px!important;border:1px dashed #b6cef6!important;border-radius:10px!important;background:#edf4ff!important;color:#1264ef!important;font-size:.78rem!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .ga-budget-daily .studio-finance__add-link{margin-block:auto!important;min-height:44px!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__freq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:3px!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__freq-item{min-height:29px!important;border-radius:7px!important;position:relative}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__freq-item:has(input:checked) span{color:white!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__status-item{display:flex!important;align-items:center;justify-content:center;gap:6px;min-height:36px!important;font-size:.73rem!important;cursor:pointer;outline:none!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__status-item input{appearance:none!important;display:grid!important;place-items:center;position:static!important;opacity:1!important;flex:0 0 16px;width:16px!important;height:16px!important;border:1.5px solid #aebbd0!important;border-radius:50%!important;background:#fff!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__status-item input:checked{border-color:#1264ef!important;background:#1264ef!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__status-item input:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference :is(button,input,label):focus-visible,html body.ga-reference-studio #campaign-studio .ga-budget-reference label:has(input:focus-visible){outline:2px solid #1264ef!important;outline-offset:2px}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__when{display:grid;gap:6px!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__datetime{min-height:34px!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__datetime input{min-height:32px!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__help{margin:0!important;font-size:.67rem}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference .studio-finance__summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(120deg,#f3efff,#edf3ff);padding:8px 12px!important}
+html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="4"] .studio-footer{position:static!important;padding-top:7px!important}
+html body.ga-reference-studio #campaign-studio .ga-budget-reference [hidden]{display:none!important}
+@container(max-width:600px){html body.ga-reference-studio #campaign-studio .ga-budget-reference .ga-budget-grid{grid-template-columns:1fr!important}}
+@media(max-width:600px){html body.ga-reference-studio #campaign-studio .ga-budget-reference .ga-budget-grid{grid-template-columns:1fr!important}.ga-budget-step{width:42px;height:44px}.ga-budget-amount-line{grid-template-columns:minmax(0,1fr) 42px 42px}.ga-budget-presets button{min-height:40px}}

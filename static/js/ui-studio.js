@@ -169,7 +169,26 @@
           syncFromDisplay();
         }
       });
+      var buttons = Array.from(form.querySelectorAll("[data-budget-target]")).filter(function (button) { return button.dataset.budgetTarget === input.id; });
+      function updatePresets() {
+        buttons.forEach(function (button) {
+          if (button.hasAttribute("data-budget-set")) button.setAttribute("aria-pressed", String(raw.value !== "" && Number(raw.value) === Number(button.dataset.budgetSet)));
+        });
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var current = Number(raw.value || 0);
+          var next = button.hasAttribute("data-budget-set") ? Number(button.dataset.budgetSet) : current + Number(button.dataset.budgetDelta);
+          next = decimal ? Math.round(next * 100) / 100 : Math.round(next);
+          if (!Number.isFinite(next) || next <= 0 || (!decimal && !Number.isSafeInteger(next))) return;
+          input.value = String(next);
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          updatePresets();
+        });
+      });
+      raw.addEventListener("input", updatePresets);
       syncFromRaw();
+      updatePresets();
     });
   }
 
