@@ -1,43 +1,39 @@
 {% extends "app_shell.html" %}
 {% load core_filters static %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-account-reference.css' %}?v=4">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-account-reference.css' %}?v=5">{% endblock %}
 {% block body_class %}{{ block.super }} ga-account-reference-page{% endblock %}
 {% block page_title %}حساب‌های تبلیغاتی{% endblock %}
 {% block content %}
 <div class="app-stack ui-account-page ga-account-workspace ga-atlas-account ga-account-reference ga-atlas-connections">
   <header class="ga-ar-hero"><div class="ga-ar-hero-copy"><span class="ga-ar-hero-icon">{% include "includes/gramads_workspace_icon.html" with name="plug-zap" size="md" %}</span><div><h1>حساب‌های تبلیغاتی تلگرام</h1><p>اتصال، مشاهده و انتخاب حساب پیش‌فرض کمپین‌های جدید</p></div></div></header>
   {% include "accounts/includes/atlas_account_nav.html" %}
-  <section class="ga-atlas-account-paths" aria-label="روش‌های استفاده از تبلیغات">
-    <article class="ga-atlas-path-card ga-signature-path{% if customer_owned_enabled and encryption_ready %} ga-atlas-path-card--primary{% else %} ga-signature-path--unavailable{% endif %}" data-atlas-motion="scale"><div class="ga-refined-path-label">{% include "includes/gramads_workspace_icon.html" with name="key-round" size="md" %}<span>حساب شخصی</span><span class="ga-signature-path-state {% if customer_owned_enabled and encryption_ready %}is-ready{% endif %}">{% if customer_owned_enabled and encryption_ready %}آماده اتصال{% else %}فعلاً غیرفعال{% endif %}</span></div><p>از حساب خودتان استفاده کنید و کمپین‌ها و اعتبار حساب تبلیغاتی خود را مدیریت کنید.</p><a class="btn {% if customer_owned_enabled and encryption_ready %}btn-primary{% else %}btn-ghost{% endif %}" href="#atlas-connect-personal">{% if customer_owned_enabled and encryption_ready %}اتصال حساب شخصی{% else %}مشاهده شرایط اتصال{% endif %} {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></article>
-    <article class="ga-atlas-path-card ga-signature-path{% if not customer_owned_enabled or not encryption_ready %} ga-atlas-path-card--primary{% endif %}" data-atlas-motion="reveal"><div class="ga-refined-path-label">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}<span>حساب مدیریت‌شده</span><span class="ga-signature-path-state">نیازمند تأیید</span></div><p>درخواست ایجاد حساب مرتبط ثبت کنید؛ دسترسی و اجرای تبلیغ منوط به تأیید قابلیت‌هاست.</p><a class="btn {% if not customer_owned_enabled or not encryption_ready %}btn-primary{% else %}btn-ghost{% endif %}" href="{% url 'accounts:related_account' %}">درخواست حساب {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></article>
+  <section class="ga-atlas-account-paths{% if not customer_owned_enabled or not encryption_ready %} ga-ar-single-path{% endif %}" aria-label="روش‌های استفاده از تبلیغات">
+    {% if customer_owned_enabled and encryption_ready %}
+    <article class="ga-atlas-path-card ga-signature-path"><div class="ga-refined-path-label">{% include "includes/gramads_workspace_icon.html" with name="key-round" size="md" %}<span>حساب شخصی</span><span class="ga-signature-path-state is-ready">آماده اتصال</span></div><p>کمپین‌ها و اعتبار حساب تبلیغاتی خودتان را مدیریت کنید.</p><button type="button" class="btn btn-primary" data-ga-connect-open>اتصال حساب شخصی {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</button></article>
+    {% endif %}
+    <article class="ga-atlas-path-card ga-signature-path ga-atlas-path-card--primary ga-ar-managed-path"><div class="ga-refined-path-label">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}<span>حساب مدیریت‌شده</span><span class="ga-signature-path-state">نیازمند تأیید</span></div><p>بدون نیاز به حساب تبلیغاتی شخصی، درخواست حساب مرتبط ثبت کنید. ایجاد حساب منوط به تأیید است.</p><a class="btn btn-primary" href="{% url 'accounts:related_account' %}">درخواست یا پیگیری حساب {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></article>
   </section>
-  <div class="ga-account-reference-grid">
-  <section class="ga-panel ga-atlas-connect-panel" id="atlas-connect-personal">
-    <header class="ga-panel-head">
-      <div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="key-round" size="md" %}</span><div><h2>اتصال حساب شخصی</h2><p>استفاده از API و موجودی حساب خودتان</p></div></div>
-      <span class="status {% if customer_owned_enabled and encryption_ready %}status-active{% else %}status-draft{% endif %}">{% if customer_owned_enabled and encryption_ready %}آماده اتصال{% else %}اتصال غیرفعال{% endif %}</span>
-    </header>
-    <div class="ga-panel-body form-stack">
-      <p>{% if customer_owned_enabled and encryption_ready %}توکن API را از بخش API Access تلگرام ادز دریافت کنید. توکن به‌صورت رمزنگاری‌شده نگهداری می‌شود.{% else %}اتصال مستقیم حساب تلگرام ادز پس از فعال‌شدن این قابلیت در دسترس خواهد بود.{% endif %}</p>
-      {% if customer_owned_enabled and encryption_ready %}
-      <form method="post" class="form-stack" autocomplete="off">
+  {% if customer_owned_enabled and encryption_ready %}
+  <dialog class="ga-ar-connect-dialog" id="atlas-connect-personal" aria-labelledby="ga-ar-connect-title" dir="rtl">
+    <header class="ga-ar-dialog-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="key-round" size="md" %}</span><div><h2 id="ga-ar-connect-title">اتصال حساب شخصی</h2><p>اتصال امن حساب تلگرام ادز</p></div></div><button type="button" class="btn btn-ghost ga-ar-dialog-close" data-ga-connect-close aria-label="بستن">×</button></header>
+    <div class="ga-ar-dialog-body"><p>توکن را از بخش API Access تلگرام ادز دریافت کنید. توکن به‌صورت رمزنگاری‌شده نگهداری می‌شود.</p>
+    <form method="post" class="form-stack" autocomplete="off">
         {% csrf_token %}
         <input type="hidden" name="action" value="connect">
         <div class="field">
           <label for="telegram-api-token">توکن دسترسی API</label>
-          <input id="telegram-api-token" name="api_token" type="password" dir="ltr" autocomplete="new-password" maxlength="4096" required aria-describedby="telegram-token-help" spellcheck="false" placeholder="توکن API تلگرام ادز">
+          <input id="telegram-api-token" name="api_token" type="password" dir="ltr" autocomplete="new-password" maxlength="4096" required autofocus oninvalid="this.setCustomValidity(\'توکن دسترسی را وارد کنید.\')" oninput="this.setCustomValidity(\'\')" aria-describedby="telegram-token-help" spellcheck="false" placeholder="توکن API تلگرام ادز">
           <p id="telegram-token-help" class="field-help">با اتصال، اطلاعات حساب و موجودی به‌صورت خواندنی بررسی می‌شود. هیچ کمپین آزمایشی ساخته نخواهد شد.</p>
         </div>
         <button class="btn btn-primary" type="submit">اتصال و بررسی حساب</button>
       </form>
-      {% else %}
-      <p class="ui-studio-warning" role="note">اتصال حساب شخصی فعلاً در دسترس نیست. برای شروع می‌توانید درخواست حساب مدیریت‌شده ثبت کنید.</p>
-      {% endif %}
     </div>
-  </section>
-
+  </dialog>
+  <script src="{% static 'js/gramads-account-connect.js' %}?v=1" defer></script>
+  {% endif %}
+  <div class="ga-account-reference-grid ga-ar-connected-only">
   <section class="ga-panel ga-atlas-connected-panel">
-    <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="wallet" size="md" %}</span><div><h2>حساب‌های متصل</h2><p>هر کمپین به حسابی که هنگام ساخت انتخاب شده متصل می‌ماند.</p></div></div></header>
+    <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="wallet" size="md" %}</span><div><h2>حساب‌های متصل</h2><p>حساب‌های تبلیغاتی و حساب پیش‌فرض کمپین‌ها</p></div></div></header>
     <div class="ga-panel-body form-stack">
       {% for connection in connections %}
       <article class="card card-pad form-stack ga-atlas-connection-card{% if connection.is_default %} ga-atlas-connection-card--default{% endif %}">
@@ -61,7 +57,7 @@
         </div>
       </article>
       {% empty %}
-      <div class="ui-empty ga-ar-connected-empty"><img class="ga-ar-empty-art" src="{% static 'img/dashboard/account-access.svg' %}" alt="" width="68" height="58"><h2>هنوز حسابی متصل نشده است</h2><p>حساب‌های تبلیغاتی شما پس از اتصال در اینجا نمایش داده می‌شوند.</p></div>
+      <div class="ui-empty ga-ar-connected-empty"><img class="ga-ar-empty-art" src="{% static 'img/dashboard/account-access.svg' %}" alt="" width="68" height="58"><h2>هنوز حسابی متصل نشده است</h2><p>پس از ایجاد یا اتصال حساب، اطلاعات آن در این بخش نمایش داده می‌شود.</p></div>
       {% endfor %}
     </div>
   </section>
