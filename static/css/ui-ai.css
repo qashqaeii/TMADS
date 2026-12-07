@@ -198,3 +198,24 @@
 
 #campaign-studio .tm-ai-dialog .tm-ai-composer:focus-within {outline:2px solid var(--ga-color-focus);outline-offset:2px;}
 #campaign-studio .tm-ai-dialog .tm-ai-close:focus-visible {outline:2px solid var(--ga-color-focus);outline-offset:2px;}
+
+/* Confirmed AI wallet debit: a short, non-blocking upward receipt. */
+.ga-ai-wallet-receipt {
+  position:fixed; z-index:2147483000; pointer-events:none;
+  transform:translate(-50%,0); white-space:nowrap;
+  padding:6px 12px; border-radius:8px;
+  color:var(--ga-color-danger); background:var(--ga-color-danger-soft);
+  border:1px solid currentColor; font-family:var(--ga-font-family);
+  font-size:14px; font-weight:700; font-variant-numeric:tabular-nums;
+  animation:ga-ai-wallet-float 2.1s cubic-bezier(.16,1,.3,1) both;
+}
+.ga-ai-wallet-receipt--fallback {left:50%;top:calc(80px + env(safe-area-inset-top,0px))}
+@keyframes ga-ai-wallet-float {
+  0% {opacity:0;transform:translate(-50%,8px) scale(.92)}
+  15% {opacity:1;transform:translate(-50%,-12px) scale(1)}
+  55% {opacity:1;transform:translate(-50%,-35px)}
+  100% {opacity:0;transform:translate(-50%,-78px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ga-ai-wallet-receipt {animation:none;transform:translate(-50%,-12px)}
+}
