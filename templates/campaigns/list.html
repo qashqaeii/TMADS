@@ -2,17 +2,19 @@
 {% load core_filters humanize static ton_display %}
 {% block container_class %}container-wide{% endblock %}
 {% block page_title %}کمپین‌ها{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/gramads-campaign-clean.css' %}">{% endblock %}
+{% block body_class %}{{ block.super }} ga-reference-dashboard ga-reference-campaigns{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-campaign-clean.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-campaign-reference.css' %}?v=1">{% endblock %}
 {% block charts_head %}
 {% if has_portfolio_chart %}{% include "includes/charts_exec_scripts.html" %}{% endif %}
 {% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
-<div class="app-stack campaigns-page campaigns-page--luxe ui-campaign-list ga-campaign-workspace ga-atlas-campaigns ga-campaign-clean">
+<div class="ga-ref-layout ga-campaign-clean ga-ref-campaign-page">
 
 
+<header class="ga-ref-hero ga-next-dashboard-heading"><div class="ga-ref-heading-copy"><span class="ga-ref-heading-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="megaphone" size="md" %}</span><div><h1>کمپین‌ها</h1><p>ساخت، مدیریت و تحلیل کمپین‌های تبلیغاتی تلگرام</p></div></div><a class="ga-ref-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} ساخت کمپین</a></header>
 <div class="ga-live-panel" data-ga-live-panel>
-{% include "includes/portfolio_metric_strip.html" %}
+{% include "campaigns/includes/reference_metrics.html" %}
 </div>
 
 
@@ -26,7 +28,7 @@
 
 
 
-<article class="campaigns-table-board campaigns-table-board--luxe campaign-table-card ga-panel ga-data-panel ga-signature-inventory motion-reveal">
+<article class="ga-ref-card ga-campaign-inventory">
   <header class="campaigns-table__head campaigns-table__head--luxe table-toolbar table-toolbar--split">
     <div class="campaigns-table__head-lead">
       <h2 class="campaigns-table__title">فهرست کمپین‌ها</h2>
@@ -256,16 +258,16 @@
 {% include "campaigns/includes/performance_insights.html" %}
 
 {% if has_portfolio_chart %}
-<section class="campaign-portfolio-disclosure campaign-portfolio-report" id="portfolio-report" aria-labelledby="portfolio-title">
+<section class="ga-ref-card campaign-portfolio-report" id="portfolio-report" aria-labelledby="portfolio-title">
   <header class="portfolio-report-head"><div><h2 id="portfolio-title">تحلیل عملکرد کمپین‌ها</h2><p>آمار روزانه کمپین‌های مطابق فیلترهای فعلی، مستقل از صفحه‌بندی</p></div><div class="portfolio-range" role="group" aria-label="بازه گزارش"><button type="button" data-days="7" aria-pressed="false">۷ روز</button><button type="button" data-days="30" aria-pressed="true">۳۰ روز</button><button type="button" data-days="90" aria-pressed="false">۹۰ روز</button></div></header>
-  <div class="portfolio-report-metrics" role="group" aria-label="انتخاب معیار نمودار">
-    <button type="button" data-metric="impressions" aria-pressed="true"><span>نمایش ثبت‌شده</span><strong data-total="impressions">—</strong></button>
-    <button type="button" data-metric="clicks" aria-pressed="false"><span>کلیک ثبت‌شده</span><strong data-total="clicks">—</strong></button>
-    <button type="button" data-metric="ctr" aria-pressed="false"><span>نرخ کلیک وزنی</span><strong data-total="ctr">—</strong></button>
-    <button type="button" data-metric="spent" aria-pressed="false"><span>مصرف تأییدشده (گرام)</span><strong data-total="spent">—</strong></button>
+  <div class="ga-campaign-report-grid"><div class="portfolio-report-metrics" role="group" aria-label="انتخاب معیار نمودار">
+    <button type="button" data-metric="impressions" aria-pressed="true"><span>{% include "includes/lucide_icon.html" with name="eye" size="sm" %} نمایش ثبت‌شده</span><strong data-total="impressions">—</strong></button>
+    <button type="button" data-metric="clicks" aria-pressed="false"><span>{% include "includes/lucide_icon.html" with name="mouse-pointer-click" size="sm" %} کلیک ثبت‌شده</span><strong data-total="clicks">—</strong></button>
+    <button type="button" data-metric="ctr" aria-pressed="false"><span>{% include "includes/lucide_icon.html" with name="percent" size="sm" %} نرخ کلیک وزنی</span><strong data-total="ctr">—</strong></button>
+    <button type="button" data-metric="spent" aria-pressed="false"><span>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} مصرف تأییدشده (گرام)</span><strong data-total="spent">—</strong></button>
   </div>
-  <div class="portfolio-report-chart-head"><h3 data-chart-title>روند روزانه نمایش</h3><span data-coverage role="status"></span></div>
-  <div id="portfolio-chart" class="chart-box portfolio-report-chart" role="img" aria-label="نمودار روزانه معیار انتخاب‌شده"></div>
+  <div class="ga-campaign-chart-area"><div class="portfolio-report-chart-head"><h3 data-chart-title>روند روزانه نمایش</h3><span data-coverage role="status"></span></div>
+  <div id="portfolio-chart" class="portfolio-report-chart" role="img" aria-label="نمودار روزانه معیار انتخاب‌شده"></div></div></div>
   <p class="portfolio-report-note" data-report-note>خط تیره یا فاصله در نمودار یعنی داده ناموجود؛ مجموع‌ها فقط بر اساس روزهای دارای داده معتبر هستند.</p>
   <details class="portfolio-daily"><summary>جزئیات روز به روز</summary><div class="table-scroll" tabindex="0" role="region" aria-label="جدول عملکرد روزانه"><table class="data-table"><caption class="sr-only">آمار روزانه بازه انتخابی</caption><thead><tr><th scope="col">تاریخ شمسی</th><th scope="col">نمایش</th><th scope="col">کلیک</th><th scope="col">نرخ کلیک</th><th scope="col">مصرف (گرام)</th></tr></thead><tbody data-daily-rows></tbody></table></div></details>
 </section>

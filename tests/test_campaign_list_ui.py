@@ -37,3 +37,16 @@ def test_campaign_list_advanced_columns_toggle_markup(client, customer_user):
     html = response.content.decode()
     assert "campaign-advanced-cols" in html
     assert "col-advanced" in html
+
+
+@pytest.mark.django_db
+def test_campaign_list_reference_design(client, customer_user):
+    client.force_login(customer_user)
+    html = client.get(reverse("campaigns:list")).content.decode()
+    assert "ga-reference-campaigns" in html
+    assert "ga-campaign-kpis" in html
+    assert html.count('role="listitem"') >= 5
+    assert "gramads-campaign-reference.css" in html
+    assert reverse("campaigns:wizard_new") in html
+    assert "campaign-filter-status" in html
+    assert "campaign-filter-placement" in html

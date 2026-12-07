@@ -1,12 +1,12 @@
 {% load core_filters ton_display %}
 {% if performance_insights %}
-<section class="campaigns-insights campaigns-insights--premium ga-signature-insights motion-reveal" aria-labelledby="campaigns-insights-title">
+<section class="ga-ref-card ga-campaign-insights" aria-labelledby="campaigns-insights-title">
   
 
   <header class="campaigns-insights__masthead">
     <div class="campaigns-insights__masthead-copy">
       <p class="campaigns-insights__eyebrow">تحلیل عملکرد</p>
-      <h2 id="campaigns-insights-title" class="campaigns-insights__title">بهترین‌های شما</h2>
+      <h2 id="campaigns-insights-title" class="campaigns-insights__title">{% if performance_insights.eligible_count > 1 %}بهترین کمپین شما{% else %}کمپین دارای آمار{% endif %}</h2>
     </div>
     {% if performance_insights.champion or performance_insights.eligible_count %}
     <dl class="campaigns-insights__context tabnums">
@@ -26,28 +26,12 @@
 
   {% if performance_insights.champion %}
   <div class="campaigns-insights__body">
-    <article class="campaigns-insights__hero">
-      <div class="campaigns-insights__hero-top">
-        <span class="campaigns-insights__hero-mark" aria-hidden="true">{% include "includes/lucide_icon.html" with name="trophy" size="sm" %}</span>
-        <a class="campaigns-insights__hero-name" href="{% url 'campaigns:detail' performance_insights.champion.campaign_id %}">{{ performance_insights.champion.campaign_name }}</a>
-        <div class="campaigns-insights__hero-ctas">
-          <a class="btn btn-primary btn-sm campaigns-insights__cta campaigns-insights__cta--primary" href="{% url 'campaigns:detail' performance_insights.champion.campaign_id %}">مشاهده</a>
-          <form method="post" action="{% url 'campaigns:duplicate' performance_insights.champion.campaign_id %}">
-            {% csrf_token %}<button type="submit" class="btn btn-ghost btn-sm campaigns-insights__cta">ساخت مشابه</button>
-          </form>
-        </div>
-      </div>
-      <p class="campaigns-insights__hero-badge">{{ performance_insights.champion.lens_label }}</p>
-      <ul class="campaigns-insights__chips tabnums" aria-label="شاخص‌های کلیدی">
-        <li>{{ performance_insights.champion.impressions|format_count }} نمایش</li>
-        <li>{{ performance_insights.champion.ctr|persian_digits }}٪ کلیک</li>
-        {% if performance_insights.champion.actions %}
-        <li>{{ performance_insights.champion.conversion_rate|persian_digits }}٪ اقدام</li>
-        {% endif %}
-      </ul>
-      {% if performance_insights.champion.reasons %}
-      <p class="campaigns-insights__hero-note">{{ performance_insights.champion.reasons.0 }}</p>
-      {% endif %}
+    <article class="ga-campaign-champion">
+      {% with pick=performance_insights.champion %}
+      <div class="ga-champion-identity"><span class="ga-ref-kpi-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="megaphone" size="md" %}</span><div><a href="{% url 'campaigns:detail' pick.campaign_id %}">{{ pick.campaign_name }}</a><small>{{ pick.lens_label }}</small></div></div>
+      <dl class="ga-champion-metrics"><div><dt>نمایش</dt><dd>{{ pick.impressions|format_count }}</dd></div><div><dt>کلیک</dt><dd>{{ pick.clicks|format_count }}</dd></div><div><dt>نرخ کلیک</dt><dd>{{ pick.ctr|persian_digits }}٪</dd></div>{% if pick.actions %}<div><dt>نرخ اقدام</dt><dd>{{ pick.conversion_rate|persian_digits }}٪</dd></div>{% endif %}</dl>
+      <div class="ga-champion-actions"><a class="ga-ref-primary" href="{% url 'campaigns:detail' pick.campaign_id %}">مشاهده</a><form method="post" action="{% url 'campaigns:duplicate' pick.campaign_id %}">{% csrf_token %}<button type="submit" class="ga-ref-secondary">ساخت مشابه</button></form></div>
+      {% endwith %}
     </article>
 
     {% if performance_insights.lens_winners|length > 1 %}

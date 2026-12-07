@@ -1,0 +1,46 @@
+{% load core_filters ton_display %}
+<section class="ga-ref-metrics" aria-label="خلاصه پورتفولیو">
+  <p class="sr-only" role="status">آمار {{ kpis.stats_count|format_count }} از {{ kpis.linked_count|format_count }} کمپین متصل · خط تیره یعنی داده در دسترس نیست.</p>
+  <div class="ga-ref-kpis ga-campaign-kpis" role="list">
+    <article class="ga-ref-kpi ga-ref-kpi--active" data-kpi-state="ready" role="listitem">
+      <p class="ga-ref-kpi-label">
+        <span class="ga-ref-kpi-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="layers" size="sm" %}</span>
+        <span class="campaign-kpi-ribbon__name">کمپین‌های فعال</span>
+      </p>
+      <p class="ga-ref-kpi-value tabnums">{{ kpis.active_count|format_count }}</p>
+      <p class="ga-ref-kpi-note">از {{ kpis.campaign_count|format_count }} کمپین</p>
+    </article>
+    <article class="ga-ref-kpi" data-kpi-state="{% if kpis.has_impressions %}ready{% else %}missing{% endif %}" role="listitem">
+      <p class="ga-ref-kpi-label">
+        <span class="ga-ref-kpi-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="eye" size="kpi" %}</span>
+        <span class="campaign-kpi-ribbon__name">نمایش</span>
+      </p>
+      <p class="ga-ref-kpi-value tabnums">{% if kpis.has_impressions %}{{ kpis.total_impressions|format_count }}{% else %}—{% endif %}</p>
+      <p class="ga-ref-kpi-note">{% if kpis.has_impressions %}نمایش ثبت‌شده{% else %}بدون داده{% endif %}</p>
+    </article>
+    <article class="ga-ref-kpi" data-kpi-state="{% if kpis.has_clicks %}ready{% else %}missing{% endif %}" role="listitem">
+      <p class="ga-ref-kpi-label">
+        <span class="ga-ref-kpi-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="mouse-pointer-click" size="kpi" %}</span>
+        <span class="campaign-kpi-ribbon__name">کلیک</span>
+      </p>
+      <p class="ga-ref-kpi-value tabnums">{% if kpis.has_clicks %}{{ kpis.total_clicks|format_count }}{% else %}—{% endif %}</p>
+      <p class="ga-ref-kpi-note">{% if kpis.has_clicks %}کلیک ثبت‌شده{% else %}بدون داده{% endif %}</p>
+    </article>
+    <article class="ga-ref-kpi ga-ref-kpi--ctr" data-kpi-state="{% if kpis.has_ctr %}ready{% else %}missing{% endif %}" role="listitem">
+      <p class="ga-ref-kpi-label">
+        <span class="ga-ref-kpi-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="percent" size="kpi" %}</span>
+        <span class="campaign-kpi-ribbon__name">نرخ کلیک کل (CTR)</span>
+      </p>
+      <p class="ga-ref-kpi-value tabnums">{% if kpis.has_ctr %}{{ kpis.weighted_ctr|persian_digits }}<span class="campaign-kpi-ribbon__suffix">٪</span>{% else %}—{% endif %}</p>
+      <p class="ga-ref-kpi-note">{% if kpis.has_ctr %}نسبت کلیک به نمایش{% else %}بدون داده{% endif %}</p>
+    </article>
+    <article class="ga-ref-kpi" data-kpi-state="{% if kpis.total_spent_ton != None %}ready{% else %}missing{% endif %}" role="listitem">
+      <p class="ga-ref-kpi-label">
+        <span class="ga-ref-kpi-icon" aria-hidden="true">{% include "includes/gram_icon.html" with size="sm" decorative=1 %}</span>
+        <span class="campaign-kpi-ribbon__name">هزینه</span>
+      </p>
+      <p class="ga-ref-kpi-value tabnums">{% ton_amount kpis.total_spent_ton hint=0 %}</p>
+      <p class="ga-ref-kpi-note">{% if kpis.total_spent_ton != None %}هزینه ثبت‌شده تبلیغات{% else %}بدون داده{% endif %}</p>
+    </article>
+  </div>
+</section>
