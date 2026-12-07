@@ -2,7 +2,7 @@
 {% load core_filters humanize ton_display static %}
 {% block page_title %}ساخت کمپین{% endblock %}
 {% block body_class %}{{ block.super }} ga-reference-dashboard ga-reference-studio{% endblock %}
-{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=7">{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=8">{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block extra_head %}{{ block.super }}{% if ai_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
 {% block page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-studio-premium.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-studio-refinements.css' %}">{% endblock %}
@@ -527,7 +527,7 @@
       {% include "campaigns/includes/policy_panel.html" %}
 
       {% elif step == 5 %}
-      <section class="studio-final" aria-label="نگاه آخر">
+      <section class="studio-final ga-final-reference" aria-label="نگاه آخر">
         <div class="studio-final__layout">
           <div class="studio-final__main">
             <h3 class="ga-studio-section-title">{% include "includes/lucide_icon.html" with name="clipboard-check" size="sm" %} خلاصه کمپین</h3>
@@ -553,7 +553,7 @@
               {% if creative and creative.ad_text %}
               <div class="studio-review__row">
                 <dt class="studio-review__label">متن</dt>
-                <dd class="studio-review__value" dir="auto">{{ creative.ad_text|truncatechars:140 }}</dd>
+                <dd class="studio-review__value" dir="auto">{{ creative.ad_text }}</dd>
               </div>
               {% endif %}
               {% if campaign.budget_irr %}
@@ -565,7 +565,7 @@
               {% if campaign.cpm_bid %}
               <div class="studio-review__row">
                 <dt class="studio-review__label">پیشنهاد</dt>
-                <dd class="studio-review__value tabnums">{{ campaign.cpm_bid }} گرام</dd>
+                <dd class="studio-review__value tabnums">{{ campaign.cpm_bid|format_ton }} گرام</dd>
               </div>
               {% endif %}
               <div class="studio-review__row">
@@ -590,7 +590,7 @@
             <input type="hidden" name="quote_nonce" value="{{ quote.payload.quote_nonce }}">
             <article class="studio-final__pay" aria-label="مبلغ نهایی">
               <header class="studio-final__pay-head">
-                <strong>مبلغ پرداخت</strong>
+                <strong>{% include "includes/lucide_icon.html" with name="coins" size="sm" %} مبلغ پرداخت</strong>
                 <span>تا {{ quote.expires_at|jalali_datetime }}</span>
               </header>
               <div class="studio-final__pay-lines">
@@ -619,16 +619,16 @@
             </article>
             {% else %}
             <article class="studio-final__pay studio-final__pay--empty" role="status">
-              <strong>مبلغ نهایی آماده نیست</strong>
+              <header class="ga-final-quote-heading">{% include "includes/lucide_icon.html" with name="coins" size="md" %}<strong>مبلغ نهایی آماده نیست</strong></header><span class="ga-final-coins" aria-hidden="true"><i></i><i></i><i></i></span>
               <p>برای ادامه، مبلغ روز را محاسبه کنید. تا قبل از پرداخت چیزی کم نمی‌شود.</p>
-              <button name="action" value="refresh_quote" type="submit" formnovalidate class="btn btn-primary studio-final__quote-btn">محاسبه مبلغ</button>
+              <button name="action" value="refresh_quote" type="submit" formnovalidate class="btn btn-primary studio-final__quote-btn">{% include "includes/lucide_icon.html" with name="calculator" size="sm" %} محاسبه مبلغ</button>
             </article>
             {% endif %}
 
             {% if wallet %}
             <div class="studio-final__wallet">
               <div class="studio-final__wallet-copy">
-                <span>موجودی کیف پول</span>
+                <span>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} موجودی کیف پول</span>
                 <strong class="tabnums">{{ wallet.available_irr|irr_to_toman|format_irr }} تومان</strong>
               </div>
               <a class="studio-final__wallet-link" href="{% url 'finance:topup' %}">شارژ</a>
@@ -642,14 +642,14 @@
 
         {% include "campaigns/includes/policy_panel.html" %}
 
-        <div class="studio-final__terms" id="field-terms">
+        <div class="studio-final__terms" id="field-terms"><span class="ga-final-shield" aria-hidden="true">{% include "includes/lucide_icon.html" with name="shield-check" size="md" %}</span>
           <label class="studio-final__terms-check">
             <input type="checkbox" name="terms_accepted" value="1" required aria-describedby="ui-terms-links">
             <span>شرایط استفاده را خواندم و می‌پذیرم که تأیید نهایی با تلگرام است.</span>
           </label>
           <p id="ui-terms-links" class="studio-final__terms-links">
             <a href="{% url 'public:terms' %}" target="_blank" rel="noopener">شرایط گرام‌ادز</a>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true">|</span>
             <a href="{% url 'policies:ad_policies' %}" target="_blank" rel="noopener">راهنمای تبلیغ تلگرام</a>
           </p>
         </div>
@@ -679,7 +679,7 @@
             {% include "includes/lucide_icon.html" with name="save" size="sm" %}<span>ذخیره پیش‌نویس</span>
           </button>
           {% if step == 5 %}
-            <button class="btn btn-ghost studio-action-review-save" name="action" value="next" type="submit">ذخیره و پایان</button>
+            <button class="btn btn-ghost studio-action-review-save ga-final-save" name="action" value="next" type="submit">ذخیره و پایان</button>
           {% elif step < 5 %}
             <button class="btn btn-primary studio-action-primary" name="action" value="next" type="submit">
               <span>{% if step == 1 %}ادامه: مخاطبان{% elif step == 2 %}ادامه: محتوا{% elif step == 3 %}ادامه: بودجه{% else %}ادامه: بررسی نهایی{% endif %}</span>

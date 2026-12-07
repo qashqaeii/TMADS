@@ -49,6 +49,12 @@ def test_campaign_studio_renders_premium_guided_steps(client, customer_user, ste
         assert "ga-studio-audience-grid" in html
     if step == 5:
         assert "ga-studio-section-title" in html
+        assert "ga-final-reference" in html
+        assert "ga-final-shield" in html
+        assert html.count('name="terms_accepted"') == 1
+        assert 'name="terms_accepted" value="1" required' in html
+        assert 'value="refresh_quote"' in html or 'value="pay"' in html
+        assert 'value="save_draft"' in html
     assert heading in html
     assert field in html
     assert html.count('aria-current="step"') == 1
@@ -110,7 +116,7 @@ def test_campaign_studio_renders_premium_guided_steps(client, customer_user, ste
         assert "واحد ورودی «هزار تومان»" not in html
         assert "حداقل بودجه معادل ۱ گرام" in html
         assert "۱۰۰٬۰۰۰ تومان است" not in html
-        assert "studio-finance__live-rate" in html
+        assert 'class="studio-finance__live-rate"' not in html
         assert "قیمت گرام" in html
         assert "افزایش نرخ" not in html
         assert "نوبیتکس" not in html

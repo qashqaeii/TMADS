@@ -380,3 +380,42 @@ html body.ga-reference-studio .studio-jdp__foot{padding-top:10px!important;gap:8
 html body.ga-reference-studio .studio-jdp__link{padding:8px 12px!important;border-radius:10px!important}
 html body.ga-reference-studio .studio-jdp__link--strong{background:linear-gradient(145deg,#238af9,#1264ef)!important;color:#fff!important;text-decoration:none!important}
 @media(max-height:500px){html body.ga-reference-studio .studio-jdp__day{height:28px!important}}
+
+/* Step 5: reference checkout. Financial actions retain their original semantics. */
+html body.ga-reference-studio #campaign-studio .ga-final-reference{display:grid;gap:10px;min-width:0;container-type:inline-size}
+html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .studio-step-heading{position:relative;isolation:isolate;border-radius:12px;padding:8px 10px!important;background:linear-gradient(145deg,#f7f9ff,#edf2ff)}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__layout{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:10px!important;align-items:start}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__main{border:1px solid #dce5f4!important;border-radius:14px!important;background:linear-gradient(155deg,#fff,#f8faff);box-shadow:0 3px 12px #294f8b08}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .ga-studio-section-title{padding:9px 12px!important;font-size:.95rem;background:#f0f4fc;border-bottom:1px solid #e1e8f4;gap:8px}
+.ga-final-reference .ga-studio-section-title svg,.ga-final-reference .studio-final__wallet-copy svg,.ga-final-reference .studio-final__pay-head svg,.ga-final-quote-heading svg{color:#1264ef;flex:none}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-review__row{display:grid;grid-template-columns:minmax(70px,.7fr) minmax(0,1.5fr);gap:8px!important;padding:5px 11px!important;min-height:0!important;align-items:start}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-review__label{font-size:.74rem;line-height:1.6}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-review__value{margin:0;font-size:.77rem;line-height:1.65;text-align:start;overflow-wrap:anywhere;white-space:normal}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__aside{display:grid;gap:9px;min-width:0;align-content:start}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__pay{position:relative;isolation:isolate;overflow:hidden;padding:13px!important;border-radius:14px!important;background:linear-gradient(150deg,#fff,#edf2ff)!important;box-shadow:0 3px 12px #294f8b0a!important}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__pay--empty{min-height:166px;display:grid;align-content:start;gap:9px;padding-bottom:15px!important;background:radial-gradient(ellipse at 5% 90%,#cfe2ff,transparent 58%),linear-gradient(155deg,#fff,#edf1ff)!important}
+.ga-final-quote-heading{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.ga-final-reference .studio-final__pay--empty p{font-size:.76rem;line-height:1.75;margin:0;max-width:100%}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__quote-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;justify-self:start;min-height:37px!important;position:relative;z-index:1}
+.ga-final-coins{position:absolute;inset:auto auto 17px 18px;width:62px;height:53px;pointer-events:none;opacity:.86;z-index:-1;transform:rotate(-8deg)}
+.ga-final-coins i{position:absolute;width:37px;height:22px;border-radius:50%;border:1px solid #b5d6ff;background:linear-gradient(180deg,#e1f1ff,#78adf8);box-shadow:0 5px 0 #91bdf8,0 6px 0 #c6e0ff,0 10px 0 #85b4f7,0 12px 0 #c0dcff,0 15px 7px #3573c522}
+.ga-final-coins i:nth-child(1){left:26px;top:0}.ga-final-coins i:nth-child(2){left:1px;top:23px}.ga-final-coins i:nth-child(3){left:26px;top:7px;z-index:-1}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__wallet{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 12px!important;border-radius:13px!important;background:linear-gradient(145deg,#fff,#f0f4ff)!important}
+.ga-final-reference .studio-final__wallet-copy>span{display:flex;align-items:center;gap:5px;font-size:.74rem}.ga-final-reference .studio-final__wallet-copy strong{font-size:.95rem}
+.ga-final-reference .studio-final__wallet-link{padding:6px 10px;border-radius:8px;color:#1264ef;font-weight:700;background:#e8f0ff}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__pay-head strong{display:flex;align-items:center;gap:6px}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__pay-lines{gap:5px}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__pay-total{padding-top:8px!important}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__terms{position:relative;isolation:isolate;display:grid;gap:5px;padding:10px 12px!important;border-radius:14px!important;background:linear-gradient(145deg,#f8fbff,#f1f5fc)!important;border:1px solid #dce5f4!important;overflow:hidden}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__terms:has(input:checked){background:linear-gradient(145deg,#f3fbf9,#e2f5ee)!important;border-color:#cbe9df!important}
+.ga-final-shield{position:absolute;inset:auto auto 5px 12px;z-index:-1;display:grid;place-items:center;width:60px;height:60px;color:#a6bada;opacity:.35}
+.ga-final-shield svg{width:100%;height:100%}.studio-final__terms:has(input:checked) .ga-final-shield{color:#4bbf9b}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__terms-check{display:flex;align-items:center;gap:9px;font-size:.79rem;line-height:1.65;cursor:pointer}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__terms-check input{appearance:auto!important;accent-color:#1264ef;width:18px;height:18px;flex:none;margin:0}
+html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__terms-links{margin:0 27px 0 0!important;display:flex;flex-wrap:wrap;gap:9px;font-size:.75rem}
+html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .studio-footer{position:static!important;padding-top:8px!important}
+html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .studio-actions-bar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
+html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .ga-final-save{color:#1264ef!important;border-color:#b9cdf3!important;background:#edf3ff!important}
+html body.ga-reference-studio #campaign-studio:has(.ga-final-reference) .studio-preview__meta-line,html body.ga-reference-studio #campaign-studio:has(.ga-final-reference) .studio-preview__dest{background:#edf3ff;border-radius:9px;padding:7px 8px;margin:6px 0!important;overflow-wrap:anywhere}
+@container(max-width:570px){html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__layout{grid-template-columns:1fr!important}}
+@media(max-width:600px){html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .studio-actions-bar{grid-template-columns:repeat(2,minmax(0,1fr))}html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .ga-final-save{grid-column:1/-1}html body.ga-reference-studio #campaign-studio .ga-final-reference .studio-final__quote-btn{min-height:44px!important}}
