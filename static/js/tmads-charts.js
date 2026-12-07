@@ -279,18 +279,19 @@
     const impressionsSeries = {
       name: "نمایش",
       type: useArea ? "line" : "bar",
-      smooth: dashboardHome ? 0.32 : true,
+      smooth: dashboardHome ? 0.46 : true,
       smoothMonotone: dashboardHome ? "x" : undefined,
       data: data.impressions,
       showSymbol: !portfolio && lbl.length <= 16,
       symbolSize: 7,
+      ...(dashboardHome ? {symbol:"circle",emphasis:{focus:"series",scale:true}} : {}),
       yAxisIndex: 0,
       z: 1,
       emphasis: { focus: "series" },
     };
 
     if (useArea) {
-      impressionsSeries.lineStyle = { width: dashboardHome ? 2.1 : analyticsMode ? 2.25 : 2.75, color: dashboardHome ? "#1465f5" : COLORS.impressions };
+      impressionsSeries.lineStyle = { width: dashboardHome ? 2.3 : analyticsMode ? 2.25 : 2.75, color: dashboardHome ? "#1465f5" : COLORS.impressions };
       impressionsSeries.itemStyle = { color: COLORS.impressions, borderWidth: 2, borderColor: "#fff" };
       impressionsSeries.areaStyle = {
         color: dashboardHome ? new echarts.graphic.LinearGradient(0, 0, 0, 1, [{offset:0,color:"rgba(53,118,255,.32)"},{offset:1,color:"rgba(53,118,255,.025)"}]) : areaFill("37, 99, 235"),
@@ -313,21 +314,22 @@
     const clicksSeries = {
       name: "کلیک",
       type: "line",
-      smooth: dashboardHome ? 0.22 : 0.35,
+      smooth: dashboardHome ? 0.35 : 0.35,
+      smoothMonotone: dashboardHome ? "x" : undefined,
       data: data.clicks,
       showSymbol: !dashboardHome || lbl.length <= 16,
       symbol: "circle",
       symbolSize: dashboardHome ? 5 : portfolio ? 7 : 6,
       lineStyle: {
         width: dashboardHome ? 1.8 : portfolio ? 2.5 : 2.25,
-        color: COLORS.clicks,
+        color: dashboardHome ? "#8948ef" : COLORS.clicks,
       },
       itemStyle: {
         color: "#fff",
         borderColor: COLORS.clicks,
         borderWidth: 2,
       },
-      yAxisIndex: portfolio || analyticsMode ? 1 : 0,
+      yAxisIndex: dashboardHome ? 0 : portfolio || analyticsMode ? 1 : 0,
       z: 3,
       emphasis: { focus: "series", scale: analyticsMode },
     };
@@ -399,10 +401,10 @@
     }
 
     if (dashboardHome && portfolio) {
-      yAxis[0].axisLabel.color = COLORS.muted;
-      yAxis[1].show = true;
-      yAxis[1].axisLabel.color = "#7953c9";
-      yAxis[1].splitLine = {show:false};
+      yAxis[0].axisLabel.color = "#68758a";
+      yAxis[0].axisLabel.formatter = formatCountFull;
+      // Same count scale for both series, matching the overview reference.
+      yAxis = [yAxis[0]];
       yAxis.forEach(axis => { axis.splitNumber = 4; axis.min = 0; axis.minInterval = 1; });
       yAxis[0].splitLine.lineStyle = {color:"#e8eef5", type:"solid"};
     }
@@ -437,7 +439,7 @@
       animationEasingUpdate: "cubicOut",
       animationEasing: "cubicOut",
       tooltip: tooltipAxis({
-        ...(dashboardHome ? {axisPointer:{type:"line",lineStyle:{color:"#93afce",type:"dashed",width:1}}} : {}),
+        ...(dashboardHome ? {confine:true,backgroundColor:"#fff",borderColor:"#e1e8f4",borderWidth:1,padding:[8,10],extraCssText:"border-radius:11px;box-shadow:0 6px 20px rgba(30,60,110,.12)",axisPointer:{type:"line",lineStyle:{color:"#a1b7d9",type:"dashed",width:1}}} : {}),
         formatter(params) {
           if (!params || !params.length) return "";
           const head = params[0].axisValueLabel || params[0].name;
@@ -457,9 +459,14 @@
       legend: dashboardHome
         ? {
             type: "plain",
-            data: legendItems,
+            data: legendItems.map(name => ({name, icon:"circle"})),
             top: 2,
-            left: 52,
+            left: 48,
+            backgroundColor:"#f6f9ff",
+            borderColor:"#e8eef8",
+            borderWidth:1,
+            borderRadius:10,
+            padding:[4,9],
             itemGap: 14,
             itemWidth: 9,
             itemHeight: 9,
