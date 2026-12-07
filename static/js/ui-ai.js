@@ -58,7 +58,9 @@
   function renderAnalysis(root, payload) {
     if (typeof payload.summary !== "string" || !Array.isArray(payload.actions)) return;
     var summary = node("article", "tm-ai-option tm-ai-summary");
-    summary.append(node("strong", "", "جمع‌بندی عملکرد"), node("p", "", payload.summary));
+    summary.append(node("strong", "", "تبلیغت چطور عمل کرده؟"));
+    var paragraphs = Array.isArray(payload.paragraphs) ? payload.paragraphs : [payload.summary];
+    paragraphs.forEach(function (paragraph) { if (typeof paragraph === "string") summary.append(node("p", "tm-ai-narrative-paragraph", paragraph)); });
     if (payload.as_of) {
       var date = new Date(payload.as_of);
       if (!isNaN(date.getTime())) {
