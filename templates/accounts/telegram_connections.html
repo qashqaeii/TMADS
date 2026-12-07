@@ -1,6 +1,6 @@
 {% extends "app_shell.html" %}
 {% load core_filters static %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-account-reference.css' %}?v=3">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-account-reference.css' %}?v=4">{% endblock %}
 {% block body_class %}{{ block.super }} ga-account-reference-page{% endblock %}
 {% block page_title %}حساب‌های تبلیغاتی{% endblock %}
 {% block content %}
@@ -18,7 +18,7 @@
       <span class="status {% if customer_owned_enabled and encryption_ready %}status-active{% else %}status-draft{% endif %}">{% if customer_owned_enabled and encryption_ready %}آماده اتصال{% else %}اتصال غیرفعال{% endif %}</span>
     </header>
     <div class="ga-panel-body form-stack">
-      <p>توکن API را از بخش API Access حساب Telegram Ads خود دریافت کنید. توکن روی سرور به‌صورت رمزنگاری‌شده نگهداری می‌شود و پس از ثبت، در این صفحه نمایش داده نمی‌شود.</p>
+      <p>{% if customer_owned_enabled and encryption_ready %}توکن API را از بخش API Access تلگرام ادز دریافت کنید. توکن به‌صورت رمزنگاری‌شده نگهداری می‌شود.{% else %}اتصال مستقیم حساب تلگرام ادز پس از فعال‌شدن این قابلیت در دسترس خواهد بود.{% endif %}</p>
       {% if customer_owned_enabled and encryption_ready %}
       <form method="post" class="form-stack" autocomplete="off">
         {% csrf_token %}
@@ -61,7 +61,7 @@
         </div>
       </article>
       {% empty %}
-      <div class="ui-empty ga-ar-connected-empty"><span class="ui-empty__icon">{% include "includes/lucide_icon.html" with name="plug-zap" size="md" %}</span><h2>هنوز حسابی متصل نشده است</h2><p>حساب شخصی خود را متصل کنید یا درخواست حساب مدیریت‌شده گرام‌ادز را ثبت کنید.</p></div>
+      <div class="ui-empty ga-ar-connected-empty"><img class="ga-ar-empty-art" src="{% static 'img/dashboard/account-access.svg' %}" alt="" width="68" height="58"><h2>هنوز حسابی متصل نشده است</h2><p>حساب‌های تبلیغاتی شما پس از اتصال در اینجا نمایش داده می‌شوند.</p></div>
       {% endfor %}
     </div>
   </section>
