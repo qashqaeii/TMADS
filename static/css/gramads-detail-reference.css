@@ -177,3 +177,19 @@ html body .ga-detail-reference #campaign-panel-analytics .ga-analysis-financial,
 html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-suite__col{grid-template-columns:minmax(0,1fr)!important}
 html body .ga-detail-reference #campaign-panel-analytics .campaign-analytics-trend__stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* Keep the action disclosure above sibling KPI stacking contexts, without
+   raising the entire workspace above shell navigation or modal layers. */
+html body .ga-detail-reference > .ga-cockpit-header{z-index:1;overflow:visible!important}
+html body .ga-detail-reference > .ga-cockpit-header:has(.exec-menu--detail[open]){z-index:3}
+html body .ga-detail-reference > .ga-live-panel,
+html body .ga-detail-reference > .campaign-detail__tabs,
+html body .ga-detail-reference > .ga-detail-notice,
+html body .ga-detail-reference > .ga-panel{position:relative;z-index:0;isolation:isolate}
+html body .ga-detail-reference .ga-cockpit-actions{position:relative;z-index:1;overflow:visible!important}
+html body .ga-detail-reference .exec-menu--detail{position:relative;overflow:visible!important}
+html body .ga-detail-reference .exec-menu--detail[open]{z-index:2}
+html body .ga-detail-reference .exec-menu--detail .exec-menu__panel{z-index:3;max-inline-size:calc(100vw - 32px);min-inline-size:min(200px,calc(100vw - 32px));border:1px solid #dfe8f5;border-radius:12px;background:#fff;box-shadow:0 12px 32px #19345629;padding:5px}
+html body .ga-detail-reference .exec-menu--detail .exec-menu__item{white-space:normal;overflow-wrap:anywhere;border-radius:8px}
+html body .ga-detail-reference .exec-menu--detail .exec-menu__item:focus-visible,
+html body .ga-detail-reference .exec-menu--detail .exec-menu__item button:focus-visible{outline:2px solid #2169ed;outline-offset:-2px}
