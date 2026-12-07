@@ -245,6 +245,51 @@
     window.addEventListener("pagehide", function () { if (active) reset("", true); });
   }
 
+  var seenWalletReceipts = new Set();
+  var walletAnimation = 0;
+  function showWalletReceipt(billing, root) {
+    if (!billing || !Number.isSafeInteger(billing.available_irr) || billing.available_irr < 0 ||
+        !Number.isSafeInteger(billing.charged_irr) || billing.charged_irr < 0) return;
+    if (billing.transaction_id && seenWalletReceipts.has(billing.transaction_id)) return;
+    if (billing.transaction_id) seenWalletReceipts.add(billing.transaction_id);
+    var amount = billing.charged_irr / 10;
+    var target = Math.floor(billing.available_irr / 10);
+    var format = new Intl.NumberFormat("fa-IR", {maximumFractionDigits: 1});
+    var balances = Array.from(document.querySelectorAll("[data-ai-wallet-balance]"));
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cancelAnimationFrame(walletAnimation);
+    var initial = balances.length ? Number(balances[0].textContent.replace(/[۰-۹٠-٩]/g, function (x) { return String(x.charCodeAt(0) % 16); }).replace(/[^0-9]/g, "")) : target;
+    if (!Number.isSafeInteger(initial)) initial = target;
+    function update(value) { balances.forEach(function (el) { el.textContent = format.format(value); }); }
+    if (reduced || !amount) update(target);
+    else {
+      var start = performance.now();
+      function tick(now) {
+        var t = Math.min(1, (now - start) / 650);
+        update(Math.round(initial + (target - initial) * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) walletAnimation = requestAnimationFrame(tick);
+      }
+      walletAnimation = requestAnimationFrame(tick);
+    }
+    if (!amount) return;
+    var receipt = node("div", "ga-ai-wallet-receipt", "−" + format.format(amount) + " تومان");
+    var balance = balances.find(function (el) { var r = el.getBoundingClientRect(); return r.width && r.height && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; });
+    var dialog = root.closest("dialog[open]") || root.querySelector("dialog[open]");
+    if (balance && !dialog) {
+      var rect = balance.getBoundingClientRect();
+      receipt.style.left = (rect.left + rect.width / 2) + "px";
+      receipt.style.top = rect.top + "px";
+    } else {
+      receipt.classList.add("ga-ai-wallet-receipt--fallback");
+    }
+    receipt.setAttribute("aria-hidden", "true");
+    (dialog || document.body).append(receipt);
+    setTimeout(function () { receipt.remove(); }, reduced ? 2400 : 2100);
+    var live = document.getElementById("ga-ai-wallet-announcement");
+    if (!live) { live = node("div", "sr-only"); live.id = "ga-ai-wallet-announcement"; live.setAttribute("role", "status"); (dialog || document.body).append(live); }
+    live.textContent = format.format(amount) + " تومان بابت هوش مصنوعی کسر شد. موجودی جدید " + format.format(target) + " تومان.";
+  }
+
   function init(root) {
     var button = root.querySelector("[data-ai-generate]");
     var label = root.querySelector("[data-ai-label]");
@@ -368,6 +413,7 @@
           return;
         }
 
+        showWalletReceipt(payload.billing, root);
         if (kind === "creative") renderCreative(results, payload, form.querySelector('[name="' + field + '"]'), status);
         if (kind === "analysis") renderAnalysis(results, payload);
         if (kind === "planner") renderPlanner(results, payload, form, status);
