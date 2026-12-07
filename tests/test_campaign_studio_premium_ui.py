@@ -69,6 +69,12 @@ def test_campaign_studio_renders_premium_guided_steps(client, customer_user, ste
         assert "ui-ai.css" in html
         assert "ui-ai.js" in html
     if step == 3:
+        assert "ga-creative-grid" in html
+        assert "ga-creative-main" in html
+        assert "ga-creative-conditions" in html
+        assert "ga-creative-destination" in html
+        for name in ("destination_rights_confirmed", "profile_complete_confirmed", "channel_active_confirmed", "bot_functional_confirmed"):
+            assert html.count(f'name="{name}"') == 1
         assert 'data-tm-ai="creative"' in html
         assert "ui-ai.css" in html
     if step == 4:
