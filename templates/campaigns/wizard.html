@@ -1,11 +1,15 @@
 {% extends "app_shell.html" %}
 {% load core_filters humanize ton_display static %}
-{% block page_title %}ساخت تبلیغ{% endblock %}
+{% block page_title %}ساخت کمپین{% endblock %}
+{% block body_class %}{{ block.super }} ga-reference-dashboard ga-reference-studio{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=1">{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block extra_head %}{{ block.super }}{% if ai_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
 {% block page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-studio-premium.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-studio-refinements.css' %}">{% endblock %}
 {% block content %}
-<div id="campaign-studio" class="wizard-shell studio-shell ui-studio ga-studio-workspace ga-atlas-studio studio-compact">
+<div id="campaign-studio" class="wizard-shell studio-shell ui-studio ga-studio-workspace ga-atlas-studio studio-compact ga-ref-layout ga-ref-studio">
+  <header class="ga-ref-hero ga-next-dashboard-heading"><div class="ga-ref-heading-copy"><span class="ga-ref-heading-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="send" size="md" %}</span><div><h1>ساخت کمپین جدید</h1><p>در چند مرحله ساده، کمپین تبلیغاتی خود را راه‌اندازی کنید</p></div></div></header>
+  <div class="ga-ref-studio-grid"><div class="ga-ref-studio-main">
   <section class="studio-progress-panel ga-signature-studio-progress" aria-label="پیشرفت ساخت تبلیغ">
     <a class="studio-compact-back" href="{% url 'campaigns:list' %}" aria-label="بازگشت به کمپین‌ها">{% include "includes/lucide_icon.html" with name="arrow-right" size="sm" %}</a>
     <nav class="studio-stepper" aria-label="مراحل ساخت تبلیغ">
@@ -70,14 +74,14 @@
       </div>
       <div class="studio-step-heading" id="studio-step-heading">
         <h2 id="studio-step-title">
-          {% if step == 1 %}تبلیغ کجا نمایش داده شود؟
+          {% if step == 1 %}نوع تبلیغ را انتخاب کنید
           {% elif step == 2 %}{% if campaign.target_type == "bots" %}تبلیغ در کدام ربات‌ها نمایش داده شود؟{% elif campaign.target_type == "search" %}تبلیغ با چه جستجوهایی نمایش داده شود؟{% elif campaign.target_type == "channels" %}تبلیغ در کدام کانال‌ها نمایش داده شود؟{% else %}چه کسانی تبلیغ را ببینند؟{% endif %}
           {% elif step == 3 %}محتوای تبلیغ را آماده کنید
           {% elif step == 4 %}بودجه و زمان نمایش را تعیین کنید
           {% else %}بررسی و ثبت تبلیغ{% endif %}
         </h2>
         <p>
-          {% if step == 1 %}نوع تبلیغ و لینک مقصد را انتخاب کنید.
+          {% if step == 1 %}ابتدا مشخص کنید تبلیغ شما در کدام بخش از تلگرام نمایش داده شود.
           {% elif step == 2 %}{% if campaign.target_type == "bots" %}ربات‌هایی را انتخاب کنید که کاربران آن‌ها مخاطبان مناسبی برای تبلیغ شما هستند.{% elif campaign.target_type == "search" %}عبارت‌هایی را وارد کنید که مشتریان احتمالی شما در تلگرام جستجو می‌کنند.{% elif campaign.target_type == "channels" %}کانال‌های مشخص یا زبان و موضوع کانال‌های مورد نظر را انتخاب کنید.{% else %}مخاطبان خود را بر اساس کشور، زبان و علایق انتخاب کنید.{% endif %}
           {% elif step == 3 %}متن تبلیغ را بنویسید یا از دستیار هوشمند کمک بگیرید.
           {% elif step == 4 %}مبلغ و زمان نمایش را مشخص کنید. هزینه نهایی قبل از پرداخت نمایش داده می‌شود.
@@ -87,19 +91,19 @@
       <input type="hidden" name="studio_mode" value="{{ studio_mode }}">
 
       {% if step == 1 %}
-      {% if ai_available %}{% include "campaigns/includes/ai_planner.html" %}{% endif %}
       <div class="target-grid">
         {% for value, label in target_type_choices %}
         <label class="target-card choice-card">
           <input type="radio" name="target_type" value="{{ value }}" {% if campaign.target_type == value %}checked{% endif %}>
           <span class="ui-target-symbol" aria-hidden="true">{% if value == 'search' %}{% include "includes/lucide_icon.html" with name="search" size="md" %}{% elif value == 'bots' %}{% include "includes/lucide_icon.html" with name="bot" size="md" %}{% elif value == 'users' %}{% include "includes/lucide_icon.html" with name="users" size="md" %}{% else %}{% include "includes/lucide_icon.html" with name="megaphone" size="md" %}{% endif %}</span><strong>{{ label }}</strong>
           <p class="muted" style="margin:.35rem 0 0;font-size:.85rem">
-            {% if value == 'search' %}وقتی کسی چیزی تو تلگرام جستجو می‌کنه{% elif value == 'bots' %}داخل ربات‌هایی که خودت انتخاب می‌کنی{% elif value == 'users' %}برای آدم‌هایی با کشور، علاقه یا شرایط مشخص{% else %}داخل کانال‌ها، بر اساس زبان یا موضوع{% endif %}
+            {% if value == 'search' %}نمایش در نتایج جستجوی تلگرام برای کلمات کلیدی{% elif value == 'bots' %}نمایش در ربات‌های منتخب شما{% elif value == 'users' %}نمایش هدفمند برای گروه مشخصی از کاربران{% else %}نمایش تبلیغ در کانال‌های مرتبط با موضوع شما{% endif %}
           </p>
         </label>
         {% endfor %}
       </div>
-      <div class="field" style="margin-top:1rem">
+      {% if ai_available %}{% include "campaigns/includes/ai_planner.html" %}{% endif %}
+      <div class="field ga-ref-studio-name">
         <label for="studio-control-1">نام کمپین (فقط برای شما)</label>
         <input id="studio-control-1" name="campaign_name" value="{{ campaign.name }}" maxlength="128" autocomplete="off" placeholder="مثلاً فروش نوروز">
         <p class="muted" style="font-size:.8rem;margin:.25rem 0 0">این نام به مخاطبان نمایش داده نمی‌شود.</p>
@@ -670,6 +674,7 @@
           {% else %}پیش‌نویس ذخیره می‌شود و می‌توانید بعداً ادامه دهید.{% endif %}
         </p>
         <div class="hero-actions studio-actions-bar">
+          {% if step == 1 %}<a class="ga-ref-secondary ga-studio-exit" href="{% url 'campaigns:list' %}">{% include "includes/lucide_icon.html" with name="x" size="sm" %} بازگشت به کمپین‌ها</a>{% endif %}
           {% if step > 1 %}
           <button class="btn btn-ghost studio-action-back" name="action" value="back" type="submit" formnovalidate>
             {% include "includes/lucide_icon.html" with name="arrow-right" size="sm" %}<span>مرحله قبل</span>
@@ -689,6 +694,7 @@
         </div>
       </footer>
     </form>
+  </div></div>
     {% include "campaigns/includes/studio_preview.html" %}
   </div>
 </div>
