@@ -811,7 +811,7 @@
       portfolio: true,
       dashboardHome,
       grid: dashboardHome
-        ? { bottom: 26, top: 36, left: 14, right: 14 }
+        ? { bottom: 22, top: 27, left: 8, right: 8 }
         : { bottom: 48, top: 32, left: 8, right: 8 },
     });
   }

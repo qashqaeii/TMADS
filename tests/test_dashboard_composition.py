@@ -39,9 +39,9 @@ def test_overview_uses_isolated_compact_components(client, customer_user):
     response = client.get(reverse("dashboard:home"))
     assert response.status_code == 200
     html = response.content.decode()
-    assert 'ga-home-metric-grid' in html
-    assert 'ga-home-campaign-body' in html
-    assert 'ga-home-campaign-identity' in html
+    assert 'ga-ref-kpis' in html
+    assert 'ga-ref-campaign-name' in html
+    assert 'ga-ref-campaign-identity' in html
     assert 'Overview regression' in html
     assert reverse("campaigns:detail", args=[campaign.id]) in html
     assert 'class="dash-campaign-card__body"' not in html

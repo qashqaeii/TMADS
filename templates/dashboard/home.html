@@ -7,10 +7,10 @@
 {% if has_chart %}{% include "includes/charts_exec_scripts.html" %}{% endif %}
 {% endblock %}
 {% block body_class %}{{ block.super }} ga-reference-dashboard{% endblock %}
-{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=2">{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=3">{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
-<div class="ga-ref-layout gramads-overview ga-command">
+<div class="ga-ref-layout gramads-overview" data-layout="ga-command">
 
 
   <header class="ga-ref-hero ga-next-dashboard-heading" data-atlas-motion="progressive"><div class="ga-ref-heading-copy"><span class="ga-ref-heading-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chart-no-axes-column" size="md" %}</span><div><h1>نمای کلی تبلیغات</h1><p>عملکرد، اعتبار و فعالیت کمپین‌ها در یک نگاه</p></div></div><a class="ga-ref-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} ساخت کمپین</a></header>
@@ -18,10 +18,10 @@
   {% include "dashboard/includes/overview_metrics.html" with active_count=active_count total_campaigns=total_campaigns impressions=impressions clicks=clicks ctr=ctr %}
   </div>
 
-  <section class="ga-ref-workspace ga-home-workspace" aria-label="تحلیل و کیف پول">
+  <section class="ga-ref-workspace" data-layout="ga-home-workspace" aria-label="تحلیل و کیف پول">
     <article class="ga-ref-card ga-ref-chart" data-atlas-motion="progressive">
       <header class="ga-ref-card-head">
-        <div class="ga-atlas-panel-copy"><h2 class="ga-ref-card-title">{% include "includes/gramads_workspace_icon.html" with name="chart-no-axes-combined" %} روند نمایش و کلیک</h2><p>عملکرد ثبت‌شده کمپین‌ها در ۳۰ روز گذشته</p></div>
+        <div class="ga-ref-panel-copy"><h2 class="ga-ref-card-title">{% include "includes/gramads_workspace_icon.html" with name="chart-no-axes-combined" %} روند نمایش و کلیک</h2><p>عملکرد ثبت‌شده کمپین‌ها در ۳۰ روز گذشته</p></div>
         {% if has_chart %}<p class="ga-ref-period">{% include "includes/gramads_workspace_icon.html" with name="calendar-days" size="sm" %} ۳۰ روز اخیر</p>{% endif %}
       </header>
       <div class="ga-ref-chart-body">
@@ -40,10 +40,10 @@
   <section class="ga-ref-recent" aria-label="کمپین‌های اخیر و فعالیت‌ها">
     <article class="ga-ref-card ga-ref-campaigns">
       <header class="ga-ref-card-head">
-        <div class="ga-home-campaign-heading">
-          <div class="ga-home-campaign-title">
+        <div class="ga-ref-campaign-heading">
+          <div class="ga-ref-campaign-title">
             <h2 class="ga-ref-card-title">{% include "includes/gramads_workspace_icon.html" with name="layers" %} آخرین کمپین‌ها</h2>
-            {% if recent_rows %}<span class="ga-home-count tabnums">{{ recent_rows|length|persian_digits }}</span>{% endif %}
+            
           </div><p class="ga-ref-subtitle">عملکرد جدیدترین کمپین‌های شما</p>
         </div>
         <a class="ga-home-link" href="{% url 'campaigns:list' %}">
@@ -56,7 +56,7 @@
       <table class="ga-ref-table">
       <thead><tr><th scope="col">کمپین</th><th scope="col">وضعیت</th><th scope="col">نمایش</th><th scope="col">کلیک</th><th scope="col">CTR</th><th scope="col">هزینه (گرام)</th><th scope="col"><span class="sr-only">جزئیات</span></th></tr></thead>
       <tbody>{% for row in recent_rows %}{% with c=row.campaign m=row.metrics %}
-      <tr><td><a class="ga-ref-campaign-name ga-home-campaign-body" href="{% url 'campaigns:detail' c.id %}"><span class="ga-ref-telegram" aria-hidden="true">{% include "includes/lucide_icon.html" with name="send" size="sm" %}</span><span class="ga-home-campaign-identity" title="{{ c.name }}">{{ c.name|default:"بدون نام" }}</span></a></td><td><span class="status status--pill status--compact {{ c.status|campaign_status_class }}">{{ c.get_status_display }}</span></td><td>{% if m.has_impressions %}{{ m.impressions|format_count }}{% else %}—{% endif %}</td><td>{% if m.has_clicks %}{{ m.clicks|format_count }}{% else %}—{% endif %}</td><td>{% if m.has_ctr %}{{ row.ctr|persian_digits }}٪{% else %}—{% endif %}</td><td>{% if m.spent_ton != None %}{{ m.spent_ton|persian_digits }}{% else %}—{% endif %}</td><td><a class="ga-ref-row-action" href="{% url 'campaigns:detail' c.id %}" aria-label="جزئیات {{ c.name }}">{% include "includes/lucide_icon.html" with name="ellipsis" size="sm" %}</a></td></tr>
+      <tr><td><a class="ga-ref-campaign-name" data-layout="ga-home-campaign-body" href="{% url 'campaigns:detail' c.id %}"><span class="ga-ref-telegram" aria-hidden="true">{% include "includes/lucide_icon.html" with name="send" size="sm" %}</span><span class="ga-ref-campaign-identity" data-layout="ga-home-campaign-identity" title="{{ c.name }}">{{ c.name|default:"بدون نام" }}</span></a></td><td><span class="status status--pill status--compact {{ c.status|campaign_status_class }}">{{ c.get_status_display }}</span></td><td>{% if m.has_impressions %}{{ m.impressions|format_count }}{% else %}—{% endif %}</td><td>{% if m.has_clicks %}{{ m.clicks|format_count }}{% else %}—{% endif %}</td><td>{% if m.has_ctr %}{{ row.ctr|persian_digits }}٪{% else %}—{% endif %}</td><td>{% if m.spent_ton != None %}{{ m.spent_ton|persian_digits }}{% else %}—{% endif %}</td><td><a class="ga-ref-row-action" href="{% url 'campaigns:detail' c.id %}" aria-label="جزئیات {{ c.name }}">{% include "includes/lucide_icon.html" with name="ellipsis" size="sm" %}</a></td></tr>
       {% endwith %}{% endfor %}</tbody></table></div>
       {% else %}
       <div class="ga-home-campaign-empty">
@@ -69,7 +69,7 @@
       </div>
       {% endif %}
     </article>
-    <div class="ga-ref-bottom ga-bottom-rail">
+    <div class="ga-ref-bottom" data-layout="ga-bottom-rail">
       <aside class="ga-ref-card ga-ref-insights">
 <header class="ga-ref-card-head"><div><h2 class="ga-ref-card-title">{% include "includes/lucide_icon.html" with name="zap" size="md" %} نگاه سریع</h2><p class="ga-ref-subtitle">مهم‌ترین نکات عملکرد تبلیغات</p></div></header>
 <div class="ga-ref-insight"><span>{% include "includes/lucide_icon.html" with name="chart-no-axes-column" size="md" %}</span><div><strong>نمایش در ۳۰ روز اخیر</strong><p>{% if has_chart %}{{ period_impressions|format_count }} نمایش ثبت‌شده{% else %}هنوز داده‌ای ثبت نشده{% endif %}</p></div></div>
