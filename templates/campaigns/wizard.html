@@ -2,7 +2,7 @@
 {% load core_filters humanize ton_display static %}
 {% block page_title %}ساخت کمپین{% endblock %}
 {% block body_class %}{{ block.super }} ga-reference-dashboard ga-reference-studio{% endblock %}
-{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=10">{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-studio-reference.css' %}?v=11">{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block extra_head %}{{ block.super }}{% if ai_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}{% endblock %}
 {% block page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-studio-premium.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-studio-refinements.css' %}">{% endblock %}
@@ -586,7 +586,9 @@
           </div>
 
           <aside class="studio-final__aside">
-            {% if quote_ready %}
+            {% if is_customer_owned %}
+            <article class="studio-final__pay"><strong>حساب تبلیغاتی اختصاصی</strong><p>ثبت از حساب تلگرام شما انجام می‌شود و نیازی به پرداخت از کیف پول گرام‌ادز نیست.</p></article>
+            {% elif quote_ready %}
             <input type="hidden" name="quote_nonce" value="{{ quote.payload.quote_nonce }}">
             <article class="studio-final__pay" aria-label="مبلغ نهایی">
               <header class="studio-final__pay-head">
@@ -611,21 +613,16 @@
               {% if quote_totals.risk_buffer_irr %}
               <p class="studio-final__pay-note">مبلغ موقت نوسان بعد از تخصیص به کیف پول برمی‌گردد.</p>
               {% endif %}
-              <button class="btn btn-primary studio-final__pay-btn" name="action" value="pay" type="submit"
-                      {% if wallet and wallet.available_irr < quote_totals.total_irr %}disabled{% endif %}>
-                <span>پرداخت و ثبت</span>
-                {% include "includes/lucide_icon.html" with name="wallet" size="sm" %}
-              </button>
+              
             </article>
             {% else %}
             <article class="studio-final__pay studio-final__pay--empty" role="status">
               <header class="ga-final-quote-heading">{% include "includes/lucide_icon.html" with name="coins" size="md" %}<strong>مبلغ نهایی آماده نیست</strong></header><span class="ga-final-coins" aria-hidden="true"><i></i><i></i><i></i></span>
-              <p>برای ادامه، مبلغ روز را محاسبه کنید. تا قبل از پرداخت چیزی کم نمی‌شود.</p>
-              <button name="action" value="refresh_quote" type="submit" formnovalidate class="btn btn-primary studio-final__quote-btn">{% include "includes/lucide_icon.html" with name="calculator" size="sm" %} محاسبه مبلغ</button>
+              <p>ابتدا مبلغ نهایی را محاسبه و بررسی کنید. تا تأیید پرداخت، مبلغی از کیف پول کم نمی‌شود.</p>
             </article>
             {% endif %}
 
-            {% if wallet %}
+            {% if wallet and not is_customer_owned %}
             <div class="studio-final__wallet">
               <div class="studio-final__wallet-copy">
                 <span>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} موجودی کیف پول</span>
@@ -665,7 +662,7 @@
 
       <footer class="studio-footer">
         <p class="studio-footer__hint">
-          {% if step == 5 %}پس از پرداخت، درخواست برای بررسی ارسال می‌شود. انتشار تبلیغ به تأیید تلگرام بستگی دارد.
+          {% if step == 5 %}{% if is_customer_owned %}کمپین برای ثبت از حساب اختصاصی شما آماده می‌شود.{% else %}با پرداخت، کمپین ذخیره و برای بررسی مدیریت ارسال می‌شود. انتشار تبلیغ به تأیید تلگرام بستگی دارد.{% endif %}
           {% else %}پیش‌نویس ذخیره می‌شود و می‌توانید بعداً ادامه دهید.{% endif %}
         </p>
         <div class="hero-actions studio-actions-bar">
@@ -676,10 +673,16 @@
           </button>
           {% endif %}
           <button class="btn btn-ghost studio-action-save" name="action" value="save_draft" type="submit" formnovalidate>
-            {% include "includes/lucide_icon.html" with name="save" size="sm" %}<span>ذخیره پیش‌نویس</span>
+            {% include "includes/lucide_icon.html" with name="save" size="sm" %}<span>{% if step == 5 %}ذخیره برای بعد{% else %}ذخیره پیش‌نویس{% endif %}</span>
           </button>
           {% if step == 5 %}
-            <button class="btn btn-ghost studio-action-review-save ga-final-save" name="action" value="next" type="submit">ذخیره و پایان</button>
+            {% if is_customer_owned %}
+            <button class="btn btn-primary ga-final-submit" name="action" value="pay" type="submit">ثبت و آماده‌سازی کمپین {% include "includes/lucide_icon.html" with name="check-circle" size="sm" %}</button>
+            {% elif quote_ready %}
+            <button class="btn btn-primary ga-final-submit" name="action" value="pay" type="submit" {% if not wallet or wallet.available_irr < quote_totals.total_irr %}disabled{% endif %}>پرداخت و ارسال برای بررسی {% include "includes/lucide_icon.html" with name="wallet" size="sm" %}</button>
+            {% else %}
+            <button class="btn btn-primary ga-final-submit" name="action" value="refresh_quote" type="submit" formnovalidate>محاسبه مبلغ نهایی {% include "includes/lucide_icon.html" with name="calculator" size="sm" %}</button>
+            {% endif %}
           {% elif step < 5 %}
             <button class="btn btn-primary studio-action-primary" name="action" value="next" type="submit">
               <span>{% if step == 1 %}ادامه: مخاطبان{% elif step == 2 %}ادامه: محتوا{% elif step == 3 %}ادامه: بودجه{% else %}ادامه: بررسی نهایی{% endif %}</span>

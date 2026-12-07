@@ -53,7 +53,11 @@ def test_campaign_studio_renders_premium_guided_steps(client, customer_user, ste
         assert "ga-final-shield" in html
         assert html.count('name="terms_accepted"') == 1
         assert 'name="terms_accepted" value="1" required' in html
+        assert html.count('class="btn btn-primary ga-final-submit"') == 1
+        assert "ذخیره و پایان" not in html
+        assert 'value="next"' not in html
         assert 'value="refresh_quote"' in html or 'value="pay"' in html
+        assert html.index('name="terms_accepted"') < html.index('class="btn btn-primary ga-final-submit"')
         assert 'value="save_draft"' in html
     assert heading in html
     assert field in html

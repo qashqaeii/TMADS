@@ -474,3 +474,10 @@ html body.ga-reference-studio #campaign-studio .ga-composer-toolbar>[data-ad-tex
  html body.ga-reference-studio #campaign-studio .ga-composer-actions .tm-ai-launch{width:44px!important;height:44px!important;padding:0!important}
  html body.ga-reference-studio #campaign-studio .ga-composer-actions>.studio-emoji-toggle{width:44px!important;height:44px!important;flex-basis:44px!important}
 }
+
+/* One primary checkout action, after the terms; draft is visibly secondary. */
+html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .studio-actions-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr)!important;align-items:stretch}
+html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .ga-final-submit{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;white-space:normal;line-height:1.55;border-radius:11px!important;color:white!important;background:linear-gradient(145deg,#238af9,#0754d9)!important}
+html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .ga-final-submit:disabled{opacity:.5;cursor:not-allowed;box-shadow:none!important}
+html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .studio-action-save{background:transparent!important;color:#596780!important}
+@media(max-width:600px){html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .studio-actions-bar{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="5"] .ga-final-submit{grid-column:1/-1}}

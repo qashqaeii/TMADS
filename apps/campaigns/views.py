@@ -676,6 +676,7 @@ def campaign_wizard(request, campaign_id=None):
     }
     from apps.ai.provider import ui_visible as ai_ui_visible
     from apps.policies.services.destination_rules import destination_confirmation_kind
+    ctx["is_customer_owned"] = is_customer_owned
     ctx["destination_confirmation_kind"] = destination_confirmation_kind(campaign)
     ctx["ai_available"] = ai_ui_visible()
     return render(request, "campaigns/wizard.html", ctx)
