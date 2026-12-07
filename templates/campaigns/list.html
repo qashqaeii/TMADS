@@ -256,21 +256,20 @@
 {% include "campaigns/includes/performance_insights.html" %}
 
 {% if has_portfolio_chart %}
-<details class="campaign-portfolio-disclosure campaign-portfolio-disclosure--luxe campaign-portfolio-chart motion-reveal">
-  <summary class="campaign-portfolio-disclosure__summary">
-    <span class="campaign-portfolio-disclosure__lead">
-      <span class="campaign-portfolio-disclosure__glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="line-chart" size="sm" %}</span>
-      <span class="campaign-portfolio-disclosure__titles">
-        <span class="campaign-portfolio-disclosure__title">تحلیل عملکرد کمپین‌ها (۳۰ روز)</span>
-        <span class="campaign-portfolio-disclosure__hint muted">جمع نمایش و کلیک — برای باز کردن کلیک کنید</span>
-      </span>
-    </span>
-    <span class="campaign-portfolio-disclosure__chevron" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chevron-down" size="sm" %}</span>
-  </summary>
-  <div class="campaign-portfolio-disclosure__body">
-    <div id="portfolio-chart" class="chart-box chart-box--medium chart-box--compact-list campaign-portfolio-disclosure__chart" role="img" aria-label="روند عملکرد کمپین‌ها"></div>
+<section class="campaign-portfolio-disclosure campaign-portfolio-report" id="portfolio-report" aria-labelledby="portfolio-title">
+  <header class="portfolio-report-head"><div><h2 id="portfolio-title">تحلیل عملکرد کمپین‌ها</h2><p>آمار روزانه کمپین‌های مطابق فیلترهای فعلی، مستقل از صفحه‌بندی</p></div><div class="portfolio-range" role="group" aria-label="بازه گزارش"><button type="button" data-days="7" aria-pressed="false">۷ روز</button><button type="button" data-days="30" aria-pressed="true">۳۰ روز</button><button type="button" data-days="90" aria-pressed="false">۹۰ روز</button></div></header>
+  <div class="portfolio-report-metrics" role="group" aria-label="انتخاب معیار نمودار">
+    <button type="button" data-metric="impressions" aria-pressed="true"><span>نمایش ثبت‌شده</span><strong data-total="impressions">—</strong></button>
+    <button type="button" data-metric="clicks" aria-pressed="false"><span>کلیک ثبت‌شده</span><strong data-total="clicks">—</strong></button>
+    <button type="button" data-metric="ctr" aria-pressed="false"><span>نرخ کلیک وزنی</span><strong data-total="ctr">—</strong></button>
+    <button type="button" data-metric="spent" aria-pressed="false"><span>مصرف تأییدشده (گرام)</span><strong data-total="spent">—</strong></button>
   </div>
-</details>
+  <div class="portfolio-report-chart-head"><h3 data-chart-title>روند روزانه نمایش</h3><span data-coverage role="status"></span></div>
+  <div id="portfolio-chart" class="chart-box portfolio-report-chart" role="img" aria-label="نمودار روزانه معیار انتخاب‌شده"></div>
+  <p class="portfolio-report-note" data-report-note>خط تیره یا فاصله در نمودار یعنی داده ناموجود؛ مجموع‌ها فقط بر اساس روزهای دارای داده معتبر هستند.</p>
+  <details class="portfolio-daily"><summary>جزئیات روز به روز</summary><div class="table-scroll" tabindex="0" role="region" aria-label="جدول عملکرد روزانه"><table class="data-table"><caption class="sr-only">آمار روزانه بازه انتخابی</caption><thead><tr><th scope="col">تاریخ شمسی</th><th scope="col">نمایش</th><th scope="col">کلیک</th><th scope="col">نرخ کلیک</th><th scope="col">مصرف (گرام)</th></tr></thead><tbody data-daily-rows></tbody></table></div></details>
+</section>
+{{ portfolio_chart_json|json_script:"portfolio-report-data" }}
 {% endif %}
 
 <script>
@@ -293,34 +292,6 @@
   });
 })();
 </script>
-{% if has_portfolio_chart %}
-<script>
-(function () {
-  const data = {{ portfolio_chart_json|safe }};
-  const el = document.getElementById("portfolio-chart");
-  const disclosure = document.querySelector(".campaign-portfolio-disclosure");
-  if (!el || !data.dates || !data.dates.length) return;
-  let chartInstance = null;
-  function mountChart() {
-    if (chartInstance) {
-      chartInstance.resize();
-      return;
-    }
-    chartInstance = TMADSCharts.portfolioChart(el, data);
-  }
-  (window.tmadsRunWhenReady || function (cb) { cb(); })(function () {
-    if (!disclosure || disclosure.open) {
-      mountChart();
-      return;
-    }
-    disclosure.addEventListener("toggle", function () {
-      if (disclosure.open) {
-        mountChart();
-      }
-    });
-  });
-})();
-</script>
-{% endif %}
+{% if has_portfolio_chart %}<script defer src="{% static 'js/portfolio-report.js' %}"></script>{% endif %}
 </div>
 {% endblock %}
