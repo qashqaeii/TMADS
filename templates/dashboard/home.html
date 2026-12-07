@@ -7,7 +7,7 @@
 {% if has_chart %}{% include "includes/charts_exec_scripts.html" %}{% endif %}
 {% endblock %}
 {% block body_class %}{{ block.super }} ga-reference-dashboard{% endblock %}
-{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=3">{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}?v=4">{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
 <div class="ga-ref-layout gramads-overview" data-layout="ga-command">
@@ -71,10 +71,10 @@
     </article>
     <div class="ga-ref-bottom" data-layout="ga-bottom-rail">
       <aside class="ga-ref-card ga-ref-insights">
-<header class="ga-ref-card-head"><div><h2 class="ga-ref-card-title">{% include "includes/lucide_icon.html" with name="zap" size="md" %} نگاه سریع</h2><p class="ga-ref-subtitle">مهم‌ترین نکات عملکرد تبلیغات</p></div></header>
-<div class="ga-ref-insight"><span>{% include "includes/lucide_icon.html" with name="chart-no-axes-column" size="md" %}</span><div><strong>نمایش در ۳۰ روز اخیر</strong><p>{% if has_chart %}{{ period_impressions|format_count }} نمایش ثبت‌شده{% else %}هنوز داده‌ای ثبت نشده{% endif %}</p></div></div>
-<div class="ga-ref-insight ga-ref-insight--violet"><span>{% include "includes/lucide_icon.html" with name="star" size="md" %}</span><div><strong>بهترین نرخ کلیک</strong><p>{% if best_ctr_row %}{{ best_ctr_row.campaign.name }} · {{ best_ctr_row.ctr|persian_digits }}٪{% else %}هنوز داده‌ای ثبت نشده{% endif %}</p></div></div>
-<a class="ga-home-link ga-ref-activity-link" href="{% url 'dashboard:notifications' %}">فعالیت اخیر و اعلان‌ها</a>
+<header class="ga-ref-card-head"><div><h2 class="ga-ref-card-title">{% include "includes/lucide_icon.html" with name="zap" size="md" %} نگاه سریع</h2><p class="ga-ref-subtitle">خلاصه عملکرد تبلیغات</p></div><a class="ga-home-link ga-ref-insight-link" href="{% url 'dashboard:notifications' %}" aria-label="فعالیت اخیر و اعلان‌ها" title="فعالیت اخیر و اعلان‌ها">{% include "includes/lucide_icon.html" with name="bell" size="sm" %}</a></header>
+<div class="ga-ref-insight"><span class="ga-ref-insight-icon">{% include "includes/lucide_icon.html" with name="chart-no-axes-column" size="md" %}</span><div><strong>نمایش در ۳۰ روز اخیر</strong><p>{% if has_chart %}{{ period_impressions|format_count }} نمایش ثبت‌شده{% else %}هنوز داده‌ای ثبت نشده{% endif %}</p></div></div>
+<div class="ga-ref-insight ga-ref-insight--violet"><span class="ga-ref-insight-icon">{% include "includes/lucide_icon.html" with name="star" size="md" %}</span><div><strong>بهترین نرخ کلیک</strong><p>{% if best_ctr_row %}{{ best_ctr_row.campaign.name }} · {{ best_ctr_row.ctr|persian_digits }}٪{% else %}هنوز داده‌ای ثبت نشده{% endif %}</p></div></div>
+
 </aside>
 
     </div>

@@ -279,7 +279,8 @@
     const impressionsSeries = {
       name: "نمایش",
       type: useArea ? "line" : "bar",
-      smooth: dashboardHome ? 0.45 : true,
+      smooth: dashboardHome ? 0.32 : true,
+      smoothMonotone: dashboardHome ? "x" : undefined,
       data: data.impressions,
       showSymbol: !portfolio && lbl.length <= 16,
       symbolSize: 7,
@@ -289,10 +290,10 @@
     };
 
     if (useArea) {
-      impressionsSeries.lineStyle = { width: analyticsMode ? 2.25 : 2.75, color: COLORS.impressions };
+      impressionsSeries.lineStyle = { width: dashboardHome ? 2.1 : analyticsMode ? 2.25 : 2.75, color: dashboardHome ? "#1465f5" : COLORS.impressions };
       impressionsSeries.itemStyle = { color: COLORS.impressions, borderWidth: 2, borderColor: "#fff" };
       impressionsSeries.areaStyle = {
-        color: areaFill("37, 99, 235"),
+        color: dashboardHome ? new echarts.graphic.LinearGradient(0, 0, 0, 1, [{offset:0,color:"rgba(53,118,255,.32)"},{offset:1,color:"rgba(53,118,255,.025)"}]) : areaFill("37, 99, 235"),
         opacity: analyticsMode ? 0.85 : 1,
       };
     } else {
@@ -318,7 +319,7 @@
       symbol: "circle",
       symbolSize: dashboardHome ? 5 : portfolio ? 7 : 6,
       lineStyle: {
-        width: portfolio ? 2.5 : 2.25,
+        width: dashboardHome ? 1.8 : portfolio ? 2.5 : 2.25,
         color: COLORS.clicks,
       },
       itemStyle: {
@@ -326,7 +327,7 @@
         borderColor: COLORS.clicks,
         borderWidth: 2,
       },
-      yAxisIndex: dashboardHome ? 0 : portfolio || analyticsMode ? 1 : 0,
+      yAxisIndex: portfolio || analyticsMode ? 1 : 0,
       z: 3,
       emphasis: { focus: "series", scale: analyticsMode },
     };
@@ -399,7 +400,9 @@
 
     if (dashboardHome && portfolio) {
       yAxis[0].axisLabel.color = COLORS.muted;
-      yAxis[1].show = false;
+      yAxis[1].show = true;
+      yAxis[1].axisLabel.color = "#7953c9";
+      yAxis[1].splitLine = {show:false};
       yAxis.forEach(axis => { axis.splitNumber = 4; axis.min = 0; axis.minInterval = 1; });
       yAxis[0].splitLine.lineStyle = {color:"#e8eef5", type:"solid"};
     }
@@ -456,7 +459,7 @@
             type: "plain",
             data: legendItems,
             top: 2,
-            left: "center",
+            left: 52,
             itemGap: 14,
             itemWidth: 9,
             itemHeight: 9,
@@ -475,7 +478,7 @@
             textStyle: { color: COLORS.muted, fontFamily: FA_FONT, fontSize: overviewMini ? 10 : 11 },
             icon: "roundRect",
           },
-      xAxis: dashboardHome ? {...axisCategory(lbl, opts), axisLabel:{...axisCategory(lbl, opts).axisLabel, color:COLORS.muted, rotate:0, fontSize:10, interval:Math.max(0,Math.ceil(lbl.length/7)-1)}} : axisCategory(lbl, opts),
+      xAxis: dashboardHome ? {...axisCategory(lbl, opts), axisLabel:{...axisCategory(lbl, opts).axisLabel, color:COLORS.muted, rotate:0, fontSize:11, hideOverlap:true, interval:Math.max(0,Math.ceil(lbl.length/9)-1)}} : axisCategory(lbl, opts),
       yAxis,
       series,
       dataZoom: (() => {
