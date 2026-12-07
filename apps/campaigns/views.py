@@ -305,6 +305,22 @@ def campaign_delete(request, campaign_id):
 @transaction.atomic
 def campaign_duplicate(request, campaign_id):
     original = get_customer_campaign(request.user.customer_profile, campaign_id)
+    advisor = request.POST.get("advisor_action", "")
+    proposed = request.POST.get("proposed_text", "").strip()
+    if advisor:
+        if advisor not in {"creative_test", "targeting_review", "delivery_review", "policy_review"}:
+            return JsonResponse({"ok": False, "message": "اقدام معتبر نیست."}, status=400)
+        if proposed:
+            from apps.ai.features import PRIVATE
+            from apps.policies.constants import FindingSeverity
+            from apps.policies.services.content_rules import scan_prohibited_hints
+            from apps.policies.services.text_rules import check_ad_text, check_text_links
+            if (advisor != "creative_test" or len(proposed) > 160 or PRIVATE.search(proposed)
+                    or "\n" in proposed or "\r" in proposed or "[حذف‌شده]" in proposed):
+                return JsonResponse({"ok": False, "message": "متن پیشنهادی معتبر نیست."}, status=400)
+            findings = check_ad_text(original.target_type, proposed) + check_text_links(proposed, original.destination) + scan_prohibited_hints(proposed)
+            if any(f.severity in (FindingSeverity.BLOCKED, FindingSeverity.REVIEW_REQUIRED) for f in findings):
+                return JsonResponse({"ok": False, "message": "متن پیشنهادی نیاز به بازبینی قوانین دارد؛ ابتدا آن را اصلاح کنید."}, status=422)
     clone = Campaign.objects.create(
         customer=original.customer,
         telegram_connection=original.telegram_connection,
@@ -337,13 +353,16 @@ def campaign_duplicate(request, campaign_id):
         config.pop("source", None)
         if config:
             CampaignTargeting.objects.create(campaign=clone, config=config)
-    for cr in original.creatives.all():
+    for index, cr in enumerate(original.creatives.all()):
         AdCreative.objects.create(
             campaign=clone,
             title=cr.title,
-            ad_text=cr.ad_text,
+            ad_text=proposed if advisor == "creative_test" and proposed and index == 0 else cr.ad_text,
             cta_label=cr.cta_label,
         )
+    if advisor:
+        from django.urls import reverse
+        return JsonResponse({"ok": True, "url": reverse("campaigns:wizard", args=[clone.pk]), "message": "نسخه آزمایشی به‌صورت پیش‌نویس ذخیره شد؛ تبلیغ اصلی تغییر نکرد."})
     messages.success(request, "کمپین به‌صورت پیش‌نویس کپی شد.")
     return redirect("campaigns:wizard", campaign_id=clone.id)
 
