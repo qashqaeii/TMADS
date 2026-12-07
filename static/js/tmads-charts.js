@@ -271,7 +271,7 @@
     const analyticsMode = Boolean(opts.analyticsMode);
     const overviewMini = Boolean(opts.overviewMini);
     const compact = Boolean(opts.compact);
-    const useArea = analyticsMode || (!compact && !portfolio);
+    const useArea = dashboardHome || analyticsMode || (!compact && !portfolio);
     const showCtr = Boolean(opts.showCtr) && !portfolio;
     const legendItems = portfolio ? ["نمایش", "کلیک"] : ["نمایش", "کلیک", "اقدام"];
     if (showCtr) legendItems.push("نرخ کلیک");
@@ -279,7 +279,7 @@
     const impressionsSeries = {
       name: "نمایش",
       type: useArea ? "line" : "bar",
-      smooth: true,
+      smooth: dashboardHome ? 0.35 : true,
       data: data.impressions,
       showSymbol: !portfolio && lbl.length <= 16,
       symbolSize: 7,
@@ -326,7 +326,7 @@
         borderColor: COLORS.clicks,
         borderWidth: 2,
       },
-      yAxisIndex: portfolio || analyticsMode ? 1 : 0,
+      yAxisIndex: dashboardHome ? 0 : portfolio || analyticsMode ? 1 : 0,
       z: 3,
       emphasis: { focus: "series", scale: analyticsMode },
     };
@@ -399,7 +399,7 @@
 
     if (dashboardHome && portfolio) {
       yAxis[0].axisLabel.color = COLORS.muted;
-      yAxis[1].axisLabel.color = COLORS.clicks;
+      yAxis[1].show = false;
       yAxis.forEach(axis => { axis.splitNumber = 4; axis.min = 0; axis.minInterval = 1; });
       yAxis[0].splitLine.lineStyle = {color:"#e8eef5", type:"solid"};
     }
@@ -811,7 +811,7 @@
       portfolio: true,
       dashboardHome,
       grid: dashboardHome
-        ? { bottom: 26, top: 24, left: 0, right: 0 }
+        ? { bottom: 26, top: 36, left: 8, right: 8 }
         : { bottom: 48, top: 32, left: 8, right: 8 },
     });
   }

@@ -6,12 +6,14 @@
 {% block charts_head %}
 {% if has_chart %}{% include "includes/charts_exec_scripts.html" %}{% endif %}
 {% endblock %}
+{% block body_class %}{{ block.super }} ga-reference-dashboard{% endblock %}
+{% block workspace_design %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-reference.css' %}">{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
 <div class="dash-home--premium gramads-overview ga-command ga-workspace-system ga-atlas-dashboard ga-dashboard-clean">
 
 
-  <header class="ga-next-dashboard-heading" data-atlas-motion="progressive"><div><h1>نمای کلی تبلیغات</h1><p>عملکرد، اعتبار و فعالیت کمپین‌ها در یک نگاه</p></div><a class="btn btn-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} ساخت کمپین</a></header>
+  <header class="ga-next-dashboard-heading" data-atlas-motion="progressive"><div class="ga-ref-heading-copy"><span class="ga-ref-heading-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chart-no-axes-column" size="md" %}</span><div><h1>نمای کلی تبلیغات</h1><p>عملکرد، اعتبار و فعالیت کمپین‌ها در یک نگاه</p></div></div><a class="btn btn-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} ساخت کمپین</a></header>
   <div class="ga-live-panel" data-ga-live-panel>
   {% include "dashboard/includes/overview_metrics.html" with active_count=active_count total_campaigns=total_campaigns impressions=impressions clicks=clicks ctr=ctr %}
   </div>
@@ -40,17 +42,17 @@
       <header class="ga-home-panel-head">
         <div class="ga-home-campaign-heading">
           <div class="ga-home-campaign-title">
-            <h2 class="ga-home-panel-title">{% include "includes/gramads_workspace_icon.html" with name="megaphone" %} کمپین‌های اخیر</h2>
+            <h2 class="ga-home-panel-title">{% include "includes/gramads_workspace_icon.html" with name="megaphone" %} آخرین کمپین‌ها</h2>
             {% if recent_rows %}<span class="ga-home-count tabnums">{{ recent_rows|length|persian_digits }}</span>{% endif %}
-          </div>
+          </div><p class="ga-ref-subtitle">عملکرد جدیدترین کمپین‌های شما</p>
         </div>
         <a class="ga-home-link" href="{% url 'campaigns:list' %}">
-          <span>همه کمپین‌ها</span>
+          <span>مشاهده همه کمپین‌ها</span>
           {% include "includes/gramads_workspace_icon.html" with name="arrow-left" size="sm" %}
         </a>
       </header>
       {% if recent_rows %}
-      <div class="ga-home-campaign-columns" aria-hidden="true"><span>نام کمپین و وضعیت</span><div><span>نمایش</span><span>کلیک</span><span>نرخ کلیک</span></div><span>آخرین تغییر</span></div>
+      <div class="ga-home-campaign-columns" aria-hidden="true"><span>کمپین و وضعیت</span><div><span>نمایش</span><span>کلیک</span><span>نرخ کلیک</span></div><span>هزینه (گرام)</span></div>
       <ul class="ga-home-campaign-list">
         {% for row in recent_rows %}
         {% with c=row.campaign m=row.metrics %}
@@ -84,7 +86,7 @@
               </div>
             </div>
             <div class="ga-home-campaign-meta">
-              <time class="ga-home-campaign-time" datetime="{{ c.updated_at|date:'c' }}">{{ c.updated_at|jalali_datetime }}</time>
+              <span class="ga-home-campaign-time">{% if m.spent_ton != None %}{{ m.spent_ton|persian_digits }}{% else %}—{% endif %}</span>
               <span class="ga-home-campaign-go" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="chevron-left" size="sm" %}</span>
             </div>
           </a>
@@ -104,7 +106,12 @@
       {% endif %}
     </article>
     <div class="ga-home-bottom ga-bottom-rail">
-      {% include "dashboard/includes/overview_activity.html" %}
+      <aside class="ga-home-panel ga-ref-insights">
+<header class="ga-home-panel-head"><div><h2 class="ga-home-panel-title">{% include "includes/lucide_icon.html" with name="zap" size="md" %} نگاه سریع</h2><p class="ga-ref-subtitle">مهم‌ترین نکات عملکرد تبلیغات</p></div></header>
+<div class="ga-ref-insight"><span>{% include "includes/lucide_icon.html" with name="chart-no-axes-column" size="md" %}</span><div><strong>نمایش در ۳۰ روز اخیر</strong><p>{% if has_chart %}{{ period_impressions|format_count }} نمایش ثبت‌شده{% else %}هنوز داده‌ای ثبت نشده{% endif %}</p></div></div>
+<div class="ga-ref-insight ga-ref-insight--violet"><span>{% include "includes/lucide_icon.html" with name="star" size="md" %}</span><div><strong>بهترین نرخ کلیک</strong><p>{% if best_ctr_row %}{{ best_ctr_row.campaign.name }} · {{ best_ctr_row.ctr|persian_digits }}٪{% else %}هنوز داده‌ای ثبت نشده{% endif %}</p></div></div>
+<a class="ga-home-link ga-ref-activity-link" href="{% url 'dashboard:notifications' %}">فعالیت اخیر و اعلان‌ها</a>
+</aside>
 
     </div>
   </section>

@@ -66,6 +66,8 @@ def home(request):
             "unread_notifications": unread,
             "chart_json": json.dumps(chart, ensure_ascii=False),
             "has_chart": has_chart,
+            "period_impressions": sum(chart.get("impressions", [])),
+            "best_ctr_row": max((row for row in portfolio_rows if row.metrics.has_ctr), key=lambda row: row.ctr, default=None),
             "has_linked_ads": has_linked_ads,
             "ga_live_boot": True,
             "ga_live_stats": has_linked_ads,
