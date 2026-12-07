@@ -114,7 +114,7 @@
       <div class="sidebar-foot__row">
         <a class="sidebar-foot__balance" href="{% url 'finance:wallet' %}">
           <span class="sidebar-foot__balance-label">موجودی قابل استفاده</span>
-          <span class="sidebar-foot__balance-value tabnums"><bdi>{{ wallet_hint.available_toman|format_count }}</bdi> <small>تومان</small></span>
+          <span class="sidebar-foot__balance-value tabnums"><bdi data-ai-wallet-balance>{{ wallet_hint.available_toman|format_count }}</bdi> <small>تومان</small></span>
         </a>
         <a class="sidebar-foot__topup" href="{% url 'finance:topup' %}" title="شارژ کیف پول" aria-label="شارژ کیف پول">{% include "includes/lucide_icon.html" with name="plus" size="sm" %}</a>
       </div>
