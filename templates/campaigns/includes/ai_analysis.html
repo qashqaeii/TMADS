@@ -1,4 +1,4 @@
-<section class="tm-ai tm-ai--analysis" data-tm-ai="analysis" data-ai-url="{% url 'campaigns:ai_analysis' campaign.id %}" hidden aria-label="مشاور هوشمند کمپین">
+<section class="tm-ai tm-ai--analysis" data-tm-ai="analysis" data-advisor-duplicate-url="{% url 'campaigns:duplicate' campaign.id %}" {% if budget.has_remote %}data-advisor-manage-url="{% url 'campaigns:remote_management' campaign.id %}"{% endif %} data-ai-url="{% url 'campaigns:ai_analysis' campaign.id %}" hidden aria-label="مشاور هوشمند کمپین">
   <div class="tm-ai-head">
     <span class="tm-ai-icon" aria-hidden="true">{% include "includes/ai_icon.html" with size="md" %}</span>
     <span class="tm-ai-heading">
