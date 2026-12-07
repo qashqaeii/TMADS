@@ -223,3 +223,82 @@ html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="3"
 html body.ga-reference-studio #campaign-studio .studio-form[data-studio-step="3"] .policy-panel__summary{min-height:40px!important;padding:7px 10px!important}
 @container(max-width:390px){html body.ga-reference-studio #campaign-studio .ga-creative-destination{grid-template-columns:1fr}}
 @media(max-width:767px){html body.ga-reference-studio #campaign-studio .ga-creative-grid{grid-template-columns:1fr!important}html body.ga-reference-studio #campaign-studio :is(.ga-creative-main,.ga-creative-conditions){grid-column:auto;grid-row:auto}html body.ga-reference-studio #campaign-studio .ga-creative-conditions .choice-card{min-height:44px!important}}
+
+/* Copywriter signature: compact initial state; overflow remains reachable when results expand. */
+html body.ga-reference-studio #campaign-studio .tm-ai--creative dialog.ga-copywriter-dialog{
+ --copy-accent:#7544e8;--ai-accent:#7544e8;--ai-muted:#596780;--ai-line:#e2dcef;
+ box-sizing:border-box;position:fixed;inset:0!important;margin:auto!important;
+ width:min(580px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;
+ height:fit-content;max-height:calc(100dvh - 32px)!important;padding:0!important;
+ border:1px solid #fff!important;border-radius:24px!important;
+ background:radial-gradient(ellipse at 92% 0%,#ece5ff 0%,transparent 42%),linear-gradient(155deg,#fff 20%,#f7f5ff 100%)!important;
+ color:#111c33;box-shadow:0 24px 80px #17244945,0 4px 18px #3e286c16!important;
+ overflow:hidden!important;direction:rtl;
+}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog[open]{display:flex!important;flex-direction:column}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog::backdrop{background:rgba(22,31,62,.57);backdrop-filter:blur(3px)}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-head{
+ flex:none;display:flex;align-items:center;gap:12px;padding:18px 22px 10px!important;border:0!important;background:transparent!important;
+}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-icon{
+ width:49px;height:49px;border-radius:15px;background:linear-gradient(145deg,#fff,#e9e0ff)!important;color:var(--copy-accent);
+ box-shadow:0 6px 16px #7544e820,inset 0 1px 0 #fff!important;
+}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-icon .ga-ai-icon{width:26px;height:26px}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-heading strong{font-size:1.13rem;line-height:1.5;font-weight:800;color:#111c33}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-heading small{font-size:.77rem;line-height:1.6;color:#596780}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog [data-ai-close]{
+ display:grid;place-items:center;flex:none;width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;
+ border:0!important;border-radius:11px!important;background:#efebf8!important;color:#4b4760!important;box-shadow:none!important;
+}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-body{
+ display:flex!important;flex-direction:column;flex:0 1 auto;min-height:0;gap:9px!important;padding:8px 22px 18px!important;
+ overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;overscroll-behavior:contain;
+}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-body::-webkit-scrollbar,
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog textarea::-webkit-scrollbar{display:none}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-body>label{font-size:.8rem;color:#111c33}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .creative-composer{
+ border:1px solid #d9cdef!important;border-radius:15px!important;background:linear-gradient(150deg,#fff,#faf8ff)!important;
+ padding:8px 10px!important;gap:3px!important;box-shadow:0 3px 9px #7544e80a;
+}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .creative-composer:focus-within{border-color:#a88af6!important;box-shadow:0 0 0 2px #7544e815!important}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .creative-composer textarea#tm-ai-brief{
+ min-height:76px!important;height:clamp(76px,13dvh,108px)!important;padding:5px 4px!important;resize:none!important;
+ background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;scrollbar-width:none!important;font-size:.86rem!important;line-height:1.8!important;
+}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .creative-composer [data-ai-mic]{
+ width:36px!important;height:36px!important;min-height:36px!important;border-radius:10px!important;background:#efe8ff!important;color:#7544e8!important;
+}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .creative-composer [data-ai-mic][aria-pressed=true]{background:#fff1f3!important;color:#b42345!important}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-counter{font-size:.7rem;color:#596780}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog :is(.ga-copywriter-privacy,.ga-copywriter-note){display:flex;align-items:flex-start;gap:7px;font-size:.7rem!important;line-height:1.7!important;color:#596780}
+.ga-copywriter-dialog :is(.ga-copywriter-privacy,.ga-copywriter-note) svg{flex:none;color:#756b92}
+.ga-copywriter-dialog [data-ai-voice-status]:empty{display:none}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .creative-style-picker{display:grid;gap:5px;margin:2px 0!important;min-width:0}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .creative-style-picker label{font-size:.85rem;font-weight:750}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog #tm-ai-style{
+ width:100%;min-height:41px!important;padding:7px 12px!important;border:1px solid #ddd6ed!important;border-radius:12px!important;
+ background:#fff9!important;color:#202338;font:inherit;font-size:.84rem;box-shadow:0 2px 5px #3b246408;
+}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-button{
+ flex:none;display:flex;align-items:center;justify-content:center;gap:9px;width:100%!important;min-height:44px!important;
+ border:0!important;border-radius:13px!important;background:linear-gradient(105deg,#0879f4,#3555ef 45%,#7834e9)!important;
+ color:white!important;font-size:.88rem!important;font-weight:750;box-shadow:0 5px 14px #4f45db29!important;
+}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-button .ga-ai-icon{filter:brightness(0) invert(1)}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-button:disabled{opacity:.65;cursor:wait}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog :is(button,select):focus-visible{outline:2px solid #7544e8!important;outline-offset:3px}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-results{gap:7px}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-option{padding:10px;border-color:#e1daef;border-radius:12px;gap:6px}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-option p{font-size:.8rem;line-height:1.75}
+html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-use-copy{min-height:36px;border-radius:9px;color:#6942cf;border:1px solid #e0d6f7;background:#f5f0ff}
+@media(max-width:600px){
+ html body.ga-reference-studio #campaign-studio .tm-ai--creative dialog.ga-copywriter-dialog{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;border-radius:19px!important}
+ html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-head{padding:13px 15px 7px!important}
+ html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-body{padding:7px 15px 14px!important;gap:8px!important}
+ html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-icon{width:42px;height:42px}
+ html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog [data-ai-close],html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .creative-composer [data-ai-mic]{min-height:44px!important;width:44px!important}
+}
+@media(max-height:650px){html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-head{padding-block:10px 5px!important}html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .tm-ai-body{gap:6px!important;padding-block:5px 10px!important}html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog .creative-composer textarea#tm-ai-brief{height:68px!important;min-height:68px!important}}
+@media(prefers-reduced-motion:reduce){html body.ga-reference-studio #campaign-studio .ga-copywriter-dialog{animation:none!important}}

@@ -76,6 +76,13 @@ def test_campaign_studio_renders_premium_guided_steps(client, customer_user, ste
         for name in ("destination_rights_confirmed", "profile_complete_confirmed", "channel_active_confirmed", "bot_functional_confirmed"):
             assert html.count(f'name="{name}"') == 1
         assert 'data-tm-ai="creative"' in html
+        assert "ga-copywriter-dialog" in html
+        assert 'aria-labelledby="ga-copywriter-title"' in html
+        assert "ga-copywriter-privacy" in html
+        assert "ga-copywriter-note" in html
+        assert "data-ai-mic" in html
+        assert "data-ai-generate" in html
+        assert "data-ai-results" in html
         assert "ui-ai.css" in html
     if step == 4:
         assert 'name="schedule_start"' in html

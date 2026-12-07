@@ -1,23 +1,23 @@
 <section class="tm-ai tm-ai--creative" data-tm-ai="creative" data-ai-url="{% url 'campaigns:ai_creative' campaign.id %}" hidden aria-label="کپی‌رایتر هوشمند تبلیغ">
   <button type="button" class="btn btn-ghost tm-ai-launch" data-ai-open aria-label="تولید متن تبلیغ با هوش مصنوعی" data-ai-tooltip="تولید متن تبلیغ">{% include "includes/ai_icon.html" with size="sm" %}<span>پیشنهاد متن با هوش مصنوعی</span></button>
-  <dialog class="tm-ai-dialog" aria-label="دستیار تولید محتوا">
+  <dialog class="tm-ai-dialog ga-copywriter-dialog" aria-labelledby="ga-copywriter-title" aria-describedby="ga-copywriter-description">
     <div class="tm-ai-head">
       <span class="tm-ai-icon" aria-hidden="true">{% include "includes/ai_icon.html" with size="md" %}</span>
       <span class="tm-ai-heading">
-        <strong>کپی‌رایتر هوشمند تبلیغ</strong>
-        <small>پیشنهادهای اختصاصی برای تبلیغ شما</small>
+        <strong id="ga-copywriter-title">کپی‌رایتر هوشمند تبلیغ</strong>
+        <small id="ga-copywriter-description">پیشنهادهای اختصاصی برای تبلیغ شما</small>
       </span>
-      <button type="button" class="btn btn-ghost" data-ai-close aria-label="بستن">×</button>
+      <button type="button" class="btn btn-ghost" data-ai-close aria-label="بستن">{% include "includes/lucide_icon.html" with name="x" size="sm" %}</button>
     </div>
     <div class="tm-ai-body">
       <label for="tm-ai-brief">چه چیزی را تبلیغ می‌کنید؟ <small>(اگر متن نوشته‌اید اختیاری است)</small></label>
       <div class="creative-composer">
       <textarea id="tm-ai-brief" data-ai-brief rows="3" maxlength="600" placeholder="مثلاً دوره فشرده زبان برای مبتدی‌ها؛ تمرین روزانه ۱۰ دقیقه‌ای"></textarea>
       <div class="creative-voice"><button type="button" class="btn btn-ghost" data-ai-mic aria-pressed="false" aria-label="شروع ورودی صوتی" title="شروع ورودی صوتی">{% include "includes/lucide_icon.html" with name="mic" size="sm" %}<span data-ai-mic-label class="creative-sr-only">شروع ورودی صوتی</span></button><button type="button" class="btn btn-ghost" data-ai-voice-cancel hidden>لغو</button></div></div><small data-ai-voice-status role="status"></small>
-      <p class="tm-ai-hint">گفتار ممکن است توسط سرویس مرورگر پردازش شود. اطلاعات خصوصی، شماره تماس یا لینک وارد نکنید.</p>
-      <div class="creative-style-picker" style="margin-block:12px;min-width:0">
-        <label for="tm-ai-style" style="display:block;margin-bottom:6px">سبک تبلیغ</label>
-        <select id="tm-ai-style" data-ai-style dir="rtl" style="display:block;width:100%;min-height:44px;box-sizing:border-box;border:1px solid #dce1ea;border-radius:10px;background-color:transparent;padding:8px 12px;font:inherit;color:inherit;cursor:pointer">
+      <p class="tm-ai-hint ga-copywriter-privacy">{% include "includes/lucide_icon.html" with name="lock" size="sm" %}<span>گفتار ممکن است توسط سرویس مرورگر پردازش شود؛ اطلاعات خصوصی، شماره تماس یا لینک وارد نکنید.</span></p>
+      <div class="creative-style-picker">
+        <label for="tm-ai-style">سبک تبلیغ</label>
+        <select id="tm-ai-style" data-ai-style dir="rtl">
           <option value="professional">رسمی و حرفه‌ای</option>
           <option value="friendly">صمیمی و خودمانی</option>
           <option value="energetic">جذاب و پرانرژی</option>
@@ -32,7 +32,7 @@
       </button>
       <p class="tm-ai-status" data-ai-status role="status"></p>
       <div class="tm-ai-results" data-ai-results hidden></div>
-      <p class="tm-ai-hint">انتخاب هر پیشنهاد فقط متن پیش‌نویس را عوض می‌کند؛ قبل از ادامه حتماً بازبینی و قوانین را چک کنید.</p>
+      <p class="tm-ai-hint ga-copywriter-note">{% include "includes/lucide_icon.html" with name="info" size="sm" %}<span>انتخاب هر پیشنهاد فقط متن پیش‌نویس را تغییر می‌دهد؛ پیش از ادامه متن و قوانین را بررسی کنید.</span></p>
     </div>
   </dialog>
 </section>
