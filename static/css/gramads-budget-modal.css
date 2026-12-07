@@ -3,7 +3,7 @@ html body #campaign-remote-dialog.ga-budget-premium{box-sizing:border-box;width:
 #campaign-remote-dialog.ga-budget-premium[open]{display:flex!important;flex-direction:column}
 #campaign-remote-dialog.ga-budget-premium::backdrop{background:#263b6266;backdrop-filter:blur(4px)}
 html body #campaign-remote-dialog.ga-budget-premium .remote-modal-header{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:14px 20px!important;min-height:84px;flex-shrink:0;background:linear-gradient(120deg,#d9e8ff,#eff4ff 70%);border:0!important}
-#campaign-remote-dialog.ga-budget-premium .remote-modal-header::before{content:"";position:absolute;inset:0 auto 0 72px;width:135px;background:url("../img/backgrounds/glass-wallet.webp") center/contain no-repeat;z-index:-1;pointer-events:none}
+#campaign-remote-dialog.ga-budget-premium .remote-modal-header::before{content:none!important;display:none!important}
 #campaign-remote-dialog.ga-budget-premium .remote-modal-header h2{font-size:1.15rem;margin:0;color:#142340;font-weight:800}
 #campaign-remote-dialog.ga-budget-premium .remote-modal-header p{margin:4px 0 0;color:#60718a;font-size:.8rem}
 #campaign-remote-dialog .ga-budget-header-icon{display:none}
@@ -45,3 +45,29 @@ html body #campaign-remote-dialog.ga-budget-premium .remote-modal-body{padding:1
 #campaign-remote-dialog .ga-budget-history .ui-empty h2{font-size:.85rem;margin:0!important}
 #campaign-remote-dialog .ga-budget-history .ui-empty p{font-size:.72rem;margin:0!important;text-align:center;color:#64748b}
 @media(max-width:600px){html body #campaign-remote-dialog.ga-budget-premium{width:calc(100vw - 16px)!important;border-radius:16px!important}html body #campaign-remote-dialog.ga-budget-premium .remote-modal-header{padding:10px 12px!important;min-height:64px}#campaign-remote-dialog.ga-budget-premium .remote-modal-header::before{display:none}html body #campaign-remote-dialog.ga-budget-premium .remote-modal-body{padding:8px 10px 12px!important}#campaign-remote-dialog .ga-budget-fragment .ui-remote-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Compact financial dialog: dedicated empty state avoids inherited history grid. */
+html body #campaign-remote-dialog.ga-budget-premium{width:min(760px,calc(100vw - 32px))!important;background:#f8faff!important;border:1px solid #e2e8f3!important;border-radius:20px!important}
+html body #campaign-remote-dialog.ga-budget-premium .remote-modal-header{min-height:0!important;padding:14px 18px!important;gap:10px!important;background:linear-gradient(110deg,#f5f8ff,#eaf2ff)!important;border-bottom:1px solid #e3eaf5!important}
+html body #campaign-remote-dialog.ga-budget-premium .ga-budget-header-icon{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;border-radius:11px!important;background:#dceaff!important;color:#1764df!important}
+#campaign-remote-dialog.ga-budget-premium .ga-budget-header-title{min-width:0;flex:1}
+#campaign-remote-dialog.ga-budget-premium .remote-modal-header h2{font-size:1.04rem!important}
+#campaign-remote-dialog.ga-budget-premium .remote-modal-header p{font-size:.76rem!important;margin-top:3px!important}
+html body #campaign-remote-dialog.ga-budget-premium .remote-modal-body{padding:10px 16px 16px!important}
+#campaign-remote-dialog .ga-budget-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 8px;border-bottom:1px solid #e3e9f2;font-size:.76rem;color:#63738b}
+#campaign-remote-dialog .ga-budget-fragment{gap:9px!important}
+#campaign-remote-dialog .ga-budget-fragment .card{padding:12px!important;border:1px solid #e1e8f3!important;box-shadow:none!important;border-radius:13px!important}
+#campaign-remote-dialog .ga-budget-fragment .ga-budget-increase{background:linear-gradient(150deg,#edf9f3 0%,#fff 48%)!important}
+#campaign-remote-dialog .ga-budget-fragment .ga-budget-decrease{background:linear-gradient(150deg,#f3efff 0%,#fff 48%)!important}
+#campaign-remote-dialog .ga-budget-fragment .ga-budget-action-icon{display:grid!important;place-items:center!important;flex:0 0 30px;width:30px!important;height:30px!important;border:0!important;background:#def4e9!important;border-radius:9px!important}
+#campaign-remote-dialog .ga-budget-fragment .ga-budget-decrease .ga-budget-action-icon{background:#eae2fc!important}
+#campaign-remote-dialog .ga-budget-fragment article>p{font-size:.75rem!important;line-height:1.65!important;min-height:2.5em}
+#campaign-remote-dialog .ga-budget-fragment input[type=number]{height:38px!important;min-height:38px!important;text-align:left;direction:ltr}
+#campaign-remote-dialog .ga-budget-fragment article button[type=submit]{min-height:38px!important;box-shadow:none!important}
+#campaign-remote-dialog .ga-budget-fragment .ga-budget-history{background:#fff!important}
+#campaign-remote-dialog .ga-budget-history .ui-remote-history{display:flex!important;flex-direction:column!important;gap:6px!important}
+#campaign-remote-dialog .ga-budget-history .ui-remote-history>.ga-budget-empty{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px!important;grid-template-columns:none!important;min-height:0!important;padding:10px 6px!important;border:0!important;background:transparent!important;text-align:start!important}
+#campaign-remote-dialog .ga-budget-empty-icon{display:grid!important;place-items:center!important;width:38px;height:38px;flex:none;border-radius:11px;color:#4078d5;background:#edf3ff}
+#campaign-remote-dialog .ga-budget-empty h3{margin:0!important;font-size:.82rem!important;line-height:1.6}
+#campaign-remote-dialog .ga-budget-empty p{margin:3px 0 0!important;font-size:.72rem!important;line-height:1.6;color:#64748b}
+@media(max-width:600px){html body #campaign-remote-dialog.ga-budget-premium{width:calc(100vw - 16px)!important}html body #campaign-remote-dialog.ga-budget-premium .remote-modal-header{padding:10px 12px!important}html body #campaign-remote-dialog.ga-budget-premium .remote-modal-body{padding:8px 10px 12px!important}#campaign-remote-dialog .ga-budget-fragment article>p{min-height:0}}
