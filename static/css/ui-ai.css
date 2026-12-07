@@ -254,3 +254,15 @@
 .ga-ai-debit-control{background:var(--ga-color-soft);color:var(--ga-color-ink);border:0;border-radius:var(--ga-radius-control);padding:6px 10px;min-height:44px;font:inherit;cursor:pointer}
 .ga-ai-debit-control:focus-visible{outline:2px solid var(--ga-color-focus)}
 @media(prefers-reduced-motion:reduce){.ga-ai-debit-notice{animation:none}}
+
+#campaign-panel-advisor .ga-advisor-execute{margin-block-start:12px;min-height:44px;color:var(--ga-color-brand)}
+body.ui-final .ga-advisor-experiment{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;direction:rtl;border:1px solid var(--ga-color-border);border-radius:var(--ga-radius-dialog);background:var(--ga-color-surface);color:var(--ga-color-ink);box-shadow:var(--ga-shadow-overlay)}
+.ga-advisor-experiment h3{margin:0 0 12px;font-size:var(--ga-font-lg)}
+.ga-advisor-experiment p{line-height:1.9;color:var(--ga-color-muted)}
+.ga-advisor-experiment label{display:grid;gap:8px;font-weight:650}
+.ga-advisor-experiment textarea{width:100%;padding:12px;font:inherit;border:1px solid var(--ga-color-control-border);border-radius:var(--ga-radius-control);resize:vertical}
+.ga-advisor-experiment-steps{display:grid;gap:8px;padding-inline-start:24px;color:var(--ga-color-muted);line-height:1.8}
+.ga-advisor-experiment-steps [data-state=done]{color:var(--ga-color-success)}
+.ga-advisor-experiment-steps [data-state=active]{color:var(--ga-color-brand);font-weight:700}
+.ga-advisor-experiment-footer{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:16px}
+.ga-advisor-experiment-footer .btn{min-height:44px;flex:1}
