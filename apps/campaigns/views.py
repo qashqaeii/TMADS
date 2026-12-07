@@ -675,6 +675,8 @@ def campaign_wizard(request, campaign_id=None):
         "policy_preview_url": reverse("campaigns:policy_preview", kwargs={"campaign_id": campaign.id}),
     }
     from apps.ai.provider import ui_visible as ai_ui_visible
+    from apps.policies.services.destination_rules import destination_confirmation_kind
+    ctx["destination_confirmation_kind"] = destination_confirmation_kind(campaign)
     ctx["ai_available"] = ai_ui_visible()
     return render(request, "campaigns/wizard.html", ctx)
 

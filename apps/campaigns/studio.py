@@ -285,9 +285,16 @@ def apply_studio_step(campaign: Campaign, step: int, data, files=None) -> None:
         if promote:
             campaign.destination = promote
         settings = dict(campaign.ad_settings or {})
-        for key in ("show_userpic", "destination_rights_confirmed", "profile_complete_confirmed",
-                    "channel_active_confirmed", "bot_functional_confirmed"):
-            settings[key] = data.get(key) == "1"
+        from apps.policies.services.destination_rules import destination_confirmation_kind
+        kind = destination_confirmation_kind(campaign)
+        settings["show_userpic"] = data.get("show_userpic") == "1"
+        settings["destination_rights_confirmed"] = data.get("destination_rights_confirmed") == "1"
+        settings["channel_active_confirmed"] = kind == "channel" and data.get("channel_active_confirmed") == "1"
+        settings["bot_functional_confirmed"] = kind == "bot" and data.get("bot_functional_confirmed") == "1"
+        settings["profile_complete_confirmed"] = (
+            settings["bot_functional_confirmed"] if kind == "bot"
+            else kind == "channel" and data.get("profile_complete_confirmed") == "1"
+        )
         from apps.telegram_ads.targeting.website import website_fields
         for key in ("website_name","button","website_photo_id","conversion_event_id"):
             settings.pop(key,None)

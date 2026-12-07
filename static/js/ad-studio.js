@@ -2417,6 +2417,32 @@
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.querySelector(".studio-form");
     if (!form) return;
+    var conditions = form.querySelector("[data-destination-kind]");
+    var destination = form.querySelector('[name="destination"]');
+    if (conditions && destination) {
+      var lastDestination = destination.value.trim();
+      function syncDestinationConditions() {
+        var value = destination.value.trim();
+        if (value === lastDestination) return;
+        lastDestination = value;
+        var kind = "";
+        try {
+          var u = new URL(value.includes("://") ? value : "https://" + value);
+          kind = ["t.me","www.t.me","telegram.me","www.telegram.me"].includes(u.hostname)
+            ? (conditions.dataset.destinationObjective === "bot" || /bot$/i.test(u.pathname.split("/")[1] || "") || u.searchParams.has("start") || u.searchParams.has("startapp") ? "bot" : "channel")
+            : "website";
+        } catch (_) {}
+        conditions.querySelectorAll('input[type="checkbox"]').forEach(function(input){ input.checked = false; });
+        conditions.querySelectorAll("[data-confirm-kind]").forEach(function(row) {
+          var visible = row.dataset.confirmKind === kind;
+          row.hidden = !visible;
+          if (visible) row.style.removeProperty("display"); else row.style.setProperty("display","none","important");
+          row.querySelector("input").disabled = !visible;
+        });
+      }
+      destination.addEventListener("input", syncDestinationConditions);
+      destination.addEventListener("change", syncDestinationConditions);
+    }
     initAutosave(form);
     initStudioMode(form);
     initFinanceOptionalFields(form);

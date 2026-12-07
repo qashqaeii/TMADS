@@ -387,12 +387,12 @@
       </div>
       {% endif %}
       </div>
-      <fieldset class="policy-declarations creative-declarations ga-creative-conditions">
+      <fieldset class="policy-declarations creative-declarations ga-creative-conditions" data-destination-kind="{{ destination_confirmation_kind }}" data-destination-objective="{{ campaign.objective }}">
         <legend class="creative-sr-only">تأیید شرایط تبلیغ</legend><div class="ga-creative-conditions-title" aria-hidden="true">{% include "includes/lucide_icon.html" with name="shield-check" size="sm" %}<strong>تأیید شرایط تبلیغ</strong></div>
         <label class="choice-card" id="field-destination_rights_confirmed"><input type="checkbox" name="destination_rights_confirmed" value="1" {% if campaign.ad_settings.destination_rights_confirmed %}checked{% endif %}> اجازه تبلیغ این مقصد را دارم.</label>
-        <label class="choice-card" id="field-profile_complete_confirmed"><input type="checkbox" name="profile_complete_confirmed" value="1" {% if campaign.ad_settings.profile_complete_confirmed %}checked{% endif %}> عکس پروفایل و معرفی مقصد کامل است.</label>
-        <label class="choice-card" id="field-channel_active_confirmed"><input type="checkbox" name="channel_active_confirmed" value="1" {% if campaign.ad_settings.channel_active_confirmed %}checked{% endif %}> اگر کانال تبلیغ می‌کنم، در ۱۴ روز اخیر حداقل یک پست داشته است.</label>
-        <label class="choice-card" id="field-bot_functional_confirmed"><input type="checkbox" name="bot_functional_confirmed" value="1" {% if campaign.ad_settings.bot_functional_confirmed %}checked{% endif %}> اگر ربات تبلیغ می‌کنم، روی موبایل و کامپیوتر پاسخ می‌دهد.</label>
+        <label class="choice-card" id="field-profile_complete_confirmed" data-confirm-kind="channel" {% if destination_confirmation_kind != "channel" %}hidden style="display:none!important"{% endif %}><input type="checkbox" name="profile_complete_confirmed" value="1" {% if destination_confirmation_kind != "channel" %}disabled{% endif %} {% if campaign.ad_settings.profile_complete_confirmed %}checked{% endif %}> عکس پروفایل و معرفی مقصد کامل است.</label>
+        <label class="choice-card" id="field-channel_active_confirmed" data-confirm-kind="channel" {% if destination_confirmation_kind != "channel" %}hidden style="display:none!important"{% endif %}><input type="checkbox" name="channel_active_confirmed" value="1" {% if destination_confirmation_kind != "channel" %}disabled{% endif %} {% if campaign.ad_settings.channel_active_confirmed %}checked{% endif %}> کانال در ۱۴ روز اخیر حداقل یک پست منتشر کرده است.</label>
+        <label class="choice-card" id="field-bot_functional_confirmed" data-confirm-kind="bot" {% if destination_confirmation_kind != "bot" %}hidden style="display:none!important"{% endif %}><input type="checkbox" name="bot_functional_confirmed" value="1" {% if destination_confirmation_kind != "bot" %}disabled{% endif %} {% if campaign.ad_settings.bot_functional_confirmed and campaign.ad_settings.profile_complete_confirmed %}checked{% endif %}> ربات تصویر پروفایل و معرفی کامل دارد و با فرمان /start به‌درستی پاسخ می‌دهد.</label>
       </fieldset></div>
       {% include "campaigns/includes/policy_panel.html" %}
 
@@ -694,7 +694,7 @@
   </div>
 </div>
 <script src="{% static 'js/studio-jalali-picker.js' %}?v=2"></script>
-<script src="{% static 'js/ad-studio.js' %}"></script>
+<script src="{% static 'js/ad-studio.js' %}?v=2"></script>
 {% if step == 3 %}<script defer src="{% static 'js/studio-emoji.js' %}?v=2"></script>{% endif %}
 <script defer src="{% static 'js/ui-studio.js' %}?v=2"></script>
 {% if ai_available %}<script defer src="{% static 'js/ui-ai.js' %}"></script>{% endif %}

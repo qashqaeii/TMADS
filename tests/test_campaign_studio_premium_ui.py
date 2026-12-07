@@ -271,3 +271,14 @@ def test_channels_target_shows_all_telegram_fields(client, customer_user):
     assert "پایین کانال" in html
     assert "studio-preview__locus-chip" in html
     assert "داخل کانال‌ها" in html
+
+
+@pytest.mark.parametrize("destination, placement, expected", [
+    ("https://t.me/ExampleBot", "channel_post", "bot"),
+    ("https://t.me/example", "bot_banner", "channel"),
+    ("https://example.com", "channel_post", "website"),
+    ("https://t.me/example?start=hello", "channel_post", "bot"),
+])
+def test_destination_confirmation_kind_independent_of_placement(destination, placement, expected):
+    from apps.policies.services.destination_rules import destination_confirmation_kind
+    assert destination_confirmation_kind(Campaign(destination=destination, placement=placement)) == expected

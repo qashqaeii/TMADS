@@ -48,6 +48,19 @@ def destination_looks_like_bot(campaign: Campaign) -> bool:
     return False
 
 
+def destination_confirmation_kind(campaign: Campaign) -> str:
+    """Classify the promoted destination, independently of ad placement."""
+    dest = (campaign.destination or "").strip()
+    if not dest:
+        return ""
+    parsed = urlparse(dest if "://" in dest else f"https://{dest.lstrip('/')}")
+    if parsed.hostname not in {"t.me", "www.t.me", "telegram.me", "www.telegram.me"}:
+        return "website"
+    if destination_looks_like_bot(campaign):
+        return "bot"
+    return "channel"
+
+
 def check_destination_readiness(campaign: Campaign) -> list[PolicyFindingDTO]:
     findings: list[PolicyFindingDTO] = []
     settings = campaign.ad_settings or {}
@@ -64,12 +77,9 @@ def check_destination_readiness(campaign: Campaign) -> list[PolicyFindingDTO]:
         )
         return findings
 
-    is_bot = destination_looks_like_bot(campaign)
-    is_channel = (
-        campaign.objective == Campaign.Objective.CHANNEL
-        or (campaign.target_type == Campaign.TargetType.CHANNELS and not is_bot)
-    )
-    is_telegram_peer = "t.me" in dest or "telegram.me" in dest
+    kind = destination_confirmation_kind(campaign)
+    is_bot = kind == "bot"
+    is_channel = kind == "channel"
 
     if not settings.get("destination_rights_confirmed"):
         findings.append(
@@ -84,7 +94,7 @@ def check_destination_readiness(campaign: Campaign) -> list[PolicyFindingDTO]:
         )
 
     # Channel activity applies to channels only — never to bot deep-links/usernames.
-    if (is_channel or (is_telegram_peer and not is_bot)) and not settings.get("channel_active_confirmed"):
+    if is_channel and not settings.get("channel_active_confirmed"):
         findings.append(
             _meta(
                 "TG-DST-004",
@@ -101,15 +111,12 @@ def check_destination_readiness(campaign: Campaign) -> list[PolicyFindingDTO]:
                 "TG-DST-004",
                 severity=FindingSeverity.WARNING,
                 field_key="bot_functional_confirmed",
-                message_fa="اگر مقصد ربات است، روی موبایل و دسکتاپ باید درست کار کند.",
+                message_fa="اگر مقصد ربات است، تصویر و معرفی پروفایل باید کامل باشد و ربات با فرمان شروع پاسخ دهد. عملکرد صحیح روی دستگاه‌های مختلف را نیز بررسی کنید.",
                 suggestion_fa="در مرحلهٔ محتوا گزینهٔ تأیید کارکرد ربات را علامت بزنید.",
             )
         )
 
-    if not any(
-        settings.get(k)
-        for k in ("profile_complete_confirmed", "channel_active_confirmed", "bot_functional_confirmed")
-    ):
+    if kind == "channel" and not settings.get("profile_complete_confirmed"):
         findings.append(
             _meta(
                 "TG-DST-004",
