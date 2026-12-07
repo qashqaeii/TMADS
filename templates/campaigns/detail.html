@@ -231,6 +231,11 @@
           <div><dt>اقدام ثبت‌شده</dt><dd>{% if metrics.has_actions and metrics.action_type %}{{ metrics.actions|format_count }}{% else %}—{% endif %}</dd></div>
         </dl>
         <p class="ga-advisor-source">آمار کل دوره از تلگرام{% if metrics.last_updated %} · آخرین دریافت: {{ metrics.last_updated|jalali_datetime }}{% endif %} · خط تیره یعنی داده ناموجود</p>
+        {% if ai_campaign_ready %}
+        <div class="ga-advisor-deep"><div class="ga-cockpit-ai-grid">
+          {% include "campaigns/includes/ai_analysis.html" %}
+        </div></div>
+        {% elif ai_analysis_available %}<p class="ga-advisor-source">برای تحلیل هوشمند، آمار معتبر کمپین و دسترسی به سرویس لازمه.</p>{% endif %}
         <section class="ga-advisor-plan">
           <h3>پیشنهادهای عملی برای تو</h3>
           {% for item in performance_recommendations %}
@@ -243,12 +248,8 @@
           </article>
           {% empty %}<p class="muted">پس از اتصال تبلیغ به تلگرام، پیشنهادهای متناسب با آمار اینجا نمایش داده می‌شن.</p>{% endfor %}
         </section>
-        {% if ai_campaign_ready %}
-        <details class="ga-advisor-deep"><summary>تحلیل تکمیلی با هوش مصنوعی</summary><div class="ga-cockpit-ai-grid">
-          {% include "campaigns/includes/ai_analysis.html" %}
-          {% include "campaigns/includes/ai_optimization.html" %}
-        </div></details>
-        {% elif ai_analysis_available %}<p class="ga-advisor-source">تحلیل تکمیلی هوش مصنوعی به حداقل ۵۰ نمایش معتبر و دسترسی به سرویس نیاز داره.</p>{% endif %}
+
+        {% if ai_campaign_ready %}<details class="ga-advisor-deep"><summary>پیشنهادهای تکمیلی و اولویت‌بندی</summary>{% include "campaigns/includes/ai_optimization.html" %}</details>{% endif %}
         <p class="ga-advisor-source">این پیشنهادها راهنمای تصمیم‌گیری هستن؛ هیچ تغییری خودکار روی تبلیغ اعمال نمی‌شه.</p>
       </section>
     </div>
