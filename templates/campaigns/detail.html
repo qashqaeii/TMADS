@@ -5,7 +5,8 @@
 {% block charts_head %}
 {% include "includes/charts_exec_scripts.html" %}
 {% endblock %}
-{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=1">{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=2">{% endblock %}
+{% block body_class %}{{ block.super }} ga-campaign-detail-page{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
 <div class="app-stack campaign-detail campaign-detail--luxe ui-campaign-detail ga-campaign-detail-workspace ga-atlas-detail ga-detail-polished ga-cockpit ga-workbench ga-detail-reference">
@@ -79,7 +80,7 @@
             <span class="campaign-trend-card__glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="line-chart" size="sm" %}</span>
             <div class="campaign-trend-card__titles">
               <h2 id="campaign-trend-title" class="campaign-trend-card__title">روند عملکرد کمپین</h2>
-              <p class="campaign-trend-card__caption muted" data-chart-range-caption>۳۰ روز اخیر</p>
+              <p class="campaign-trend-card__caption muted" data-chart-range-caption>۳۰ روز اخیر</p><small class="ga-detail-chart-note">محور چپ: نمایش و اقدام؛ کلیک و نرخ کلیک با مقیاس مستقل</small>
             </div>
           </div>
           {% include "includes/chart_range.html" with range_group="campaign-detail" range_variant="luxe" %}
@@ -171,7 +172,7 @@
           {% endfor %}
           </div>
         </section><section class="ga-cockpit-card ga-cockpit-budget" aria-label="وضعیت بودجه">
-          <div class="ga-cockpit-card-head"><h2>بودجه تبلیغ</h2><button type="button" class="ga-cockpit-link" @click="tab = 'finance'">جزئیات بودجه</button></div>
+          <div class="ga-cockpit-card-head"><h2>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} بودجه تبلیغ</h2></div>
           {% if budget.has_remote and budget.spent_percent is not None %}
           <span class="ga-cockpit-muted">باقی‌مانده اعتبار</span>
           <strong class="ga-cockpit-balance">{% ton_amount budget.remaining_ton exchange_rate_id=order_exchange_rate_id hint=0 %}</strong>
@@ -179,7 +180,7 @@
           <div class="ga-cockpit-budget-caption"><span>{{ budget.spent_percent|floatformat:1|persian_digits }}٪ مصرف شده</span><span>{% ton_amount budget.total_ton exchange_rate_id=order_exchange_rate_id hint=0 %} کل</span></div>
           {% if budget.consumption_tone == "depleted" %}<p class="ga-cockpit-state ga-cockpit-state--warning">اعتبار تبلیغ به پایان رسیده است.</p>{% elif budget.status_label %}<p class="ga-cockpit-state">{{ budget.status_label }}</p>{% endif %}
           {% else %}<p class="ga-cockpit-muted">اطلاعات معتبر بودجه هنوز در دسترس نیست.</p>{% endif %}
-          {% if budget.has_remote %}<a class="btn btn-ghost" data-remote-modal-open="budget" aria-haspopup="dialog" href="{% url 'campaigns:remote_management' campaign.id %}?scope=budget">مدیریت بودجه</a>{% endif %}
+          {% if budget.has_remote %}<a class="btn btn-ghost" data-remote-modal-open="budget" aria-haspopup="dialog" href="{% url 'campaigns:remote_management' campaign.id %}?scope=budget">مدیریت بودجه</a>{% else %}<button type="button" class="btn btn-ghost" @click="tab = 'finance'">جزئیات بودجه</button>{% endif %}
         </section><section class="info-module info-module--lift campaign-overview-card">
           <header class="campaign-overview-card__head">
             <span class="campaign-overview-card__glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="trending-up" size="sm" %}</span>
@@ -205,7 +206,7 @@
           </ul>
         </section>{% if performance_recommendations %}
       <section class="ga-cockpit-next" aria-label="اقدام پیشنهادی">
-        <span class="ga-cockpit-symbol">{% include "includes/lucide_icon.html" with name="lightbulb" size="md" %}</span>
+        <span class="ga-detail-advice-art" aria-hidden="true"></span>
         <div><h2 class="ga-detail-advice-title">راهنمای هوشمند</h2><h3>{{ performance_recommendations.0.title }}</h3><p>{{ performance_recommendations.0.body }}</p></div>
         <button type="button" class="btn btn-ghost" @click="tab = 'advisor'">راهنمای کمپین</button>
       </section>
@@ -687,7 +688,7 @@
             showCtr: true,
             analyticsMode: true,
             detailReference: true,
-            grid: { bottom: 32, right: 58, top: 12, left: 8 },
+            grid: { bottom: 30, right: 56, top: 10, left: 4 },
           });
         }
         if (main) {

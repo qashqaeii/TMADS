@@ -401,6 +401,14 @@
       }
     }
 
+    if (detailReference) {
+      yAxis.forEach((axis, index) => {
+        axis.name = "";
+        axis.axisLabel = {...axis.axisLabel, color: "#66758b", fontSize: 10};
+        if (index > 0) { axis.splitLine = {show:false}; axis.axisLabel.color = index === 1 ? COLORS.clicks : COLORS.ctr; }
+        else { axis.splitNumber = 4; axis.splitLine = {show:true,lineStyle:{color:"#e5ebf5",type:"solid"}}; }
+      });
+    }
     if (dashboardHome && portfolio) {
       yAxis[0].axisLabel.color = "#68758a";
       yAxis[0].axisLabel.formatter = formatCountFull;

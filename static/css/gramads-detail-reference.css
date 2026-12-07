@@ -49,5 +49,52 @@ html body .ga-detail-reference .ga-cockpit-next>.ga-cockpit-symbol{position:abso
 html body .ga-detail-reference .ga-cockpit-next h3{font-size:.78rem;margin:6px 0 2px}
 html body .ga-detail-reference .ga-cockpit-next p{font-size:.72rem}
 html body .ga-detail-reference .ga-cockpit-next button{align-self:flex-start;margin-top:auto}
-@container(max-width:1050px){.ga-detail-reference .ga-cockpit-header::before{display:none}.ga-detail-reference .ga-cockpit-actions{padding-inline-end:0!important}.ga-detail-reference-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:880px){.ga-detail-reference .ga-cockpit-header::before{display:none}.ga-detail-reference .ga-cockpit-actions{padding-inline-end:0!important}.ga-detail-reference-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container(max-width:680px){.ga-detail-reference-top,.ga-detail-reference-bottom{grid-template-columns:minmax(0,1fr)}html body .ga-detail-reference .campaign-kpi-ribbon__track{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body .ga-detail-reference .campaign-detail__tabs .tab-bar{grid-template-columns:repeat(3,minmax(0,1fr))!important;display:grid!important}html body .ga-detail-reference .ga-cockpit-header{flex-wrap:wrap}html body .ga-detail-reference .ga-cockpit-actions{width:100%}}
+
+/* Final compact desktop pass: measured against the 1536px customer viewport. */
+html body.ui-final.is-app.ga-campaign-detail-page [data-ga-atlas-shell] > .app-main > main.app-content{padding-block:10px!important;background:radial-gradient(ellipse at 18% 0%,#e9efff,transparent 58%),linear-gradient(145deg,#f5f8fc,#eef3fb)!important}
+html body .ga-detail-reference.ga-workbench{gap:8px!important}
+html body .ga-detail-reference .ui-breadcrumb{min-height:0!important;line-height:1.5!important;margin:0!important}
+html body .ga-detail-reference .ga-cockpit-header{min-height:88px!important;padding:10px 14px!important;border-radius:16px!important}
+html body .ga-detail-reference .ga-cockpit-actions{padding-inline-end:105px;gap:6px}
+.ga-detail-reference .ga-cockpit-header::before{width:125px;background:url("../img/dashboard/detail-telegram-glass.svg") center/contain no-repeat;inset:0 auto 0 6px}
+html body .ga-detail-reference .ga-cockpit-title-line h1{font-size:clamp(1.05rem,1.65vw,1.5rem)!important}
+html body .ga-detail-reference .ga-cockpit-symbol{width:46px;height:46px;flex-basis:46px}
+html body .ga-detail-reference .campaign-kpi-ribbon__head{margin:0 0 4px!important;min-height:0!important}
+html body .ga-detail-reference .campaign-kpi-ribbon__track{padding:7px!important;gap:8px!important}
+html body .ga-detail-reference .campaign-kpi-ribbon__track>.campaign-kpi-ribbon__cell{min-height:60px!important;padding:6px 10px!important;gap:2px!important}
+html body .ga-detail-reference .campaign-kpi-ribbon__value{font-size:clamp(1.1rem,1.6vw,1.45rem)!important}
+html body .ga-detail-reference .campaign-detail__tabs .tab-bar button{min-height:30px!important;padding:3px 4px!important}
+html body .ga-detail-reference .tab-panel{gap:8px!important}
+.ga-detail-reference-top,.ga-detail-reference-bottom{gap:9px}
+html body .ga-detail-reference :is(.ga-cockpit-card,.campaign-trend-card,.campaign-overview-card,.ga-cockpit-next){padding:10px!important;border-color:#e0e7f2!important;box-shadow:0 4px 14px #345d9210!important}
+html body .ga-detail-reference .ga-detail-reference-top .campaign-trend-card{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:3px!important}
+html body .ga-detail-reference .campaign-trend-card__canvas{flex:1;min-height:0!important;margin:0!important}
+html body .ga-detail-reference #campaign-chart-mini{height:clamp(160px,14vw,210px)!important;min-height:0!important}
+html body .ga-detail-reference .campaign-trend-card__head{margin:0!important}
+.ga-detail-chart-note{display:block;font-size:.62rem;color:#65758a;line-height:1.5}
+html body .ga-detail-reference .ga-preview-stage{padding:7px!important;gap:4px!important;min-height:0!important}
+html body .ga-detail-reference .ga-preview-ad{padding:7px 9px!important;gap:2px!important}
+html body .ga-detail-reference .ga-preview-ad p{line-height:1.65!important;font-size:.76rem!important}
+html body .ga-detail-reference .ga-preview-skeleton{gap:4px!important}
+html body .ga-detail-reference .ga-preview-skeleton i{height:7px!important}
+html body .ga-detail-reference .ga-preview-footer{margin-top:5px!important}
+html body .ga-detail-reference .ga-detail-reference-bottom>*{min-width:0!important}
+html body .ga-detail-reference .ga-detail-reference-bottom h2{font-size:.87rem!important}
+html body .ga-detail-reference .ga-cockpit-card-head{margin:0 0 5px!important}
+html body .ga-detail-reference .ga-cockpit-budget .ga-cockpit-balance{font-size:1rem!important}
+html body .ga-detail-reference .ga-cockpit-budget .btn,html body .ga-detail-reference .ga-cockpit-next .btn{min-height:30px!important;padding:4px 9px!important;font-size:.73rem!important;border-radius:9px!important}
+html body .ga-detail-reference .ga-cockpit-budget .ga-cockpit-progress{height:6px!important}
+html body .ga-detail-reference .campaign-overview-facts__row,html body .ga-detail-reference .campaign-overview-metrics__item{padding:5px 0!important;gap:4px!important}
+html body .ga-detail-reference .campaign-overview-facts__body{flex-wrap:wrap}
+html body .ga-detail-reference .campaign-overview-facts__link{max-width:100%;overflow-wrap:anywhere}
+html body .ga-detail-reference .ga-cockpit-next{isolation:isolate;min-height:0!important}
+.ga-detail-advice-art{position:absolute;inset:auto auto 8px 4px;width:78px;height:78px;background:url("../img/dashboard/detail-advisor-glass.svg") center/contain no-repeat;pointer-events:none;z-index:-1}
+html body .ga-detail-reference .ga-cockpit-next p{padding-inline-end:65px}
+html body .ga-detail-reference .campaign-performance-badges{padding:8px 12px!important;margin:0!important;min-height:0!important;border-radius:14px!important}
+html body .ga-detail-reference .campaign-performance-badges__board-head{margin:0 0 4px!important;padding:0!important}
+html body .ga-detail-reference .campaign-performance-badges__board-caption{margin:0!important;font-size:.7rem!important}
+html body .ga-detail-reference .campaign-performance-badges__card{padding:6px 9px!important;min-height:0!important}
+@container(max-width:880px){html body .ga-detail-reference .ga-cockpit-actions{padding-inline-end:0!important}}
+@container(max-width:680px){html body .ga-detail-reference .ga-cockpit-header{min-height:0!important}html body .ga-detail-reference .ga-cockpit-actions{flex-wrap:wrap}html body .ga-detail-reference .campaign-kpi-ribbon__track{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
