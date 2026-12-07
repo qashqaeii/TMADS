@@ -499,3 +499,43 @@ def campaign_lifecycle(campaign: Campaign) -> list[dict[str, Any]]:
             }
         )
     return steps
+
+
+def portfolio_daily_report(customer, *, days=90, campaign_ids=None):
+    """Calendar-aligned reported daily metrics; missing values stay unknown.
+    Totals describe received snapshots, not guaranteed complete delivery.
+    """
+    end = timezone.localdate()
+    start = end - timedelta(days=days - 1)
+    qs = CampaignStatisticsSnapshot.objects.filter(
+        advertisement__campaign__customer=customer,
+        snapshot_date__range=(start, end),
+    )
+    if campaign_ids is not None:
+        qs = qs.filter(advertisement__campaign_id__in=campaign_ids)
+    buckets = {}
+    for row in qs.values("snapshot_date", "raw", "spent_ton").iterator():
+        raw = row["raw"] if isinstance(row["raw"], dict) else {}
+        values = {
+            "impressions": _int(raw.get("views", raw.get("impressions"))),
+            "clicks": _int(raw.get("clicks")),
+            "spent": _decimal(row["spent_ton"]) if str(raw.get("currency", "")).upper() == "TON" and raw.get("spent_verified") is not False else None,
+        }
+        bucket = buckets.setdefault(row["snapshot_date"], {"rows": 0, "impressions": [], "clicks": [], "spent": []})
+        bucket["rows"] += 1
+        for key, value in values.items():
+            bucket[key].append(value)
+    result = {"dates": [], "date_labels": [], "impressions": [], "clicks": [], "spent": [], "ctr": [], "coverage": []}
+    for offset in range(days):
+        day = start + timedelta(days=offset)
+        bucket = buckets.get(day)
+        result["dates"].append(day.isoformat())
+        result["date_labels"].append(_fa_date_label(day))
+        result["coverage"].append(bucket["rows"] if bucket else 0)
+        for key in ("impressions", "clicks", "spent"):
+            vals = bucket[key] if bucket else []
+            value = sum(vals) if vals and all(v is not None for v in vals) else None
+            result[key].append(float(value) if key == "spent" and value is not None else value)
+        imp, clk = result["impressions"][-1], result["clicks"][-1]
+        result["ctr"].append(ctr_percent(imp, clk) if imp and clk is not None else None)
+    return result
