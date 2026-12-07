@@ -1,10 +1,12 @@
 {% extends "app_shell.html" %}
-{% load core_filters %}
+{% load core_filters static %}
+{% block body_class %}{{ block.super }} ga-wallet-reference ga-finance-reference{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-wallet-reference.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/gramads-finance-reference.css' %}?v=1">{% endblock %}
 {% block page_title %}بازپرداخت{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack finance-page ui-finance ga-refunds-workspace ga-atlas-finance ga-atlas-refunds">
-{% include "includes/dash_header.html" with page_icon="refresh-cw" eyebrow="مالی" title="بازپرداخت" subtitle="ثبت درخواست و پیگیری بازگشت اعتبار سفارش" with_sub=1 %}
+<div class="app-stack ga-wallet-workspace finance-page ui-finance ga-refunds-workspace ga-atlas-finance ga-atlas-refunds">
+<header class="gw-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="refresh-cw" size="md" %}</span><div><h1>بازپرداخت</h1><p>ثبت درخواست و پیگیری بازگشت اعتبار سفارش</p></div></div><a class="gw-primary" href="{% url 'finance:topup' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a></header>
 {% include "finance/includes/atlas_finance_nav.html" %}
 <div class="ga-atlas-refund-notice" role="note">{% include "includes/lucide_icon.html" with name="info" size="md" %}<div><strong>بازگشت اعتبار به کیف پول</strong><p>در صورت تأیید درخواست، اعتبار رزروشده سفارش به کیف پول بازمی‌گردد؛ این فرآیند واریز وجه به حساب بانکی نیست.</p></div></div>
 <div class="ga-split ga-signature-refund-layout"><section class="ga-panel ga-signature-refund-form">

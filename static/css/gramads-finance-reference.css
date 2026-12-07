@@ -1,0 +1,67 @@
+/* Finance reference: scoped to the four secondary wallet tabs. */
+html body.ga-finance-reference .ga-wallet-workspace{gap:12px!important;align-content:start}
+html body.ga-finance-reference .ga-wallet-workspace :is(.ga-panel,.pay-checkout-form,.pay-summary-card,.pay-rail){background:linear-gradient(145deg,#fff,#fafbfe)!important;border:1px solid #e1e7f2!important;border-radius:14px!important;box-shadow:0 4px 16px #4167a00d!important;min-width:0;margin:0!important}
+html body.ga-finance-reference .ga-wallet-workspace :is(.pay-checkout-grid,.ga-signature-refund-layout){display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important;gap:12px!important;align-items:start!important}
+html body.ga-finance-reference .ga-wallet-workspace :is(.pay-checkout-form,.pay-summary-card){padding:16px!important;display:grid;gap:13px!important;align-content:start}
+.ga-finance-reference .pay-heading{display:flex;align-items:center;gap:10px}
+.ga-finance-reference :is(.pay-heading-icon,.pay-provider-icon,.ui-target-symbol){display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#e8f1ff;color:#0961ff;flex:none}
+.ga-finance-reference .pay-heading p,.ga-finance-reference .ga-panel-title p{font-size:.77rem!important;color:#68738a!important;margin-top:3px!important;line-height:1.7}
+html body.ga-finance-reference .ga-wallet-workspace .pay-rail{display:flex!important;gap:10px;padding:10px 14px!important;min-height:0!important;align-items:center}
+.ga-finance-reference .pay-rail li{min-width:0;gap:8px;font-size:.81rem}
+.ga-finance-reference .pay-rail small{font-size:.7rem;color:#68738a}
+.ga-finance-reference .pay-step-number{border-radius:10px!important;width:34px!important;height:34px!important;background:#edf2fa!important;color:#546781!important}
+.ga-finance-reference .pay-rail [aria-current=step] .pay-step-number{background:#0961ff!important;color:#fff!important}
+html body.ga-finance-reference .ga-wallet-workspace .pay-balance{position:relative;isolation:isolate;overflow:hidden;padding:18px!important;min-height:112px!important;border-radius:12px!important;background:radial-gradient(ellipse at 12% 50%,#dceaff,transparent 65%),linear-gradient(145deg,#fff,#edf4ff)!important;border:1px solid #dce7f7;color:#111b34!important;display:grid;align-content:center;gap:8px}
+.ga-finance-reference .pay-balance :is(strong,small){color:#111b34!important;position:relative}
+.ga-finance-reference .pay-balance strong{font-size:clamp(1.45rem,2.4vw,2rem)!important;max-width:70%}
+.ga-finance-reference .pay-balance strong small{font-size:.72rem!important}
+.ga-finance-reference .gf-balance-art{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:29%;max-height:105px;object-fit:contain;z-index:-1}
+.ga-finance-reference .pay-process{display:grid;gap:10px!important;padding:0!important;margin:0!important;list-style:none}
+.ga-finance-reference .pay-process li{display:flex;align-items:center;gap:8px;font-size:.8rem!important;color:#45516a;line-height:1.7}
+.ga-finance-reference .pay-process-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#edf4ff;color:#0961ff;flex:none}
+.ga-finance-reference .pay-note,.ga-finance-reference .ga-atlas-refund-notice{display:flex;gap:10px;align-items:center;padding:11px 14px!important;background:#edf4ff!important;border:1px solid #dce7f7!important;border-radius:11px!important;color:#354b6d!important;font-size:.78rem!important;line-height:1.8}
+.ga-finance-reference .ga-atlas-refund-notice p{font-size:.78rem!important;margin-top:3px}
+.ga-finance-reference .pay-inline-link,.ga-finance-reference .pay-secondary{font-size:.78rem;color:#095dec!important}
+html body.ga-finance-reference .ga-wallet-workspace .pay-input-wrap{min-height:54px!important;height:auto!important;border:1px solid #cbd9ed!important;border-radius:10px!important;background:#fff!important;padding:6px 12px!important}
+.ga-finance-reference .pay-input-wrap input{min-height:40px!important;font-size:1.35rem!important;color:#111b34!important}
+.ga-finance-reference .pay-input-wrap>span{background:#edf3fc!important;color:#526682!important;border-radius:7px!important;font-size:.76rem!important}
+.ga-finance-reference .ui-quick-amounts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
+.ga-finance-reference .ui-quick-amounts button{min-height:40px!important;border:1px solid #d7e2f2!important;border-radius:9px!important;background:#f7faff!important;color:#233c60!important;font-size:.85rem!important}
+.ga-finance-reference .ui-quick-amounts button[aria-pressed=true]{background:#e5efff!important;border-color:#0961ff!important;color:#0961ff!important}
+.ga-finance-reference .pay-provider,.ga-finance-reference .ui-topup-total{padding:10px 12px!important;border-radius:10px!important;background:#f1f6fc!important;border:1px solid #e0e9f5!important}
+.ga-finance-reference .pay-provider{display:flex;align-items:center;gap:9px}
+.ga-finance-reference .pay-provider small{display:block;color:#68738a;font-size:.72rem}
+.ga-finance-reference .ui-topup-total{display:flex;align-items:center;justify-content:space-between;font-size:.82rem}
+.ga-finance-reference .ui-topup-total strong{color:#095dec}
+.ga-finance-reference .ga-wallet-workspace .btn-primary{background:linear-gradient(155deg,#2695ff,#0756e9 74%)!important;border-color:#1769f5!important;border-radius:9px!important;min-height:40px!important;color:#fff!important}
+.ga-finance-reference .ga-wallet-workspace .btn-primary:disabled{opacity:.5;cursor:not-allowed}
+.ga-finance-reference .pay-main-action{width:100%;margin-bottom:6px}
+.ga-finance-reference .ga-wallet-workspace .ga-panel-body{padding:14px!important}
+.ga-finance-reference .ga-wallet-workspace .ga-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px!important;border-top:1px solid #e8edf5;background:#f8faff!important}
+.ga-finance-reference .finance-form .form-stack{display:grid;gap:12px!important}
+.ga-finance-reference .finance-form :is(select,textarea){width:100%;border:1px solid #cedbed!important;border-radius:9px!important;background:#fff!important;padding:9px 11px!important;min-height:42px}
+.ga-finance-reference .finance-form textarea{min-height:78px!important;resize:vertical}
+.ga-finance-reference .field-help{font-size:.72rem!important;color:#68738a!important;line-height:1.6}
+.ga-finance-reference .ga-signature-process .ga-steps{display:grid;gap:14px!important;padding:0!important;list-style:none}
+.ga-finance-reference .ga-signature-process .ga-steps li{display:flex;gap:10px;align-items:flex-start}
+.ga-finance-reference .ga-signature-process .ga-steps li>span{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#e5efff;color:#0961ff;flex:none}
+.ga-finance-reference .ga-signature-process .ga-steps p{font-size:.76rem;color:#68738a;line-height:1.7;margin-top:4px}
+html body.ga-finance-reference .ga-wallet-workspace .ga-signature-table-region{margin:8px 12px 12px!important;border:1px solid #e5ebf5!important;border-radius:10px!important;overflow:auto;max-width:calc(100% - 24px)}
+html body.ga-finance-reference .ga-wallet-workspace .ga-signature-table{width:100%;border-collapse:collapse;font-size:.8rem!important;table-layout:auto!important}
+.ga-finance-reference .ga-wallet-workspace .ga-signature-table :is(th,td){text-align:start!important;padding:9px 12px!important;vertical-align:middle;border-bottom:1px solid #e8edf5!important}
+.ga-finance-reference .ga-wallet-workspace .ga-signature-table th{background:#edf2fb!important;color:#45516a!important;font-size:.75rem!important;font-weight:700}
+.ga-finance-reference .ga-wallet-workspace .ga-signature-table tbody tr:nth-child(even){background:#f8faff}
+.ga-finance-reference .ga-wallet-workspace .ga-signature-table tbody tr:hover{background:#edf4ff}
+.ga-finance-reference .ga-signature-table :is(time,.tabnums){white-space:nowrap;font-variant-numeric:tabular-nums}
+.ga-finance-reference .ga-signature-table .tabnums{direction:ltr;unicode-bidi:isolate}
+.ga-finance-reference .ga-signature-table .ga-atlas-ledger-amount{font-weight:800;color:#111b34}
+.ga-finance-reference .ui-ledger-kind{display:inline-flex!important;align-items:center;gap:7px;white-space:nowrap}
+.ga-finance-reference .gf-kind-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#eaf1fc;color:#3667b4}
+.ga-finance-reference :is(.gf-kind-deposit,.gf-kind-reservation_release,.gf-kind-refund) .gf-kind-icon{background:#e2f5eb;color:#16865d}
+.ga-finance-reference .gf-kind-reservation .gf-kind-icon{background:#eee8fc;color:#8053d8}
+.ga-finance-reference .ga-signature-table .btn-ghost{border:1px solid #d5e0ef!important;border-radius:8px!important;background:#fff!important;color:#095dec!important;min-height:32px!important;padding:5px 10px!important}
+.ga-finance-reference .ui-empty{padding:24px 12px!important;min-height:0!important;text-align:center}
+.ga-finance-reference .ui-empty p{font-size:.78rem;color:#68738a}
+.ga-finance-reference :is(input,textarea,select,button,a):focus-visible{outline:2px solid #0961ff;outline-offset:2px}
+@media(max-width:850px){html body.ga-finance-reference .ga-wallet-workspace :is(.pay-checkout-grid,.ga-signature-refund-layout){grid-template-columns:minmax(0,1fr)!important}.ga-finance-reference .ga-signature-table{min-width:560px}}
+@media(max-width:520px){html body.ga-finance-reference .ga-wallet-workspace :is(.pay-checkout-form,.pay-summary-card){padding:12px!important}.ga-finance-reference .pay-rail li{flex-direction:column;text-align:center;flex:1}.ga-finance-reference .pay-rail li::after{display:none!important}.ga-finance-reference .pay-rail small{display:none}.ga-finance-reference .ga-wallet-workspace .ga-panel-foot{flex-wrap:wrap}.ga-finance-reference .ga-wallet-workspace .gw-hero{min-height:88px}}

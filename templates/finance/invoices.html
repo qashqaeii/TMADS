@@ -1,11 +1,13 @@
 {% extends "app_shell.html" %}
-{% load core_filters %}
+{% load core_filters static %}
+{% block body_class %}{{ block.super }} ga-wallet-reference ga-finance-reference{% endblock %}
+{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-wallet-reference.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/gramads-finance-reference.css' %}?v=1">{% endblock %}
 {% block page_title %}فاکتورها{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack finance-page ui-finance ga-invoices-workspace ga-atlas-finance ga-atlas-invoices">
+<div class="app-stack ga-wallet-workspace finance-page ui-finance ga-invoices-workspace ga-atlas-finance ga-atlas-invoices">
 {% url 'finance:wallet' as wallet_url %}
-{% include "includes/dash_header.html" with page_icon="file-text" eyebrow="مالی" title="فاکتورها" subtitle="سوابق مالی و جزئیات فاکتورهای صادرشده" with_sub=1 %}
+<header class="gw-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="file-text" size="md" %}</span><div><h1>فاکتورها</h1><p>سوابق مالی و جزئیات فاکتورهای صادرشده</p></div></div><a class="gw-primary" href="{% url 'finance:topup' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a></header>
 {% include "finance/includes/atlas_finance_nav.html" %}
 <article class="ga-panel ga-data-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" %}</span><div><h2>فاکتورهای حساب</h2><p>سوابق مالی و رسیدهای قابل پیگیری</p></div></div><small class="muted">{{ invoices|length|format_count }} فاکتور اخیر</small></header>
 {% if invoices %}
