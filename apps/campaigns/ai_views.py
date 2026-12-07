@@ -16,6 +16,10 @@ from .ownership import get_customer_campaign
 from .studio import ensure_studio_step
 
 ERRORS = {
+    "insufficient_balance": ("موجودی کیف پول برای این درخواست کافی نیست؛ کیف پولت رو شارژ کن.", 402),
+    "pricing_unavailable": ("تعرفه هوش مصنوعی هنوز تنظیم نشده؛ مبلغی کسر نشد.", 503),
+    "usage_unavailable": ("هزینه مصرف قابل محاسبه نبود؛ مبلغی کسر نشد.", 503),
+    "billing_conflict": ("ثبت هزینه نیازمند بررسی است.", 409),
     "insufficient_data": ("برای تحلیل، باید کمپین اجرا شده باشد و آمار معتبر از تلگرام داشته باشیم.", 409),
     "disabled": ("دستیار هوشمند فعلاً در دسترس نیست.", 503),
     "missing_input": ("یک توضیح کوتاه از محصول یا متن فعلی بنویسید تا پیشنهاد ساخته شود.", 400),
@@ -61,7 +65,7 @@ def plan(request, campaign_id):
         )
     except AiError as exc:
         return fail(exc)
-    return JsonResponse({"ok": True, "plan": result, "cached": cached})
+    return JsonResponse({"ok": True, "plan": result, "cached": cached, "billing": result.get("billing")})
 
 
 @never_cache
