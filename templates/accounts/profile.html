@@ -27,7 +27,7 @@ html body.ga-profile-premium .ga-profile-fields{display:grid!important;grid-temp
 </style>{% endblock %}
 {% block content %}
 <div class="app-stack ui-account-page ga-profile-page ga-atlas-personal ga-atlas-profile" data-profile-page>
-  <header class="gp-profile-banner"><div class="gp-profile-heading"><span class="gp-profile-icon">{% include "includes/lucide_icon.html" with name="user" size="md" %}</span><div><h1>پروفایل و تنظیمات حساب</h1><p>مدیریت اطلاعات شخصی، امنیت حساب و تنظیمات ارتباطی</p></div></div></header>
+  <header class="gp-profile-banner ga-personal-hero"><div class="gp-profile-heading ga-personal-hero__lead"><span class="gp-profile-icon ga-personal-hero__icon">{% include "includes/lucide_icon.html" with name="user" size="md" %}</span><div><h1>پروفایل و تنظیمات حساب</h1><p>مدیریت اطلاعات شخصی، امنیت حساب و تنظیمات ارتباطی</p></div></div></header>
   {% include "accounts/includes/atlas_personal_nav.html" %}
   <div class="ga-profile-layout{% if not telegram_bot_enabled %} gp-no-telegram{% endif %}">
     <form method="post" class="ga-profile-card ga-profile-card--identity" data-profile-identity-form id="profile-information">
