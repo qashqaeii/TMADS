@@ -2,9 +2,9 @@
    the illustration on the left into a calm reading surface on the RTL right. */
 html body #main-content .page-frame :is(.ga-artwork-hero,.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead){
   background-color:#eaf1ff!important;
-  background-image:linear-gradient(90deg,transparent 0,rgba(234,241,255,.12) 100px,#eaf1ff 42%),url("../img/dashboard/headerbanner.webp"),linear-gradient(110deg,#dceaff,#edf3ff)!important;
-  background-position:left center,left center,center!important;
-  background-size:100% 100%,auto 100%,100% 100%!important;
+  background-image:url("../img/dashboard/headerbanner.webp?v=3")!important;
+  background-position:center center!important;
+  background-size:cover!important;
   background-repeat:no-repeat!important;
   min-height:88px;
 }
@@ -19,8 +19,10 @@ html body :is(.ga-ref-wallet-art,.gw-wallet-art,.gf-balance-art,.ga-ar-access-ar
 html body .ga-ar-empty-art{width:104px;height:80px}
 @media(max-width:600px){
  html body #main-content .page-frame :is(.ga-artwork-hero,.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead){
- background-image:linear-gradient(90deg,rgba(234,241,255,.25),#eaf1ff 58%),url("../img/dashboard/headerbanner.webp"),linear-gradient(110deg,#dceaff,#edf3ff)!important;
- background-size:100% 100%,auto 100%,100% 100%!important;
+ background-image:linear-gradient(90deg,rgba(234,241,255,.12),rgba(234,241,255,.94) 76%),url("../img/dashboard/headerbanner.webp?v=3")!important;
+ background-position:center,15% center!important;
+ background-size:100% 100%,auto 100%!important;
+ background-size:100% 100%,auto 100%!important;
  }
  html body .ga-artwork-hero{flex-wrap:wrap;gap:8px}
  html body .ga-artwork-hero>:is(a,form,button){max-width:100%}
