@@ -226,3 +226,60 @@ body.ga-workspace-next .ga-workbench {--wb-line:var(--gn-line);--wb-ink:var(--gn
  html:has(body.ga-workspace-next) {scroll-behavior:auto!important;}
  body.ga-workspace-next *,body.ga-workspace-next *::before,body.ga-workspace-next *::after {scroll-behavior:auto!important;animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;}
 }
+
+/* Workspace finishing pass: semantic surfaces, consistent density and safe RTL.
+   Keep specialized chart, wizard, payment and modal layout rules intact. */
+body.ui-final.is-app.ga-workspace-next {
+ --ga-color-canvas:#f3f6fc;
+ --ga-color-border:#dfe7f2;
+ --ga-color-control-border:#a4b2c5;
+ --ga-color-brand:#1759d5;
+ --ga-color-brand-hover:#1249b4;
+ --ga-color-brand-soft:#eaf2ff;
+ --ga-radius-card:14px;
+ --ga-radius-control:9px;
+ --ga-shadow-card:0 3px 14px rgb(34 65 110 / .045);
+ --ga-shadow-overlay:0 18px 56px rgb(15 31 60 / .18);
+}
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.ga-panel,.ga-home-panel,.ga-profile-card,.campaigns-table-board,.table-card,.detail-panel,.campaign-detail-panel,.ga-cockpit-card,.campaign-trend-card,.campaign-analytics-trend,.campaign-analytics-spend,.campaign-analytics-funnel) {
+ box-shadow:var(--ga-shadow-card)!important;
+}
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.ga-panel-head,.ga-home-panel-head,.ga-profile-card__head,.campaign-detail-panel__head) {
+ padding-block:14px;min-inline-size:0;
+}
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.ga-panel-title,.ga-home-panel-title,.field,.form-stack,.record-list__meta,.ga-panel-body) {min-inline-size:0}
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.ga-panel-title p,.ga-profile-card__head p,.field-help,.helptext,.ui-empty p) {line-height:1.75;color:var(--ga-color-muted);overflow-wrap:anywhere}
+body.ui-final.is-app.ga-workspace-next .page-frame .field>label {font-weight:600;line-height:1.6;margin-block-end:5px}
+body.ui-final.is-app.ga-workspace-next .page-frame .field :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),select,textarea):not(:disabled):not([readonly]):not([aria-invalid=true]) {border-color:var(--ga-color-control-border);transition:border-color .15s,box-shadow .15s}
+body.ui-final.is-app.ga-workspace-next .page-frame .field :is(input,textarea,select):not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file]):focus-visible {outline-offset:1px!important}
+body.ui-final.is-app.ga-workspace-next .page-frame .field :is(input,textarea,select):disabled {cursor:not-allowed}
+body.ui-final.is-app.ga-workspace-next .page-frame .field :is(input,textarea)[readonly] {background:#f1f5fa;color:#526174}
+body.ui-final.is-app.ga-workspace-next .page-frame .btn-primary:not(:disabled):not([aria-disabled=true]) {background:linear-gradient(155deg,#2479ef,#1759d5 78%)!important;border-color:#1759d5!important}
+body.ui-final.is-app.ga-workspace-next .page-frame .btn-primary:not(:disabled):not([aria-disabled=true]):hover {background:#1249b4!important}
+body.ui-final.is-app.ga-workspace-next .page-frame .btn:is(:disabled,[aria-disabled=true]) {cursor:not-allowed;opacity:.62}
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.btn-ghost,.btn-secondary,.btn-outline):not(:disabled):hover {background:#f1f6ff;color:#1759d5;border-color:#9bb9e9}
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.data-table,.ga-signature-table,.campaigns-table) :is(th,td) {padding-inline:12px;line-height:1.6}
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.data-table,.ga-signature-table,.campaigns-table) tbody tr:focus-within {background:#f0f5ff}
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.table-scroll,.table-wrap,.ga-signature-table-region) {overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#b9c9de transparent}
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.ga-atlas-personal-nav,.ga-signature-detail-tabs) a:focus-visible,
+body.ui-final.is-app.ga-workspace-next .page-frame :is(.ga-atlas-personal-nav,.ga-signature-detail-tabs) button:focus-visible {outline-offset:-2px!important}
+body.ui-final.is-app.ga-workspace-next .ui-shell[data-ga-atlas-shell] #app-sidebar .sidebar-foot__user.is-current {background:#eaf2ff!important;color:#1759d5!important;border-radius:10px!important}
+body.ui-final.is-app.ga-workspace-next .ui-shell[data-ga-atlas-shell] #app-sidebar .sidebar-foot__user.is-current :is(.sidebar-foot__name,.sidebar-foot__role,.atlas-sidebar-user-arrow) {color:#174a9e!important}
+body.ui-final.is-app.ga-workspace-next .ui-shell[data-ga-atlas-shell] #app-sidebar .sidebar-link {min-block-size:42px!important}
+body.ui-final.is-app.ga-workspace-next [data-ga-atlas-shell] .topbar-account-menu {border:1px solid var(--ga-color-border)!important;border-radius:12px!important;box-shadow:var(--ga-shadow-overlay)!important}
+body.ui-final.is-app.ga-workspace-next .ga-confirm-dialog {border:1px solid var(--ga-color-border);border-radius:16px;box-shadow:var(--ga-shadow-overlay);max-inline-size:min(460px,calc(100vw - 24px))}
+body.ui-final.is-app.ga-workspace-next .ga-confirm-dialog::backdrop {background:rgb(20 35 62 / .40)}
+body.ui-final.is-app.ga-workspace-next .ga-confirm-dialog .ui-dialog__actions {gap:8px;flex-wrap:wrap}
+body.ui-final.is-app.ga-workspace-next .toast-stack .toast {border-radius:12px;box-shadow:0 8px 26px rgb(20 35 62 / .12);max-inline-size:calc(100vw - 24px)}
+body.ui-final.is-app.ga-workspace-next .toast-stack .ui-notice__text {overflow-wrap:anywhere}
+@media(max-width:600px){
+ body.ui-final.is-app.ga-workspace-next .page-frame :is(.btn,.ui-icon-button) {min-block-size:44px}
+ body.ui-final.is-app.ga-workspace-next .page-frame :is(.ga-panel-head,.ga-home-panel-head,.campaign-detail-panel__head) {flex-wrap:wrap;row-gap:8px}
+ body.ui-final.is-app.ga-workspace-next .page-frame :is(.data-table,.ga-signature-table,.campaigns-table) :is(th,td) {padding-inline:10px}
+ body.ui-final.is-app.ga-workspace-next .page-frame .field>label {font-size:.875rem}
+ body.ui-final.is-app.ga-workspace-next .ui-shell[data-ga-atlas-shell] #app-sidebar .sidebar-link {min-block-size:44px!important}
+}
+@media(forced-colors:active){
+ body.ui-final.is-app.ga-workspace-next .page-frame .btn-primary:not(:disabled) {background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important}
+ body.ui-final.is-app.ga-workspace-next .ui-shell[data-ga-atlas-shell] #app-sidebar .sidebar-foot__user.is-current {outline:2px solid Highlight;outline-offset:-2px}
+}
