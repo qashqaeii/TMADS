@@ -2,9 +2,42 @@
 {% load static %}
 {% block page_title %}پروفایل{% endblock %}
 {% block container_class %}container-wide{% endblock %}
+{% block body_class %}{{ block.super }} ga-profile-premium{% endblock %}
+{% block final_page_styles %}{{ block.super }}<style>
+body.ga-profile-premium .app-main .app-content{background:linear-gradient(145deg,#f3f7ff,#edf1fa)!important;padding:0 20px 20px!important}
+body.ga-profile-premium .ga-profile-page{display:grid!important;gap:14px!important;min-width:0}
+.ga-profile-premium .gp-profile-banner{display:flex;align-items:center;min-height:110px;padding:18px 24px;border-radius:14px;background:url("{% static 'img/dashboard/hero-reference.svg' %}") left center/65% 100% no-repeat,linear-gradient(100deg,#e9f1ff,#eff3fd);border:1px solid #e0e8f6}
+.gp-profile-heading{display:flex;align-items:center;gap:14px}.gp-profile-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:13px;background:#e6eeff;color:#0961ff;flex:none}.gp-profile-heading h1{font-size:clamp(1.3rem,2vw,1.9rem);color:#111b34;margin:0;font-weight:800}.gp-profile-heading p{margin:5px 0 0;color:#52637c;font-size:.86rem}
+.ga-profile-premium .gp-profile-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:5px;background:#fff;border:1px solid #e0e7f2;border-radius:13px;overflow:visible!important}.gp-profile-nav a{min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 5px;text-align:center;white-space:normal!important;border-radius:9px;font-size:.84rem}.gp-profile-nav a[aria-current=location]{background:#e8f1ff;color:#095dec;font-weight:700}
+body.ga-profile-premium .ga-profile-layout{display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)!important;gap:14px!important;align-items:start!important;grid-template-areas:"identity aside" "security aside"!important}
+body.ga-profile-premium .ga-profile-card--identity{grid-area:identity!important}body.ga-profile-premium .ga-profile-card--security{grid-area:security!important}.gp-profile-aside{grid-area:aside;display:grid;gap:14px;min-width:0}
+body.ga-profile-premium .ga-profile-card{min-width:0;border:1px solid #e0e7f2!important;border-radius:15px!important;background:linear-gradient(145deg,#fff,#fafbfe)!important;box-shadow:0 5px 18px #4167a00d!important;overflow:hidden}
+body.ga-profile-premium .ga-profile-card__head{padding:14px 16px!important}body.ga-profile-premium .ga-profile-card__head h2{font-size:1rem;margin:0;color:#111b34}body.ga-profile-premium .ga-profile-card__head p{font-size:.8rem;color:#59677c}
+body.ga-profile-premium .ga-profile-identity{padding:12px 16px!important;margin:0!important;min-height:0!important;background:transparent!important;border:0!important;box-shadow:none!important;display:block!important}
+.ga-profile-premium .ga-profile-hero__main{display:flex;align-items:center;gap:16px}.ga-profile-premium .ga-profile-hero__copy h3{margin:0;font-size:1.35rem;color:#111b34}.ga-profile-premium .ga-profile-hero__eyebrow{display:none}.ga-profile-premium .ga-profile-hero__avatar{width:88px;height:88px}.ga-profile-premium .ga-profile-hero__portrait{width:88px;height:88px;border-radius:18px}.ga-profile-premium .ga-profile-hero__avatar-btn{flex:none}
+body.ga-profile-premium .ga-profile-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;padding:12px 16px!important}.ga-profile-premium .ga-profile-fields .field{min-width:0;background:#f4f7fc;border:1px solid #e4eaf5;padding:10px;border-radius:12px}.ga-profile-premium .ga-profile-fields input{width:100%;min-width:0;border:1px solid #d5dfed;border-radius:9px;min-height:40px;background:#fff}.ga-profile-premium .ga-profile-fields input:disabled{background:transparent;border-color:transparent;color:#334155;opacity:1}.ga-profile-premium .ga-profile-card__foot{padding:12px 16px!important;background:transparent!important}
+.ga-profile-premium .gp-status .ga-profile-hero__chips{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:flex-start;padding:0;margin:0;list-style:none}.ga-profile-premium .gp-status .ga-profile-chip{border-radius:8px;padding:7px 10px}.ga-profile-premium .gp-status .ga-profile-chip.is-ok{background:#e9f7f0;color:#176447}
+.gp-shortcuts .ga-profile-card__body{display:grid;gap:8px}.gp-shortcuts a{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid #e0e7f2;background:#f4f7fc;border-radius:10px;color:#23436d;text-decoration:none}.gp-shortcuts a span{margin-inline-start:auto}.gp-shortcuts a:hover{background:#e8f1ff}
+.ga-profile-premium #profile-information,.ga-profile-premium #profile-security{scroll-margin-top:100px}.ga-profile-premium .ga-profile-password-form{display:grid;gap:10px}.ga-profile-premium .ga-profile-password-form input{border-radius:10px;min-height:42px}.ga-profile-premium .btn:focus-visible,.gp-profile-nav a:focus-visible,.gp-shortcuts a:focus-visible{outline:2px solid #1766e8;outline-offset:3px}
+@media(max-width:850px){body.ga-profile-premium .ga-profile-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"identity" "security" "aside"!important}.ga-profile-premium .gp-profile-banner{background-size:45% 100%,100% 100%}}
+@media(max-width:560px){body.ga-profile-premium .app-main .app-content{padding:0 12px 16px!important}.ga-profile-premium .gp-profile-banner{min-height:0;padding:14px;background:linear-gradient(100deg,#e9f1ff,#eff3fd)}.ga-profile-premium .gp-profile-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.ga-profile-premium .gp-profile-nav a{min-height:44px}body.ga-profile-premium .ga-profile-fields{grid-template-columns:minmax(0,1fr)}}
+</style>{% endblock %}
 {% block content %}
 <div class="app-stack ui-account-page ga-profile-page ga-atlas-personal ga-atlas-profile" data-profile-page>
-  <section class="ga-profile-hero ga-profile-identity" aria-label="هویت حساب">
+  <header class="gp-profile-banner"><div class="gp-profile-heading"><span class="gp-profile-icon">{% include "includes/lucide_icon.html" with name="user" size="md" %}</span><div><h1>پروفایل و تنظیمات حساب</h1><p>مدیریت اطلاعات شخصی، امنیت حساب و تنظیمات ارتباطی</p></div></div></header>
+  <nav class="ga-atlas-personal-nav gp-profile-nav" aria-label="تنظیمات حساب"><a href="#profile-information" aria-current="location">{% include "includes/lucide_icon.html" with name="user" size="sm" %} پروفایل و اطلاعات</a><a href="#profile-security">{% include "includes/lucide_icon.html" with name="shield-check" size="sm" %} امنیت حساب</a><a href="{% url 'accounts:mobile_settings' %}">{% include "includes/lucide_icon.html" with name="smartphone" size="sm" %} تنظیمات پیامک</a><a href="{% url 'dashboard:notifications' %}">{% include "includes/lucide_icon.html" with name="bell" size="sm" %} اعلان‌ها</a><a href="{% url 'support:list' %}">{% include "includes/lucide_icon.html" with name="headphones" size="sm" %} پشتیبانی</a></nav>
+  <div class="ga-profile-layout">
+    <form method="post" class="ga-profile-card ga-profile-card--identity" data-profile-identity-form id="profile-information">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="profile">
+      <header class="ga-profile-card__head">
+        <div>
+          <h2>اطلاعات حساب کاربری</h2>
+          <p>نام و مشخصات کسب‌وکار را مدیریت کنید. برای تغییر آواتار، تصویر حساب را انتخاب کنید.</p>
+        </div>
+      </header>
+
+  <div class="ga-profile-hero ga-profile-identity" aria-label="هویت حساب">
     
     <div class="ga-profile-hero__main">
       <button
@@ -25,7 +58,7 @@
       </button>
       <div class="ga-profile-hero__copy">
         <p class="ga-profile-hero__eyebrow">حساب کاربری گرام‌ادز</p>
-        <h1 dir="auto" data-profile-hero-name>{{ profile.display_name|default:user.get_full_name|default:user.get_username }}</h1>
+        <h3 dir="auto" data-profile-hero-name>{{ profile.display_name|default:user.get_full_name|default:user.get_username }}</h3>
         <p class="ga-profile-hero__meta">
           <span>{{ user.get_role_display }}</span>
           {% if profile.company_name %}<span data-profile-hero-company>{{ profile.company_name }}</span>{% else %}<span data-profile-hero-company hidden></span>{% endif %}
@@ -33,31 +66,7 @@
         <p class="ga-profile-hero__handle" dir="ltr">@{{ user.get_username }}</p>
       </div>
     </div>
-    <ul class="ga-profile-hero__chips" aria-label="وضعیت حساب">
-      <li class="ga-profile-chip {% if user.mobile %}is-ok{% endif %}">
-        <span>{% if user.mobile %}موبایل ثبت شده{% else %}موبایل ثبت نشده{% endif %}</span>
-      </li>
-      <li class="ga-profile-chip {% if user.email %}is-ok{% else %}is-muted{% endif %}">
-        <span>{% if user.email %}ایمیل ثبت شده{% else %}ایمیل ثبت نشده{% endif %}</span>
-      </li>
-      <li class="ga-profile-chip is-ok" data-profile-avatar-chip>
-        <span>آواتار: {{ profile.get_avatar_display }}</span>
-      </li>
-    </ul>
-  </section>
-
-  {% include "accounts/includes/atlas_personal_nav.html" %}
-  <div class="ga-profile-layout">
-    <form method="post" class="ga-profile-card ga-profile-card--identity" data-profile-identity-form>
-      {% csrf_token %}
-      <input type="hidden" name="action" value="profile">
-      <header class="ga-profile-card__head">
-        <div>
-          <h2>اطلاعات نمایشی</h2>
-          <p>نام و مشخصات کسب‌وکار را مدیریت کنید. برای تغییر آواتار، تصویر حساب را انتخاب کنید.</p>
-        </div>
-      </header>
-
+  </div>
       <div class="ga-profile-fields">
         <div class="field">
           <label for="profile-display-name">نام نمایشی</label>
@@ -85,6 +94,18 @@
       </footer>
     </form>
 
+    <aside class="gp-profile-aside"><section class="ga-profile-card gp-status"><header class="ga-profile-card__head"><h2>وضعیت حساب</h2></header><div class="ga-profile-card__body">    <ul class="ga-profile-hero__chips" aria-label="وضعیت حساب">
+      <li class="ga-profile-chip {% if user.mobile %}is-ok{% endif %}">
+        <span>{% if user.mobile %}موبایل ثبت شده{% else %}موبایل ثبت نشده{% endif %}</span>
+      </li>
+      <li class="ga-profile-chip {% if user.email %}is-ok{% else %}is-muted{% endif %}">
+        <span>{% if user.email %}ایمیل ثبت شده{% else %}ایمیل ثبت نشده{% endif %}</span>
+      </li>
+      <li class="ga-profile-chip is-ok" data-profile-avatar-chip>
+        <span>آواتار: {{ profile.get_avatar_display }}</span>
+      </li>
+    </ul>
+  </div></section><section class="ga-profile-card gp-shortcuts"><header class="ga-profile-card__head"><h2>دسترسی‌های سریع</h2></header><div class="ga-profile-card__body"><a href="{% url 'campaigns:list' %}">{% include "includes/lucide_icon.html" with name="megaphone" size="sm" %} مدیریت کمپین‌ها <span>‹</span></a><a href="{% url 'accounts:mobile_settings' %}">{% include "includes/lucide_icon.html" with name="smartphone" size="sm" %} تنظیمات پیامک <span>‹</span></a><a href="{% url 'support:list' %}">{% include "includes/lucide_icon.html" with name="headphones" size="sm" %} ثبت درخواست پشتیبانی <span>‹</span></a></div></section>
     {% if telegram_bot_enabled %}
     <section class="ga-profile-card ga-profile-card--telegram">
       <header class="ga-profile-card__head">
@@ -109,8 +130,8 @@
       </div>
     </section>
     {% endif %}
-
-    <section class="ga-profile-card ga-profile-card--security">
+    </aside>
+    <section class="ga-profile-card ga-profile-card--security" id="profile-security">
       <header class="ga-profile-card__head">
         <div>
           <h2 id="profile-security-title">امنیت ورود</h2>
@@ -216,6 +237,8 @@
     }
   }
 
+  var nav = root.querySelector(".gp-profile-nav");
+  if (nav) nav.querySelectorAll('a[href^="#"]').forEach(function(link) { link.addEventListener("click", function() { nav.querySelectorAll("a").forEach(function(a) { a.removeAttribute("aria-current"); }); link.setAttribute("aria-current", "location"); }); });
   if (heroName) heroName.dataset.fallback = heroName.textContent;
   if (nameInput) nameInput.addEventListener("input", syncName);
   if (companyInput) companyInput.addEventListener("input", syncCompany);
