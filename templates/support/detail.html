@@ -1,4 +1,7 @@
 {% extends "app_shell.html" %}
+{% load static %}
+{% block body_class %}{{ block.super }} ga-support-premium{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-support-premium.css' %}">{% endblock %}
 {% load core_filters %}
 {% block page_title %}{{ ticket.subject }}{% endblock %}
 {% block container_class %}container-wide{% endblock %}

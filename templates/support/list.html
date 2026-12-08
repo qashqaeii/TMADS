@@ -1,4 +1,7 @@
 {% extends "app_shell.html" %}
+{% load static %}
+{% block body_class %}{{ block.super }} ga-support-premium{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-support-premium.css' %}">{% endblock %}
 {% load core_filters %}
 {% block page_title %}پشتیبانی{% endblock %}
 {% block container_class %}container-wide{% endblock %}
@@ -27,11 +30,11 @@
 {% else %}
 <div>
   <div class="ui-empty">
-    <span class="ui-empty__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="message-square" size="md" %}</span><h2>تیکتی ثبت نشده</h2>
-    <p class="muted">سوال مالی، فنی یا کمپین — در یک جا پیگیری کنید.</p>
-    <p class="ga-signature-empty-note">برای شروع، از دکمه «تیکت جدید» بالای صفحه استفاده کنید.</p>
+    <span class="ui-empty__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="message-square" size="md" %}</span><h2>هنوز درخواستی ثبت نکرده‌اید</h2>
+    <p class="muted">برای سوالات مالی، مشکلات فنی یا مدیریت کمپین، درخواست خود را ثبت کنید.</p>
+    <a class="btn btn-primary gs-empty-action" href="{{ create_url }}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} ثبت اولین تیکت</a>
   </div>
 </div>
 {% endif %}</section>
-<aside class="ga-help-aside"><section class="ga-feature"><div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="headphones" size="md" %}</span><small>مرکز پشتیبانی</small></div><h2>به راهنمایی نیاز دارید؟</h2><p>موضوع و جزئیات درخواست را ثبت کنید و پاسخ را از همین صفحه دنبال کنید.</p><div class="ga-signature-help-note">برای پیگیری، تیکت قبلی را از فهرست درخواست‌ها باز کنید.</div></section><nav class="ga-panel" aria-label="راهنمای سریع"><header class="ga-panel-head"><h2>راهنمای سریع</h2></header><div class="ga-panel-body ga-help-links"><a class="ga-link-tile" href="{% url 'campaigns:list' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="megaphone" %}</span><span>مدیریت کمپین‌ها</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'finance:wallet' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}</span><span>پیگیری پرداخت‌ها</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a></div></nav></aside></div></div>
+<aside class="ga-help-aside"><section class="ga-feature"><div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="headphones" size="md" %}</span><small>راهنمای گرام‌ادز</small></div><h2>به راهنمایی نیاز دارید؟</h2><p>موضوع و جزئیات درخواست را ثبت کنید و پاسخ را از همین صفحه دنبال کنید.</p><div class="ga-signature-help-note">پاسخ‌ها و وضعیت رسیدگی در تاریخچه هر درخواست قابل مشاهده هستند.</div></section><nav class="ga-panel" aria-label="راهنمای سریع"><header class="ga-panel-head"><h2>راهنمای سریع</h2></header><div class="ga-panel-body ga-help-links"><a class="ga-link-tile" href="{% url 'campaigns:list' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="megaphone" %}</span><span>مدیریت کمپین‌ها</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'finance:wallet' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}</span><span>پیگیری پرداخت‌ها</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a></div></nav></aside></div></div>
 {% endblock %}
