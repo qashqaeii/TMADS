@@ -5,7 +5,7 @@
 {% block page_title %}حساب‌های تبلیغاتی{% endblock %}
 {% block content %}
 <div class="app-stack ui-account-page ga-account-workspace ga-atlas-account ga-account-reference ga-atlas-connections">
-  <header class="ga-ar-hero"><div class="ga-ar-hero-copy"><span class="ga-ar-hero-icon">{% include "includes/gramads_workspace_icon.html" with name="plug-zap" size="md" %}</span><div><h1>حساب‌های تبلیغاتی تلگرام</h1><p>اتصال، مشاهده و انتخاب حساب پیش‌فرض کمپین‌های جدید</p></div></div></header>
+  <header class="ga-ar-hero ga-artwork-hero"><div class="ga-ar-hero-copy"><span class="ga-ar-hero-icon">{% include "includes/gramads_workspace_icon.html" with name="plug-zap" size="md" %}</span><div><h1>حساب‌های تبلیغاتی تلگرام</h1><p>اتصال، مشاهده و انتخاب حساب پیش‌فرض کمپین‌های جدید</p></div></div><img class="ga-hero-artwork" src="{% static 'img/dashboard/account-connection.webp' %}" alt="" aria-hidden="true" width="160" height="96" decoding="async"></header>
   {% include "accounts/includes/atlas_account_nav.html" %}
   <section class="ga-atlas-account-paths{% if not customer_owned_enabled or not encryption_ready %} ga-ar-single-path{% endif %}" aria-label="روش‌های استفاده از تبلیغات">
     {% if customer_owned_enabled and encryption_ready %}
@@ -57,7 +57,7 @@
         </div>
       </article>
       {% empty %}
-      <div class="ui-empty ga-ar-connected-empty"><img class="ga-ar-empty-art" src="{% static 'img/dashboard/account-access.svg' %}" alt="" width="68" height="58"><h2>هنوز حسابی متصل نشده است</h2><p>پس از ایجاد یا اتصال حساب، اطلاعات آن در این بخش نمایش داده می‌شود.</p></div>
+      <div class="ui-empty ga-ar-connected-empty"><img class="ga-ar-empty-art" src="{% static 'img/dashboard/account-connection.webp' %}" alt="" width="68" height="58"><h2>هنوز حسابی متصل نشده است</h2><p>پس از ایجاد یا اتصال حساب، اطلاعات آن در این بخش نمایش داده می‌شود.</p></div>
       {% endfor %}
     </div>
   </section>

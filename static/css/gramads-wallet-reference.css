@@ -3,7 +3,7 @@ html body.ga-wallet-reference .app-main .app-content{background:linear-gradient(
 html body.ga-wallet-reference .ga-wallet-workspace{display:grid!important;gap:12px!important;min-width:0;--gw-ink:#111b34;--gw-muted:#68738a;--gw-border:#e1e7f2;--gw-blue:#0961ff;color:var(--gw-ink)}
 .ga-wallet-reference .ga-wallet-workspace *{box-sizing:border-box}
 .ga-wallet-reference .ga-wallet-workspace :is(h1,h2,p,ul){margin:0}
-.ga-wallet-reference .gw-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:94px;padding:12px 20px;background:url("../img/dashboard/hero-reference.svg") left center/74% 100% no-repeat,linear-gradient(100deg,#e9f1ff,#eff3fd)}
+.ga-wallet-reference .gw-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:94px;padding:12px 20px;background:linear-gradient(100deg,#e9f1ff,#eff3fd)}
 .ga-wallet-reference .gw-heading{display:flex;align-items:center;gap:12px;min-width:0}
 .ga-wallet-reference .gw-heading h1{font-size:clamp(1.35rem,1.9vw,1.8rem);font-weight:800;line-height:1.4;color:var(--gw-ink)}
 .ga-wallet-reference .gw-heading p{font-size:.82rem;color:#45516a;margin-top:3px}

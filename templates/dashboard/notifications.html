@@ -1,10 +1,11 @@
 {% extends "app_shell.html" %}
+{% load static %}
 {% load core_filters %}
 {% block page_title %}اعلان‌ها{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
 <div class="app-stack ui-notifications ga-notifications ga-notifications--minimal ga-atlas-personal ga-atlas-notifications">
-  <header class="ga-personal-hero">
+  <header class="ga-personal-hero ga-artwork-hero">
     <div class="ga-personal-hero__lead">
       <span class="ga-personal-hero__icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="bell" size="md" %}</span>
       <div>
@@ -21,7 +22,7 @@
       </button>
     </form>
     {% endif %}
-  </header>
+  <img class="ga-hero-artwork" src="{% static 'img/dashboard/notifications.webp' %}" alt="" aria-hidden="true" width="160" height="96" decoding="async"></header>
 
   {% include "accounts/includes/atlas_personal_nav.html" %}
   <section class="ga-notifications__stream ga-signature-inbox" aria-label="فهرست اعلان‌ها">

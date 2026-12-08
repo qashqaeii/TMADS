@@ -6,7 +6,7 @@
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
 <div class="app-stack ga-wallet-workspace finance-page ui-finance ga-refunds-workspace ga-atlas-finance ga-atlas-refunds">
-<header class="gw-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="refresh-cw" size="md" %}</span><div><h1>بازپرداخت</h1><p>ثبت درخواست و پیگیری بازگشت اعتبار سفارش</p></div></div><a class="gw-primary" href="{% url 'finance:wallet' %}">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} کیف پول</a></header>
+<header class="gw-hero ga-artwork-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="refresh-cw" size="md" %}</span><div><h1>بازپرداخت</h1><p>ثبت درخواست و پیگیری بازگشت اعتبار سفارش</p></div></div><a class="gw-primary" href="{% url 'finance:wallet' %}">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} کیف پول</a><img class="ga-hero-artwork" src="{% static 'img/dashboard/refund.webp' %}" alt="" aria-hidden="true" width="160" height="96" decoding="async"></header>
 {% include "finance/includes/atlas_finance_nav.html" %}
 <div class="ga-atlas-refund-notice" role="note"><span class="gf-notice-icon">{% include "includes/lucide_icon.html" with name="info" size="md" %}</span><div><strong>بازگشت اعتبار به کیف پول</strong><p>در صورت تأیید درخواست، اعتبار رزروشده سفارش به کیف پول بازمی‌گردد؛ این فرآیند واریز وجه به حساب بانکی نیست.</p></div></div>
 <div class="ga-split ga-signature-refund-layout"><section class="ga-panel ga-signature-refund-form">

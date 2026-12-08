@@ -13,7 +13,7 @@
 <div class="ga-ref-layout gramads-overview" data-layout="ga-command">
 
 
-  <header class="ga-ref-hero ga-next-dashboard-heading" data-atlas-motion="progressive"><div class="ga-ref-heading-copy"><span class="ga-ref-heading-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chart-no-axes-column" size="md" %}</span><div><h1>نمای کلی تبلیغات</h1><p>عملکرد، اعتبار و فعالیت کمپین‌ها در یک نگاه</p></div></div><a class="ga-ref-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} ساخت کمپین</a></header>
+  <header class="ga-ref-hero ga-next-dashboard-heading ga-artwork-hero" data-atlas-motion="progressive"><div class="ga-ref-heading-copy"><span class="ga-ref-heading-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chart-no-axes-column" size="md" %}</span><div><h1>نمای کلی تبلیغات</h1><p>عملکرد، اعتبار و فعالیت کمپین‌ها در یک نگاه</p></div></div><a class="ga-ref-primary" href="{% url 'campaigns:wizard_new' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} ساخت کمپین</a><img class="ga-hero-artwork" src="{% static 'img/dashboard/audience-conversion.webp' %}" alt="" aria-hidden="true" width="160" height="96" decoding="async"></header>
   <div class="ga-live-panel" data-ga-live-panel>
   {% include "dashboard/includes/overview_metrics.html" with active_count=active_count total_campaigns=total_campaigns impressions=impressions clicks=clicks ctr=ctr %}
   </div>

@@ -7,7 +7,7 @@
 {% block content %}
 <div class="app-stack ga-wallet-workspace finance-page ui-finance ga-transactions-workspace ga-atlas-finance ga-atlas-ledger">
 {% url 'finance:wallet' as wallet_url %}
-<header class="gw-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="credit-card" size="md" %}</span><div><h1>تراکنش‌ها</h1><p>سوابق تغییر موجودی کیف پول</p></div></div><a class="gw-primary" href="{% url 'finance:topup' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a></header>
+<header class="gw-hero ga-artwork-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="credit-card" size="md" %}</span><div><h1>تراکنش‌ها</h1><p>سوابق تغییر موجودی کیف پول</p></div></div><a class="gw-primary" href="{% url 'finance:topup' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a><img class="ga-hero-artwork" src="{% static 'img/dashboard/transactions.webp' %}" alt="" aria-hidden="true" width="160" height="96" decoding="async"></header>
 {% include "finance/includes/atlas_finance_nav.html" %}
 <article class="ga-panel ga-data-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="activity" %}</span><div><h2>گردش اعتبار</h2><p>تغییرات ثبت‌شده موجودی حساب</p></div></div><small class="muted">{{ entries|length|format_count }} ردیف اخیر</small></header>
   <div class="table-wrap ga-signature-table-region" tabindex="0" role="region" aria-label="تاریخچه تراکنش‌ها">
