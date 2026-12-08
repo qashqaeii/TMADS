@@ -266,3 +266,105 @@ html body.ui-final.is-app [data-ga-atlas-shell] .topbar-account-menu {
   }
  }
 }
+
+/* Crystal v3 — optical depth on every supported browser, even when the
+   reduced-transparency media feature is not implemented. No transforms or
+   filters on layout ancestors. Background layers are intrinsically clipped. */
+@media (forced-colors:none) {
+ body.ui-final.is-app {
+  --ga-glass-surface:linear-gradient(125deg,rgba(255,255,255,.92),transparent 42%),linear-gradient(160deg,rgba(255,255,255,.78) 15%,rgba(241,248,255,.54) 60%,rgba(191,216,244,.40));
+  --ga-glass-strong:linear-gradient(135deg,rgba(255,255,255,.96),rgba(240,248,255,.86) 55%,rgba(218,234,252,.87));
+  --ga-glass-header:linear-gradient(115deg,rgba(255,255,255,.84),transparent 35%),radial-gradient(ellipse at 2% 110%,rgba(126,177,234,.27),transparent 65%),linear-gradient(125deg,#d9e8f9,#f7fbff 65%,#e0edfc);
+  --ga-glass-edge:#c4d6eb;
+  --ga-glass-light:inset 0 1px 1px rgba(255,255,255,.99),inset 1px 0 0 rgba(255,255,255,.74),inset 0 -2px 3px rgba(105,145,192,.12),inset -1px 0 0 rgba(117,153,196,.11);
+  --ga-glass-depth:0 2px 3px rgba(27,58,102,.05),0 9px 22px -11px rgba(28,66,120,.27);
+  --ga-glass-popup:0 3px 8px rgba(26,49,85,.09),0 20px 52px -10px rgba(26,49,85,.28);
+  --ga-crystal-blue:radial-gradient(ellipse at 20% 0%,rgba(157,205,255,.40),transparent 56%),linear-gradient(180deg,rgba(255,255,255,.17),transparent 43%,rgba(8,41,108,.13)),linear-gradient(135deg,#2164ce,#164baa);
+  --ga-crystal-control:linear-gradient(120deg,rgba(255,255,255,.94),transparent 48%),linear-gradient(180deg,#f9fcff,#e2edfa);
+  --ga-crystal-selected:linear-gradient(130deg,#f8fbff,#d6e6fb);
+  --ga-crystal-press:inset 0 2px 5px rgba(19,44,86,.23),inset 0 -1px 0 rgba(255,255,255,.34);
+ }
+ html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>main#main-content {
+  background:radial-gradient(ellipse at 5% 7%,#c9ddf4,transparent 54%),radial-gradient(ellipse at 94% 48%,#d6e6f8,transparent 58%),linear-gradient(140deg,#eef4fb,#f7f9fc)!important;
+ }
+ html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar.sidebar--premium {
+  background:linear-gradient(120deg,#fff,#f4f9ff 48%,#e4eefb)!important;
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.88)!important;
+ }
+ html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>.topbar {
+  background:var(--ga-glass-strong)!important;
+  box-shadow:var(--ga-glass-light),0 4px 12px -8px rgba(26,49,85,.23)!important;
+ }
+ html body.ui-final.is-app #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead) {
+  background:var(--ga-glass-header)!important;
+  box-shadow:var(--ga-glass-light),0 5px 15px -9px rgba(37,76,129,.25)!important;
+ }
+ html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-signature-detail-tabs,.portfolio-range,.ui-section-tabs) {
+  background:var(--ga-glass-strong)!important;
+  box-shadow:inset 0 2px 5px rgba(42,82,132,.07),inset 0 -1px 0 #fff!important;
+ }
+ html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-link[aria-current="page"],
+ html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ui-section-tabs)>a[aria-current="page"],
+ html body.ui-final.is-app #main-content .page-frame .ga-signature-detail-tabs button[aria-selected="true"],
+ html body.ui-final.is-app #main-content .page-frame .portfolio-range button[aria-pressed="true"] {
+  background:var(--ga-crystal-selected)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #bfd4ef,0 3px 7px rgba(29,76,142,.09)!important;
+ }
+ html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog,.ga-ar-connect-dialog) :is(.btn-primary,.ga-ref-primary,.gw-primary,.gh-reference-action:not(.gh-reference-secondary),.campaigns-filter__btn--apply,.topbar-action--primary,.sidebar-foot__topup,.campaign-detail__action--primary,.campaigns-table__link-btn--primary):not(:disabled):not([aria-disabled="true"]):not(.btn-danger) {
+  background:var(--ga-crystal-blue)!important;
+  border-color:#2454a5!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.52),inset 0 -2px 2px rgba(10,38,92,.24),0 2px 3px rgba(25,77,164,.14),0 6px 12px -5px rgba(25,77,164,.33)!important;
+ }
+ html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog,.ga-ar-connect-dialog) :is(.btn-ghost,.btn-secondary,.btn-quiet,.ga-ref-secondary,.gh-reference-secondary,.campaigns-filter__btn--clear,.campaign-detail__action:not(.campaign-detail__action--primary),.campaigns-table__link-btn:not(.campaigns-table__link-btn--primary)):not(:disabled):not([aria-disabled="true"]):not(.btn-danger):not(.btn-primary) {
+  background:var(--ga-crystal-control)!important;
+  border-color:#bdcfe5!important;
+  box-shadow:var(--ga-glass-light),0 3px 6px -2px rgba(36,67,108,.15)!important;
+ }
+ html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog,.ga-ar-connect-dialog) :is(.btn,.ga-ref-primary,.ga-ref-secondary,.gw-primary,.gh-reference-action,.sidebar-foot__topup):not(:disabled):not([aria-disabled="true"]):active {
+  box-shadow:var(--ga-crystal-press)!important;
+ }
+ html body.ui-final.is-app :is(.exec-menu__panel,.row-actions__menu,.topbar-account-menu,dialog.ui-dialog,.ga-ar-connect-dialog) {
+  background:var(--ga-glass-strong)!important;
+  border-color:var(--ga-glass-edge)!important;
+  box-shadow:var(--ga-glass-light),var(--ga-glass-popup)!important;
+ }
+ @media(hover:hover) and (pointer:fine) {
+  html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog,.ga-ar-connect-dialog) :is(.btn-primary,.ga-ref-primary,.gw-primary,.gh-reference-action:not(.gh-reference-secondary),.campaigns-filter__btn--apply,.topbar-action--primary,.sidebar-foot__topup,.campaign-detail__action--primary,.campaigns-table__link-btn--primary):not(:disabled):not([aria-disabled="true"]):not(.btn-danger):hover {
+   background:linear-gradient(180deg,rgba(255,255,255,.20),transparent 52%),linear-gradient(135deg,#1957bd,#133e91)!important;
+  }
+  html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog,.ga-ar-connect-dialog) :is(.btn-ghost,.btn-secondary,.btn-quiet,.ga-ref-secondary,.gh-reference-secondary,.campaigns-filter__btn--clear):not(:disabled):not([aria-disabled="true"]):not(.btn-danger):not(.btn-primary):hover {
+   background:linear-gradient(135deg,#fff,#d5e7fc)!important;
+  }
+ }
+ @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+  @media(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+   html body.ui-final.is-app :is(.exec-menu__panel,.row-actions__menu,.topbar-account-menu) {
+    -webkit-backdrop-filter:blur(20px) saturate(125%);backdrop-filter:blur(20px) saturate(125%);
+   }
+   html body.ui-final.is-app dialog.ui-dialog::backdrop {
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+   }
+  }
+ }
+ @media(max-width:900px),(hover:none),(prefers-reduced-motion:reduce) {
+  body.ui-final.is-app {
+   --ga-glass-surface:linear-gradient(150deg,#fff,#eaf2fc);
+   --ga-glass-strong:linear-gradient(150deg,#fff,#eaf2fc);
+   --ga-glass-depth:0 3px 9px rgba(35,65,112,.07);
+  }
+  html body.ui-final.is-app :is(.exec-menu__panel,.row-actions__menu,.topbar-account-menu),
+  html body.ui-final.is-app dialog.ui-dialog::backdrop {backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ }
+ @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  body.ui-final.is-app {
+   --ga-glass-surface:#fff;--ga-glass-strong:#fff;--ga-glass-header:#edf3fc;
+   --ga-glass-light:0 0 0 transparent;--ga-glass-depth:0 0 0 transparent;
+   --ga-crystal-blue:#164baa;--ga-crystal-control:#fff;--ga-crystal-selected:#dceaff;
+  }
+  html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>main#main-content,
+  html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar.sidebar--premium {background:#f3f6fa!important}
+  html body.ui-final.is-app :is(.exec-menu__panel,.row-actions__menu,.topbar-account-menu),
+  html body.ui-final.is-app dialog.ui-dialog::backdrop {backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ }
+}

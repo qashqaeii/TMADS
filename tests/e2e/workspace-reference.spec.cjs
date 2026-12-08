@@ -670,3 +670,18 @@ test('optical glass v2 preserves readable controls and leaf-only blur',async({pa
   await expect(menu).not.toBeVisible();
   expect(await page.locator('.ga-ref-card').first().evaluate(el=>getComputedStyle(el).backdropFilter||'none')).toBe('none');
 });
+
+test('crystal material is applied on the default desktop media profile',async({page})=>{
+  test.skip(!users.customer.every(Boolean),'Requires disposable local customer credentials');
+  await login(page,users.customer);
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/app/');
+  const primary=page.locator('.ga-ref-hero .ga-ref-primary');
+  await expect(primary).toBeVisible();
+  expect(await primary.evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('radial-gradient');
+  expect(await primary.evaluate(el=>getComputedStyle(el).color)).toBe('rgb(255, 255, 255)');
+  const card=page.locator('.ga-ref-kpi').first();
+  expect(await card.evaluate(el=>getComputedStyle(el).boxShadow)).toContain('inset');
+  expect(await card.evaluate(el=>getComputedStyle(el).backdropFilter||'none')).toBe('none');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+});
