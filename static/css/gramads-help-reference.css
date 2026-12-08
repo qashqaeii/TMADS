@@ -1,0 +1,43 @@
+/* Shared help surfaces: mirrors dashboard reference geometry and palette. */
+html body:is(.ga-policy-premium,.ga-support-premium) .app-main .app-content{background:linear-gradient(145deg,#f3f7ff,#edf1fa)!important;padding:0 20px 20px!important}
+html body:is(.ga-policy-premium,.ga-support-premium) .app-main .app-content .page-frame{max-width:none!important;width:100%!important;padding:0!important}
+html body:is(.ga-policy-premium,.ga-support-premium) :is(.ga-policy-workspace,.ga-help-workspace){display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px!important;margin:0!important;min-width:0;align-content:start}
+.gh-reference-hero,.gh-reference-hero *{box-sizing:border-box}
+html body:is(.ga-policy-premium,.ga-support-premium) .gh-reference-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:110px;padding:12px 20px;margin:0;background:url("../img/dashboard/hero-reference.svg") left center/65% 100% no-repeat,linear-gradient(100deg,#e9f1ff,#eff3fd);border:0;border-radius:0}
+.gh-reference-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.gh-reference-icon{width:53px;height:53px;display:grid;place-items:center;flex:none;border:1px solid #c8d9ff;border-radius:13px;background:#e6eeff;color:#0961ff}
+.gh-reference-icon svg{width:25px;height:25px}
+html body:is(.ga-policy-premium,.ga-support-premium) .gh-reference-hero h1{font-size:clamp(1.35rem,2.1vw,1.9rem)!important;font-weight:800!important;color:#111b34!important;line-height:1.4;margin:0!important;overflow-wrap:anywhere}
+.gh-reference-hero p{color:#45516a!important;font-size:.88rem!important;line-height:1.7;margin:4px 0 0!important}
+.gh-reference-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:9px;text-decoration:none!important;font-size:.85rem;font-weight:700;white-space:nowrap;line-height:1.5;flex:none;color:#fff!important;background:linear-gradient(155deg,#2695ff,#0756e9 74%);border:1px solid #1769f5;box-shadow:0 4px 10px #1266ff23}
+.gh-reference-secondary{background:#fff;color:#111b34!important;border-color:#cbd6e8;box-shadow:none}
+.gh-reference-action:hover{filter:brightness(.96)}
+html body.ga-policy-premium .ga-policy-hero__stats li{position:relative;isolation:isolate;overflow:hidden;min-height:96px!important;background:linear-gradient(150deg,#fff,#f8faff)!important;box-shadow:0 4px 16px #4167a00d}
+html body.ga-policy-premium .ga-policy-hero__stats li:after{content:"";position:absolute;z-index:-1;left:0;bottom:-12px;width:62%;height:44px;background:#dceaff;border-radius:55% 90% 0 0;opacity:.8;pointer-events:none}
+html body.ga-policy-premium .ga-policy-hero__stats li:nth-child(2):after{background:#e7defc}
+html body.ga-policy-premium .ga-policy-hero__stats li:nth-child(3):after{background:#d8f3ec}
+html body.ga-policy-premium :is(.ga-policy-main>section,.ga-policy-aside-card){background:linear-gradient(145deg,#fff,#fafbfe)!important;box-shadow:0 4px 16px #4167a00d!important}
+.ga-policy-premium .ga-policy-section-head h2,.ga-policy-premium .ga-policy-aside-card h2{color:#111b34;line-height:1.6}
+.ga-policy-premium .ga-policy-topic__copy small,.ga-policy-premium .ga-policy-section-head__hint{color:#68738a!important}
+.ga-policy-premium .ga-policy-faq__item summary>span:first-child{min-width:0;overflow-wrap:anywhere}
+.ga-policy-premium .ga-policy-faq__item[open] p{padding:10px 12px 12px!important}
+.ga-policy-premium .ga-policy-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ga-policy-premium .ga-policy-example{min-width:0;padding:12px;border-radius:10px;border:1px solid #e0e7f2;overflow-wrap:anywhere}
+.ga-policy-premium .ga-policy-example--good{background:#f0faf6;border-color:#d4ede1}
+.ga-policy-premium .ga-policy-example--bad{background:#fff7f5;border-color:#f2ded9}
+.ga-policy-premium .ga-policy-example h3{display:flex;align-items:center;gap:6px;font-size:.84rem;margin:0 0 6px}
+.ga-policy-premium .ga-policy-example p,.ga-policy-premium .ga-policy-detail p{font-size:.82rem;line-height:1.9}
+.ga-policy-premium .ga-policy-toc a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ga-policy-premium .ga-policy-source-links a{display:block;overflow-wrap:anywhere}
+html body.ga-support-premium .ga-help-workspace .ga-help-layout{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)!important}
+html body.ga-support-premium .ga-help-workspace .ga-feature{background:radial-gradient(ellipse at 0% 100%,#e0ebff,transparent 55%),linear-gradient(145deg,#fff,#fafbfe)!important}
+.ga-support-premium .ga-feature-head small{color:#52637c;font-size:.76rem}
+.ga-support-premium .ga-help-workspace .ui-empty__icon{width:68px!important;height:68px!important}
+html body.ga-support-premium .ga-help-workspace .ui-empty{min-height:218px!important;padding:20px!important}
+.ga-support-premium .ga-help-workspace .ga-panel-head small{color:#68738a;white-space:nowrap}
+.ga-support-premium .ga-help-workspace .ga-atlas-personal-nav a{min-height:40px}
+.ga-support-premium .ga-help-workspace .ga-panel-title h2{overflow-wrap:anywhere}
+.ga-support-premium .chat-compose .btn-primary{margin-top:8px}
+.gh-reference-action:focus-visible{outline:2px solid #1766e8;outline-offset:3px}
+@media(max-width:850px){html body.ga-support-premium .ga-help-workspace .ga-help-layout{grid-template-columns:minmax(0,1fr)!important}html body:is(.ga-policy-premium,.ga-support-premium) .gh-reference-hero{background-size:45% 100%,100% 100%}}
+@media(max-width:560px){html body:is(.ga-policy-premium,.ga-support-premium) .app-main .app-content{padding:0 12px 16px!important}html body:is(.ga-policy-premium,.ga-support-premium) .gh-reference-hero{flex-wrap:wrap;min-height:0;padding:14px 12px;background:linear-gradient(100deg,#e9f1ff,#eff3fd)}.gh-reference-icon{width:40px;height:40px}.gh-reference-hero p{font-size:.78rem!important}.gh-reference-action{min-height:40px}.ga-policy-premium .ga-policy-examples{grid-template-columns:1fr}}

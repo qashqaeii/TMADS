@@ -3,21 +3,10 @@
 {% block page_title %}{{ intro.title }}{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block body_class %}{{ block.super }} ga-policy-premium{% endblock %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-policy-premium.css' %}?v=1">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-policy-premium.css' %}?v=2"><link rel="stylesheet" href="{% static 'css/gramads-help-reference.css' %}?v=1">{% endblock %}
 {% block content %}
 <div class="policy-center app-stack ui-policy-center ga-policy-workspace" data-policy-center>
-  <header class="ga-policy-hero ga-signature-heading ga-signature-policy-heading" aria-labelledby="policy-hero-title">
-    <div class="ga-policy-hero__main">
-      <span class="ga-policy-hero__mark" aria-hidden="true">
-        {% include "includes/gramads_workspace_icon.html" with name="shield-check" size="md" %}
-      </span>
-      <div class="ga-policy-hero__copy ga-signature-heading__copy">
-        <h1 id="policy-hero-title">{{ intro.title }}</h1>
-        <p class="ga-policy-hero__lead">{{ intro.subtitle }}</p>
-      </div>
-    </div>
-    <a class="gp-hero-action" href="{% url 'campaigns:list' %}">{% include "includes/lucide_icon.html" with name="megaphone" size="sm" %} مشاهده کمپین‌ها</a>
-  </header>
+  <header class="gh-reference-hero" aria-labelledby="gh-title"><div class="gh-reference-heading"><span class="gh-reference-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="shield-check" size="md" %}</span><div><h1 id="gh-title">{{ intro.title }}</h1><p>{{ intro.subtitle }}</p></div></div><a class="gh-reference-action" href="{% url 'campaigns:list' %}">{% include "includes/lucide_icon.html" with name="megaphone" size="sm" %} مشاهده کمپین‌ها</a></header>
   <ul class="ga-policy-hero__stats ga-signature-policy-summary" aria-label="نمای کلی راهنما">
       <li>
         <span class="gp-stat-icon">{% include "includes/lucide_icon.html" with name="book-open" size="md" %}</span><div><strong>{{ categories|length|persian_digits }}</strong>
@@ -38,7 +27,7 @@
       <section class="ga-policy-intro" aria-labelledby="policy-intro-title">
         <header class="ga-policy-section-head">
           <div>
-            <p class="ga-policy-kicker">قبل از ثبت</p>
+            
             <h2 id="policy-intro-title">نکات کلیدی</h2>
           </div>
         </header>
@@ -68,7 +57,7 @@
       <section class="ga-policy-topics" aria-label="قوانین به تفکیک موضوع">
         <header class="ga-policy-section-head">
           <div>
-            <p class="ga-policy-kicker">موضوعات</p>
+            
             <h2>راهنمای موضوعی</h2>
             <p class="ga-policy-section-head__hint">هر موضوع را باز کنید تا نمونه و جزئیات را ببینید.</p>
           </div>
@@ -134,7 +123,7 @@
       <section class="ga-policy-faq" aria-labelledby="policy-faq-title">
         <header class="ga-policy-section-head">
           <div>
-            <p class="ga-policy-kicker">پرسش‌ها</p>
+            
             <h2 id="policy-faq-title">سوالات متداول</h2>
           </div>
         </header>

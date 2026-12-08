@@ -1,14 +1,14 @@
 {% extends "app_shell.html" %}
 {% load static %}
 {% block body_class %}{{ block.super }} ga-support-premium{% endblock %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-support-premium.css' %}">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-support-premium.css' %}?v=2"><link rel="stylesheet" href="{% static 'css/gramads-help-reference.css' %}?v=1">{% endblock %}
 {% load core_filters %}
 {% block page_title %}پشتیبانی{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
 <div class="app-stack ui-support ga-help-workspace ga-atlas-personal ga-atlas-help">
 {% url 'support:create' as create_url %}
-{% include "includes/dash_header.html" with page_icon="headphones" eyebrow="پشتیبانی" title="مرکز پشتیبانی" subtitle="ثبت درخواست، گفتگو و پیگیری پاسخ‌ها" with_sub=1 action_url=create_url action_label="تیکت جدید" action_primary=1 %}
+<header class="gh-reference-hero" aria-labelledby="gh-title"><div class="gh-reference-heading"><span class="gh-reference-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="headphones" size="md" %}</span><div><h1 id="gh-title">مرکز پشتیبانی</h1><p>ثبت درخواست، گفتگو و پیگیری پاسخ‌ها</p></div></div><a class="gh-reference-action" href="{{ create_url }}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} تیکت جدید</a></header>
 {% include "accounts/includes/atlas_personal_nav.html" %}
 <div class="ga-split ga-help-layout"><section class="ga-panel ga-signature-ticket-panel">
 <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="message-square" size="md" %}</span><div><h2>درخواست‌های شما</h2><p>سوابق گفتگو و وضعیت رسیدگی</p></div></div><small class="muted">{{ tickets|length|format_count }} تیکت</small></header>

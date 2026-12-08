@@ -1,24 +1,14 @@
 {% extends "app_shell.html" %}
 {% load static %}
 {% block body_class %}{{ block.super }} ga-support-premium{% endblock %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-support-premium.css' %}">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-support-premium.css' %}?v=2"><link rel="stylesheet" href="{% static 'css/gramads-help-reference.css' %}?v=1">{% endblock %}
 {% load core_filters %}
 {% block page_title %}{{ ticket.subject }}{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
 <div class="app-stack ui-support ga-help-workspace ga-atlas-personal ga-atlas-ticket-detail">
 {% url 'support:list' as list_url %}
-<header class="dash-header ui-page-heading dash-header--luxe dash-header--rich ga-page-head ga-signature-heading">
-  <div class="dash-header__main ga-signature-heading__copy">
-    <div class="dash-header__title-row">
-      <span class="ga-page-heading-icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="message-square" size="md" %}</span><h1 dir="auto">{{ ticket.subject }}</h1>
-    </div>
-    <div class="dash-header__meta">
-      <span class="status status--compact {% if ticket.status == "closed" or ticket.status == "resolved" %}status-draft{% else %}status-info{% endif %}">{{ ticket.get_status_display }}</span>
-    </div>
-  </div>
-  <a class="btn btn-ghost btn-sm" href="{{ list_url }}">بازگشت</a>
-</header>
+<header class="gh-reference-hero" aria-labelledby="gh-title"><div class="gh-reference-heading"><span class="gh-reference-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="message-square" size="md" %}</span><div><h1 id="gh-title"><bdi>{{ ticket.subject }}</bdi></h1><p>{{ ticket.get_status_display }}</p></div></div><a class="gh-reference-action gh-reference-secondary" href="{{ list_url }}">بازگشت به درخواست‌ها</a></header>
 {% include "accounts/includes/atlas_personal_nav.html" %}
 <div class="ga-split ga-ticket-detail ga-signature-conversation"><section class="card ui-conversation"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="message-square" %}</span><h2>گفتگو با پشتیبانی</h2></div></header>
   <div class="chat-thread" role="region" tabindex="0" aria-label="تاریخچه گفتگو">

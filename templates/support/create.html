@@ -1,12 +1,12 @@
 {% extends "app_shell.html" %}
 {% load static %}
 {% block body_class %}{{ block.super }} ga-support-premium{% endblock %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-support-premium.css' %}">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-support-premium.css' %}?v=2"><link rel="stylesheet" href="{% static 'css/gramads-help-reference.css' %}?v=1">{% endblock %}
 {% block page_title %}تیکت جدید{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
 <div class="app-stack ui-support ga-help-workspace ga-atlas-personal ga-atlas-ticket-create">
-{% include "includes/dash_header.html" with page_icon="message-square" eyebrow="پشتیبانی" title="تیکت جدید" subtitle="جزئیات درخواست خود را برای بررسی ارسال کنید." with_sub=1 %}
+<header class="gh-reference-hero" aria-labelledby="gh-title"><div class="gh-reference-heading"><span class="gh-reference-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="message-square" size="md" %}</span><div><h1 id="gh-title">تیکت جدید</h1><p>جزئیات درخواست خود را برای بررسی ارسال کنید.</p></div></div><a class="gh-reference-action gh-reference-secondary" href="{% url 'support:list' %}">درخواست‌های من</a></header>
 {% include "accounts/includes/atlas_personal_nav.html" %}
 <div class="ga-split"><form method="post" class="ga-panel" aria-label="ثبت درخواست پشتیبانی">
   <header class="ga-panel-head"><div class="ga-panel-title"><span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="message-circle" size="md" %}</span><div><h2>درخواست پشتیبانی</h2><p>موضوع و جزئیات را وارد کنید.</p></div></div></header><div class="ga-panel-body form-stack">
