@@ -1,0 +1,171 @@
+/* GramAds Frosted Glass — restrained, image-free, progressive enhancement.
+   Avoid filters on content panels: backdrop-filter creates containing blocks
+   and stacking contexts that can break fixed descendants and row menus. */
+body.ui-final.is-app {
+  --ga-glass-surface:linear-gradient(145deg,rgba(255,255,255,.97),rgba(247,251,255,.84));
+  --ga-glass-strong:linear-gradient(145deg,rgba(255,255,255,.99),rgba(242,248,255,.94));
+  --ga-glass-header:linear-gradient(115deg,rgba(221,235,252,.92),rgba(245,249,255,.94) 56%,rgba(255,255,255,.88));
+  --ga-glass-edge:#dbe5f1;
+  --ga-glass-light:inset 0 1px 0 rgba(255,255,255,.96);
+  --ga-glass-depth:0 3px 14px rgba(35,65,112,.065);
+  --ga-glass-popup:0 12px 38px rgba(26,49,85,.15);
+  --ga-glass-blur:12px;
+}
+/* Subtle ambient light, no image asset, no fixed background or animation. */
+html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>main#main-content {
+  background:radial-gradient(ellipse at 8% 0%,#e0ebfa 0%,transparent 42%),radial-gradient(ellipse at 96% 28%,#eaf2fc 0%,transparent 48%),#f3f6fa!important;
+  background-attachment:scroll!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>.topbar {
+  background:var(--ga-glass-strong)!important;
+  border-block-end-color:var(--ga-glass-edge)!important;
+  box-shadow:0 2px 9px rgba(30,58,98,.035)!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar.sidebar--premium {
+  background:linear-gradient(160deg,#fff 12%,#f3f7fd 100%)!important;
+  border-inline-end-color:var(--ga-glass-edge)!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-foot--compact {
+  background:transparent!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar :is(.sidebar-foot__row,.ga-ref-support) {
+  background:var(--ga-glass-strong)!important;
+  border-color:var(--ga-glass-edge)!important;
+  box-shadow:var(--ga-glass-light),var(--ga-glass-depth)!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-link[aria-current="page"] {
+  background:linear-gradient(145deg,#e1edff,#f0f5ff)!important;
+  box-shadow:inset 0 0 0 1px #dce8f9,var(--ga-glass-light)!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead) {
+  background:var(--ga-glass-header)!important;
+  box-shadow:var(--ga-glass-light),inset 0 0 0 1px rgba(255,255,255,.55)!important;
+}
+/* Only known light content surfaces. Preserve semantic status, alert and
+   financial emphasis colours; do not flatten arbitrary .card descendants. */
+html body.ui-final.is-app #main-content .page-frame :is(.ga-panel,.ga-ref-card,.ga-home-panel,.ga-profile-card,.table-card,.campaign-detail-panel,.campaign-trend-card,.campaign-overview-card,.ga-cockpit-card,.ga-cockpit-next,.ga-wallet-reserved,.ga-wallet-nav,.ga-wallet-transactions,.pay-history,.ga-atlas-path-card,.ga-policy-aside-card,.ga-analysis-settings,.ga-analysis-consumption,.campaign-analytics-trend,.campaign-analytics-funnel,.campaign-analytics-spend):not(.ga-signature-managed-status,.ga-feature,.is-error,.is-warning,.is-success) {
+  background:var(--ga-glass-surface)!important;
+  border-color:var(--ga-glass-edge)!important;
+  box-shadow:var(--ga-glass-light),var(--ga-glass-depth)!important;
+}
+html body.ui-final.is-app #main-content .page-frame .ga-wallet-balance {
+  background:radial-gradient(ellipse at 12% 65%,rgba(207,227,255,.72),transparent 65%),var(--ga-glass-strong)!important;
+  border-color:var(--ga-glass-edge)!important;
+  box-shadow:var(--ga-glass-light),var(--ga-glass-depth)!important;
+}
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-kpi {
+  background:var(--ga-glass-surface)!important;
+  border-color:var(--ga-glass-edge)!important;
+  box-shadow:var(--ga-glass-light),var(--ga-glass-depth)!important;
+}
+/* Navigation and secondary buttons: reflective rim, not heavy glow. */
+html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-signature-detail-tabs,.portfolio-range) {
+  background:var(--ga-glass-strong)!important;
+  border-color:var(--ga-glass-edge)!important;
+  box-shadow:var(--ga-glass-light)!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav)>a[aria-current="page"],
+html body.ui-final.is-app #main-content .page-frame .ga-signature-detail-tabs button[aria-selected="true"] {
+  background:linear-gradient(145deg,#e2edff,#eff5ff)!important;
+  box-shadow:var(--ga-glass-light)!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.btn-ghost,.btn-secondary,.ga-ref-secondary):not(:disabled):not([aria-disabled="true"]):not(.btn-danger) {
+  background:var(--ga-glass-strong)!important;
+  border-color:#d4dfed!important;
+  box-shadow:var(--ga-glass-light)!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.btn-ghost,.btn-secondary,.ga-ref-secondary):not(:disabled):not([aria-disabled="true"]):not(.btn-danger):hover {
+  background:#eaf1fc!important;
+  border-color:#b9cce6!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.btn-primary,.ga-ref-primary,.gw-primary,.campaigns-filter__btn--apply):not(:disabled):not([aria-disabled="true"]) {
+  background:linear-gradient(155deg,#286ce1,#1755c4)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.23),0 2px 6px rgba(23,91,212,.12)!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.btn-primary,.ga-ref-primary,.gw-primary,.campaigns-filter__btn--apply):not(:disabled):not([aria-disabled="true"]):hover {
+  background:#124bb5!important;
+}
+/* Input interiors and tabular data remain near-opaque for contrast. */
+html body.ui-final.is-app #main-content .page-frame :is(.field,.campaigns-filter__field) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),select,textarea):not([aria-invalid="true"]):not(:disabled):not([readonly]) {
+  background-color:#fcfdff!important;
+  box-shadow:inset 0 1px 2px rgba(26,49,85,.035)!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.data-table,.ga-signature-table,.ga-ref-table) th {
+  background:#edf3fa!important;
+}
+html body.ui-final.is-app dialog.ui-dialog {
+  background:var(--ga-glass-strong)!important;
+  border-color:var(--ga-glass-edge)!important;
+  box-shadow:var(--ga-glass-light),var(--ga-glass-popup)!important;
+}
+html body.ui-final.is-app dialog.ui-dialog::backdrop {
+  background:rgba(22,39,65,.43);
+}
+html body.ui-final.is-app [data-ga-atlas-shell] .topbar-account-menu {
+  background:var(--ga-glass-strong)!important;
+  border-color:var(--ga-glass-edge)!important;
+  box-shadow:var(--ga-glass-light),var(--ga-glass-popup)!important;
+}
+/* Native blur only on isolated overlay surfaces, never on a card, table,
+   sidebar, or ancestor of a positioned menu. No expensive nested blur. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  @media(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    html body.ui-final.is-app dialog.ui-dialog::backdrop {
+      -webkit-backdrop-filter:blur(4px);
+      backdrop-filter:blur(4px);
+    }
+    html body.ui-final.is-app [data-ga-atlas-shell] .topbar-account-menu {
+      -webkit-backdrop-filter:blur(var(--ga-glass-blur)) saturate(115%);
+      backdrop-filter:blur(var(--ga-glass-blur)) saturate(115%);
+    }
+  }
+}
+/* Touch, reduced transparency and high contrast: retain a solid fallback. */
+@media(max-width:900px),(hover:none),(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  body.ui-final.is-app {
+    --ga-glass-surface:linear-gradient(145deg,#fff,#f8fbff);
+    --ga-glass-strong:#fff;
+    --ga-glass-header:linear-gradient(115deg,#e4edfa,#f6f8fd);
+    --ga-glass-depth:0 2px 8px rgba(35,65,112,.045);
+  }
+  html body.ui-final.is-app [data-ga-atlas-shell] .topbar-account-menu,
+  html body.ui-final.is-app dialog.ui-dialog::backdrop {
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  body.ui-final.is-app {
+    --ga-glass-surface:#fff;
+    --ga-glass-header:#edf3fc;
+    --ga-glass-light:0 0 0 transparent;
+    --ga-glass-depth:0 0 0 transparent;
+    --ga-glass-popup:0 2px 8px rgba(0,0,0,.12);
+  }
+  html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>main#main-content {
+    background:#f3f6fa!important;
+  }
+}
+@media(forced-colors:active) {
+  body.ui-final.is-app {
+    --ga-glass-surface:Canvas;
+    --ga-glass-strong:Canvas;
+    --ga-glass-header:Canvas;
+    --ga-glass-edge:CanvasText;
+    --ga-glass-light:none;
+    --ga-glass-depth:none;
+    --ga-glass-popup:none;
+  }
+  html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>main#main-content,
+  html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar.sidebar--premium {
+    background:Canvas!important;
+  }
+  html body.ui-final.is-app #main-content .page-frame :is(.btn-primary,.ga-ref-primary,.gw-primary,.campaigns-filter__btn--apply,.btn-ghost,.btn-secondary,.ga-ref-secondary):not(:disabled):not([aria-disabled="true"]) {
+    background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important;box-shadow:none!important;
+  }
+  html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-link[aria-current="page"],
+  html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav)>a[aria-current="page"],
+  html body.ui-final.is-app #main-content .page-frame .ga-signature-detail-tabs button[aria-selected="true"] {
+    background:Highlight!important;color:HighlightText!important;box-shadow:none!important;
+  }
+}

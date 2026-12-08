@@ -1,0 +1,3 @@
+# Frosted glass workspace
+
+A scoped, CSS-only enhancement for authenticated GramAds workspaces. Image-free ambient gradients and light reflective surfaces on headings, cards, KPI, finance, navigation and shell. Form controls, status colours and data text stay legible. Native backdrop blur is limited to desktop account popover and modal backdrop; never applied to table or card ancestors. Mobile, reduced-motion/transparency, higher contrast and forced-colour fallbacks are included. No JavaScript, database, API or public-site changes. Existing icon contract remains last. Browser regression coverage updated for the image-free gradient canvas and glass fallbacks. Deployment and visual verification are separate.

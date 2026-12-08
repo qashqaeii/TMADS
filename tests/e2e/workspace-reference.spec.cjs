@@ -605,7 +605,7 @@ test('workspace finishing layer keeps headers quiet and primary action unique',a
       const visual=await heading.evaluate(el=>({bg:getComputedStyle(el).backgroundImage,canvas:getComputedStyle(document.querySelector('#main-content')).backgroundImage}));
       expect(visual.bg).toContain('linear-gradient');
       expect(visual.bg).not.toContain('url(');
-      expect(visual.canvas).toBe('none');
+      expect(visual.canvas).not.toContain('url(');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
       if(route==='/campaigns/'){
         await expect(page.locator('.campaigns-table__tools .ga-campaign-create')).toHaveCount(0);
@@ -622,5 +622,32 @@ test('workspace finishing layer keeps headers quiet and primary action unique',a
         }
       }
     }
+  }
+});
+
+test('glass workspace keeps content unfiltered and respects reduced motion',async({page})=>{
+  test.skip(!users.customer.every(Boolean),'Requires disposable local customer credentials');
+  await login(page,users.customer);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [375,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/app/');
+    await expect(page.locator('.ga-ref-kpi').first()).toBeVisible();
+    const result=await page.evaluate(()=>{
+      const kpi=document.querySelector('.ga-ref-kpi');
+      const menu=document.querySelector('.topbar-account-menu');
+      const style=getComputedStyle(kpi);
+      const links=[...document.querySelectorAll('link[rel=stylesheet]')].map(e=>e.href);
+      return {kpiBg:style.backgroundImage,kpiFilter:style.backdropFilter||'none',
+        menuFilter:getComputedStyle(menu).backdropFilter||'none',
+        hasGlass:links.some(e=>e.includes('gramads-workspace-glass.css')),
+        last:links.at(-1),overflow:document.documentElement.scrollWidth>innerWidth+2};
+    });
+    expect(result.hasGlass).toBe(true);
+    expect(result.last).toContain('gramads-icon-system.css');
+    expect(result.kpiBg).toContain('linear-gradient');
+    expect(result.kpiFilter).toBe('none');
+    expect(result.menuFilter).toBe('none');
+    expect(result.overflow).toBe(false);
   }
 });
