@@ -8,7 +8,7 @@
 {% block content %}
 <div class="app-stack finance-page ui-finance pay-wallet ga-wallet-workspace ga-atlas-finance ga-atlas-wallet">
 {% url 'finance:topup' as topup_url %}
-<header class="gw-hero ga-artwork-hero"><div class="gw-heading"><span class="gw-icon">{% include "includes/lucide_icon.html" with name="wallet" size="md" %}</span><div><h1>کیف پول</h1><p>مدیریت اعتبار و گردش مالی در یک نگاه</p></div></div><a class="gw-primary" href="{{ topup_url }}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a><img class="ga-hero-artwork" src="{% static 'img/dashboard/wallet.webp' %}" alt="" aria-hidden="true" width="160" height="96" decoding="async"></header>
+<header class="gw-hero ga-artwork-hero"><div class="gw-heading"><span class="gw-icon">{% include "includes/lucide_icon.html" with name="wallet" size="md" %}</span><div><h1>کیف پول</h1><p>مدیریت اعتبار و گردش مالی در یک نگاه</p></div></div><a class="gw-primary" href="{{ topup_url }}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a></header>
 {% include "finance/includes/atlas_finance_nav.html" %}
 <div class="ga-atlas-finance-section"><h2>خلاصه اعتبار</h2><span>همه مبالغ به تومان</span></div>
 <section class="ga-wallet-summary ga-signature-wallet-summary" aria-label="خلاصه کیف پول">
