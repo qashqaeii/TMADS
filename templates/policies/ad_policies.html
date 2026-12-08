@@ -2,6 +2,8 @@
 {% load static core_filters %}
 {% block page_title %}{{ intro.title }}{% endblock %}
 {% block container_class %}container-wide{% endblock %}
+{% block body_class %}{{ block.super }} ga-policy-premium{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-policy-premium.css' %}?v=1">{% endblock %}
 {% block content %}
 <div class="policy-center app-stack ui-policy-center ga-policy-workspace" data-policy-center>
   <header class="ga-policy-hero ga-signature-heading ga-signature-policy-heading" aria-labelledby="policy-hero-title">
@@ -14,19 +16,20 @@
         <p class="ga-policy-hero__lead">{{ intro.subtitle }}</p>
       </div>
     </div>
+    <a class="gp-hero-action" href="{% url 'campaigns:list' %}">{% include "includes/lucide_icon.html" with name="megaphone" size="sm" %} مشاهده کمپین‌ها</a>
   </header>
   <ul class="ga-policy-hero__stats ga-signature-policy-summary" aria-label="نمای کلی راهنما">
       <li>
-        <strong>{{ categories|length|persian_digits }}</strong>
-        <span>موضوع اصلی</span>
+        <span class="gp-stat-icon">{% include "includes/lucide_icon.html" with name="book-open" size="md" %}</span><div><strong>{{ categories|length|persian_digits }}</strong>
+        <span>موضوع اصلی</span></div>
       </li>
       <li>
-        <strong>{{ faq|length|persian_digits }}</strong>
-        <span>سوال متداول</span>
+        <span class="gp-stat-icon">{% include "includes/lucide_icon.html" with name="message-circle" size="md" %}</span><div><strong>{{ faq|length|persian_digits }}</strong>
+        <span>سوال متداول</span></div>
       </li>
       <li>
-        <strong>تلگرام</strong>
-        <span>مرجع نهایی</span>
+        <span class="gp-stat-icon">{% include "includes/lucide_icon.html" with name="shield-check" size="md" %}</span><div><strong>تلگرام</strong>
+        <span>مرجع نهایی</span></div>
       </li>
   </ul>
 
@@ -73,7 +76,7 @@
 
         <div class="policy-accordion ga-policy-accordion">
           {% for cat in categories %}
-          <details class="policy-accordion__item ga-policy-topic" id="policy-{{ cat.id }}" {% if forloop.first %}open{% endif %}>
+          <details class="policy-accordion__item ga-policy-topic" id="policy-{{ cat.id }}">
             <summary class="policy-accordion__head ga-policy-topic__summary">
               <span class="ga-policy-topic__symbol" aria-hidden="true">
                 {% if cat.id == "text" %}{% include "includes/lucide_icon.html" with name="type" size="md" %}
@@ -138,7 +141,7 @@
         <div class="ga-policy-faq__list">
           {% for item in faq %}
           <details class="ga-policy-faq__item">
-            <summary>{{ item.q }}</summary>
+            <summary><span>{{ item.q }}</span><span class="gp-faq-toggle" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chevron-down" size="sm" %}</span></summary>
             <p>{{ item.a }}</p>
           </details>
           {% endfor %}
@@ -161,7 +164,7 @@
             </a>
           </li>
           {% endfor %}
-        </ul>
+        <li><a href="#policy-faq-title"><span>سوالات متداول</span>{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}</a></li></ul>
       </nav>
 
       <section class="policy-sources ga-policy-aside-card">
@@ -205,6 +208,11 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openHashTarget);
   else openHashTarget();
   window.addEventListener("hashchange", openHashTarget);
+  document.querySelectorAll("[data-policy-center] a[href^='#']").forEach(function(link) {
+    link.addEventListener("click", function() {
+      if (window.location.hash === link.getAttribute("href")) openHashTarget();
+    });
+  });
 })();
 </script>
 {% endblock %}

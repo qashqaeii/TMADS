@@ -1,0 +1,56 @@
+/* Policy help center: scoped final layer, preserves policy content and native details. */
+html body.ga-policy-premium .app-content{background:linear-gradient(145deg,#f6f8fc,#edf3fc)!important}
+html body.ga-policy-premium .ga-policy-workspace{gap:14px!important;max-width:none!important}
+html body.ga-policy-premium .ga-policy-workspace .ga-policy-hero{position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px!important;min-height:100px!important;border:1px solid #dfe8f8!important;border-radius:14px!important;background:linear-gradient(110deg,#e8edff,#e1efff 48%,#f1f5ff)!important}
+.ga-policy-premium .ga-policy-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:url("../img/dashboard/hero-reference.svg") 29% center/auto 115% no-repeat;opacity:.72;pointer-events:none}
+html body.ga-policy-premium .ga-policy-hero__main{display:flex!important;align-items:center;gap:13px;min-width:0}
+html body.ga-policy-premium .ga-policy-hero__mark{display:grid!important;place-items:center;flex:none;width:48px;height:48px;border-radius:13px;background:#ffffffa8;color:#1465e5;border:1px solid #d0e0fb}
+.ga-policy-premium .ga-policy-hero h1{font-size:clamp(1.15rem,2vw,1.65rem)!important;margin:0 0 5px!important;color:#101c35;line-height:1.55}
+.ga-policy-premium .ga-policy-hero__lead{margin:0!important;color:#52637c!important;font-size:.85rem!important}
+.gp-hero-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;padding:10px 15px;border-radius:10px;background:linear-gradient(135deg,#238af8,#0754db);color:white!important;font-weight:700;font-size:.8rem;text-decoration:none!important;box-shadow:0 4px 10px #175ad31a}
+html body.ga-policy-premium .ga-policy-hero__stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;margin:0!important;padding:0!important;list-style:none}
+html body.ga-policy-premium .ga-policy-hero__stats li{display:flex!important;align-items:center;justify-content:flex-start!important;gap:12px;padding:12px 15px!important;min-height:80px!important;border:1px solid #e0e7f2!important;border-radius:13px!important;background:radial-gradient(ellipse at 0% 100%,#e0ebff,transparent 70%),white!important}
+html body.ga-policy-premium .ga-policy-hero__stats li:nth-child(2){background:radial-gradient(ellipse at 0% 100%,#eee5fc,transparent 70%),white!important}
+html body.ga-policy-premium .ga-policy-hero__stats li:nth-child(3){background:radial-gradient(ellipse at 0% 100%,#e1f4ed,transparent 70%),white!important}
+.gp-stat-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#e8f1ff;color:#1766d9;flex:none}
+.ga-policy-hero__stats li:nth-child(2) .gp-stat-icon{background:#f0e9fb;color:#7952c7}
+.ga-policy-hero__stats li:nth-child(3) .gp-stat-icon{background:#e5f5ee;color:#138261}
+.ga-policy-premium .ga-policy-hero__stats li div{display:grid;gap:3px}
+.ga-policy-premium .ga-policy-hero__stats strong{font-size:1.25rem!important;color:#132039}
+.ga-policy-premium .ga-policy-hero__stats li div>span{font-size:.76rem;color:#59677c}
+html body.ga-policy-premium .ga-policy-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(230px,27%)!important;align-items:start!important;gap:14px!important}
+.ga-policy-premium .ga-policy-main,.ga-policy-premium .ga-policy-aside{min-width:0;display:grid;gap:12px!important}
+html body.ga-policy-premium .ga-policy-aside{position:static!important;top:auto!important}
+html body.ga-policy-premium .ga-policy-main>section,html body.ga-policy-premium .ga-policy-aside-card{padding:15px!important;border:1px solid #e0e7f1!important;border-radius:14px!important;background:#fff!important;box-shadow:0 3px 12px #203b6805!important}
+.ga-policy-premium .ga-policy-section-head,.ga-policy-premium .ga-policy-aside-card__head{margin:0 0 12px!important}
+.ga-policy-premium .ga-policy-section-head h2,.ga-policy-premium .ga-policy-aside-card h2{font-size:1rem!important;margin:0!important}
+.ga-policy-premium .ga-policy-kicker{font-size:.72rem!important;margin:0 0 3px!important;color:#2163b3!important}
+html body.ga-policy-premium .ga-policy-principles{display:grid;gap:7px!important;margin:0!important;padding:0!important}
+html body.ga-policy-premium .ga-policy-principles li{display:flex;align-items:center;gap:10px;padding:9px 11px!important;min-height:0!important;border:1px solid #e6edf7!important;border-radius:10px!important;background:#f7faff!important}
+.ga-policy-premium .ga-policy-principles__index{display:grid;place-items:center;width:29px;height:29px;flex:none;border-radius:8px;background:#e6efff;color:#185bc0}
+.ga-policy-premium .ga-policy-principles p{margin:0!important;line-height:1.9;font-size:.82rem!important}
+.ga-policy-premium .ga-policy-legal-note{font-size:.76rem!important;line-height:1.9;margin:11px 0 0!important;padding-top:10px!important}
+html body.ga-policy-premium .ga-policy-topic,html body.ga-policy-premium .ga-policy-faq__item{border:1px solid #e1e8f2!important;border-radius:11px!important;background:#fff!important;overflow:hidden;scroll-margin-top:100px}
+.ga-policy-premium .ga-policy-accordion,.ga-policy-premium .ga-policy-faq__list{display:grid;gap:8px!important}
+html body.ga-policy-premium .ga-policy-topic__summary{display:flex!important;align-items:center;gap:11px;padding:11px!important;min-height:0!important;cursor:pointer}
+.ga-policy-premium .ga-policy-topic__symbol{display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:10px;background:#eaf2ff;color:#1963d3}
+.ga-policy-premium .ga-policy-topic__copy{flex:1;min-width:0;display:grid;gap:4px}
+.ga-policy-premium .ga-policy-topic__copy strong{font-size:.9rem!important}
+.ga-policy-premium .ga-policy-topic__copy small{font-size:.75rem!important;line-height:1.8}
+.ga-policy-premium :is(.ga-policy-topic__chevron,.gp-faq-toggle){display:grid;place-items:center;width:28px;height:28px;flex:none;color:#64748b;border-radius:8px;background:#f1f5fa;transition:transform .18s}
+.ga-policy-premium details[open]>.ga-policy-topic__summary .ga-policy-topic__chevron,.ga-policy-premium details[open]>summary .gp-faq-toggle{transform:rotate(180deg)}
+.ga-policy-premium details[open]>summary{background:#f5f8ff!important}
+.ga-policy-premium .ga-policy-topic__body{padding:12px!important}
+.ga-policy-premium .ga-policy-faq__item summary{display:flex!important;align-items:center;justify-content:space-between;gap:10px;list-style:none;padding:10px 12px!important;cursor:pointer;font-size:.84rem!important}
+.ga-policy-premium summary::-webkit-details-marker{display:none}
+.ga-policy-premium .ga-policy-faq__item p{padding:0 12px 12px!important;margin:0!important;line-height:1.9}
+.ga-policy-premium .ga-policy-toc{display:grid;gap:4px!important;padding:0!important;margin:0!important}
+.ga-policy-premium .ga-policy-toc a{padding:8px 10px!important;border-radius:8px!important;background:#f5f8fc!important}
+.ga-policy-premium .ga-policy-toc a:hover,.ga-policy-premium summary:hover{background:#eaf2ff!important}
+.ga-policy-premium .ga-policy-source-links a{padding:8px 0!important;font-size:.78rem!important}
+html body.ga-policy-premium .ga-policy-aside-card--cta{background:linear-gradient(145deg,#fff,#eaf2ff)!important}
+.ga-policy-premium :is(a,summary):focus-visible{outline:2px solid #1766e8;outline-offset:3px}
+.ga-policy-premium #policy-faq-title{scroll-margin-top:100px}
+@media(max-width:850px){html body.ga-policy-premium .ga-policy-layout{grid-template-columns:minmax(0,1fr)!important}.ga-policy-premium .ga-policy-aside{grid-template-columns:repeat(2,minmax(0,1fr))}.ga-policy-premium .ga-policy-hero:before{opacity:.2}}
+@media(max-width:560px){html body.ga-policy-premium .ga-policy-hero{flex-wrap:wrap;padding:13px!important}.ga-policy-premium .ga-policy-hero__stats{gap:5px!important}.ga-policy-premium .ga-policy-hero__stats li{flex-direction:column;align-items:flex-start!important;padding:8px!important;gap:5px!important}.gp-stat-icon{width:30px;height:30px}.ga-policy-premium .ga-policy-aside{grid-template-columns:1fr}.ga-policy-premium .ga-policy-examples{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){.ga-policy-premium *{scroll-behavior:auto!important;transition:none!important}}
