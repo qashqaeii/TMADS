@@ -1,3 +1,48 @@
+{% load static %}
+<style>
+html body .app-content:has(.ga-atlas-personal){padding:0 20px 20px!important;background:linear-gradient(145deg,#f3f7ff,#edf1fa)!important}
+html body .app-content:has(.ga-atlas-personal) .page-frame{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body .app-content .ga-atlas-personal{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px!important;align-content:start}
+html body .ga-atlas-personal>.ga-personal-hero{box-sizing:border-box;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;min-height:110px!important;margin:0!important;padding:14px 20px!important;border:0!important;border-radius:0!important;background:url("{% static 'img/dashboard/hero-reference.svg' %}") left center/65% 100% no-repeat,linear-gradient(100deg,#e9f1ff,#eff3fd)!important}
+html body .ga-atlas-personal .ga-personal-hero__lead{display:flex;align-items:center;gap:12px;min-width:0}
+html body .ga-atlas-personal .ga-personal-hero__icon{display:grid;place-items:center;flex:none;width:52px;height:52px;border:1px solid #c8d9ff;border-radius:13px;background:#e6eeff;color:#0961ff}
+html body .ga-atlas-personal .ga-personal-hero h1{font-size:clamp(1.35rem,2.1vw,1.9rem)!important;font-weight:800!important;line-height:1.4!important;color:#111b34!important;margin:0!important}
+html body .ga-atlas-personal .ga-personal-hero p{font-size:.88rem!important;color:#52637c!important;margin:4px 0 0!important;line-height:1.7}
+html body .ga-atlas-personal .ga-personal-hero .btn{flex:none}
+html body .ga-atlas-personal .ga-atlas-personal-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;padding:5px!important;margin:0!important;border:1px solid #e0e7f2!important;background:#fff!important;border-radius:12px!important;overflow:visible!important}
+html body .ga-atlas-personal .ga-atlas-personal-nav>a{display:flex!important;align-items:center;justify-content:center;gap:7px;min-height:40px;min-width:0;padding:8px 5px!important;border-radius:8px!important;white-space:normal!important;text-align:center;font-size:.84rem!important;text-decoration:none}
+html body .ga-atlas-personal .ga-atlas-personal-nav>a[aria-current=page]{color:#095dec!important;background:#e8f1ff!important;font-weight:700!important}
+html body .ga-atlas-personal :is(.ga-profile-card,.ga-panel,.ga-feature,.ga-notifications__stream,.ga-signature-sms-layout>.card){border:1px solid #e0e7f2!important;border-radius:14px!important;background:#fff!important;box-shadow:0 4px 16px #4167a00d!important;min-width:0}
+html body .ga-atlas-personal :is(.ga-profile-card__head,.ga-panel-head,.ga-notifications__meta){min-height:0!important;padding:14px 16px!important;gap:8px!important}
+html body .ga-atlas-personal :is(.ga-profile-card__head,.ga-panel-head,.ga-notifications__meta,.ui-form-intro) h2{font-size:1rem!important;color:#111b34!important;line-height:1.6!important;margin:0!important}
+html body .ga-atlas-personal :is(.ga-profile-card__head,.ga-panel-head,.ui-form-intro) p{font-size:.8rem!important;color:#59677c!important;margin:4px 0 0!important}
+html body .ga-atlas-personal .btn-primary{background:linear-gradient(155deg,#2695ff,#0756e9 74%)!important;border:1px solid #1769f5!important;border-radius:9px!important;min-height:40px}
+html body .ga-atlas-personal .ga-signature-sms-status{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important}
+html body .ga-atlas-personal .ga-signature-sms-status>div{display:grid;gap:7px;padding:14px 16px!important;background:linear-gradient(140deg,#fff,#edf4ff)!important;border:1px solid #e0e7f2!important;border-radius:12px!important;min-width:0;overflow-wrap:anywhere}
+html body .ga-atlas-personal .ga-signature-sms-layout{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important;align-items:stretch!important}
+html body .ga-atlas-personal .ga-signature-sms-layout>.card{padding:16px!important;gap:12px!important}
+html body .ga-atlas-personal .ga-signature-sms-layout input{min-height:42px;border:1px solid #d5dfed!important;border-radius:9px!important;width:100%;min-width:0}
+html body .ga-atlas-personal .ga-signature-sms-layout form{margin:0!important}
+html body .ga-atlas-personal .ga-notify-list{margin:0!important;padding:0!important;list-style:none}
+html body .ga-atlas-personal .ga-notify-item{display:flex!important;align-items:flex-start!important;gap:12px!important;padding:12px 16px!important;min-height:0!important;margin:0!important;border:0!important;border-bottom:1px solid #e9edf4!important;background:#fff!important;position:relative}
+html body .ga-atlas-personal .ga-notify-item.is-unread{background:#f7faff!important}
+html body .ga-atlas-personal .ga-notify-item__accent{display:none!important}
+html body .ga-atlas-personal .ga-notify-item__icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#eaf2ff;color:#1766e8}
+html body .ga-atlas-personal .ga-notify-item__body{flex:1;min-width:0}
+html body .ga-atlas-personal .ga-notify-item__top{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+html body .ga-atlas-personal .ga-notify-item__body p{margin:4px 0!important;font-size:.83rem;color:#52637c;overflow-wrap:anywhere}
+html body .ga-atlas-personal .ga-notify-item__body time{font-size:.75rem;color:#64748b}
+html body .ga-atlas-personal .ga-notify-item__badge{font-size:.72rem;color:#095dec;background:#e8f1ff;border-radius:6px;padding:2px 6px}
+html body .ga-atlas-personal .ga-help-layout{display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)!important;gap:14px!important;align-items:start!important}
+html body .ga-atlas-personal .ga-help-aside{display:grid;gap:14px!important;min-width:0}
+html body .ga-atlas-personal .ga-help-aside .ga-feature{padding:16px!important;background:linear-gradient(145deg,#fff,#edf4ff)!important}
+html body .ga-atlas-personal .ui-empty{padding:24px 16px!important;min-height:0!important}
+html body .ga-atlas-personal :is(a,button,input):focus-visible{outline:2px solid #1766e8;outline-offset:2px}
+html body.ga-profile-premium .ga-profile-card--security .ga-profile-card__head{flex:0 0 auto!important;min-height:0!important}
+html body.ga-profile-premium .ga-profile-password-form{align-content:start!important;flex:0 0 auto!important;gap:12px!important}
+@media(max-width:850px){html body .ga-atlas-personal .ga-help-layout,html body .ga-atlas-personal .ga-signature-sms-layout{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:560px){html body .app-content:has(.ga-atlas-personal){padding:0 12px 16px!important}html body .ga-atlas-personal>.ga-personal-hero{min-height:0!important;flex-wrap:wrap;padding:14px 12px!important;background:linear-gradient(100deg,#e9f1ff,#eff3fd)!important}html body .ga-atlas-personal .ga-personal-hero__icon{width:40px;height:40px}html body .ga-atlas-personal .ga-atlas-personal-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body .ga-atlas-personal .ga-atlas-personal-nav>a{min-height:44px}html body .ga-atlas-personal .ga-signature-sms-status{grid-template-columns:minmax(0,1fr)}}
+</style>
 <nav class="ga-atlas-personal-nav" aria-label="بخش‌های حساب و پشتیبانی">
   <a href="{% url 'accounts:profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="user" size="sm" %} پروفایل و امنیت</a>
   <a href="{% url 'accounts:mobile_settings' %}" {% if request.resolver_match.url_name == 'mobile_settings' %}aria-current="page"{% endif %}>{% include "includes/lucide_icon.html" with name="smartphone" size="sm" %} تنظیمات پیامک</a>
