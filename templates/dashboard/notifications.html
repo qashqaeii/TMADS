@@ -4,9 +4,9 @@
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
 <div class="app-stack ui-notifications ga-notifications ga-notifications--minimal ga-atlas-personal ga-atlas-notifications">
-  <header class="ga-notifications__hero ga-signature-heading ga-page-head">
-    <div class="ga-notifications__lead">
-      <span class="ga-notifications__symbol" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="bell" size="md" %}</span>
+  <header class="ga-personal-hero">
+    <div class="ga-personal-hero__lead">
+      <span class="ga-personal-hero__icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="bell" size="md" %}</span>
       <div>
         <h1>اعلان‌ها</h1>
         <p>به‌روزرسانی کمپین‌ها و پیام‌های حساب</p>
@@ -17,7 +17,7 @@
       {% csrf_token %}
       <button class="btn btn-ghost btn-sm" type="submit">
         {% include "includes/lucide_icon.html" with name="check-check" size="sm" %}
-        علامت‌گذاری همه به‌عنوان خوانده‌شده
+        خواندن همه اعلان‌ها
       </button>
     </form>
     {% endif %}
