@@ -1,20 +1,20 @@
 {% extends "app_shell.html" %}
 {% load core_filters static %}
-{% block body_class %}{{ block.super }} ga-wallet-reference ga-finance-reference{% endblock %}
-{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-wallet-reference.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/gramads-finance-reference.css' %}?v=1">{% endblock %}
+{% block body_class %}{{ block.super }} ga-wallet-reference ga-finance-reference ga-finance-finish{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-wallet-reference.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/gramads-finance-reference.css' %}?v=2">{% endblock %}
 {% block page_title %}بازپرداخت{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
 <div class="app-stack ga-wallet-workspace finance-page ui-finance ga-refunds-workspace ga-atlas-finance ga-atlas-refunds">
-<header class="gw-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="refresh-cw" size="md" %}</span><div><h1>بازپرداخت</h1><p>ثبت درخواست و پیگیری بازگشت اعتبار سفارش</p></div></div><a class="gw-primary" href="{% url 'finance:topup' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a></header>
+<header class="gw-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="refresh-cw" size="md" %}</span><div><h1>بازپرداخت</h1><p>ثبت درخواست و پیگیری بازگشت اعتبار سفارش</p></div></div><a class="gw-primary" href="{% url 'finance:wallet' %}">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} کیف پول</a></header>
 {% include "finance/includes/atlas_finance_nav.html" %}
-<div class="ga-atlas-refund-notice" role="note">{% include "includes/lucide_icon.html" with name="info" size="md" %}<div><strong>بازگشت اعتبار به کیف پول</strong><p>در صورت تأیید درخواست، اعتبار رزروشده سفارش به کیف پول بازمی‌گردد؛ این فرآیند واریز وجه به حساب بانکی نیست.</p></div></div>
+<div class="ga-atlas-refund-notice" role="note"><span class="gf-notice-icon">{% include "includes/lucide_icon.html" with name="info" size="md" %}</span><div><strong>بازگشت اعتبار به کیف پول</strong><p>در صورت تأیید درخواست، اعتبار رزروشده سفارش به کیف پول بازمی‌گردد؛ این فرآیند واریز وجه به حساب بانکی نیست.</p></div></div>
 <div class="ga-split ga-signature-refund-layout"><section class="ga-panel ga-signature-refund-form">
   <header class="ga-panel-head"><div class="ga-panel-title"><span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="rotate-ccw" size="md" %}</span><div><h2 id="refund-form-heading">ثبت درخواست بازپرداخت</h2><p>سفارش واجد شرایط و دلیل درخواست را مشخص کنید.</p></div></div></header>
   <form method="post" class="finance-form" aria-labelledby="refund-form-heading">{% csrf_token %}<div class="ga-panel-body form-stack">
     <div class="field">
       <label for="refund-order">سفارش</label>
-      <select id="refund-order" name="order_id" required{% if not order_choices %} aria-describedby="refund-no-orders"{% endif %}>
+      <select id="refund-order" name="order_id" required {% if not order_choices %}disabled{% endif %}{% if not order_choices %} aria-describedby="refund-no-orders"{% endif %}>
         <option value="">انتخاب کنید</option>
         {% for oid, label in order_choices %}
         <option value="{{ oid }}">{{ label }}</option>
@@ -23,10 +23,10 @@
         {% endfor %}
       </select>
     </div>
-    <div class="field"><label for="refund-reason">دلیل درخواست</label><textarea id="refund-reason" name="reason" rows="3" required aria-describedby="refund-reason-help"></textarea><p id="refund-reason-help" class="field-help">دلیل بازپرداخت سفارش را توضیح دهید. اطلاعات کارت بانکی را وارد نکنید.</p></div>
-    {% if not order_choices %}<p class="ga-inline-note ga-signature-inline-note" id="refund-no-orders">{% include "includes/gramads_workspace_icon.html" with name="info" %}<span>در حال حاضر سفارش واجد شرایط بازپرداخت ندارید.</span></p>{% endif %}</div><footer class="ga-panel-foot"><small class="muted">ثبت درخواست به معنی تأیید نیست.</small><button class="btn btn-primary" type="submit" {% if not order_choices %}disabled{% endif %}>ثبت درخواست</button></footer>
+    <div class="field"><label for="refund-reason">دلیل درخواست</label><textarea id="refund-reason" name="reason" rows="2" placeholder="دلیل درخواست خود را بنویسید…" {% if not order_choices %}disabled{% endif %} required aria-describedby="refund-reason-help"></textarea><p id="refund-reason-help" class="field-help">دلیل بازپرداخت سفارش را توضیح دهید. اطلاعات کارت بانکی را وارد نکنید.</p></div>
+    {% if not order_choices %}<p class="ga-inline-note ga-signature-inline-note" id="refund-no-orders">{% include "includes/gramads_workspace_icon.html" with name="info" %}<span>در حال حاضر سفارش واجد شرایط بازپرداخت ندارید.</span></p>{% endif %}</div><footer class="ga-panel-foot"><small class="muted">ثبت درخواست به معنی تأیید نیست.</small><button class="btn btn-primary" type="submit" {% if not order_choices %}disabled{% endif %}>{% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %} ثبت درخواست</button></footer>
   </form>
-</section><aside class="ga-panel ga-signature-process"><header class="ga-panel-head"><h2>روند بررسی بازپرداخت</h2></header><div class="ga-panel-body"><ol class="ga-steps ga-signature-steps"><li><span>۱</span><div><strong>ثبت درخواست</strong><p>انتخاب سفارش واجد شرایط و ثبت دلیل.</p></div></li><li><span>۲</span><div><strong>بررسی مالی</strong><p>وضعیت سفارش و اعتبار رزروشده بررسی می‌شود.</p></div></li><li><span>۳</span><div><strong>اعلام نتیجه</strong><p>وضعیت نهایی را در فهرست درخواست‌ها دنبال کنید.</p></div></li></ol></div><footer class="ga-panel-foot"><a class="btn btn-ghost btn-sm" href="{% url 'support:list' %}">{% include "includes/gramads_workspace_icon.html" with name="headphones" size="sm" %} ارتباط با پشتیبانی</a></footer></aside></div>
+</section><aside class="ga-panel ga-signature-process"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/lucide_icon.html" with name="clock" size="md" %}</span><h2>روند بررسی بازپرداخت</h2></div></header><div class="ga-panel-body"><ol class="ga-steps ga-signature-steps"><li><span>۱</span><div><strong>ثبت درخواست</strong><p>انتخاب سفارش واجد شرایط و ثبت دلیل.</p></div></li><li><span>۲</span><div><strong>بررسی مالی</strong><p>وضعیت سفارش و اعتبار رزروشده بررسی می‌شود.</p></div></li><li><span>۳</span><div><strong>اعلام نتیجه</strong><p>وضعیت نهایی را در فهرست درخواست‌ها دنبال کنید.</p></div></li></ol></div><footer class="ga-panel-foot"><a class="btn btn-ghost btn-sm" href="{% url 'support:list' %}">{% include "includes/gramads_workspace_icon.html" with name="headphones" size="sm" %} ارتباط با پشتیبانی</a></footer></aside></div>
 <section class="ga-panel ga-data-panel">
   <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="refresh-cw" %}</span><h2>درخواست‌های من</h2></div><small class="muted">{{ refunds|length|format_count }} درخواست اخیر</small></header>
   {% if refunds %}

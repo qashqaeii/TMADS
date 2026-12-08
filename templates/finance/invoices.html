@@ -1,27 +1,28 @@
 {% extends "app_shell.html" %}
 {% load core_filters static %}
-{% block body_class %}{{ block.super }} ga-wallet-reference ga-finance-reference{% endblock %}
-{% block final_page_styles %}<link rel="stylesheet" href="{% static 'css/gramads-wallet-reference.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/gramads-finance-reference.css' %}?v=1">{% endblock %}
+{% block body_class %}{{ block.super }} ga-wallet-reference ga-finance-reference ga-finance-finish{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-wallet-reference.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/gramads-finance-reference.css' %}?v=2">{% endblock %}
 {% block page_title %}فاکتورها{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
 <div class="app-stack ga-wallet-workspace finance-page ui-finance ga-invoices-workspace ga-atlas-finance ga-atlas-invoices">
 {% url 'finance:wallet' as wallet_url %}
-<header class="gw-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="file-text" size="md" %}</span><div><h1>فاکتورها</h1><p>سوابق مالی و جزئیات فاکتورهای صادرشده</p></div></div><a class="gw-primary" href="{% url 'finance:topup' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a></header>
+<header class="gw-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="file-text" size="md" %}</span><div><h1>فاکتورها</h1><p>سوابق مالی و جزئیات فاکتورهای صادرشده</p></div></div><a class="gw-primary" href="{% url 'finance:wallet' %}">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} کیف پول</a></header>
 {% include "finance/includes/atlas_finance_nav.html" %}
+<section class="gf-invoice-summary" aria-label="خلاصه فاکتورها"><div class="gf-overview-tile"><span class="gf-tile-icon">{% include "includes/lucide_icon.html" with name="file-text" size="md" %}</span><div><small>فاکتورهای اخیر</small><strong>{{ invoices|length|format_count }}</strong></div></div><div class="gf-overview-tile gf-overview-tile--guide"><span class="gf-tile-icon">{% include "includes/lucide_icon.html" with name="shield-check" size="md" %}</span><div><strong>سوابق مالی در یک نگاه</strong><small>جزئیات هر پرداخت را از طریق فاکتور مربوطه بررسی کنید.</small></div></div></section>
 <article class="ga-panel ga-data-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" %}</span><div><h2>فاکتورهای حساب</h2><p>سوابق مالی و رسیدهای قابل پیگیری</p></div></div><small class="muted">{{ invoices|length|format_count }} فاکتور اخیر</small></header>
 {% if invoices %}
   <div class="table-wrap ga-signature-table-region" tabindex="0" role="region" aria-label="فاکتورهای حساب">
     <table class="data-table ui-finance-table ga-signature-table">
       <caption class="sr-only">فاکتورهای حساب</caption>
-      <thead><tr><th scope="col">شماره</th><th scope="col">شرح</th><th scope="col">مبلغ (تومان)</th><th scope="col">تاریخ</th><th scope="col"><span class="sr-only">عملیات</span></th></tr></thead>
+      <thead><tr><th scope="col">شماره</th><th scope="col">شرح</th><th scope="col">مبلغ (تومان)</th><th scope="col">تاریخ</th><th scope="col">جزئیات</th></tr></thead>
       <tbody>
       {% for inv in invoices %}
       <tr>
         <td><div class="ga-row-identity"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" %}</span><div><strong><a href="{% url 'finance:invoice_detail' inv.id %}"><bdi>{{ inv.invoice_number }}</bdi></a></strong></div></div></td>
         <td dir="auto">{{ inv.description|default:"—" }}</td>
         <td class="tabnums ga-atlas-ledger-amount"><bdi>{{ inv.amount_irr|irr_to_toman|format_irr }}</bdi></td>
-        <td><time datetime="{{ inv.created_at|date:'c' }}">{{ inv.created_at|jalali_datetime }}</time></td><td><a class="btn btn-ghost btn-sm" href="{% url 'finance:invoice_detail' inv.id %}" aria-label="مشاهده فاکتور {{ inv.invoice_number }}">مشاهده</a></td>
+        <td><time datetime="{{ inv.created_at|date:'c' }}">{{ inv.created_at|jalali_datetime }}</time></td><td><a class="btn btn-ghost btn-sm gf-invoice-action" href="{% url 'finance:invoice_detail' inv.id %}" aria-label="مشاهده فاکتور {{ inv.invoice_number }}">مشاهده {% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}</a></td>
       </tr>
       {% endfor %}
       </tbody>

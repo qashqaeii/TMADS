@@ -65,3 +65,55 @@ html body.ga-finance-reference .ga-wallet-workspace .ga-signature-table{width:10
 .ga-finance-reference :is(input,textarea,select,button,a):focus-visible{outline:2px solid #0961ff;outline-offset:2px}
 @media(max-width:850px){html body.ga-finance-reference .ga-wallet-workspace :is(.pay-checkout-grid,.ga-signature-refund-layout){grid-template-columns:minmax(0,1fr)!important}.ga-finance-reference .ga-signature-table{min-width:560px}}
 @media(max-width:520px){html body.ga-finance-reference .ga-wallet-workspace :is(.pay-checkout-form,.pay-summary-card){padding:12px!important}.ga-finance-reference .pay-rail li{flex-direction:column;text-align:center;flex:1}.ga-finance-reference .pay-rail li::after{display:none!important}.ga-finance-reference .pay-rail small{display:none}.ga-finance-reference .ga-wallet-workspace .ga-panel-foot{flex-wrap:wrap}.ga-finance-reference .ga-wallet-workspace .gw-hero{min-height:88px}}
+
+/* Final invoice/refund composition. Scope excludes checkout and ledger. */
+html body.ga-finance-finish .app-main .app-content,html body.ga-finance-finish .app-content{background:linear-gradient(145deg,#f3f6fe,#edf2fb)!important;padding:0 20px 20px!important}
+html body.ga-finance-finish .ga-wallet-workspace{gap:12px!important;margin:0!important;padding:0!important}
+html body.ga-finance-finish .ga-wallet-workspace .gw-hero{min-height:94px!important;margin:0!important;border-radius:0 0 12px 12px;padding:12px 20px!important}
+html body.ga-finance-finish .gw-icon{display:grid!important;place-items:center!important;width:48px;height:48px;background:#e6eeff!important;border:1px solid #cbdcff!important;border-radius:12px!important;color:#0961ff}
+html body.ga-finance-finish .ga-wallet-workspace .ga-atlas-finance-nav{margin:0!important;padding:5px!important}
+html body.ga-finance-finish .ga-wallet-workspace .ga-panel-head{padding:11px 15px!important;min-height:0!important;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ga-finance-finish .ga-panel-title{display:flex;align-items:center;gap:9px}
+.ga-finance-finish .ga-panel-title :is(.ga-symbol,.ui-target-symbol){width:34px!important;height:34px!important;display:grid;place-items:center;background:#eaf2ff!important;border-radius:9px;color:#0961ff;flex:none}
+.ga-finance-finish .ga-panel-head h2{font-size:.98rem!important;line-height:1.55;font-weight:800}
+.ga-finance-finish .ga-panel-head p{font-size:.73rem!important;margin:2px 0 0!important}
+.gf-invoice-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+.gf-overview-tile{min-width:0;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:76px;border:1px solid #e1e7f2;border-radius:13px;background:radial-gradient(ellipse at 0% 100%,#e0ebff,transparent 65%),#fff}
+.gf-overview-tile--guide{background:radial-gradient(ellipse at 0% 100%,#e6f4f1,transparent 65%),#fff}
+.gf-tile-icon,.gf-notice-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#e8f1ff;color:#0961ff;flex:none}
+.gf-overview-tile--guide .gf-tile-icon{background:#e5f4ed;color:#16865d}
+.gf-overview-tile div{display:grid;gap:3px;min-width:0}
+.gf-overview-tile small{font-size:.76rem;color:#68738a}
+.gf-overview-tile strong{font-size:1.2rem;color:#111b34;font-weight:800}
+.gf-overview-tile--guide strong{font-size:.88rem}
+html body.ga-finance-finish .ga-wallet-workspace .ga-signature-table-region{margin:0 12px 12px!important}
+html body.ga-finance-finish .ga-invoices-workspace .ga-signature-table{table-layout:fixed!important}
+.ga-finance-finish .ga-invoices-workspace th:nth-child(1){width:27%}
+.ga-finance-finish .ga-invoices-workspace th:nth-child(2){width:25%}
+.ga-finance-finish .ga-invoices-workspace th:nth-child(3){width:17%}
+.ga-finance-finish .ga-invoices-workspace th:nth-child(4){width:19%}
+.ga-finance-finish .ga-invoices-workspace th:nth-child(5){width:12%}
+html body.ga-finance-finish .ga-invoices-workspace .ga-signature-table :is(td,th){text-align:start!important;padding:10px!important}
+.ga-finance-finish .ga-invoices-workspace .ga-row-identity{display:flex;align-items:center;gap:8px;min-width:0}
+.ga-finance-finish .ga-invoices-workspace .ga-row-identity .ga-symbol{display:grid;place-items:center;width:32px;height:32px;background:#eaf2ff;color:#0961ff;border-radius:8px;flex:none}
+.ga-finance-finish .ga-invoices-workspace .ga-row-identity a{font-size:.76rem;overflow-wrap:anywhere}
+.ga-finance-finish .gf-invoice-action{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+html body.ga-finance-finish .ga-wallet-workspace .ga-atlas-refund-notice{padding:9px 13px!important;min-height:0!important;background:linear-gradient(110deg,#f6f9ff,#eaf2ff)!important}
+.ga-finance-finish .ga-atlas-refund-notice p{margin:2px 0 0!important}
+html body.ga-finance-finish .ga-wallet-workspace .ga-signature-refund-layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;align-items:stretch!important;gap:12px!important}
+.ga-finance-finish .ga-signature-process{display:flex;flex-direction:column;background:radial-gradient(ellipse at 0% 100%,#e5efff,transparent 65%),#fff!important}
+.ga-finance-finish .ga-signature-process .ga-panel-body{flex:1}
+html body.ga-finance-finish .ga-signature-refund-form .ga-panel-body{padding:12px 14px!important;gap:9px!important}
+.ga-finance-finish .finance-form .field{display:grid;gap:4px!important;margin:0!important}
+html body.ga-finance-finish .finance-form textarea{height:76px!important;min-height:76px!important}
+.ga-finance-finish .finance-form :is(select,textarea):disabled{background:#f2f5fa!important;cursor:not-allowed}
+.ga-finance-finish .ga-signature-process .ga-steps{gap:12px!important;margin:0!important}
+.ga-finance-finish .ga-signature-process .ga-steps li{align-items:flex-start!important}
+.ga-finance-finish .ga-signature-process .ga-steps li>span{border-radius:9px!important}
+.ga-finance-finish .ga-signature-process .ga-panel-foot{margin-top:auto}
+html body.ga-finance-finish .ga-wallet-workspace .ui-empty{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px!important;padding:16px!important;min-height:100px!important}
+.ga-finance-finish .ui-empty__icon{display:grid;place-items:center;width:38px;height:38px;background:#e8f1ff;color:#0961ff;border-radius:11px}
+.ga-finance-finish .ui-empty h2{font-size:.88rem!important;margin:0!important}
+.ga-finance-finish .ui-empty p{margin:0!important;font-size:.73rem!important}
+@media(max-width:850px){html body.ga-finance-finish .ga-wallet-workspace .ga-signature-refund-layout{grid-template-columns:minmax(0,1fr)!important}html body.ga-finance-finish .ga-invoices-workspace .ga-signature-table{min-width:680px!important}}
+@media(max-width:520px){html body.ga-finance-finish .app-content{padding:0 10px 12px!important}.gf-invoice-summary{grid-template-columns:1fr}.ga-finance-finish .gw-hero{flex-wrap:wrap}.ga-finance-finish .gw-heading{min-width:0}}
