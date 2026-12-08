@@ -2,7 +2,7 @@
 html body.ga-account-reference-page .app-main .app-content{background:linear-gradient(145deg,#f3f7ff,#edf1fa)!important}
 html body .ga-account-reference{--ar-ink:#111b34;--ar-muted:#59677e;--ar-line:#e0e8f4;--ar-shadow:0 4px 16px #4167a00d;display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px!important;min-width:0}
 html body .ga-account-reference :is(h1,h2,h3,p){overflow-wrap:anywhere}
-html body .ga-account-reference>.dash-header{margin:0!important;padding:14px 20px!important;min-height:96px!important;border:1px solid var(--ar-line)!important;border-radius:16px!important;background:linear-gradient(110deg,#e7efff,#f1f5ff)!important;display:flex;align-items:center}
+html body .ga-account-reference>.dash-header{margin:0!important;padding:14px 20px!important;min-height:96px!important;border:1px solid var(--ar-line)!important;border-radius:16px!important;background:url("../img/dashboard/hero-reference.svg") left center/52% 100% no-repeat,linear-gradient(110deg,#e7efff,#f1f5ff)!important;display:flex;align-items:center}
 html body .ga-account-reference .dash-header h1{font-size:clamp(1.3rem,2vw,1.8rem)!important;color:var(--ar-ink)!important;font-weight:800}
 html body .ga-account-reference .dash-header .page-sub{color:var(--ar-muted)!important;font-size:.84rem;margin:4px 0 0!important}
 html body .ga-account-reference .ga-page-heading-icon{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#e1edff;color:#1264ef;border:1px solid #d3e2fc}
@@ -66,7 +66,7 @@ html body.ui-final.is-app.ga-workspace-next.ga-account-reference-page [data-ga-a
 html body.ga-account-reference-page .app-content .page-frame{max-width:none!important;width:100%!important;padding:0!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference{gap:14px!important;align-content:start;margin:0!important}
 .ga-account-reference *, .ga-account-reference *::before,.ga-account-reference *::after{box-sizing:border-box}
-html body.ui-final.ga-account-reference-page .ga-ar-hero{display:flex;align-items:center;min-height:110px;padding:12px 20px;margin:0;background:linear-gradient(100deg,#e9f1ff,#eff3fd);border:0;border-radius:0}
+html body.ui-final.ga-account-reference-page .ga-ar-hero{display:flex;align-items:center;min-height:110px;padding:12px 20px;margin:0;background:url("../img/dashboard/hero-reference.svg") left center/74% 100% no-repeat,linear-gradient(100deg,#e9f1ff,#eff3fd);border:0;border-radius:0}
 .ga-ar-hero-copy{display:flex;align-items:center;gap:12px;min-width:0}
 .ga-ar-hero-icon{display:grid;place-items:center;flex:none;width:49px;height:49px;background:#e6eeff;color:#0961ff;border:1px solid #cbdcff;border-radius:12px}
 html body.ui-final.ga-account-reference-page .ga-ar-hero h1{font-size:clamp(1.35rem,1.9vw,1.8rem)!important;font-weight:800!important;line-height:1.4;margin:0;color:#111b34}
@@ -75,7 +75,7 @@ html body.ui-final.ga-account-reference-page .ga-account-reference .ga-atlas-acc
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-atlas-account-nav a[aria-current=page]{background:#dce7ff!important;color:#075bff!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference :is(.ga-panel,.ga-atlas-path-card,.ga-feature,.card){border-radius:14px!important;border:1px solid #dfe7f5!important;box-shadow:0 3px 12px #4167a00b!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-atlas-path-card{position:relative;isolation:isolate;overflow:hidden;padding:15px 18px!important;gap:12px!important;background:linear-gradient(145deg,#fff,#f8faff)!important;min-height:158px!important}
-.ga-atlas-path-card::after,.ga-ar-resource::after,.ga-ar-steps::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:40%;background:radial-gradient(ellipse at 20% 100%, #dceaff, transparent 70%);pointer-events:none;opacity:.8}
+.ga-atlas-path-card::after,.ga-ar-resource::after,.ga-ar-steps::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:40%;background:url("../img/dashboard/account-wave.svg") center bottom/100% 100% no-repeat;pointer-events:none;opacity:.8}
 .ga-atlas-path-card:first-child::after,.ga-ar-resource:last-child::after{filter:hue-rotate(35deg)}
 html body.ui-final.ga-account-reference-page .ga-refined-path-label{font-size:1.05rem!important;color:#111b34!important;gap:9px!important}
 .ga-refined-path-label>svg{color:#0961ff}
@@ -94,7 +94,7 @@ html body.ui-final.ga-account-reference-page .ga-ar-managed-grid{display:grid!im
 .ga-ar-managed-grid>.ga-ar-capabilities{grid-column:2;grid-row:1}
 .ga-ar-managed-grid>.ga-managed-request{grid-column:1;grid-row:2}
 .ga-ar-managed-grid>.ga-ar-steps{grid-column:2;grid-row:2}
-html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status{position:relative;isolation:isolate;overflow:hidden;min-height:150px!important;background:url("../img/dashboard/account-connection.webp") left 20px center/112px auto no-repeat,radial-gradient(ellipse at 10% 110%,#315fa4,transparent 58%),linear-gradient(120deg,#173b73,#101f3c)!important;padding:16px 18px!important;padding-inline-end:140px!important;border:0!important;align-self:stretch}
+html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status{position:relative;isolation:isolate;overflow:hidden;min-height:150px!important;background:url("../img/dashboard/detail-telegram-glass.svg") left 20px center/112px auto no-repeat,radial-gradient(ellipse at 10% 110%,#315fa4,transparent 58%),linear-gradient(120deg,#173b73,#101f3c)!important;padding:16px 18px!important;padding-inline-end:140px!important;border:0!important;align-self:stretch}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status :is(h2,p,small,span,strong,bdi){color:#fff!important;opacity:1!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status .ga-symbol{background:#ffffff18!important;color:#fff!important}
 html body.ui-final.ga-account-reference-page .ga-managed-request>.ga-panel-body{gap:10px 14px!important}
@@ -102,7 +102,7 @@ html body.ui-final.ga-account-reference-page .ga-managed-request :is(.ga-ar-opti
 html body.ui-final.ga-account-reference-page .ga-ar-steps{position:relative;isolation:isolate;overflow:hidden;align-self:stretch}
 html body.ui-final.ga-account-reference-page .ga-ar-steps .ga-steps{display:grid;gap:18px!important}
 html body.ui-final.ga-account-reference-page .ga-ar-gated-grid{grid-template-columns:minmax(0,2.7fr) minmax(0,1fr)!important;align-items:stretch!important}
-html body.ui-final.ga-account-reference-page .ga-signature-gated-state{padding:20px!important;min-height:255px!important;background:linear-gradient(145deg,#fff,#f8faff)!important;gap:10px!important}
+html body.ui-final.ga-account-reference-page .ga-signature-gated-state{padding:20px!important;min-height:255px!important;background:url("../img/dashboard/account-wave.svg") center bottom/100% 55% no-repeat,linear-gradient(145deg,#fff,#f8faff)!important;gap:10px!important}
 .ga-ar-access-art{display:block;width:112px;height:94px;object-fit:contain}
 .ga-ar-resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 html body.ui-final.ga-account-reference-page .ga-ar-resource{position:relative;isolation:isolate;overflow:hidden;min-height:112px;padding:14px;display:grid;grid-template-columns:40px 1fr;align-items:center;gap:8px}
@@ -141,7 +141,7 @@ html body.ui-final.ga-account-reference-page .ga-account-reference .ga-ar-connec
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-atlas-connected-panel>.ga-panel-body{min-height:0!important;padding:10px 14px!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-atlas-connect-panel>.ga-panel-body>p{font-size:.8rem!important;line-height:1.85!important;margin:0!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-ar-managed-grid{grid-template-rows:auto auto!important;gap:12px!important;align-items:start!important}
-html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status{min-height:0!important;height:auto!important;align-self:stretch!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:8px!important;padding:14px 16px!important;padding-inline-end:110px!important;background:url("../img/dashboard/account-connection.webp") left 16px center/82px auto no-repeat,linear-gradient(120deg,#e9f1ff,#f7f9ff)!important;border:1px solid #dce6f8!important}
+html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status{min-height:0!important;height:auto!important;align-self:stretch!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:8px!important;padding:14px 16px!important;padding-inline-end:110px!important;background:url("../img/dashboard/detail-telegram-glass.svg") left 16px center/82px auto no-repeat,linear-gradient(120deg,#e9f1ff,#f7f9ff)!important;border:1px solid #dce6f8!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status :is(h2,p,small,span,strong,bdi){color:#111b34!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status :is(small,p){color:#536178!important;font-size:.8rem!important;line-height:1.75!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status h2{font-size:1.3rem!important;margin:3px 0!important}
@@ -191,7 +191,7 @@ html body.ui-final.ga-account-reference-page .ga-account-reference .ga-account-m
 .ga-account-managed-note>summary::after{content:"";width:8px;height:8px;border-inline-end:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 4px}
 .ga-account-managed-note[open]>summary::after{transform:rotate(225deg)}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-ar-managed-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:auto auto!important;align-items:start!important;gap:12px!important}
-html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status{min-height:0!important;gap:8px!important;padding:14px 16px!important;padding-inline-end:112px!important;background:url("../img/dashboard/account-connection.webp") left 16px center/82px auto no-repeat,linear-gradient(120deg,#e9f1ff,#f8faff)!important;justify-content:center!important}
+html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status{min-height:0!important;gap:8px!important;padding:14px 16px!important;padding-inline-end:112px!important;background:url("../img/dashboard/detail-telegram-glass.svg") left 16px center/82px auto no-repeat,linear-gradient(120deg,#e9f1ff,#f8faff)!important;justify-content:center!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-ar-status-label{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-signature-managed-status h2{font-size:1.25rem!important}
 html body.ui-final.ga-account-reference-page .ga-account-reference .ga-ar-capabilities .ga-facts li{padding:6px 0!important;line-height:1.5!important}

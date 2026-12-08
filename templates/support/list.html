@@ -8,7 +8,7 @@
 {% block content %}
 <div class="app-stack ui-support ga-help-workspace ga-atlas-personal ga-atlas-help">
 {% url 'support:create' as create_url %}
-<header class="ga-personal-hero ga-artwork-hero" aria-labelledby="gh-title"><div class="ga-personal-hero__lead"><span class="ga-personal-hero__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="headphones" size="md" %}</span><div><h1 id="gh-title">مرکز پشتیبانی</h1><p>ثبت درخواست، گفتگو و پیگیری پاسخ‌ها</p></div></div><a class="btn btn-primary" href="{{ create_url }}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} تیکت جدید</a></header>
+<header class="ga-personal-hero" aria-labelledby="gh-title"><div class="ga-personal-hero__lead"><span class="ga-personal-hero__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="headphones" size="md" %}</span><div><h1 id="gh-title">مرکز پشتیبانی</h1><p>ثبت درخواست، گفتگو و پیگیری پاسخ‌ها</p></div></div><a class="btn btn-primary" href="{{ create_url }}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} تیکت جدید</a></header>
 {% include "accounts/includes/atlas_personal_nav.html" %}
 <div class="ga-split ga-help-layout"><section class="ga-panel ga-signature-ticket-panel">
 <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="message-square" size="md" %}</span><div><h2>درخواست‌های شما</h2><p>سوابق گفتگو و وضعیت رسیدگی</p></div></div><small class="muted">{{ tickets|length|format_count }} تیکت</small></header>

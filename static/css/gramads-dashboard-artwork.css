@@ -1,30 +1,8 @@
-/* Shared dashboard header background. Keep artwork aspect ratio intact; blend
-   the illustration on the left into a calm reading surface on the RTL right. */
-html body #main-content .page-frame :is(.ga-artwork-hero,.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead){
-  background-color:#eaf1ff!important;
-  background-image:url("../img/dashboard/headerbanner.webp?v=3")!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-  min-height:88px;
+/* Shared, quiet page heading surface; card artwork remains independent. */
+html body #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead){
+ background:#edf3fc linear-gradient(110deg,#e1ecfb 0%,#edf3fc 48%,#f6f8fd 100%) no-repeat center / 100% 100%!important;
 }
-html body #main-content .page-frame :is(.ga-artwork-hero,.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead) h1{color:#152642!important}
-html body #main-content .page-frame :is(.ga-artwork-hero,.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead) p{color:#45516a!important}
+html body #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead) h1{color:#152642!important}
+html body #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead) p{color:#45516a!important}
 html body #main-content .page-frame .ops-lead :is(.ops-lead__eyebrow,.ops-lead__meta){color:#344866!important}
 html body #main-content .page-frame .ga-cockpit-header::before{background:none!important}
-html body #main-content .page-frame .ga-hero-artwork{display:none!important}
-html body .ga-artwork-hero{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px}
-html body .ga-artwork-hero>:is(.ga-ref-heading-copy,.gw-heading,.ga-ar-hero-copy,.ga-personal-hero__lead,.gh-reference-heading){min-width:0;flex:1 1 auto}
-html body :is(.ga-ref-wallet-art,.gw-wallet-art,.gf-balance-art,.ga-ar-access-art,.ga-ar-empty-art){object-fit:contain;object-position:center;border-radius:10px;transition:transform 300ms cubic-bezier(.2,.7,.2,1),filter 300ms ease}
-html body .ga-ar-empty-art{width:104px;height:80px}
-@media(max-width:600px){
- html body #main-content .page-frame :is(.ga-artwork-hero,.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead){
- background-image:linear-gradient(90deg,rgba(234,241,255,.12),rgba(234,241,255,.94) 76%),url("../img/dashboard/headerbanner.webp?v=3")!important;
- background-position:center,15% center!important;
- background-size:100% 100%,auto 100%!important;
- background-size:100% 100%,auto 100%!important;
- }
- html body .ga-artwork-hero{flex-wrap:wrap;gap:8px}
- html body .ga-artwork-hero>:is(a,form,button){max-width:100%}
-}
-@media(prefers-reduced-motion:reduce){html body :is(.ga-ref-wallet-art,.gw-wallet-art,.gf-balance-art,.ga-ar-access-art,.ga-ar-empty-art){transition:none!important;animation:none!important}}

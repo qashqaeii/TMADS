@@ -4,7 +4,7 @@ html body .app-main:has(.ga-detail-reference) main.app-content{background:radial
 html body .ga-detail-reference.ga-workbench{gap:10px!important;max-width:none!important;container-type:inline-size}
 html body .ga-detail-reference .ui-breadcrumb{margin:0!important;padding:0 2px!important;font-size:.76rem}
 html body .ga-detail-reference .ga-cockpit-header{position:relative;isolation:isolate;min-height:100px;padding:12px 18px!important;border-radius:20px!important;border:1px solid #e0e9fa!important;background:linear-gradient(115deg,#e4e6ff,#e2f0ff 35%,#edf4ff 70%,#dfebfc)!important;box-shadow:0 4px 16px #2b518409!important}
-.ga-detail-reference .ga-cockpit-header::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:180px;background:linear-gradient(90deg, #dceaff, transparent);opacity:.95;border-radius:20px;pointer-events:none}
+.ga-detail-reference .ga-cockpit-header::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:180px;background:url("../img/dashboard/hero-reference.svg") 43% center/650px 122px no-repeat;opacity:.95;border-radius:20px;pointer-events:none}
 html body .ga-detail-reference .ga-cockpit-actions{padding-inline-end:140px;gap:7px;flex-shrink:1}
 html body .ga-detail-reference .ga-cockpit-title-line h1{font-size:clamp(1.15rem,2vw,1.7rem)!important;color:#111c33;font-weight:800}
 html body .ga-detail-reference .ga-cockpit-symbol{width:53px;height:53px;flex-basis:53px;background:linear-gradient(145deg,#fff,#dcecff);color:#0879ce;border:1px solid #e1edfc;border-radius:15px;box-shadow:0 4px 10px #377bc411}
@@ -58,7 +58,7 @@ html body .ga-detail-reference.ga-workbench{gap:8px!important}
 html body .ga-detail-reference .ui-breadcrumb{min-height:0!important;line-height:1.5!important;margin:0!important}
 html body .ga-detail-reference .ga-cockpit-header{min-height:88px!important;padding:10px 14px!important;border-radius:16px!important}
 html body .ga-detail-reference .ga-cockpit-actions{padding-inline-end:105px;gap:6px}
-.ga-detail-reference .ga-cockpit-header::before{width:125px;background:url("../img/dashboard/account-connection.webp") center/contain no-repeat;inset:0 auto 0 6px}
+.ga-detail-reference .ga-cockpit-header::before{width:125px;background:url("../img/dashboard/detail-telegram-glass.svg") center/contain no-repeat;inset:0 auto 0 6px}
 html body .ga-detail-reference .ga-cockpit-title-line h1{font-size:clamp(1.05rem,1.65vw,1.5rem)!important}
 html body .ga-detail-reference .ga-cockpit-symbol{width:46px;height:46px;flex-basis:46px}
 html body .ga-detail-reference .campaign-kpi-ribbon__head{margin:0 0 4px!important;min-height:0!important}
@@ -90,7 +90,7 @@ html body .ga-detail-reference .campaign-overview-facts__row,html body .ga-detai
 html body .ga-detail-reference .campaign-overview-facts__body{flex-wrap:wrap}
 html body .ga-detail-reference .campaign-overview-facts__link{max-width:100%;overflow-wrap:anywhere}
 html body .ga-detail-reference .ga-cockpit-next{isolation:isolate;min-height:0!important}
-.ga-detail-advice-art{position:absolute;inset:auto auto 8px 4px;width:78px;height:78px;background:url("../img/dashboard/audience-conversion.webp") center/contain no-repeat;pointer-events:none;z-index:-1}
+.ga-detail-advice-art{position:absolute;inset:auto auto 8px 4px;width:78px;height:78px;background:url("../img/dashboard/detail-advisor-glass.svg") center/contain no-repeat;pointer-events:none;z-index:-1}
 html body .ga-detail-reference .ga-cockpit-next p{padding-inline-end:65px}
 html body .ga-detail-reference .campaign-performance-badges{padding:8px 12px!important;margin:0!important;min-height:0!important;border-radius:14px!important}
 html body .ga-detail-reference .campaign-performance-badges__board-head{margin:0 0 4px!important;padding:0!important}
@@ -106,7 +106,7 @@ html body .ga-detail-reference .campaign-performance-badges__card{padding:6px 9p
 .ga-detail-reference :is(.ga-analysis-settings,.ga-analysis-consumption,#campaign-panel-analytics .campaign-analytics-trend,#campaign-panel-analytics .campaign-analytics-funnel,#campaign-panel-analytics .campaign-analytics-spend){background:linear-gradient(145deg,#fff,#f8faff)!important;border:1px solid #dfe8f7!important;border-radius:17px!important;padding:12px!important;box-shadow:0 5px 16px #2b51840c!important;min-width:0!important;min-height:0!important;margin:0!important}
 .ga-analysis-financial header h2{font-size:.98rem;margin:0;display:flex;align-items:center;gap:7px}.ga-analysis-financial header p{font-size:.72rem;color:#68758a;margin:4px 0 0}.ga-analysis-financial header{margin-bottom:8px}
 .ga-analysis-financial dl{margin:0;min-width:0}.ga-analysis-financial dl>div{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:8px 2px;border-bottom:1px solid #e8edf5;font-size:.76rem}.ga-analysis-financial dt{color:#65758a}.ga-analysis-financial dd{margin:0;font-weight:700;min-width:0}.ga-analysis-settings .btn{margin-top:8px;min-height:32px!important;font-size:.76rem}
-.ga-analysis-consumption-body{display:grid;grid-template-columns:minmax(0,1fr) 116px minmax(60px,.65fr);align-items:center;gap:12px}.ga-analysis-ring{width:116px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#1465ef var(--consumed),#e2edfb 0);padding:10px;display:grid;place-items:center}.ga-analysis-ring>div{background:#fbfdff;border-radius:50%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}.ga-analysis-ring strong{font-size:1.35rem;color:#152642}.ga-analysis-ring small{font-size:.67rem;color:#64758c}.ga-analysis-wallet-art{height:115px;background:url("../img/dashboard/wallet.webp") center/contain no-repeat}
+.ga-analysis-consumption-body{display:grid;grid-template-columns:minmax(0,1fr) 116px minmax(60px,.65fr);align-items:center;gap:12px}.ga-analysis-ring{width:116px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#1465ef var(--consumed),#e2edfb 0);padding:10px;display:grid;place-items:center}.ga-analysis-ring>div{background:#fbfdff;border-radius:50%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}.ga-analysis-ring strong{font-size:1.35rem;color:#152642}.ga-analysis-ring small{font-size:.67rem;color:#64758c}.ga-analysis-wallet-art{height:115px;background:url("../img/dashboard/wallet-reference.svg") center/contain no-repeat}
 .ga-detail-reference #campaign-panel-analytics .campaign-analytics-suite{display:flex!important;flex-direction:column!important;gap:10px!important}
 .ga-detail-reference #campaign-panel-analytics .campaign-analytics-suite__col{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;gap:10px!important;align-items:stretch}
 .ga-detail-reference #campaign-panel-analytics :is(.campaign-analytics-trend__head,.campaign-analytics-funnel__head,.campaign-analytics-spend__head){margin:0 0 7px!important;padding:0!important;border:0!important}

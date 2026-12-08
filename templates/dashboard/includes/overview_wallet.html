@@ -1,6 +1,6 @@
 {% load core_filters static %}
 <aside class="ga-ref-card ga-ref-wallet" aria-label="کیف پول">
 <header class="ga-ref-card-head"><div><h2 class="ga-ref-card-title">{% include "includes/lucide_icon.html" with name="wallet" size="md" %} کیف پول</h2><p class="ga-ref-subtitle">موجودی قابل استفاده</p></div></header>
-<div class="ga-ref-wallet-body"><img class="ga-ref-wallet-art" src="{% static 'img/dashboard/wallet.webp' %}" alt="" aria-hidden="true"><div class="ga-ref-wallet-balance"><bdi>{{ wallet.available_irr|irr_to_toman|format_irr }}</bdi><small>تومان</small>{% if wallet.reserved_irr %}<p>رزرو سفارش‌ها: {{ wallet.reserved_irr|irr_to_toman|format_irr }} تومان</p>{% endif %}</div></div>
+<div class="ga-ref-wallet-body"><img class="ga-ref-wallet-art" src="{% static 'img/dashboard/wallet-reference.svg' %}" alt="" aria-hidden="true"><div class="ga-ref-wallet-balance"><bdi>{{ wallet.available_irr|irr_to_toman|format_irr }}</bdi><small>تومان</small>{% if wallet.reserved_irr %}<p>رزرو سفارش‌ها: {{ wallet.reserved_irr|irr_to_toman|format_irr }} تومان</p>{% endif %}</div></div>
 <div class="ga-ref-wallet-actions"><a class="ga-ref-primary" href="{% url 'finance:topup' %}">{% include "includes/lucide_icon.html" with name="plus" size="sm" %} شارژ کیف پول</a><a class="ga-ref-secondary" href="{% url 'finance:wallet' %}">{% include "includes/lucide_icon.html" with name="list" size="sm" %} جزئیات</a></div>
 </aside>

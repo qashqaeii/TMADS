@@ -5,7 +5,7 @@ html body.ga-reference-dashboard .app-main .app-content .page-frame{max-width:no
 html body.ga-reference-dashboard .ga-ref-layout{display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px!important;align-content:start;margin:0!important;min-width:0;}
 .ga-ref-layout *, .ga-ref-layout *::before,.ga-ref-layout *::after{box-sizing:border-box}
 .ga-ref-layout :is(h1,h2,p){margin:0}
-html body.ga-reference-dashboard .ga-ref-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:110px!important;margin:0!important;padding:12px 20px!important;background:linear-gradient(100deg,#e9f1ff,#eff3fd)!important;border:0!important;border-radius:0!important;}
+html body.ga-reference-dashboard .ga-ref-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:110px!important;margin:0!important;padding:12px 20px!important;background:url("../img/dashboard/hero-reference.svg") left center/65% 100% no-repeat,linear-gradient(100deg,#e9f1ff,#eff3fd)!important;border:0!important;border-radius:0!important;}
 .ga-ref-heading-copy{display:flex;align-items:center;gap:12px;min-width:0}
 .ga-ref-heading-icon{width:53px;height:53px;display:grid;place-items:center;flex:none;border:1px solid #c8d9ff;border-radius:13px;background:#e6eeff;color:#0961ff}
 html body.ga-reference-dashboard .ga-ref-hero h1{font-size:clamp(1.35rem,2.1vw,1.9rem)!important;font-weight:800!important;color:var(--ref-ink)!important;line-height:1.4}
@@ -141,7 +141,7 @@ html body.ui-final.is-app.ga-workspace-next.ga-reference-dashboard [data-ga-atla
  background:radial-gradient(ellipse at 42% 0%,#e8effe 0%,transparent 55%),linear-gradient(145deg,#f5f7fc,#eef3fb)!important;
 }
 html body.ga-reference-dashboard .ga-ref-layout .ga-ref-hero{
- background-color:transparent!important;background-image:linear-gradient(90deg,#eff4fe00,#ecf2ff99)!important;
+ background-color:transparent!important;background-image:url("../img/dashboard/hero-reference.svg"),linear-gradient(90deg,#eff4fe00,#ecf2ff99)!important;
  border-radius:0 0 15px 15px!important;min-height:94px!important;
 }
 html body.ga-reference-dashboard .ga-ref-layout .ga-ref-hero h1{letter-spacing:-.025em;font-weight:800!important}

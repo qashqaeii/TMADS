@@ -7,7 +7,7 @@
 html body.ga-profile-premium .app-main .app-content{background:linear-gradient(145deg,#f3f7ff,#edf1fa)!important;padding:0 20px 20px!important}
 html body.ga-profile-premium .app-main .app-content .page-frame{max-width:none!important;width:100%!important;padding:0!important}
 html body.ga-profile-premium .ga-profile-page{display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px!important;margin:0!important;min-width:0;align-content:start}
-html body.ga-profile-premium .gp-profile-banner{display:flex;align-items:center;min-height:110px;padding:12px 20px;margin:0;border:0;border-radius:0;background:linear-gradient(100deg,#e9f1ff,#eff3fd)}
+html body.ga-profile-premium .gp-profile-banner{display:flex;align-items:center;min-height:110px;padding:12px 20px;margin:0;border:0;border-radius:0;background:url("{% static 'img/dashboard/hero-reference.svg' %}") left center/65% 100% no-repeat,linear-gradient(100deg,#e9f1ff,#eff3fd)}
 .gp-profile-heading{display:flex;align-items:center;gap:12px;min-width:0}.gp-profile-icon{display:grid;place-items:center;width:53px;height:53px;border:1px solid #c8d9ff;border-radius:13px;background:#e6eeff;color:#0961ff;flex:none}.gp-profile-heading h1{font-size:clamp(1.35rem,2.1vw,1.9rem)!important;color:#111b34;margin:0!important;font-weight:800;line-height:1.4}.gp-profile-heading p{margin:4px 0 0!important;color:#45516a;font-size:.88rem;line-height:1.7}
 html body.ga-profile-premium .ga-atlas-personal-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px!important;padding:5px!important;background:#fff;border:1px solid #e0e7f2;border-radius:12px;overflow:visible!important}.ga-profile-premium .ga-atlas-personal-nav a{min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 5px;text-align:center;white-space:normal!important;border-radius:8px;font-size:.84rem}.ga-profile-premium .ga-atlas-personal-nav a[aria-current=page]{background:#e8f1ff!important;color:#095dec!important;font-weight:700}
 html body.ga-profile-premium .ga-profile-layout{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:start!important;grid-template-areas:"identity security" "aside aside"!important}
@@ -27,7 +27,7 @@ html body.ga-profile-premium .ga-profile-fields{display:grid!important;grid-temp
 </style>{% endblock %}
 {% block content %}
 <div class="app-stack ui-account-page ga-profile-page ga-atlas-personal ga-atlas-profile" data-profile-page>
-  <header class="gp-profile-banner ga-personal-hero ga-artwork-hero"><div class="gp-profile-heading ga-personal-hero__lead"><span class="gp-profile-icon ga-personal-hero__icon">{% include "includes/lucide_icon.html" with name="user" size="md" %}</span><div><h1>پروفایل و تنظیمات حساب</h1><p>مدیریت اطلاعات شخصی، امنیت حساب و تنظیمات ارتباطی</p></div></div></header>
+  <header class="gp-profile-banner ga-personal-hero"><div class="gp-profile-heading ga-personal-hero__lead"><span class="gp-profile-icon ga-personal-hero__icon">{% include "includes/lucide_icon.html" with name="user" size="md" %}</span><div><h1>پروفایل و تنظیمات حساب</h1><p>مدیریت اطلاعات شخصی، امنیت حساب و تنظیمات ارتباطی</p></div></div></header>
   {% include "accounts/includes/atlas_personal_nav.html" %}
   <div class="ga-profile-layout{% if not telegram_bot_enabled %} gp-no-telegram{% endif %}">
     <form method="post" class="ga-profile-card ga-profile-card--identity" data-profile-identity-form id="profile-information">

@@ -3,7 +3,7 @@ html body:is(.ga-policy-premium,.ga-support-premium) .app-main .app-content{back
 html body:is(.ga-policy-premium,.ga-support-premium) .app-main .app-content .page-frame{max-width:none!important;width:100%!important;padding:0!important}
 html body:is(.ga-policy-premium,.ga-support-premium) :is(.ga-policy-workspace,.ga-help-workspace){display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px!important;margin:0!important;min-width:0;align-content:start}
 .gh-reference-hero,.gh-reference-hero *{box-sizing:border-box}
-html body:is(.ga-policy-premium,.ga-support-premium) .gh-reference-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:110px;padding:12px 20px;margin:0;background:linear-gradient(100deg,#e9f1ff,#eff3fd);border:0;border-radius:0}
+html body:is(.ga-policy-premium,.ga-support-premium) .gh-reference-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:110px;padding:12px 20px;margin:0;background:url("../img/dashboard/hero-reference.svg") left center/65% 100% no-repeat,linear-gradient(100deg,#e9f1ff,#eff3fd);border:0;border-radius:0}
 .gh-reference-heading{display:flex;align-items:center;gap:12px;min-width:0}
 .gh-reference-icon{width:53px;height:53px;display:grid;place-items:center;flex:none;border:1px solid #c8d9ff;border-radius:13px;background:#e6eeff;color:#0961ff}
 .gh-reference-icon svg{width:25px;height:25px}

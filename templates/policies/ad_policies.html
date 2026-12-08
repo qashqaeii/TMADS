@@ -6,7 +6,7 @@
 {% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-policy-premium.css' %}?v=2"><link rel="stylesheet" href="{% static 'css/gramads-help-reference.css' %}?v=1">{% endblock %}
 {% block content %}
 <div class="policy-center app-stack ui-policy-center ga-policy-workspace" data-policy-center>
-  <header class="gh-reference-hero ga-artwork-hero" aria-labelledby="gh-title"><div class="gh-reference-heading"><span class="gh-reference-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="shield-check" size="md" %}</span><div><h1 id="gh-title">{{ intro.title }}</h1><p>{{ intro.subtitle }}</p></div></div><a class="gh-reference-action" href="{% url 'campaigns:list' %}">{% include "includes/lucide_icon.html" with name="megaphone" size="sm" %} مشاهده کمپین‌ها</a></header>
+  <header class="gh-reference-hero" aria-labelledby="gh-title"><div class="gh-reference-heading"><span class="gh-reference-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="shield-check" size="md" %}</span><div><h1 id="gh-title">{{ intro.title }}</h1><p>{{ intro.subtitle }}</p></div></div><a class="gh-reference-action" href="{% url 'campaigns:list' %}">{% include "includes/lucide_icon.html" with name="megaphone" size="sm" %} مشاهده کمپین‌ها</a></header>
   <ul class="ga-policy-hero__stats ga-signature-policy-summary" aria-label="نمای کلی راهنما">
       <li>
         <span class="gp-stat-icon">{% include "includes/lucide_icon.html" with name="book-open" size="md" %}</span><div><strong>{{ categories|length|persian_digits }}</strong>
