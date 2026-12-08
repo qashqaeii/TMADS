@@ -169,3 +169,100 @@ html body.ui-final.is-app [data-ga-atlas-shell] .topbar-account-menu {
     background:Highlight!important;color:HighlightText!important;box-shadow:none!important;
   }
 }
+
+/* Optical glass v2: layered specular light, a crisp edge and restrained depth.
+   Keep the actual blur on leaf overlays so fixed actions and menus remain safe. */
+@media (forced-colors:none) and (prefers-contrast:no-preference) and (prefers-reduced-transparency:no-preference) {
+ body.ui-final.is-app {
+  --ga-glass-surface:linear-gradient(155deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.72) 42%,rgba(224,237,251,.48) 100%);
+  --ga-glass-strong:linear-gradient(160deg,rgba(255,255,255,.99),rgba(239,247,255,.83));
+  --ga-glass-header:linear-gradient(118deg,rgba(213,231,251,.92),rgba(249,252,255,.76) 48%,rgba(255,255,255,.95));
+  --ga-glass-edge:rgba(167,190,218,.56);
+  --ga-glass-light:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(161,187,220,.15);
+  --ga-glass-depth:0 1px 2px rgba(34,63,105,.04),0 6px 20px -9px rgba(35,65,112,.17);
+  --ga-glass-popup:0 2px 6px rgba(26,49,85,.07),0 18px 48px -8px rgba(26,49,85,.22);
+  --ga-glass-control:linear-gradient(180deg,rgba(255,255,255,.98),rgba(242,248,255,.80) 52%,rgba(228,239,252,.72));
+  --ga-glass-primary:linear-gradient(180deg,rgba(255,255,255,.20),transparent 48%),linear-gradient(150deg,#2465d4,#164cae);
+  --ga-glass-selected:linear-gradient(155deg,#f3f8ff 0%,#dceaff 100%);
+ }
+ html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>main#main-content {
+  background:radial-gradient(ellipse at 2% 2%,#d8e8f9,transparent 46%),radial-gradient(ellipse at 95% 35%,#e0edf9,transparent 52%),#f1f5fa!important;
+ }
+ html body.ui-final.is-app #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead) {
+  background:radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.68),transparent 65%),var(--ga-glass-header)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.82),inset 0 -1px 0 rgba(143,171,210,.24),0 4px 16px -10px rgba(37,76,129,.25)!important;
+ }
+ html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar.sidebar--premium {
+  background:linear-gradient(155deg,#fff 0%,#f7faff 48%,#eaf2fc 100%)!important;
+ }
+ html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>.topbar {
+  background:var(--ga-glass-strong)!important;
+  box-shadow:var(--ga-glass-light),0 3px 14px -9px rgba(26,49,85,.24)!important;
+ }
+ html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-link[aria-current="page"],
+ html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav)>a[aria-current="page"],
+ html body.ui-final.is-app #main-content .page-frame .ga-signature-detail-tabs button[aria-selected="true"],
+ html body.ui-final.is-app #main-content .page-frame .portfolio-range button[aria-pressed="true"] {
+  background:var(--ga-glass-selected)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(150,181,225,.46),0 2px 5px rgba(29,76,142,.07)!important;
+ }
+ /* Primary actions: optical highlight without sacrificing white-text contrast. */
+ html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog,.ga-ar-connect-dialog) :is(.btn-primary,.ga-ref-primary,.gw-primary,.gh-reference-action:not(.gh-reference-secondary),.campaigns-filter__btn--apply,.topbar-action--primary,.sidebar-foot__topup,.campaign-detail__action--primary,.campaigns-table__link-btn--primary):not(:disabled):not([aria-disabled="true"]):not(.btn-danger) {
+  background:var(--ga-glass-primary)!important;
+  border-color:#2055af!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(12,40,100,.22),0 3px 8px rgba(25,77,164,.17)!important;
+ }
+ html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog,.ga-ar-connect-dialog) :is(.btn-primary,.ga-ref-primary,.gw-primary,.gh-reference-action:not(.gh-reference-secondary),.campaigns-filter__btn--apply,.topbar-action--primary,.sidebar-foot__topup,.campaign-detail__action--primary,.campaigns-table__link-btn--primary):not(:disabled):not([aria-disabled="true"]):not(.btn-danger):hover {
+  background:linear-gradient(180deg,rgba(255,255,255,.15),transparent 55%),linear-gradient(150deg,#205bc3,#13449e)!important;
+  filter:none!important;
+ }
+ html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog,.ga-ar-connect-dialog) :is(.btn-ghost,.btn-secondary,.btn-quiet,.ga-ref-secondary,.gh-reference-secondary,.campaigns-filter__btn--clear,.campaign-detail__action:not(.campaign-detail__action--primary),.campaigns-table__link-btn:not(.campaigns-table__link-btn--primary)):not(:disabled):not([aria-disabled="true"]):not(.btn-danger):not(.btn-primary) {
+  background:var(--ga-glass-control)!important;
+  border-color:#c4d5e9!important;
+  box-shadow:var(--ga-glass-light),0 2px 5px rgba(36,67,108,.06)!important;
+ }
+ html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog,.ga-ar-connect-dialog) :is(.btn-ghost,.btn-secondary,.btn-quiet,.ga-ref-secondary,.gh-reference-secondary,.campaigns-filter__btn--clear,.campaign-detail__action:not(.campaign-detail__action--primary),.campaigns-table__link-btn:not(.campaigns-table__link-btn--primary)):not(:disabled):not([aria-disabled="true"]):not(.btn-danger):not(.btn-primary):hover {
+  background:linear-gradient(160deg,#fff,#e0edfc)!important;
+  border-color:#a8c0df!important;
+ }
+ html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog) :is(.btn,.ga-ref-primary,.ga-ref-secondary,.gw-primary,.gh-reference-action,.sidebar-foot__topup):not(:disabled):not([aria-disabled="true"]):active {
+  box-shadow:inset 0 2px 5px rgba(19,44,86,.19)!important;
+ }
+ /* Menus, popovers and dialogs receive stronger material separation. */
+ html body.ui-final.is-app :is(.exec-menu__panel,.row-actions__menu,.topbar-account-menu,dialog.ui-dialog,.ga-ar-connect-dialog) {
+  background:var(--ga-glass-strong)!important;
+  border-color:var(--ga-glass-edge)!important;
+  box-shadow:var(--ga-glass-light),var(--ga-glass-popup)!important;
+ }
+ html body.ui-final.is-app :is(.exec-menu__panel,.row-actions__menu,.topbar-account-menu) :is(a,button):not(:disabled):not([aria-disabled="true"]):hover {
+  background:var(--ga-glass-selected)!important;
+ }
+ html body.ui-final.is-app .toast-stack .toast:not(.toast-error,.toast-success,.toast-warning) {
+  background:var(--ga-glass-strong)!important;
+  box-shadow:var(--ga-glass-light),var(--ga-glass-popup)!important;
+ }
+ @media (min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+   html body.ui-final.is-app :is(.exec-menu__panel,.row-actions__menu,.topbar-account-menu) {
+    -webkit-backdrop-filter:blur(16px) saturate(135%);
+    backdrop-filter:blur(16px) saturate(135%);
+   }
+  }
+  html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog) :is(.btn,.ga-ref-primary,.ga-ref-secondary,.gw-primary,.gh-reference-action,.sidebar-foot__topup) {
+   transition:background-color 160ms ease,border-color 160ms ease,box-shadow 180ms ease!important;
+  }
+ }
+ @media(max-width:900px),(hover:none),(prefers-reduced-motion:reduce) {
+  body.ui-final.is-app {
+   --ga-glass-surface:linear-gradient(155deg,#fff,#edf4fc);
+   --ga-glass-strong:linear-gradient(160deg,#fff,#f1f6fc);
+   --ga-glass-header:linear-gradient(118deg,#e1edfa,#f9fbfe);
+   --ga-glass-control:linear-gradient(180deg,#fff,#eaf2fc);
+   --ga-glass-depth:0 2px 7px rgba(35,65,112,.07);
+  }
+  html body.ui-final.is-app :is(.exec-menu__panel,.row-actions__menu,.topbar-account-menu) {
+   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+ }
+}

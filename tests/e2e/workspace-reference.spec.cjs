@@ -651,3 +651,22 @@ test('glass workspace keeps content unfiltered and respects reduced motion',asyn
     expect(result.overflow).toBe(false);
   }
 });
+
+test('optical glass v2 preserves readable controls and leaf-only blur',async({page})=>{
+  test.skip(!users.customer.every(Boolean),'Requires disposable local customer credentials');
+  await login(page,users.customer);
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/app/');
+  const primary=page.locator('.ga-ref-hero .ga-ref-primary');
+  await expect(primary).toBeVisible();
+  expect(await primary.evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('linear-gradient');
+  expect(await primary.evaluate(el=>getComputedStyle(el).color)).toBe('rgb(255, 255, 255)');
+  await page.locator('.topbar-account').click();
+  const menu=page.locator('.topbar-account-menu');
+  await expect(menu).toBeVisible();
+  expect(await menu.evaluate(el=>getComputedStyle(el).backdropFilter||'none')).toBe('none');
+  await page.keyboard.press('Escape');
+  await expect(menu).not.toBeVisible();
+  expect(await page.locator('.ga-ref-card').first().evaluate(el=>getComputedStyle(el).backdropFilter||'none')).toBe('none');
+});

@@ -1,0 +1,3 @@
+# Optical glass v2
+
+Refines the existing authenticated workspace material system with layered highlights, translucent gradients, precise inset rims and component-specific shadows. Primary controls retain white text on dark blue; semantic danger/success states and glyph-only icon contract are preserved. Menus receive real blur only on capable desktop browsers with normal motion/transparency preferences. Content panels never receive backdrop filters. Touch/reduced-motion surfaces use lightweight opaque gradients. No new image, JS, API or database dependency. Browser regression added; live visual verification is separate.
