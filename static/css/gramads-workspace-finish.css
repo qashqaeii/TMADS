@@ -1,0 +1,356 @@
+/* GramAds workspace finishing layer. Loaded after page styles, before the
+   glyph-only icon contract. No public-site, data, layout-engine or API changes. */
+body.ui-final.is-app {
+  --ga-finish-ink:#17263d;
+  --ga-finish-muted:#52627a;
+  --ga-finish-border:#dfe6ef;
+  --ga-finish-canvas:#f3f6fa;
+  --ga-finish-blue:#175bd4;
+  --ga-finish-blue-hover:#124bb5;
+  --ga-finish-tint:#eaf1ff;
+  --ga-finish-shadow:0 2px 8px rgb(25 48 82 / .045);
+  --ga-finish-motion:160ms cubic-bezier(.2,.7,.2,1);
+}
+
+/* Shell: no wallpaper, separators between customer menu groups or glass effects. */
+html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>main#main-content {
+  background:var(--ga-finish-canvas)!important;
+  background-attachment:scroll!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>.topbar {
+  background:#fff!important;
+  border-block-end:1px solid var(--ga-finish-border)!important;
+  box-shadow:none!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar.sidebar--premium {
+  background:#fff!important;
+  border-inline-end:1px solid var(--ga-finish-border)!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .ga-customer-nav {
+  gap:7px!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .ga-customer-nav-section {
+  border:0!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-link {
+  min-block-size:42px!important;
+  border-radius:9px!important;
+  font-size:.875rem!important;
+  line-height:1.55;
+  transition:background-color var(--ga-finish-motion),color var(--ga-finish-motion);
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-link[aria-current="page"] {
+  background:var(--ga-finish-tint)!important;
+  color:#184da9!important;
+  font-weight:700!important;
+  box-shadow:none!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-link:not(.active):hover {
+  background:#f2f5fa!important;
+  color:var(--ga-finish-ink)!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-foot__row {
+  background:#f1f5fb!important;
+  border-color:var(--ga-finish-border)!important;
+  box-shadow:none!important;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .ga-ref-support {
+  background:#fff!important;
+  box-shadow:none!important;
+  border-color:var(--ga-finish-border)!important;
+}
+
+/* Shared headings: retain compact dimensions; no decorative header images. */
+html body.ui-final.is-app #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-signature-heading,.ga-cockpit-header,.ops-lead) {
+  background:linear-gradient(110deg,#e4edfa,#edf3fc 55%,#f6f8fd)!important;
+  border-radius:12px!important;
+  min-inline-size:0;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gp-profile-banner,.gh-reference-hero,.dash-header,.ga-cockpit-header,.ops-lead) h1 {
+  font-size:clamp(1.25rem,1.1rem + .55vw,1.65rem)!important;
+  font-weight:750!important;
+  line-height:1.45!important;
+  color:var(--ga-finish-ink)!important;
+  overflow-wrap:anywhere;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gh-reference-hero,.dash-header) p {
+  color:var(--ga-finish-muted)!important;
+  line-height:1.7!important;
+  font-size:.84rem!important;
+}
+
+/* Surfaces and hierarchy. Do not blanket restyle semantic or featured cards. */
+html body.ui-final.is-app #main-content .page-frame :is(.ga-panel,.ga-ref-card,.ga-home-panel,.ga-profile-card,.table-card,.campaign-detail-panel,.campaign-trend-card,.campaign-overview-card,.ga-cockpit-card) {
+  border-color:var(--ga-finish-border)!important;
+  border-radius:12px!important;
+  box-shadow:var(--ga-finish-shadow)!important;
+  min-inline-size:0;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-panel-head,.ga-ref-card-head,.ga-home-panel-head,.ga-profile-card__head,.campaign-detail-panel__head) {
+  min-inline-size:0;
+  row-gap:6px;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-panel-title h2,.ga-ref-card-title,.ga-home-panel-title,.ga-profile-card__head h2,.section-title) {
+  font-size:1rem!important;
+  font-weight:700!important;
+  line-height:1.55!important;
+  overflow-wrap:anywhere;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-ref-subtitle,.ga-panel-title p,.ga-ref-card-head p:not(.ga-ref-period),.field-help,.helptext) {
+  color:var(--ga-finish-muted)!important;
+  font-size:.8rem!important;
+  line-height:1.7!important;
+}
+
+/* KPI optical alignment: reserve space for labels, not icon-sized indent.
+   Keep the existing subtle SVG/wave identity at lower visual intensity. */
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-kpi {
+  min-block-size:112px!important;
+  padding:12px 14px!important;
+  border-radius:12px!important;
+  border-color:var(--ga-finish-border)!important;
+  background:#fff!important;
+  box-shadow:var(--ga-finish-shadow)!important;
+  grid-template-rows:auto 1fr auto;
+  gap:4px;
+}
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-kpi::after {
+  opacity:.32!important;
+  height:24px!important;
+}
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-kpi-label {
+  justify-content:space-between!important;
+  flex-direction:row!important;
+  min-inline-size:0;
+  font-size:.79rem!important;
+  line-height:1.45;
+}
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-kpi-label>span:first-child {
+  min-inline-size:0;
+  overflow-wrap:anywhere;
+}
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout :is(.ga-ref-kpi-value,.ga-ref-kpi-note) {
+  padding-inline-start:0!important;
+  font-variant-numeric:tabular-nums;
+}
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-kpi-value {
+  font-size:clamp(1.4rem,1.1rem + .7vw,1.95rem)!important;
+  font-weight:750!important;
+  line-height:1.25!important;
+}
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-kpi-note {
+  font-size:.74rem!important;
+  color:var(--ga-finish-muted)!important;
+  line-height:1.55!important;
+}
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-kpi[data-kpi-state="missing"] .ga-ref-kpi-value {
+  color:var(--ga-finish-muted)!important;
+}
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout #dash-chart {
+  height:clamp(180px,16vw,240px)!important;
+  min-height:180px!important;
+}
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-card-head {
+  padding-block:12px 8px!important;
+}
+
+/* Controls: unified visual feedback without touching action semantics. */
+html body.ui-final.is-app #main-content .page-frame :is(.btn-primary,.ga-ref-primary,.gw-primary,.gh-reference-action:not(.gh-reference-secondary),.campaigns-filter__btn--apply):not(:disabled):not([aria-disabled="true"]) {
+  background:var(--ga-finish-blue)!important;
+  border-color:var(--ga-finish-blue)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+  border-radius:9px!important;
+  transition:background-color var(--ga-finish-motion),border-color var(--ga-finish-motion);
+}
+html body.ui-final.is-app #main-content .page-frame :is(.btn-primary,.ga-ref-primary,.gw-primary,.gh-reference-action:not(.gh-reference-secondary),.campaigns-filter__btn--apply):not(:disabled):not([aria-disabled="true"]):hover {
+  background:var(--ga-finish-blue-hover)!important;
+  border-color:var(--ga-finish-blue-hover)!important;
+  filter:none!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.btn-ghost,.btn-secondary,.ga-ref-secondary):not(:disabled):not([aria-disabled="true"]) {
+  border-radius:9px!important;
+  transition:background-color var(--ga-finish-motion),border-color var(--ga-finish-motion),color var(--ga-finish-motion);
+}
+html body.ui-final.is-app #main-content .page-frame :is(.btn-ghost,.btn-secondary,.ga-ref-secondary):not(:disabled):hover {
+  background:#eef3fb!important;
+}
+html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog) :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible {
+  outline:2px solid #2563eb!important;
+  outline-offset:2px;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.field,.campaigns-filter__field) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button],[type=reset],[type=image],[type=color]),select,textarea):not([aria-invalid="true"]):not(:disabled):not([readonly]) {
+  border-color:#c5d0df!important;
+  border-radius:9px!important;
+  color:var(--ga-finish-ink);
+}
+html body.ui-final.is-app #main-content .page-frame :is(.field,.campaigns-filter__field) :is(input,select,textarea)[aria-invalid="true"] {
+  border-color:#b91c1c!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.field,.campaigns-filter__field) :is(input,textarea)::placeholder {
+  color:#64748b;
+  opacity:1;
+}
+
+/* Tables retain native scrolling and row-action stacking. */
+html body.ui-final.is-app #main-content .page-frame :is(.data-table,.ga-signature-table,.ga-ref-table) th {
+  background:#eef3f8!important;
+  color:#40516a!important;
+  font-size:.78rem!important;
+  font-weight:700!important;
+  line-height:1.55;
+  padding-block:9px!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.data-table,.ga-signature-table,.ga-ref-table) td {
+  font-size:.82rem!important;
+  line-height:1.65!important;
+  padding-block:8px!important;
+  border-color:#e7edf4!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.data-table,.ga-signature-table,.ga-ref-table) tbody tr:focus-within>td {
+  background:#eef4ff!important;
+}
+@media(hover:hover) and (pointer:fine) {
+  html body.ui-final.is-app #main-content .page-frame :is(.data-table,.ga-signature-table,.ga-ref-table) tbody tr:hover>td {
+    background:#f1f5fb!important;
+  }
+}
+
+/* Section navigation and campaign detail tabs never need a horizontal scrollbar. */
+html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav,.ga-signature-detail-tabs) {
+  min-inline-size:0;
+  border-color:var(--ga-finish-border)!important;
+  box-shadow:none!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav)>a {
+  min-inline-size:0;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  line-height:1.5;
+}
+html body.ui-final.is-app #main-content .page-frame .ga-signature-detail-tabs {
+  overflow:visible!important;
+}
+html body.ui-final.is-app #main-content .page-frame .ga-signature-detail-tabs button {
+  min-inline-size:0;
+  white-space:normal!important;
+  line-height:1.45;
+  min-block-size:38px!important;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav)>a[aria-current="page"],
+html body.ui-final.is-app #main-content .page-frame .ga-signature-detail-tabs button[aria-selected="true"] {
+  color:#174ca5!important;
+  background:var(--ga-finish-tint)!important;
+}
+
+/* Campaign inventory: improve scan rhythm without changing filtering or sorting. */
+html body.ui-final.is-app.ga-reference-campaigns #main-content .ga-ref-campaign-page .campaigns-table__head {
+  padding:12px 14px!important;
+  row-gap:10px;
+}
+html body.ui-final.is-app.ga-reference-campaigns #main-content .ga-ref-campaign-page .campaigns-table__tools {
+  flex-wrap:wrap;
+  min-inline-size:0;
+}
+html body.ui-final.is-app.ga-reference-campaigns #main-content .ga-ref-campaign-page .campaigns-filter__control {
+  min-height:40px!important;
+  height:40px!important;
+  font-size:.84rem!important;
+}
+html body.ui-final.is-app.ga-reference-campaigns #main-content .ga-ref-campaign-page .campaigns-filter__btn--apply {
+  min-height:40px!important;
+}
+html body.ui-final.is-app.ga-reference-campaigns #main-content .ga-ref-campaign-page .portfolio-report-chart {
+  height:clamp(180px,16vw,230px)!important;
+  min-height:180px!important;
+}
+
+/* Native dialogs and notices: preserve focus traps, close controls and scrolling. */
+html body.ui-final.is-app dialog.ui-dialog {
+  border-radius:16px!important;
+  border-color:var(--ga-finish-border)!important;
+  box-shadow:0 18px 56px rgb(15 31 60 / .16)!important;
+  max-block-size:calc(100dvh - 24px);
+  overscroll-behavior:contain;
+}
+html body.ui-final.is-app dialog.ui-dialog::backdrop {
+  background:rgb(18 32 53 / .43);
+}
+html body.ui-final.is-app .toast-stack .toast {
+  border-radius:12px!important;
+  overflow-wrap:anywhere;
+}
+
+/* Narrow viewports: no forced page overflow, readable controls and touch targets. */
+@media(max-width:900px) {
+  html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-link {
+    min-block-size:44px!important;
+  }
+}
+@media(max-width:600px) {
+  html body.ui-final.is-app #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.gh-reference-hero,.dash-header) {
+    padding:12px!important;
+    gap:10px!important;
+    flex-wrap:wrap;
+  }
+  html body.ui-final.is-app #main-content .page-frame :is(.ga-ref-heading-copy,.ga-ar-hero-copy,.gw-heading,.ga-personal-hero__lead,.gh-reference-heading,.dash-header__main) {
+    min-inline-size:0;
+    max-inline-size:100%;
+  }
+  html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-kpi {
+    min-block-size:104px!important;
+    padding:10px!important;
+  }
+  html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-kpi-label {
+    font-size:.75rem!important;
+  }
+  html body.ui-final.is-app #main-content .page-frame :is(.btn,.ga-ref-primary,.ga-ref-secondary,.gw-primary,.gh-reference-action,.campaigns-filter__btn--apply) {
+    min-block-size:44px!important;
+    max-inline-size:100%;
+  }
+  html body.ui-final.is-app #main-content .page-frame :is(.field,.campaigns-filter__field) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=range]),select,textarea) {
+    font-size:16px!important;
+  }
+  html body.ui-final.is-app.ga-reference-campaigns #main-content .ga-ref-campaign-page .campaigns-filter__control {
+    height:44px!important;
+    min-height:44px!important;
+  }
+  html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-account-nav,.ga-atlas-finance-nav,.ga-atlas-personal-nav)>a {
+    min-block-size:44px!important;
+    font-size:.78rem!important;
+  }
+  html body.ui-final.is-app #main-content .page-frame .ga-signature-detail-tabs button {
+    min-block-size:44px!important;
+  }
+}
+@media(max-width:360px) {
+  html body.ui-final.is-app #main-content .page-frame :is(.ga-atlas-finance-nav,.ga-atlas-personal-nav) {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body.ui-final.is-app :is(#main-content,#app-sidebar,.topbar,.ui-dialog) :is(.btn,.sidebar-link,.ga-ref-primary,.gw-primary,.gh-reference-action,.campaigns-filter__btn--apply) {
+    transition:none!important;
+    animation:none!important;
+  }
+}
+@media(forced-colors:active) {
+  html body.ui-final.is-app [data-ga-atlas-shell]>.app-main>main#main-content {
+    background:Canvas!important;
+  }
+  html body.ui-final.is-app #main-content .page-frame :is(.ga-ref-hero,.ga-ar-hero,.gw-hero,.ga-personal-hero,.dash-header,.ga-ref-kpi) {
+    background:Canvas!important;
+    color:CanvasText!important;
+  }
+  html body.ui-final.is-app #main-content .page-frame :is(.btn-primary,.ga-ref-primary,.gw-primary,.gh-reference-action,.campaigns-filter__btn--apply):not(:disabled) {
+    background:ButtonFace!important;
+    color:ButtonText!important;
+    border-color:ButtonText!important;
+  }
+  html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-link[aria-current="page"] {
+    color:HighlightText!important;
+    background:Highlight!important;
+    outline:1px solid Highlight;
+  }
+}

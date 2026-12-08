@@ -591,3 +591,36 @@ test('keyboard tooltip remains described and dismissible',async({page})=>{
   await expect(trigger).toBeFocused();
   await expect(trigger).not.toHaveAttribute('aria-describedby',/ga-shared-tooltip/);
 });
+
+test('workspace finishing layer keeps headers quiet and primary action unique',async({page})=>{
+  test.skip(!users.customer.every(Boolean),'Requires disposable local customer credentials');
+  await login(page,users.customer);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [320,375,768,1440]){
+    await page.setViewportSize({width,height:900});
+    for(const route of ['/app/','/campaigns/','/finance/wallet/','/accounts/telegram-connections/']){
+      await page.goto(route,{waitUntil:'domcontentloaded'});
+      const heading=page.locator('#main-content :is(.ga-ref-hero,.gw-hero,.ga-ar-hero)').first();
+      await expect(heading).toBeVisible();
+      const visual=await heading.evaluate(el=>({bg:getComputedStyle(el).backgroundImage,canvas:getComputedStyle(document.querySelector('#main-content')).backgroundImage}));
+      expect(visual.bg).toContain('linear-gradient');
+      expect(visual.bg).not.toContain('url(');
+      expect(visual.canvas).toBe('none');
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+      if(route==='/campaigns/'){
+        await expect(page.locator('.campaigns-table__tools .ga-campaign-create')).toHaveCount(0);
+        await expect(page.locator('.ga-ref-hero .ga-ref-primary')).toBeVisible();
+      }
+      if(route==='/app/'){
+        for(const card of await page.locator('.ga-ref-kpi').all()){
+          const geometry=await card.evaluate(el=>{
+            const value=el.querySelector('.ga-ref-kpi-value');
+            return {padding:getComputedStyle(value).paddingInlineStart,overflow:value.scrollWidth>value.clientWidth+1};
+          });
+          expect(geometry.padding).toBe('0px');
+          expect(geometry.overflow).toBe(false);
+        }
+      }
+    }
+  }
+});

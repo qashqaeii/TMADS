@@ -138,7 +138,7 @@
   <div class="app-main">
     <header class="topbar topbar--utility topbar--premium ga-header-clean">
       <div class="topbar__cluster topbar__cluster--start">
-        <button type="button" class="topbar-menu mobile-only" @click="accountOpen = false; open = !open" :aria-expanded="open" aria-controls="app-sidebar" aria-label="منوی اصلی">
+        <button type="button" class="topbar-menu mobile-only" @click="accountOpen = false; open = !open" :aria-expanded="open" aria-controls="app-sidebar" aria-label="باز کردن یا بستن منوی اصلی">
           <span class="topbar-menu__bars" aria-hidden="true"></span>
         </button>
         <span class="ui-workspace-label">{% include "includes/lucide_icon.html" with name="layout-grid" size="sm" %}<span>{% if user.is_platform_manager %}مرکز عملیات گرام‌ادز{% else %}فضای کار گرام‌ادز{% endif %}</span></span>
