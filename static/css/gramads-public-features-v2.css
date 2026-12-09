@@ -1,0 +1,115 @@
+/* Public Experience 2.0: Features / editorial bento.
+   Scope all overrides to this route; retain established navigation and assets. */
+html body.ui-final.atlas-public.pp-features {
+ --fx-ink:#132842;--fx-muted:#435971;--fx-blue:#1259b6;
+ --fx-edge:#dbe5f0;--fx-depth:inset 0 1px 0 #fff,0 12px 30px -22px #245a9255;
+ background:#fff;color:var(--fx-ink);
+}
+html body.ui-final.atlas-public.pp-features :is(.site-main--public,.fx-page) {background:#fff!important}
+html body.ui-final.atlas-public.pp-features .container {width:min(1200px,calc(100% - 64px));max-width:1200px}
+html body.ui-final.atlas-public.pp-features .ui-public-header {background:rgba(255,255,255,.97)!important;padding:0!important;border-block-end:1px solid #e3eaf3!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-features .ui-public-header .public-nav-bar {min-height:76px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body.ui-final.atlas-public.pp-features .public-nav-bar::after {display:none!important}
+html body.ui-final.atlas-public.pp-features :is(.site-main--public,.ui-public-header) .btn-primary {background:linear-gradient(180deg,#ffffff22,transparent 50%),linear-gradient(140deg,#2366cc,#124da7)!important;color:#fff!important;border:1px solid #194fa6!important;border-radius:12px!important;box-shadow:inset 0 1px 0 #ffffff60,0 6px 15px -8px #124da7!important}
+html body.ui-final.atlas-public.pp-features :is(.site-main--public,.ui-public-header) .btn-primary:hover {background:#124a9d!important}
+html body.ui-final.atlas-public.pp-features :is(.site-main--public,.ui-public-header) .btn-ghost {background:linear-gradient(160deg,#fff,#eef5fd)!important;border:1px solid #ccdaeb!important;border-radius:12px!important;color:var(--fx-ink)!important}
+html body.ui-final.atlas-public.pp-features .fx-hero {margin:0!important;padding:clamp(38px,5.4vw,82px) 0!important;background:radial-gradient(ellipse at 18% 45%,#c9e2fc,transparent 55%),linear-gradient(145deg,#fff 15%,#f2f7ff)!important}
+html body.ui-final.atlas-public.pp-features .fx-hero::before,html body.ui-final.atlas-public.pp-features .fx-hero::after {content:none}
+html body.ui-final.atlas-public.pp-features .fx-hero-inner {gap:clamp(24px,4vw,58px)}
+html body.ui-final.atlas-public.pp-features .fx-hero-copy h1 {font-size:clamp(2rem,3.8vw,3.65rem);line-height:1.45;letter-spacing:normal}
+html body.ui-final.atlas-public.pp-features .fx-page :is(h1,h2) em {color:var(--fx-blue)}
+html body.ui-final.atlas-public.pp-features .fx-page h2 {font-size:clamp(1.55rem,2.5vw,2.4rem);line-height:1.55}
+html body.ui-final.atlas-public.pp-features .fx-kicker {background:none!important;border:0!important;box-shadow:none!important;padding:0;color:var(--fx-blue);font-size:.82rem}
+html body.ui-final.atlas-public.pp-features .fx-hero-visual {padding:0}
+html body.ui-final.atlas-public.pp-features .fx-hero-image {background:linear-gradient(145deg,#ffffffcc,#dcecff99);padding:clamp(12px,2vw,24px);border:1px solid #fff;border-radius:26px;box-shadow:inset 0 1px 1px #fff,0 20px 60px -30px #265ba566}
+html body.ui-final.atlas-public.pp-features .fx-hero-art {mask-image:radial-gradient(ellipse,#000 58%,#000e 74%,transparent 100%);filter:none;transform:none!important;border-radius:16px}
+html body.ui-final.atlas-public.pp-features .fx-hero-visual figcaption {margin-top:12px;color:var(--fx-muted)}
+html body.ui-final.atlas-public.pp-features .fx-section-nav {width:100%;margin:0;padding:12px 0;background:none!important;border:0!important;border-bottom:1px solid var(--fx-edge)!important;border-radius:0!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-features .fx-section-nav a {min-height:44px;color:var(--fx-muted);border-radius:8px}
+html body.ui-final.atlas-public.pp-features .fx-section-nav a:is(:hover,[aria-current="location"]) {background:#eaf2fc;color:var(--fx-blue)}
+html body.ui-final.atlas-public.pp-features .fx-section {padding-top:clamp(38px,4.7vw,72px);scroll-margin-top:100px}
+html body.ui-final.atlas-public.pp-features .fx-centered {justify-items:start;text-align:start;gap:8px;margin-bottom:clamp(20px,2.7vw,32px)}
+html body.ui-final.atlas-public.pp-features .fx-card {background:linear-gradient(150deg,#fff,#f0f6fd)!important;border:1px solid var(--fx-edge)!important;border-radius:20px!important;box-shadow:var(--fx-depth)!important;backdrop-filter:none!important}
+html body.ui-final.atlas-public.pp-features .fx-card::before {background:none}
+html body.ui-final.atlas-public.pp-features .fx-core-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+html body.ui-final.atlas-public.pp-features .fx-core-card {min-height:0;padding:clamp(16px,2vw,24px);gap:14px}
+html body.ui-final.atlas-public.pp-features .fx-core-1 {grid-column:span 2;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);background:radial-gradient(ellipse at 12% 40%,#235b97,transparent 65%),#102b53!important;border-color:#1d497a!important}
+html body.ui-final.atlas-public.pp-features .fx-core-1 :is(h3,p,.fx-link,.fx-card-index) {color:#f1f7ff!important}
+html body.ui-final.atlas-public.pp-features .fx-core-1 h3 {font-size:clamp(1.4rem,2vw,1.9rem)}
+html body.ui-final.atlas-public.pp-features .fx-core-1 .fx-core-visual {height:230px}
+html body.ui-final.atlas-public.pp-features .fx-core-1 .fx-card-art {max-width:235px;mask-image:radial-gradient(ellipse,#000 48%,transparent 84%)}
+html body.ui-final.atlas-public.pp-features .fx-core-2 {background:radial-gradient(ellipse at 0 0,#e0edff,transparent 70%),#f7faff!important}
+html body.ui-final.atlas-public.pp-features .fx-core-3 {grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}
+html body.ui-final.atlas-public.pp-features .fx-core-3 .fx-core-visual {grid-column:2;grid-row:1;height:180px}
+html body.ui-final.atlas-public.pp-features .fx-core-3 .fx-card-copy {grid-column:1;grid-row:1}
+html body.ui-final.atlas-public.pp-features .fx-core-5,html body.ui-final.atlas-public.pp-features .fx-core-6 {display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center}
+html body.ui-final.atlas-public.pp-features .fx-core-5 .fx-core-visual,html body.ui-final.atlas-public.pp-features .fx-core-6 .fx-core-visual {grid-column:2;grid-row:1;height:100px}
+html body.ui-final.atlas-public.pp-features .fx-core-5 .fx-card-copy,html body.ui-final.atlas-public.pp-features .fx-core-6 .fx-card-copy {grid-column:1;grid-row:1}
+html body.ui-final.atlas-public.pp-features .fx-core-6 {grid-column:span 2}
+html body.ui-final.atlas-public.pp-features .fx-core-visual {height:145px;background:radial-gradient(ellipse,#dcecff,transparent 70%);border-radius:16px}
+html body.ui-final.atlas-public.pp-features .fx-core-1 .fx-core-visual {background:radial-gradient(ellipse,#80b9ff33,transparent 70%)}
+html body.ui-final.atlas-public.pp-features .fx-card-art {mask-image:radial-gradient(ellipse,#000 52%,transparent 80%);filter:none}
+html body.ui-final.atlas-public.pp-features .fx-card-index {inset-block-start:5px;inset-inline-start:8px;color:#527396}
+html body.ui-final.atlas-public.pp-features .fx-card-copy p {font-size:.9rem}
+html body.ui-final.atlas-public.pp-features .fx-link {min-height:44px;font-size:.84rem}
+html body.ui-final.atlas-public.pp-features .fx-refund-note {font-size:.78rem!important;color:#285d52!important;border-inline-start:2px solid #89bbae;padding-inline-start:9px}
+html body.ui-final.atlas-public.pp-features .fx-art-badge {display:none}
+html body.ui-final.atlas-public.pp-features .fx-advanced {margin-top:clamp(35px,4vw,58px);padding:clamp(20px,3vw,38px);background:radial-gradient(ellipse at 5% 0%,#dcecff,transparent 52%),#f4f8fc;border:1px solid #e4ecf5;border-radius:26px}
+html body.ui-final.atlas-public.pp-features .fx-advanced-card {min-height:170px;padding:20px;background:#fff!important;grid-template-columns:minmax(0,1fr) minmax(86px,.4fr)}
+html body.ui-final.atlas-public.pp-features .fx-advanced-art {mask-image:radial-gradient(ellipse,#000 50%,transparent 82%);filter:none}
+html body.ui-final.atlas-public.pp-features .fx-toolkit .fx-guide-grid {gap:0;border-block:1px solid var(--fx-edge)}
+html body.ui-final.atlas-public.pp-features .fx-toolkit .fx-guide-card {display:flex;flex-direction:column;gap:12px;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:24px;transform:none!important}
+html body.ui-final.atlas-public.pp-features .fx-guide-card:nth-child(even) {border-inline-start:1px solid var(--fx-edge)!important}
+html body.ui-final.atlas-public.pp-features .fx-guide-card:nth-child(n+3) {border-block-start:1px solid var(--fx-edge)!important}
+html body.ui-final.atlas-public.pp-features .fx-editorial-number {font-size:1.4rem;font-weight:800;color:var(--fx-blue)}
+html body.ui-final.atlas-public.pp-features .fx-guide-card p {font-size:.9rem}
+html body.ui-final.atlas-public.pp-features .fx-cta {background:linear-gradient(125deg,#102b53,#174f8d)!important;border:0;border-radius:24px;box-shadow:none}
+html body.ui-final.atlas-public.pp-features .fx-cta h2,html body.ui-final.atlas-public.pp-features .fx-cta .fx-kicker {color:#fff!important}
+html body.ui-final.atlas-public.pp-features .fx-cta p {color:#e5f0ff!important}
+html body.ui-final.atlas-public.pp-features .fx-cta .fx-cta-button {background:#fff!important;color:#124da7!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-features .fx-cta-illustration {mask-image:radial-gradient(ellipse,#000 54%,transparent 85%);filter:none}
+html body.ui-final.atlas-public.pp-features .ui-public-footer {background:#10233c!important;border:0!important}
+html body.ui-final.atlas-public.pp-features .fx-footer-art {display:none!important}
+html body.ui-final.atlas-public.pp-features :is(a,button):focus-visible {outline:3px solid #2563eb!important;outline-offset:3px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ html body.ui-final.atlas-public.pp-features :is(.fx-core-card,.fx-advanced-card):hover {transform:translateY(-3px);box-shadow:0 14px 28px -17px #245a9270,inset 0 1px 0 #fff!important}
+}
+@media(max-width:1000px) {
+ html body.ui-final.atlas-public.pp-features .fx-core-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.ui-final.atlas-public.pp-features .fx-core-1,html body.ui-final.atlas-public.pp-features .fx-core-3 {grid-column:span 2}
+ html body.ui-final.atlas-public.pp-features .fx-core-6 {grid-column:auto}
+}
+@media(max-width:760px) {
+ html body.ui-final.atlas-public.pp-features .container {width:calc(100% - 36px)}
+ html body.ui-final.atlas-public.pp-features .ui-public-header .public-nav-bar {min-height:64px}
+ html body.ui-final.atlas-public.pp-features .fx-hero {padding-block:32px!important}
+ html body.ui-final.atlas-public.pp-features .fx-hero-inner {grid-template-columns:minmax(0,1fr)}
+ html body.ui-final.atlas-public.pp-features .fx-hero-copy {justify-items:start;text-align:start;gap:14px}
+ html body.ui-final.atlas-public.pp-features .fx-proof {justify-content:start}
+ html body.ui-final.atlas-public.pp-features .fx-actions .btn {min-height:48px;flex:1 1 145px}
+ html body.ui-final.atlas-public.pp-features .fx-core-grid,html body.ui-final.atlas-public.pp-features .fx-advanced-grid,html body.ui-final.atlas-public.pp-features .fx-guide-grid {grid-template-columns:minmax(0,1fr)}
+ html body.ui-final.atlas-public.pp-features :is(.fx-core-1,.fx-core-3,.fx-core-6) {grid-column:auto}
+ html body.ui-final.atlas-public.pp-features :is(.fx-core-1,.fx-core-3,.fx-core-2,.fx-core-4,.fx-core-5,.fx-core-6) {display:grid;grid-template-columns:minmax(0,1fr) 86px;grid-template-rows:auto;align-items:center;padding:15px;gap:12px}
+ html body.ui-final.atlas-public.pp-features .fx-core-card .fx-core-visual {grid-column:2;grid-row:1;height:92px}
+ html body.ui-final.atlas-public.pp-features .fx-core-card .fx-card-copy {grid-column:1;grid-row:1}
+ html body.ui-final.atlas-public.pp-features .fx-core-1 h3 {font-size:1.2rem}
+ html body.ui-final.atlas-public.pp-features .fx-advanced {padding:16px;border-radius:20px}
+ html body.ui-final.atlas-public.pp-features .fx-advanced-card {padding:15px;min-height:120px}
+ html body.ui-final.atlas-public.pp-features .fx-guide-card:nth-child(even) {border-inline-start:0!important}
+ html body.ui-final.atlas-public.pp-features .fx-guide-card+.fx-guide-card {border-block-start:1px solid var(--fx-edge)!important}
+ html body.ui-final.atlas-public.pp-features .fx-toolkit .fx-guide-card {padding:18px 4px}
+ html body.ui-final.atlas-public.pp-features .fx-cta {grid-template-columns:minmax(0,1fr);min-height:0}
+ html body.ui-final.atlas-public.pp-features .fx-cta-art {max-height:160px}
+}
+@media(max-width:380px) {
+ html body.ui-final.atlas-public.pp-features .fx-core-card {grid-template-columns:minmax(0,1fr) 64px}
+ html body.ui-final.atlas-public.pp-features .fx-core-card .fx-core-visual {height:76px}
+ html body.ui-final.atlas-public.pp-features .fx-advanced-card {grid-template-columns:minmax(0,1fr) 65px}
+}
+@media(prefers-reduced-motion:reduce) {
+ html body.ui-final.atlas-public.pp-features :is(.fx-card,.fx-hero-art,.fx-card-art,.btn) {animation:none!important;transition:none!important;transform:none!important}
+}
+@media(forced-colors:active) {
+ html body.ui-final.atlas-public.pp-features :is(.fx-hero,.fx-card,.fx-advanced,.fx-hero-image,.fx-cta) {background:Canvas!important;border-color:CanvasText!important;box-shadow:none!important;color:CanvasText!important}
+ html body.ui-final.atlas-public.pp-features :is(.fx-core-1,.fx-cta) :is(h2,h3,p,a) {color:CanvasText!important}
+}

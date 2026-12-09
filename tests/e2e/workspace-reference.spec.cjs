@@ -738,3 +738,25 @@ test('homepage art direction — distinct targeting, timeline and readable mobil
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
   }
 });
+
+test('Features editorial bento — responsive layout and section links',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [320,375,768,1440]){
+    await page.setViewportSize({width,height:900});
+    expect((await page.goto('/features/')).status()).toBe(200);
+    await expect(page.locator('main h1')).toHaveCount(1);
+    await expect(page.locator('.fx-core-card')).toHaveCount(6);
+    await expect(page.locator('.fx-advanced-card')).toHaveCount(4);
+    await expect(page.locator('.fx-guide-card')).toHaveCount(4);
+    await expect(page.locator('.fx-float')).toHaveCount(0);
+    for(const href of await page.locator('.fx-section-nav a').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('href')))){
+      await expect(page.locator(href)).toHaveCount(1);
+    }
+    await page.locator('.fx-section-nav a[href="#features-advanced"]').click();
+    await expect(page).toHaveURL(/#features-advanced$/);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+    const links=await page.locator('link[rel=stylesheet]').evaluateAll(nodes=>nodes.map(el=>el.href));
+    expect(links.some(url=>url.includes('gramads-public-features-v2.css'))).toBe(true);
+    expect(links.at(-1)).toContain('gramads-icon-system.css');
+  }
+});
