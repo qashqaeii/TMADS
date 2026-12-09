@@ -812,3 +812,24 @@ test('workflow route map links point to ordered steps',async({page})=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
  }
 });
+
+test('Pricing premium fintech — calculator, refund guidance and mobile layout',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/pricing/')).status()).toBe(200);
+  await expect(page.locator('main h1')).toHaveCount(1);
+  await expect(page.locator('.pr-float')).toHaveCount(0);
+  await expect(page.locator('.pr-invoice-total')).toBeVisible();
+  await expect(page.locator('.pr-refund-strip')).toContainText('به کیف پول قابل استفاده بازمی‌گردد');
+  await expect(page.locator('[data-pr-calculator]')).toBeVisible();
+  await page.locator('#pr-budget').fill('۴۰');
+  await page.locator('#pr-cpm').fill('۲');
+  await expect(page.locator('#pr-view-result')).toHaveText('۲۰٬۰۰۰');
+  await page.locator('#pr-cpm').fill('۰');
+  await expect(page.locator('#pr-cpm')).toHaveAttribute('aria-invalid','true');
+  await page.locator('[data-pr-reset]').click();
+  await expect(page.locator('#pr-view-result')).toHaveText('۱۰٬۰۰۰');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+ }
+});
