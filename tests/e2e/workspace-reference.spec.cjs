@@ -724,3 +724,17 @@ test('homepage final polish — section navigation and editorial content',async(
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
   }
 });
+
+test('homepage art direction — distinct targeting, timeline and readable mobile layout',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [320,375,768,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/');
+    await expect(page.locator('.ga-art-targeting .ga-target-visual')).toHaveCount(4);
+    await expect(page.locator('.ga-art-process .orbit-step')).toHaveCount(3);
+    await expect(page.locator('.ga-art-manifesto')).toBeVisible();
+    const card=page.locator('.orbit-benefits .orbit-mini-card').first();
+    expect(await card.evaluate(el=>getComputedStyle(el).boxShadow)).toBe('none');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+  }
+});

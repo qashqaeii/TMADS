@@ -204,3 +204,105 @@ html body.ui-final.atlas-public.pp-home .orbit-cta::before {background:linear-gr
  html body.ui-final.atlas-public.pp-home .ga-home-help,
  html body.ui-final.atlas-public.pp-home .orbit-hero {background:Canvas!important;box-shadow:none!important}
 }
+
+/* Art direction V4: give each section a distinct silhouette and visual rhythm.
+   Keep the existing artwork and semantics, with no extra network dependencies. */
+html body.ui-final.atlas-public.pp-home {
+ --home-ink:#132842;--home-blue:#1259b6;--home-muted:#435971;
+ --home-edge:#dbe5f0;--home-depth:0 12px 30px -22px #245a9255,inset 0 1px 0 #fff;
+}
+html body.ui-final.atlas-public.pp-home .orbit-section {padding-block-start:clamp(38px,4.7vw,72px)}
+html body.ui-final.atlas-public.pp-home .orbit-centered {margin-bottom:clamp(20px,2.7vw,32px);gap:8px}
+html body.ui-final.atlas-public.pp-home .orbit-page h2 {font-size:clamp(1.55rem,2.5vw,2.4rem);line-height:1.55}
+html body.ui-final.atlas-public.pp-home .orbit-page .orbit-kicker {letter-spacing:normal}
+html body.ui-final.atlas-public.pp-home .orbit-motion-ready .public-nav-bar::after,
+html body.ui-final.atlas-public.pp-home.orbit-motion-ready .public-nav-bar::after {display:none!important}
+html body.ui-final.atlas-public.pp-home .orbit-hero {background:radial-gradient(ellipse at 18% 45%,#c9e2fc 0%,transparent 53%),linear-gradient(145deg,#fff 15%,#f2f7ff)!important;padding-block:clamp(40px,5.4vw,82px)!important}
+html body.ui-final.atlas-public.pp-home .orbit-hero-scene {background:linear-gradient(145deg,#ffffffa6,#e2effd80);border:1px solid #fff;box-shadow:0 20px 60px -30px #265ba566,inset 0 1px 1px #fff}
+html body.ui-final.atlas-public.pp-home .orbit-hero-art {mask-image:radial-gradient(ellipse at center,#000 57%,#000e 72%,transparent 100%)!important}
+html body.ui-final.atlas-public.pp-home .ga-home-journey {padding-block:10px}
+html body.ui-final.atlas-public.pp-home .atlas-product-preview .atlas-preview-frame {border-radius:24px;padding:clamp(12px,2vw,24px)}
+html body.ui-final.atlas-public.pp-home .atlas-path-card {background:#fff!important;box-shadow:var(--home-depth)!important;border-radius:20px!important}
+html body.ui-final.atlas-public.pp-home .atlas-path-card--managed {background:radial-gradient(ellipse at 0 0,#e4effe,transparent 65%),#f7faff!important}
+html body.ui-final.atlas-public.pp-home .ga-art-targeting {margin-block-start:clamp(36px,4vw,58px);padding:clamp(22px,3vw,40px)!important;border-radius:28px;background:radial-gradient(ellipse at 5% 0%,#dcecff,transparent 52%),#f4f8fc; border:1px solid #e4ecf5}
+html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-centered {text-align:start;justify-items:start}
+html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target {position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:12px;padding:16px;min-height:0;background:linear-gradient(155deg,#fff,#edf5ff)!important;border-radius:17px!important;box-shadow:var(--home-depth)!important}
+html body.ui-final.atlas-public.pp-home .ga-art-targeting .ga-target-visual {height:clamp(100px,10vw,148px);display:grid;place-items:center;min-width:0;background:radial-gradient(ellipse,#dcecff 0%,transparent 70%);border-radius:13px}
+html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target-art {width:auto;max-width:100%;height:100%;max-height:148px;object-fit:contain;mask-image:radial-gradient(ellipse,#000 50%,transparent 78%)}
+html body.ui-final.atlas-public.pp-home .ga-art-index {position:absolute;inset-block-start:12px;inset-inline-start:13px;font-size:.73rem;font-weight:750;color:#597b9f;z-index:1}
+html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target>div:not(.ga-target-visual) {display:flex;flex-direction:column;align-items:start;gap:4px;height:100%}
+html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target h3 {font-size:1.12rem}
+html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target p {font-size:.86rem}
+html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target-link {margin-top:auto;min-height:44px;font-size:.82rem}
+html body.ui-final.atlas-public.pp-home .ga-art-process .orbit-section-copy {text-align:start;justify-items:start;margin-inline:0;max-width:760px}
+html body.ui-final.atlas-public.pp-home .ga-art-process .orbit-steps {gap:0;position:relative;border-block:1px solid var(--home-edge)}
+html body.ui-final.atlas-public.pp-home .ga-art-process .orbit-step {background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;grid-template-columns:minmax(0,1fr) minmax(80px,.65fr);padding:20px;min-height:144px}
+html body.ui-final.atlas-public.pp-home .ga-art-process .orbit-step+.orbit-step {border-inline-start:1px solid var(--home-edge)!important}
+html body.ui-final.atlas-public.pp-home .ga-art-process .orbit-step-number {background:none;border:0;color:#1259b6;font-size:1.45rem;font-weight:800;padding:0;min-width:0}
+html body.ui-final.atlas-public.pp-home .ga-art-process .orbit-step-art {mask-image:radial-gradient(ellipse,#000 48%,transparent 80%)}
+html body.ui-final.atlas-public.pp-home .ga-art-manifesto .orbit-official {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:#102b53!important;border-radius:24px;min-height:0}
+html body.ui-final.atlas-public.pp-home .ga-art-manifesto .orbit-official-copy {padding:clamp(23px,3vw,42px);gap:12px}
+html body.ui-final.atlas-public.pp-home .ga-art-manifesto .orbit-official h2 {font-size:clamp(1.55rem,2.5vw,2.35rem)}
+html body.ui-final.atlas-public.pp-home .ga-art-manifesto .orbit-official h2 em {color:#b4ddff!important}
+html body.ui-final.atlas-public.pp-home .ga-art-manifesto .orbit-official p:not(.orbit-kicker) {font-size:.89rem}
+html body.ui-final.atlas-public.pp-home .ga-art-manifesto .orbit-official-art {object-position:center}
+html body.ui-final.atlas-public.pp-home .orbit-usecases {grid-template-columns:minmax(0,1fr);align-items:start;gap:22px}
+html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-section-copy {max-width:760px}
+html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-mini-grid {gap:14px}
+html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-mini-card {background:#fff!important;border-radius:18px!important;display:grid;grid-template-columns:minmax(0,1fr) 100px;grid-template-rows:auto auto 1fr;gap:8px 12px;min-height:0;padding:20px;align-content:start}
+html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-card-visual {grid-column:2;grid-row:1/4;height:110px;align-self:center}
+html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-card-art {width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(ellipse,#000 48%,transparent 80%)}
+html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-card-glyph {display:none}
+html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-mini-card :is(h3,p,.orbit-card-link) {grid-column:1}
+html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-card-link {min-height:44px;align-self:end}
+html body.ui-final.atlas-public.pp-home .orbit-benefits {grid-template-columns:minmax(0,.95fr) minmax(0,1.65fr);align-items:start;gap:24px;padding-block-end:clamp(34px,4vw,56px)}
+/* Higher specificity than the inherited Orbit glass layer. */
+html body.ui-final.atlas-public.pp-home .orbit-page .orbit-benefits .orbit-mini-card {background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;transform:none!important;padding:18px 14px}
+html body.ui-final.atlas-public.pp-home .orbit-page .orbit-benefits .orbit-mini-card+.orbit-mini-card {border-inline-start:1px solid var(--home-edge)!important}
+html body.ui-final.atlas-public.pp-home .orbit-guide {background:linear-gradient(145deg,#f3f7fc,#eef4fb)!important;padding-bottom:clamp(30px,4vw,54px)}
+html body.ui-final.atlas-public.pp-home .orbit-guide .ui-editorial-grid {background:transparent!important}
+html body.ui-final.atlas-public.pp-home .ga-home-pricing {gap:clamp(24px,4vw,48px)}
+html body.ui-final.atlas-public.pp-home .ga-home-price-sheet {border-radius:22px!important;background:linear-gradient(150deg,#fff,#eff6ff)!important;padding:clamp(20px,3vw,32px)}
+html body.ui-final.atlas-public.pp-home .ga-home-price-sheet .ga-home-price-total {background:#e5effc;border:0;border-radius:10px;padding:13px;margin:0 -4px}
+html body.ui-final.atlas-public.pp-home .orbit-faq {grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px)}
+html body.ui-final.atlas-public.pp-home .orbit-page .orbit-faq-list details {background:#fff!important;border:1px solid #dce5ef!important;border-radius:12px!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-home .orbit-page .orbit-faq-list details[open] {background:#f5f9ff!important;border-color:#acc8eb!important}
+html body.ui-final.atlas-public.pp-home .ga-home-help {background:#f1f6fc;border:1px solid #dce7f3;box-shadow:none}
+html body.ui-final.atlas-public.pp-home .orbit-cta-section {padding-bottom:clamp(36px,5vw,70px)}
+html body.ui-final.atlas-public.pp-home .orbit-cta {min-height:0;border-radius:24px}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target:hover {transform:translateY(-3px);box-shadow:0 14px 28px -17px #245a9270,inset 0 1px 0 #fff!important}
+ html body.ui-final.atlas-public.pp-home .ga-art-process .orbit-step:hover {transform:none;box-shadow:none!important}
+}
+@media(max-width:1000px) {
+ html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-mini-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-mini-card {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr}
+ html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-card-visual {grid-column:1;grid-row:1;height:100px}
+ html body.ui-final.atlas-public.pp-home .orbit-benefits {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px) {
+ html body.ui-final.atlas-public.pp-home .orbit-hero {padding-block:32px!important}
+ html body.ui-final.atlas-public.pp-home .orbit-section {padding-block-start:38px}
+ html body.ui-final.atlas-public.pp-home .ga-art-targeting {margin-block-start:36px;padding:16px!important;border-radius:20px}
+ html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target {padding:12px}
+ html body.ui-final.atlas-public.pp-home .ga-art-targeting .ga-target-visual {height:96px}
+ html body.ui-final.atlas-public.pp-home .ga-art-process .orbit-steps,html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-mini-grid,html body.ui-final.atlas-public.pp-home .orbit-faq,html body.ui-final.atlas-public.pp-home .ga-art-manifesto .orbit-official {grid-template-columns:minmax(0,1fr)}
+ html body.ui-final.atlas-public.pp-home .ga-art-process .orbit-step+.orbit-step,html body.ui-final.atlas-public.pp-home .orbit-page .orbit-benefits .orbit-mini-card+.orbit-mini-card {border-inline-start:0!important;border-block-start:1px solid var(--home-edge)!important}
+ html body.ui-final.atlas-public.pp-home .ga-art-process .orbit-step {min-height:100px;padding:14px 6px}
+ html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-mini-card {grid-template-columns:minmax(0,1fr) 88px;grid-template-rows:auto auto 1fr;padding:16px}
+ html body.ui-final.atlas-public.pp-home .orbit-usecases .orbit-card-visual {grid-column:2;grid-row:1/4;height:90px}
+ html body.ui-final.atlas-public.pp-home .ga-art-manifesto .orbit-official-scene {height:180px}
+}
+@media(max-width:380px) {
+ html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target-grid {grid-template-columns:minmax(0,1fr)}
+ html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target {grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto;align-items:center}
+ html body.ui-final.atlas-public.pp-home .ga-art-targeting .ga-target-visual {height:82px}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+ html body.ui-final.atlas-public.pp-home .ga-art-targeting,html body.ui-final.atlas-public.pp-home .orbit-hero-scene {background:#f3f7fc!important}
+}
+@media(forced-colors:active) {
+ html body.ui-final.atlas-public.pp-home .ga-art-targeting,html body.ui-final.atlas-public.pp-home .ga-art-targeting .orbit-target,html body.ui-final.atlas-public.pp-home .ga-home-price-sheet .ga-home-price-total {background:Canvas!important;border-color:CanvasText!important}
+}

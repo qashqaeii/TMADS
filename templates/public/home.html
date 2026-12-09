@@ -2,7 +2,7 @@
 {% load landing_assets static %}
 {% block title %}{{ PRODUCT_NAME }} — تبلیغات تلگرام{% endblock %}
 {% block public_page_class %} pp-home orbit-landing{% endblock %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-public-home-v2.css' %}?v=3">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-public-home-v2.css' %}?v=4">{% endblock %}
 {% block content %}
 <div class="orbit-page orbit-glass">
   
@@ -53,31 +53,31 @@
     <article class="atlas-path-card atlas-path-card--managed"><span class="atlas-path-tag">۰۲ · حساب مدیریت‌شده</span><div>{% include "includes/lucide_icon.html" with name="building-2" size="lg" %}<h3>هنوز حساب تبلیغاتی ندارید؟</h3></div><p>درخواست ایجاد حساب مرتبط را ثبت کنید. ایجاد و استفاده از حساب به بررسی، مجوز تلگرام و وضعیت قابلیت‌های سرویس وابسته است.</p><ul><li>بررسی درخواست حساب</li><li>پیش‌فاکتور و کیف پول در صورت فعال بودن پرداخت</li><li>پیگیری وضعیت سفارش و گزارش</li></ul><a class="btn btn-primary" href="{% if user.is_authenticated and not user.is_platform_manager %}{% url 'accounts:related_account' %}{% elif user.is_authenticated %}{% url 'operations:overview' %}{% else %}{% url 'accounts:register' %}{% endif %}">شروع با حساب مدیریت‌شده</a></article>
   </div>
 </section>
-  <section id="home-targeting" class="container orbit-section orbit-target-section">
+  <section id="home-targeting" class="container orbit-section orbit-target-section ga-art-targeting">
     <header class="orbit-centered">
-      <p class="orbit-kicker">{% include "includes/lucide_icon.html" with name="target" size="sm" %} هدف‌گیری دقیق مخاطب</p>
-      <h2>تبلیغ در تلگرام؛ <em>متناسب با مخاطب شما</em></h2>
-      <p>مخاطب هدف خود را بر اساس جایگاه‌ها و گزینه‌های قابل استفاده انتخاب کنید.</p>
+      <p class="orbit-kicker">{% include "includes/lucide_icon.html" with name="target" size="sm" %} هدف‌گیری مخاطب</p>
+      <h2>پیام درست، <em>برای مخاطب درست.</em></h2>
+      <p>چهار مسیر هدف‌گیری را بشناسید و متناسب با هدف کمپین، جایگاه مناسب را انتخاب کنید.</p>
     </header>
     <div class="orbit-target-grid">
-      <article class="orbit-target orbit-target--primary"><img class="orbit-target-art" src="{% landing_asset 'channels' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art><div><h3>کانال‌ها</h3><p>زبان، موضوع یا کانال مشخص</p><a class="orbit-link orbit-target-link" href="{% url 'public:features' %}#features-advanced" aria-label="هدف‌گیری کانال؛ امکانات و شرایط">بیشتر بدانید {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div></article>
-      <article class="orbit-target "><img class="orbit-target-art" src="{% landing_asset 'users-targeting' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art><div><h3>کاربران</h3><p>موقعیت و ویژگی‌های مخاطب</p><a class="orbit-link orbit-target-link" href="{% url 'public:features' %}#features-advanced" aria-label="هدف‌گیری کاربران؛ امکانات و شرایط">بیشتر بدانید {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div></article>
-      <article class="orbit-target "><img class="orbit-target-art" src="{% landing_asset 'bots-miniapps' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art><div><h3>ربات‌ها</h3><p>ربات‌های هدف واجد شرایط</p><a class="orbit-link orbit-target-link" href="{% url 'public:features' %}#features-advanced" aria-label="هدف‌گیری ربات؛ امکانات و شرایط">بیشتر بدانید {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div></article>
-      <article class="orbit-target "><img class="orbit-target-art" src="{% landing_asset 'search' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art><div><h3>جستجو</h3><p>عبارت‌های جستجوی منتخب</p><a class="orbit-link orbit-target-link" href="{% url 'public:features' %}#features-advanced" aria-label="هدف‌گیری جستجو؛ امکانات و شرایط">بیشتر بدانید {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div></article>
+      <article class="orbit-target orbit-target--primary"><span class="ga-art-index" aria-hidden="true">۰۱</span><div class="ga-target-visual"><img class="orbit-target-art" src="{% landing_asset 'channels' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art></div><div><h3>کانال‌ها</h3><p>زبان، موضوع یا کانال مشخص</p><a class="orbit-link orbit-target-link" href="{% url 'public:features' %}#features-advanced" aria-label="هدف‌گیری کانال؛ امکانات و شرایط">بیشتر بدانید {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div></article>
+      <article class="orbit-target "><span class="ga-art-index" aria-hidden="true">۰۲</span><div class="ga-target-visual"><img class="orbit-target-art" src="{% landing_asset 'users-targeting' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art></div><div><h3>کاربران</h3><p>موقعیت و ویژگی‌های مخاطب</p><a class="orbit-link orbit-target-link" href="{% url 'public:features' %}#features-advanced" aria-label="هدف‌گیری کاربران؛ امکانات و شرایط">بیشتر بدانید {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div></article>
+      <article class="orbit-target "><span class="ga-art-index" aria-hidden="true">۰۳</span><div class="ga-target-visual"><img class="orbit-target-art" src="{% landing_asset 'bots-miniapps' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art></div><div><h3>ربات‌ها</h3><p>ربات‌های هدف واجد شرایط</p><a class="orbit-link orbit-target-link" href="{% url 'public:features' %}#features-advanced" aria-label="هدف‌گیری ربات؛ امکانات و شرایط">بیشتر بدانید {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div></article>
+      <article class="orbit-target "><span class="ga-art-index" aria-hidden="true">۰۴</span><div class="ga-target-visual"><img class="orbit-target-art" src="{% landing_asset 'search' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art></div><div><h3>جستجو</h3><p>عبارت‌های جستجوی منتخب</p><a class="orbit-link orbit-target-link" href="{% url 'public:features' %}#features-advanced" aria-label="هدف‌گیری جستجو؛ امکانات و شرایط">بیشتر بدانید {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div></article>
     </div>
     <div class="orbit-target-foot"><p>{% include "includes/lucide_icon.html" with name="info" size="sm" %} امکان ارسال و جایگاه‌ها به شرایط حساب، تأییدهای لازم و قابلیت‌های تلگرام وابسته است.</p><a class="orbit-link" href="{% url 'public:features' %}">همه امکانات {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div>
   </section>
 
-  <section id="home-process" class="container orbit-section orbit-split-row orbit-process">
+  <section id="home-process" class="container orbit-section orbit-split-row orbit-process ga-art-process">
     <header class="orbit-section-copy"><p class="orbit-kicker">{% include "includes/lucide_icon.html" with name="zap" size="sm" %} مسیر اجرای کمپین</p><h2>چگونه تبلیغات تلگرام را <em>شروع کنیم؟</em></h2><p>از ایده تا بررسی نتیجه، در سه مرحله مشخص؛ انتشار پس از بررسی و تأییدهای لازم.</p><a class="orbit-link" href="{% url 'public:how_it_works' %}">راهنمای شروع {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></header>
-    <div class="orbit-steps">
+    <div class="orbit-steps" aria-label="سه مرحله مدیریت کمپین">
       <article class="orbit-step"><img class="orbit-step-art" src="{% landing_asset 'channels' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art><div><span class="orbit-step-number">۰۱</span><h3>طراحی کمپین</h3><p>هدف، متن، مقصد و بودجه را مشخص کنید.</p></div></article>
       <article class="orbit-step"><img class="orbit-step-art" src="{% landing_asset 'order-review' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art><div><span class="orbit-step-number">۰۲</span><h3>بررسی سفارش</h3><p>پیش‌فاکتور و قوانین را مرور کنید.</p></div></article>
       <article class="orbit-step"><img class="orbit-step-art" src="{% landing_asset 'analytics-budget' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art><div><span class="orbit-step-number">۰۳</span><h3>پایش عملکرد</h3><p>پس از انتشار و همگام‌سازی، شاخص‌ها را ببینید.</p></div></article>
     </div>
   </section>
 
-  <section class="container orbit-section" aria-labelledby="why-tmads">
+  <section class="container orbit-section ga-art-manifesto" aria-labelledby="why-tmads">
     <div class="orbit-official">
       <div class="orbit-official-copy">
         <p class="orbit-kicker">{% include "includes/lucide_icon.html" with name="info" size="sm" %} Telegram Ads چیست؟</p>
@@ -91,7 +91,7 @@
   </section>
 
   <section class="container orbit-section orbit-split-row orbit-usecases">
-    <header class="orbit-section-copy"><p class="orbit-kicker">{% include "includes/lucide_icon.html" with name="users" size="sm" %} برای چه کسانی؟</p><h2>از رشد کانال تا <em>معرفی محصول</em></h2><p>فضای کاری یکپارچه برای هدف‌های مختلف تبلیغاتی در تلگرام.</p></header>
+    <header class="orbit-section-copy"><p class="orbit-kicker">{% include "includes/lucide_icon.html" with name="users" size="sm" %} برای چه کسانی؟</p><h2>برای هر هدف، <em>یک مسیر رشد.</em></h2><p>فضای کاری یکپارچه برای هدف‌های مختلف تبلیغاتی در تلگرام.</p></header>
     <div class="orbit-mini-grid">
       <article class="orbit-mini-card"><div class="orbit-card-visual"><img class="orbit-card-art" src="{% landing_asset 'users-targeting' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art><span class="orbit-card-glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="users" size="sm" %}</span></div><h3>مدیران کانال و تولیدکنندگان محتوا</h3><p>معرفی کانال به مخاطبان مرتبط و پیگیری رفتار کاربران در گزارش.</p><a class="orbit-link orbit-card-link" href="{% url 'public:how_it_works' %}">مسیر شروع {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></article>
       <article class="orbit-mini-card"><div class="orbit-card-visual"><img class="orbit-card-art" src="{% landing_asset 'bots-miniapps' %}" width="360" height="360" alt="" loading="lazy" decoding="async" data-landing-art><span class="orbit-card-glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="code" size="sm" %}</span></div><h3>سازندگان ربات و مینی‌اپ</h3><p>هدایت کاربران مناسب به ربات یا مینی‌اپ بر اساس امکانات قابل استفاده.</p><a class="orbit-link orbit-card-link" href="{% url 'public:features' %}">امکانات هدف‌گیری {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></article>
@@ -125,12 +125,12 @@
 
   <section class="container orbit-section ga-home-pricing" aria-labelledby="ga-home-pricing-title">
     <div class="ga-home-pricing-copy"><p class="orbit-kicker">شفافیت مالی</p><h2 id="ga-home-pricing-title">پیش از سفارش، <em>هزینه را بدانید.</em></h2><p>بودجه تبلیغ، نرخ تبدیل و کارمزد را پیش از تأیید سفارش بررسی کنید. مبلغ رزروشده با هزینه واقعی نمایش یکسان نیست.</p><a class="btn btn-ghost" href="{% url 'public:pricing' %}">محاسبه هزینه تبلیغات {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div>
-    <div class="ga-home-price-sheet" aria-label="اجزای پیش‌فاکتور"><div class="ga-home-price-head"><strong>ساختار پیش‌فاکتور</strong><small>بدون مبلغ فرضی</small></div><div><span>بودجه تبلیغ</span><strong>مطابق سفارش</strong></div><div><span>نرخ تبدیل و کارمزد</span><strong>پیش از تأیید</strong></div><div class="ga-home-price-total"><span>مبلغ نهایی</span><strong>در پیش‌فاکتور</strong></div><p>در رد داخلی کمپین قبل از ارسال، مبلغ رزرو معتبر به کیف پول بازمی‌گردد.</p></div>
+    <div class="ga-home-price-sheet" aria-label="اجزای پیش‌فاکتور"><div class="ga-home-price-head"><strong>ساختار پیش‌فاکتور</strong><small>نمای نمونه</small></div><div><span>بودجه تبلیغ</span><strong>مطابق سفارش</strong></div><div><span>نرخ تبدیل و کارمزد</span><strong>پیش از تأیید</strong></div><div class="ga-home-price-total"><span>مبلغ نهایی</span><strong>در پیش‌فاکتور</strong></div><p>در رد داخلی کمپین قبل از ارسال، مبلغ رزرو معتبر به کیف پول بازمی‌گردد.</p></div>
   </section>
 
   <section id="home-faq" class="container orbit-section orbit-faq">
     <div class="orbit-faq-copy">
-      <header class="orbit-section-copy"><p class="orbit-kicker">{% include "includes/lucide_icon.html" with name="help-circle" size="sm" %} پرسش‌های پیش از شروع</p><h2>هرآنچه برای <em>تصمیم‌گیری</em> نیاز دارید</h2><p>پاسخ پرسش‌های رایج درباره هزینه، اجرا و نتایج کمپین‌ها.</p></header>
+      <header class="orbit-section-copy"><p class="orbit-kicker">{% include "includes/lucide_icon.html" with name="help-circle" size="sm" %} پرسش‌های پیش از شروع</p><h2>پیش از شروع، <em>با خیال روشن.</em></h2><p>پاسخ پرسش‌های رایج درباره هزینه، اجرا و نتایج کمپین‌ها.</p></header>
       <div class="orbit-faq-list">
     <details class="faq-item faq-item--exec"><summary>هزینه تبلیغات در تلگرام چقدر است؟</summary><p>هزینه به بودجه، نرخ پیشنهاد نمایش، نرخ تبدیل و کارمزد وابسته است. پیش از ثبت سفارش مبلغ را در <a href="{% url 'public:pricing' %}">راهنمای تعرفه</a> بررسی کنید.</p></details>
     <details class="faq-item faq-item--exec"><summary>اگر کمپین در بررسی داخلی رد شود چه می‌شود؟</summary><p>اگر کمپین هنوز به تلگرام ارسال نشده و رزرو مالی معتبر باشد، کل مبلغ رزرو سفارش به کیف پول بازمی‌گردد. <a href="{% url 'public:refund' %}">شرایط بازپرداخت</a> را مطالعه کنید.</p></details>
