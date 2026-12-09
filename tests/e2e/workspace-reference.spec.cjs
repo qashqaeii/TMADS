@@ -685,3 +685,23 @@ test('crystal material is applied on the default desktop media profile',async({p
   expect(await card.evaluate(el=>getComputedStyle(el).backdropFilter||'none')).toBe('none');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
 });
+
+test('Public homepage v2 — editorial layout, truthful pricing and accessible actions', async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [320,375,768,1440]){
+    await page.setViewportSize({width,height:900});
+    expect((await page.goto('/')).status()).toBe(200);
+    await expect(page.locator('main h1')).toHaveCount(1);
+    await expect(page.locator('.orbit-hero .btn-primary')).toBeVisible();
+    await expect(page.locator('.orbit-hero-float')).toHaveCount(0);
+    await expect(page.locator('.ga-home-price-sheet')).toBeVisible();
+    await expect(page.locator('.atlas-path-card')).toHaveCount(2);
+    const question=page.locator('.orbit-faq-list summary').filter({hasText:'اگر کمپین در بررسی داخلی رد شود'});
+    await question.click();
+    await expect(question.locator('..')).toHaveAttribute('open','');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+    const links=await page.locator('link[rel=stylesheet]').evaluateAll(nodes=>nodes.map(el=>el.href));
+    expect(links.some(url=>url.includes('gramads-public-home-v2.css'))).toBe(true);
+    expect(links.at(-1)).toContain('gramads-icon-system.css');
+  }
+});
