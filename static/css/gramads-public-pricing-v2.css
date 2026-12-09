@@ -90,3 +90,23 @@ html body.ui-final.atlas-public.pp-pricing :is(a,button,input,summary):focus-vis
  html body.ui-final.atlas-public.pp-pricing :is(.pr-hero,.pr-glass,.pr-live-result,.pr-refund-strip,.pr-invoice-total,.pr-cta){background:Canvas!important;border-color:CanvasText!important;color:CanvasText!important;box-shadow:none!important}
  html body.ui-final.atlas-public.pp-pricing :is(.pr-fee,.pr-cta,.pr-live-result) :is(h2,h3,p,a,span,small,output,.pr-kicker){color:CanvasText!important}
 }
+
+/* Final financial polish — purposeful controls and an invoice-like reading rhythm. */
+html body.ui-final.atlas-public.pp-pricing .pr-scenarios{display:grid;gap:8px;padding:12px 0 4px;color:var(--pr-muted);font-size:.82rem}
+html body.ui-final.atlas-public.pp-pricing .pr-scenario-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html body.ui-final.atlas-public.pp-pricing .pr-scenario-options button{min-width:0;min-height:44px;padding:7px 5px;border:1px solid #c9d9eb;border-radius:10px;background:linear-gradient(145deg,#fff,#edf4fc);color:#254566;font:inherit;font-weight:700;cursor:pointer;box-shadow:inset 0 1px 0 #fff}
+html body.ui-final.atlas-public.pp-pricing .pr-scenario-options button[aria-pressed=true]{background:#e0edff;color:#154e9c;border-color:#99b9e3;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #bdd3ef}
+html body.ui-final.atlas-public.pp-pricing .pr-scenario-options button:hover{border-color:#739bd0}
+html body.ui-final.atlas-public.pp-pricing .pr-results-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;font-weight:750;font-size:.92rem;color:var(--pr-ink);padding-top:8px;border-top:1px solid var(--pr-edge)}
+html body.ui-final.atlas-public.pp-pricing .pr-results-heading span{font-size:.73rem;font-weight:500;color:var(--pr-muted)}
+html body.ui-final.atlas-public.pp-pricing .pr-live-result{box-shadow:inset 0 1px 0 #ffffff28,0 6px 16px -12px #163e78}
+html body.ui-final.atlas-public.pp-pricing .pr-cost-result{box-shadow:inset 0 1px 0 #fff}
+html body.ui-final.atlas-public.pp-pricing .pr-calc-note{padding:12px;border:1px solid #dce6f2;border-radius:10px;background:#fff}
+html body.ui-final.atlas-public.pp-pricing .pr-invoice-total{border:1px solid #cbdff5;box-shadow:inset 0 1px 0 #fff}
+html body.ui-final.atlas-public.pp-pricing .pr-cta-receipt{padding:clamp(20px,4vw,48px)}
+html body.ui-final.atlas-public.pp-pricing .pr-cta-receipt>div{width:100%;display:grid;gap:12px;padding:20px;border:1px solid #ffffff30;border-radius:16px;background:linear-gradient(150deg,#ffffff17,#ffffff08);color:#eaf3ff}
+html body.ui-final.atlas-public.pp-pricing .pr-cta-receipt span{font-size:.8rem;color:#c5ddfa}
+html body.ui-final.atlas-public.pp-pricing .pr-cta-receipt ol{list-style:decimal;padding-inline-start:24px;margin:0;display:grid;gap:12px;font-size:.9rem}
+html body.ui-final.atlas-public.pp-pricing .pr-cta-receipt li+li{border-top:1px solid #ffffff25;padding-top:12px}
+@media(max-width:760px){html body.ui-final.atlas-public.pp-pricing .pr-cta-receipt{padding:0 24px 24px}html body.ui-final.atlas-public.pp-pricing .pr-scenario-options button{font-size:.78rem}}
+@media(forced-colors:active){html body.ui-final.atlas-public.pp-pricing :is(.pr-scenario-options button,.pr-calc-note,.pr-cta-receipt>div){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}html body.ui-final.atlas-public.pp-pricing .pr-scenario-options button[aria-pressed=true]{outline:2px solid Highlight}}

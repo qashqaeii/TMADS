@@ -104,6 +104,7 @@
     const viewOutput=panel.querySelector('#pr-view-result'), costOutput=panel.querySelector('#pr-cost-result');
     const error=panel.querySelector('[data-pr-error]');
     const scale=1000000n, limit=1000000000n;
+    const presets=Array.from(panel.querySelectorAll('[data-pr-budget-preset]'));
     const faDigits='۰۱۲۳۴۵۶۷۸۹', arDigits='٠١٢٣٤٥٦٧٨٩';
     function normalize(raw) {
       return raw.trim().replace(/[۰-۹]/g,ch=>String(faDigits.indexOf(ch)))
@@ -131,6 +132,7 @@
     function update() {
       const b=parse(budget.value,false), c=parse(cpm.value,false), n=parse(impressions.value,true);
       const cValid=c!==null && c>0n;
+      presets.forEach(button=>button.setAttribute('aria-pressed',String(b===parse(button.dataset.prBudgetPreset,false))));
       validate(budget,b!==null);validate(cpm,cValid);validate(impressions,n!==null);
       // Floor impressions: zero budget is valid, a zero or malformed CPM is not.
       viewOutput.textContent=b!==null&&cValid?format(b*1000n/c):'—';
@@ -141,6 +143,9 @@
       error.hidden=!invalid;
     }
     [budget,cpm,impressions].forEach(input=>input.addEventListener('input',update));
+    presets.forEach(button=>button.addEventListener('click',()=>{
+      budget.value=localize(button.dataset.prBudgetPreset);update();
+    }));
     panel.querySelector('[data-pr-reset]').addEventListener('click',()=>{
       budget.value='۲۰';cpm.value='۲';impressions.value='۱۰٬۰۰۰';update();budget.focus();
     });

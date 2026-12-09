@@ -833,3 +833,22 @@ test('Pricing premium fintech — calculator, refund guidance and mobile layout'
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
  }
 });
+
+test('pricing presets update only educational budget and reflect manual edits',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,768,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/pricing/');
+  const preset=page.locator('[data-pr-budget-preset="50"]');
+  await preset.click();
+  await expect(page.locator('#pr-budget')).toHaveValue('۵۰');
+  await expect(page.locator('#pr-view-result')).toHaveText('۲۵٬۰۰۰');
+  await expect(preset).toHaveAttribute('aria-pressed','true');
+  await page.locator('#pr-budget').fill('۳۰');
+  await expect(preset).toHaveAttribute('aria-pressed','false');
+  await expect(page.locator('#pr-view-result')).toHaveText('۱۵٬۰۰۰');
+  await page.locator('[data-pr-reset]').click();
+  await expect(page.locator('[data-pr-budget-preset="20"]')).toHaveAttribute('aria-pressed','true');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+ }
+});
