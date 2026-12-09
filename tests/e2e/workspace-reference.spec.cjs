@@ -773,3 +773,27 @@ test('feature art polish keeps the mosaic complete and sample data labelled',asy
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
  }
 });
+
+test('workflow journey — six steps, financial outcomes and local checklist',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/how-it-works/')).status()).toBe(200);
+  await expect(page.locator('main h1')).toHaveCount(1);
+  await expect(page.locator('.wf-step')).toHaveCount(6);
+  await expect(page.locator('.wf-decision-grid article')).toHaveCount(2);
+  await expect(page.locator('.wf-decision')).toContainText('به کیف پول بازمی‌گردد');
+  await expect(page.locator('.wf-float')).toHaveCount(0);
+  const checks=page.locator('[data-wf-check]');
+  await expect(checks).toHaveCount(5);
+  await checks.first().check();
+  await expect(page.locator('[data-wf-progress] progress')).toHaveJSProperty('value',1);
+  await page.locator('[data-wf-reset]').click();
+  await expect(checks.first()).not.toBeChecked();
+  await expect(page.locator('[data-wf-progress] progress')).toHaveJSProperty('value',0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+  const links=await page.locator('link[rel=stylesheet]').evaluateAll(nodes=>nodes.map(el=>el.href));
+  expect(links.some(url=>url.includes('gramads-public-workflow-v2.css'))).toBe(true);
+  expect(links.at(-1)).toContain('gramads-icon-system.css');
+ }
+});

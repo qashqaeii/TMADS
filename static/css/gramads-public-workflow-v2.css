@@ -1,0 +1,115 @@
+/* Public Experience 2.0 — Cinematic Journey. Scoped to how-it-works. */
+html body.ui-final.atlas-public.pp-how-it-works {
+ --wf-ink:#132842;--wf-muted:#435971;--wf-blue:#1259b6;--wf-edge:#dbe5f0;
+ --wf-shadow:inset 0 1px 0 #fff,0 12px 30px -22px #245a9255;
+ background:#fff;color:var(--wf-ink);
+}
+html body.ui-final.atlas-public.pp-how-it-works :is(.site-main--public,.wf-page){background:#fff!important}
+html body.ui-final.atlas-public.pp-how-it-works .container{width:min(1200px,calc(100% - 64px));max-width:1200px}
+html body.ui-final.atlas-public.pp-how-it-works .ui-public-header{background:rgba(255,255,255,.97)!important;padding:0!important;border-block-end:1px solid #e3eaf3!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-how-it-works .ui-public-header .public-nav-bar{min-height:76px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body.ui-final.atlas-public.pp-how-it-works .public-nav-bar::after{display:none!important}
+html body.ui-final.atlas-public.pp-how-it-works :is(.site-main--public,.ui-public-header) .btn-primary{background:linear-gradient(180deg,#ffffff22,transparent 50%),linear-gradient(140deg,#2366cc,#124da7)!important;color:#fff!important;border:1px solid #194fa6!important;border-radius:12px!important;box-shadow:inset 0 1px 0 #ffffff60,0 6px 15px -8px #124da7!important}
+html body.ui-final.atlas-public.pp-how-it-works :is(.site-main--public,.ui-public-header) .btn-primary:hover{background:#124a9d!important}
+html body.ui-final.atlas-public.pp-how-it-works :is(.site-main--public,.ui-public-header) .btn-ghost{background:linear-gradient(160deg,#fff,#eef5fd)!important;border:1px solid #ccdaeb!important;border-radius:12px!important;color:var(--wf-ink)!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-hero{margin:0!important;padding:clamp(38px,5vw,76px) 0!important;background:radial-gradient(ellipse at 18% 45%,#c9e2fc,transparent 55%),linear-gradient(145deg,#fff 15%,#f2f7ff)!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-hero::before,html body.ui-final.atlas-public.pp-how-it-works .wf-hero::after{content:none}
+html body.ui-final.atlas-public.pp-how-it-works .wf-hero-copy h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.45;letter-spacing:normal}
+html body.ui-final.atlas-public.pp-how-it-works .wf-page :is(h1,h2) em{color:var(--wf-blue)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-page h2{font-size:clamp(1.55rem,2.5vw,2.4rem);line-height:1.55}
+html body.ui-final.atlas-public.pp-how-it-works .wf-kicker{background:none!important;border:0!important;box-shadow:none!important;padding:0;color:var(--wf-blue);font-size:.82rem}
+html body.ui-final.atlas-public.pp-how-it-works .wf-hero-scene{padding:clamp(14px,2vw,24px);background:linear-gradient(145deg,#ffffffc9,#dcecff99);border:1px solid #fff;border-radius:26px;box-shadow:inset 0 1px 1px #fff,0 20px 60px -30px #265ba566}
+html body.ui-final.atlas-public.pp-how-it-works .wf-hero-art{max-height:350px;mask-image:radial-gradient(ellipse,#000 58%,#000e 74%,transparent 100%);filter:none;transform:none!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-hero-scene figcaption{margin-top:8px;color:var(--wf-muted)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-section-nav{width:100%;margin:0;padding:12px 0;background:none!important;border:0!important;border-bottom:1px solid var(--wf-edge)!important;border-radius:0!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-section-nav a{min-height:44px;color:var(--wf-muted);border-radius:8px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-section-nav a:is(:hover,[aria-current="location"]){background:#eaf2fc;color:var(--wf-blue)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-section{padding-top:clamp(38px,4.7vw,72px);scroll-margin-top:100px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-centered{justify-items:start;text-align:start;gap:8px;margin-bottom:clamp(20px,2.7vw,32px)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-glass{backdrop-filter:none!important;border:1px solid var(--wf-edge);background:linear-gradient(145deg,#fff,#f1f7ff);border-radius:20px;box-shadow:var(--wf-shadow)}
+/* One continuous timeline: numbered stages share a rail, with a separate
+   financial outcome panel rather than implying publication is automatic. */
+html body.ui-final.atlas-public.pp-how-it-works .wf-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative;border-block:1px solid var(--wf-edge)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,.48fr);grid-template-rows:auto 1fr;gap:10px 12px;padding:22px;min-height:190px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step::before,html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step::after{content:none!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step:not(:nth-child(3n)){border-inline-end:1px solid var(--wf-edge)!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step:nth-child(n+4){border-block-start:1px solid var(--wf-edge)!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step-top{grid-column:1/-1}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step-number{font-size:1.55rem;color:var(--wf-blue)!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step-phase{background:#edf4fc!important;border:0;color:#435971!important;border-radius:7px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step-copy{grid-column:1;grid-row:2}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step-copy h3{color:var(--wf-ink)!important;font-size:1.05rem}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step-copy p{color:var(--wf-muted)!important;font-size:.88rem}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step-art-wrap{grid-column:2;grid-row:2;align-self:center}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step-art{height:auto;max-height:115px;filter:none;mask-image:radial-gradient(ellipse,#000 52%,transparent 84%)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision{margin-top:24px;padding:clamp(20px,3vw,34px);border:1px solid var(--wf-edge);border-radius:24px;background:radial-gradient(ellipse at 0 0,#e1edfc,transparent 70%),#f5f8fc}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision header{display:grid;gap:7px;margin-bottom:18px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid article{display:flex;align-items:start;gap:14px;background:#fff;border:1px solid var(--wf-edge);border-radius:14px;padding:18px;min-width:0}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid article>div{display:grid;gap:7px;min-width:0}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid h4{font-size:1rem;margin:0;color:var(--wf-ink)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid p{font-size:.88rem}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#eaf2fc;color:var(--wf-blue)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid article:first-child .wf-decision-icon{background:#e8f4ee;color:#246548}
+html body.ui-final.atlas-public.pp-how-it-works .wf-path-note{font-size:.8rem;margin-top:12px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-prep{padding:clamp(18px,3vw,32px);border-radius:20px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-prep-dark{background:radial-gradient(ellipse at 0 30%,#235b97,transparent 65%),#102b53!important;border-color:#1d497a!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-prep-dark :is(h3,p,.wf-eyebrow,.wf-link){color:#eaf3ff!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-prep-art{mask-image:radial-gradient(ellipse,#000 52%,transparent 82%);filter:none}
+html body.ui-final.atlas-public.pp-how-it-works .wf-link{min-height:44px;font-size:.84rem}
+html body.ui-final.atlas-public.pp-how-it-works .wf-playbook{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:20px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-summary{background:#edf4fc!important;border:1px solid var(--wf-edge);box-shadow:none;top:100px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-emblem{display:grid;place-items:center;width:48px;height:48px;color:var(--wf-blue);background:#fff;border:1px solid var(--wf-edge);border-radius:12px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-summary p{font-size:.88rem}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-progress{background:#fff;border-color:var(--wf-edge)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-list{gap:0;border-block:1px solid var(--wf-edge)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-list .wf-check-item{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;padding:20px 12px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-list .wf-check-item+.wf-check-item{border-block-start:1px solid var(--wf-edge)!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-list .wf-check-item.wf-checked{background:#f2f8f5!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-copy p{font-size:.88rem}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-control{min-height:44px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-control[hidden],html body.ui-final.atlas-public.pp-how-it-works .wf-check-progress[hidden]{display:none!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-reading{border:0;background:none;box-shadow:none;padding-inline:0}
+html body.ui-final.atlas-public.pp-how-it-works .wf-cta{background:linear-gradient(125deg,#102b53,#174f8d)!important;border:0;border-radius:24px;box-shadow:none}
+html body.ui-final.atlas-public.pp-how-it-works .wf-cta::before{content:none}
+html body.ui-final.atlas-public.pp-how-it-works .wf-cta :is(h2,.wf-kicker){color:#fff!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-cta p{color:#e5f0ff!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-cta .wf-light-button{background:#fff!important;color:#124da7!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-cta-art{mask-image:radial-gradient(ellipse,#000 52%,transparent 85%);filter:none}
+html body.ui-final.atlas-public.pp-how-it-works .ui-public-footer{background:#10233c!important;border:0!important}
+html body.ui-final.atlas-public.pp-how-it-works :is(a,button,input):focus-visible{outline:3px solid #2563eb!important;outline-offset:3px}
+html body.ui-final.atlas-public.pp-how-it-works :is(.wf-prep-dark,.wf-cta) a:focus-visible{outline-color:#a8e0ff!important}
+@media(max-width:900px){
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step{border-inline-end:0!important}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step:nth-child(odd){border-inline-end:1px solid var(--wf-edge)!important}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step:nth-child(n+3){border-block-start:1px solid var(--wf-edge)!important}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-playbook{grid-template-columns:minmax(0,1fr)}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-check-summary{position:static;grid-template-columns:minmax(0,1fr)}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-check-summary :is(h3,p,.wf-check-emblem,.wf-check-progress){grid-column:1;grid-row:auto}
+}
+@media(max-width:760px){
+ html body.ui-final.atlas-public.pp-how-it-works .container{width:calc(100% - 36px)}
+ html body.ui-final.atlas-public.pp-how-it-works .ui-public-header .public-nav-bar{min-height:64px}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-hero{padding-block:32px!important}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-hero-copy{justify-items:start;text-align:start;gap:14px}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-proof{justify-content:start}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-hero-inner{grid-template-columns:minmax(0,1fr);gap:24px}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-hero-art{max-height:260px}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps,html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid,html body.ui-final.atlas-public.pp-how-it-works .wf-prep-grid{grid-template-columns:minmax(0,1fr)}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step{grid-template-columns:minmax(0,1fr) 82px;min-height:0;padding:17px 5px}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step:nth-child(odd){border-inline-end:0!important}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step+.wf-step{border-block-start:1px solid var(--wf-edge)!important}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-decision{padding:15px}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid article{padding:14px;gap:10px}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-check-list .wf-check-item{padding:16px 3px}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-check-row{grid-template-columns:30px minmax(0,1fr)}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-check-control{grid-column:2}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-cta{grid-template-columns:minmax(0,1fr);min-height:0}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-cta-art{max-height:150px}
+}
+@media(prefers-reduced-motion:reduce){html body.ui-final.atlas-public.pp-how-it-works :is(.wf-glass,.wf-hero-art,.wf-step-art,.btn){animation:none!important;transition:none!important;transform:none!important}}
+@media(forced-colors:active){
+ html body.ui-final.atlas-public.pp-how-it-works :is(.wf-hero,.wf-glass,.wf-decision,.wf-decision-grid article,.wf-cta){background:Canvas!important;border-color:CanvasText!important;color:CanvasText!important;box-shadow:none!important}
+ html body.ui-final.atlas-public.pp-how-it-works :is(.wf-prep-dark,.wf-cta) :is(h2,h3,p,a,.wf-kicker,.wf-eyebrow){color:CanvasText!important}
+}
