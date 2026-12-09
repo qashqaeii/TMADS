@@ -14,7 +14,7 @@ from apps.public.views import FAQ_ART_FALLBACKS
 def test_faq_orbit_content_and_scope(client, customer_user):
     html = client.get(reverse("public:faq")).content.decode()
     assert "orbit-faq" in html
-    assert html.count("data-fq-question>") == 16
+    assert html.count("data-fq-question") == 18
     assert html.count('data-fq-group="') == 5
     assert html.count('class="fq-glass fq-guide-card"') == 4
     assert static("css/faq-orbit.css") in html

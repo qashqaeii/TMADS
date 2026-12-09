@@ -1,0 +1,72 @@
+/* Public Experience 2.0 — search-first knowledge center, FAQ only. */
+html body.ui-final.atlas-public.pp-faq{--fq-ink:#132842;--fq-muted:#435971;--fq-blue:#1259b6;--fq-edge:#dbe5f0;background:#fff;color:var(--fq-ink)}
+html body.ui-final.atlas-public.pp-faq :is(.site-main--public,.fq-page){background:#fff!important}
+html body.ui-final.atlas-public.pp-faq .container{width:min(1200px,calc(100% - 64px));max-width:1200px}
+html body.ui-final.atlas-public.pp-faq .ui-public-header{background:rgba(255,255,255,.97)!important;padding:0!important;border-block-end:1px solid #e3eaf3!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-faq .public-nav-bar{min-height:76px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body.ui-final.atlas-public.pp-faq .public-nav-bar::after{display:none!important}
+html body.ui-final.atlas-public.pp-faq :is(.ui-public-header,.fq-actions) .btn-primary{background:linear-gradient(140deg,#2366cc,#124da7)!important;color:white!important;border-radius:12px!important}
+html body.ui-final.atlas-public.pp-faq :is(.ui-public-header,.fq-actions) .btn-ghost{background:#f5f9ff!important;border:1px solid #ccdaeb!important;border-radius:12px!important;color:var(--fq-ink)!important}
+html body.ui-final.atlas-public.pp-faq .fq-hero{margin:0!important;padding:clamp(28px,4vw,60px) 0!important;background:radial-gradient(ellipse at 18% 45%,#d3e6fb,transparent 55%),linear-gradient(145deg,#fff,#f2f7ff)!important}
+html body.ui-final.atlas-public.pp-faq .fq-hero-copy h1{font-size:clamp(2rem,4vw,3.55rem);line-height:1.45}
+html body.ui-final.atlas-public.pp-faq .fq-hero-scene{padding:14px;border:1px solid white;border-radius:24px;background:linear-gradient(145deg,#ffffffc9,#dcecff99);box-shadow:0 20px 60px -30px #265ba566}
+html body.ui-final.atlas-public.pp-faq .fq-hero-art{max-height:300px;filter:none;transform:none!important}
+html body.ui-final.atlas-public.pp-faq .fq-kicker{background:none!important;border:0!important;box-shadow:none!important;padding:0;color:var(--fq-blue)}
+html body.ui-final.atlas-public.pp-faq .fq-section{padding-top:clamp(32px,4.4vw,64px);scroll-margin-top:100px}
+html body.ui-final.atlas-public.pp-faq .fq-centered{justify-items:start;text-align:start;gap:8px;margin-bottom:22px}
+html body.ui-final.atlas-public.pp-faq .fq-page h2{font-size:clamp(1.5rem,2.4vw,2.25rem)}
+html body.ui-final.atlas-public.pp-faq .fq-glass{backdrop-filter:none!important;transform:none!important;border:1px solid var(--fq-edge);border-radius:18px;box-shadow:none}
+html body.ui-final.atlas-public.pp-faq .fq-search-panel{background:linear-gradient(145deg,#fff,#edf5fd)!important;padding:20px;grid-template-columns:minmax(0,1fr) 80px}
+html body.ui-final.atlas-public.pp-faq .fq-search-row{border:1px solid #bacfe7;border-radius:12px;min-height:56px}
+html body.ui-final.atlas-public.pp-faq .fq-clear{min-height:44px}
+html body.ui-final.atlas-public.pp-faq .fq-category-grid{gap:10px;margin:12px 0 16px}
+html body.ui-final.atlas-public.pp-faq .fq-category{display:flex;align-items:center;justify-content:center;gap:8px;min-height:76px;padding:10px 6px;background:#fff;border:1px solid var(--fq-edge);border-radius:12px;box-shadow:none;text-align:start}
+html body.ui-final.atlas-public.pp-faq .fq-category[aria-pressed=true]{background:#e8f1ff;border-color:#94b6e4;color:#1259b6;box-shadow:inset 0 0 0 1px #bdd3ef}
+html body.ui-final.atlas-public.pp-faq :is(.fq-category-art,.fq-category-all>.icon-shell){width:34px;height:34px;flex:none;filter:none}
+html body.ui-final.atlas-public.pp-faq .fq-popular{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:0 0 16px;font-size:.81rem}
+html body.ui-final.atlas-public.pp-faq .fq-popular a{display:inline-flex;align-items:center;min-height:44px;padding:5px 10px;border:1px solid var(--fq-edge);border-radius:8px;color:var(--fq-blue);text-decoration:none;background:#fff}
+html body.ui-final.atlas-public.pp-faq .fq-popular a:hover{background:#eaf2fc}
+html body.ui-final.atlas-public.pp-faq .fq-answer-layout{grid-template-columns:minmax(0,1fr) minmax(230px,.36fr);gap:24px}
+html body.ui-final.atlas-public.pp-faq .fq-group-head{padding:0 0 8px;border-block-end:1px solid var(--fq-edge)}
+html body.ui-final.atlas-public.pp-faq .fq-question{background:#fff!important;border:1px solid var(--fq-edge)!important;border-radius:12px;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-faq .fq-question[open]{background:#f6faff!important;border-color:#a9c5e8!important}
+html body.ui-final.atlas-public.pp-faq .fq-question summary{min-height:56px;font-size:.94rem;padding:13px 16px}
+html body.ui-final.atlas-public.pp-faq .fq-question p{font-size:.9rem;line-height:2;padding:0 16px 16px}
+html body.ui-final.atlas-public.pp-faq .fq-plus{width:28px;height:28px;border-radius:8px}
+html body.ui-final.atlas-public.pp-faq .fq-support{background:linear-gradient(145deg,#102b53,#174f8d)!important;border:0;color:#fff;text-align:start;justify-items:start}
+html body.ui-final.atlas-public.pp-faq .fq-support :is(h2,p,.fq-kicker){color:#fff!important}
+html body.ui-final.atlas-public.pp-faq .fq-support-art{justify-self:center;max-height:110px;filter:none}
+html body.ui-final.atlas-public.pp-faq .fq-shortcuts{background:#fff!important}
+html body.ui-final.atlas-public.pp-faq .fq-link{min-height:44px}
+html body.ui-final.atlas-public.pp-faq .fq-guide-grid{gap:0;border-block:1px solid var(--fq-edge)}
+html body.ui-final.atlas-public.pp-faq .fq-guide-grid .fq-guide-card{background:none!important;border:0!important;border-radius:0!important;padding:22px;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-faq .fq-guide-card:nth-child(even){border-inline-start:1px solid var(--fq-edge)!important}
+html body.ui-final.atlas-public.pp-faq .fq-guide-card:nth-child(n+3){border-block-start:1px solid var(--fq-edge)!important}
+html body.ui-final.atlas-public.pp-faq .fq-guide-art{max-width:96px;filter:none}
+html body.ui-final.atlas-public.pp-faq .fq-guide-card p{font-size:.89rem}
+html body.ui-final.atlas-public.pp-faq .fq-reading{background:none;border:0;box-shadow:none;padding-inline:0}
+html body.ui-final.atlas-public.pp-faq .fq-cta{background:linear-gradient(125deg,#102b53,#174f8d)!important;border:0;border-radius:24px;box-shadow:none;min-height:0}
+html body.ui-final.atlas-public.pp-faq .fq-cta::before{content:none}
+html body.ui-final.atlas-public.pp-faq .fq-cta :is(h2,p,.fq-kicker){color:white!important}
+html body.ui-final.atlas-public.pp-faq .fq-light-button{background:#fff!important;color:#124da7!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-faq .ui-public-footer{background:#10233c!important;border:0!important}
+html body.ui-final.atlas-public.pp-faq .fq-page [hidden]{display:none!important}
+@media(max-width:1050px){html body.ui-final.atlas-public.pp-faq .fq-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){html body.ui-final.atlas-public.pp-faq .fq-answer-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+html body.ui-final.atlas-public.pp-faq .container{width:calc(100% - 36px)}
+html body.ui-final.atlas-public.pp-faq .public-nav-bar{min-height:64px}
+html body.ui-final.atlas-public.pp-faq .fq-hero-copy{justify-items:start;text-align:start;gap:12px}
+html body.ui-final.atlas-public.pp-faq .fq-hero-inner{grid-template-columns:minmax(0,1fr);gap:18px}
+html body.ui-final.atlas-public.pp-faq .fq-hero-art{max-height:180px}
+html body.ui-final.atlas-public.pp-faq .fq-search-panel{grid-template-columns:minmax(0,1fr);padding:14px}
+html body.ui-final.atlas-public.pp-faq .fq-search-art{display:none}
+html body.ui-final.atlas-public.pp-faq .fq-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+html body.ui-final.atlas-public.pp-faq .fq-category{justify-content:start;padding:8px;min-height:62px;font-size:.78rem}
+html body.ui-final.atlas-public.pp-faq .fq-aside,html body.ui-final.atlas-public.pp-faq .fq-guide-grid,html body.ui-final.atlas-public.pp-faq .fq-cta{grid-template-columns:minmax(0,1fr)}
+html body.ui-final.atlas-public.pp-faq .fq-guide-card:nth-child(even){border-inline-start:0!important}
+html body.ui-final.atlas-public.pp-faq .fq-guide-card+.fq-guide-card{border-block-start:1px solid var(--fq-edge)!important}
+html body.ui-final.atlas-public.pp-faq .fq-guide-grid .fq-guide-card{padding:16px 4px}
+}
+@media(prefers-reduced-motion:reduce){html body.ui-final.atlas-public.pp-faq .fq-page *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){html body.ui-final.atlas-public.pp-faq :is(.fq-question,.fq-category,.fq-glass,.fq-cta){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}html body.ui-final.atlas-public.pp-faq :is(.fq-support,.fq-cta) :is(h2,p,.fq-kicker){color:CanvasText!important}}

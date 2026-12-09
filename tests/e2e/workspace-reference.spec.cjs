@@ -878,3 +878,22 @@ test('pricing without a rate still estimates Gram',async({page})=>{
  await expect(page.locator('#pr-view-result')).toHaveText('۱۰٬۰۰۰');
  await expect(page.locator('[data-pr-toman-result]')).toHaveText('—');
 });
+
+test('FAQ knowledge center — Persian search, category and direct answers',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/faq/');
+  await expect(page.locator('[data-fq-question]')).toHaveCount(18);
+  await page.locator('[data-fq-category="finance"]').click();
+  await expect(page.locator('[data-fq-group="finance"] [data-fq-question]:visible')).toHaveCount(6);
+  await page.locator('#pp-faq-query').fill('عودت وجه');
+  await expect(page.locator('#faq-q-17')).toBeVisible();
+  await page.locator('#pp-faq-query').fill('zzzzzzz');
+  await expect(page.locator('[data-fq-empty]')).toBeVisible();
+  await page.locator('[data-fq-reset]').click();
+  await page.locator('.fq-popular a[href="#faq-q-18"]').click();
+  await expect(page.locator('#faq-q-18')).toHaveAttribute('open','');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+ }
+});

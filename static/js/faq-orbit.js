@@ -8,7 +8,7 @@
   const buttons=Array.from(categories.querySelectorAll('[data-fq-category]'));
   const groups=Array.from(page.querySelectorAll('[data-fq-group]'));
   const empty=page.querySelector('[data-fq-empty]');
-  const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/ؤ/g,'و').replace(/[\u200c\u200d]/g,' ').replace(/[\u064b-\u065f\u0670]/g,'').replace(/\s+/g,' ').trim();
+  const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/ؤ/g,'و').replace(/[\u200c\u200d]/g,' ').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/\s+/g,' ').trim();
   let active='all';
   const number=n=>n.toLocaleString('fa-IR');
   function filter(){
@@ -17,7 +17,7 @@
     groups.forEach(group=>{
       let visible=0;
       group.querySelectorAll('[data-fq-question]').forEach(question=>{
-        const found=(active==='all'||group.dataset.fqGroup===active)&&tokens.every(token=>normalize(question.querySelector('summary').textContent+' '+question.querySelector('p').textContent).includes(token));
+        const found=(active==='all'||group.dataset.fqGroup===active)&&tokens.every(token=>normalize(question.querySelector('summary').textContent+' '+question.querySelector('p').textContent+' '+(question.dataset.fqKeywords||'')).includes(token));
         question.hidden=!found;
         if(found) visible++;
       });
@@ -34,7 +34,22 @@
   form.querySelector('[data-fq-clear]').addEventListener('click',()=>{input.value='';filter();input.focus();});
   buttons.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.fqCategory;filter();}));
   empty.querySelector('[data-fq-reset]').addEventListener('click',()=>{active='all';input.value='';filter();input.focus();});
-  form.hidden=false;categories.hidden=false;page.querySelector('[data-fq-static]').hidden=true;filter();
+  const popular=page.querySelector('[data-fq-popular]');
+  if(popular) popular.hidden=false;
+  function revealHash(){
+    const id=location.hash.slice(1);
+    if(!/^faq-q-\d+$/.test(id))return;
+    const question=document.getElementById(id);
+    if(!question||!page.contains(question))return;
+    active='all';input.value='';filter();question.open=true;
+    question.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange',revealHash);
+  if(popular) popular.addEventListener('click',event=>{
+    const link=event.target.closest('a');
+    if(link&&link.hash===location.hash){event.preventDefault();revealHash();}
+  });
+  form.hidden=false;categories.hidden=false;page.querySelector('[data-fq-static]').hidden=true;filter();revealHash();
 }());
 
 /* FAQ-only progressive motion and native accordion enhancement. */
