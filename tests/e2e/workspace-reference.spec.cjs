@@ -924,3 +924,12 @@ test('About luxury storytelling keeps independent brand and concrete commitments
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
  }
 });
+
+test('About final polish exposes all brand chapters',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/about/');
+ await expect(page.locator('.ab-section-nav a')).toHaveCount(4);
+ await page.locator('.ab-section-nav a[href="#about-commitment"]').click();
+ await expect(page).toHaveURL(/#about-commitment$/);
+ await expect(page.locator('#about-commitment article')).toHaveCount(3);
+});

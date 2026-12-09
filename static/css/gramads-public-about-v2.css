@@ -53,3 +53,22 @@ html body.ui-final.atlas-public.pp-about .ui-public-footer{background:#10233c!im
 @media(max-width:760px){html body.ui-final.atlas-public.pp-about .container{width:calc(100% - 36px)}html body.ui-final.atlas-public.pp-about .public-nav-bar{min-height:64px}html body.ui-final.atlas-public.pp-about .ab-hero-copy{justify-items:start;text-align:start;gap:14px}html body.ui-final.atlas-public.pp-about :is(.ab-hero-inner,.ab-story,.ab-values,.ab-commitment-grid,.ab-trust,.ab-cta){grid-template-columns:minmax(0,1fr)}html body.ui-final.atlas-public.pp-about .ab-value:last-child{grid-column:auto;grid-template-columns:minmax(0,1fr)}html body.ui-final.atlas-public.pp-about .ab-value:last-child :is(.ab-value-art,.ab-value-copy){grid-column:auto}html body.ui-final.atlas-public.pp-about .ab-values .ab-value+.ab-value{border-inline-start:0!important;border-block-start:1px solid var(--ab-edge)!important}html body.ui-final.atlas-public.pp-about .ab-hero-art{max-height:230px}html body.ui-final.atlas-public.pp-about .ab-story-visual{min-height:220px}html body.ui-final.atlas-public.pp-about .ab-commitment{padding:16px}html body.ui-final.atlas-public.pp-about .ab-trust-mark{min-height:120px}html body.ui-final.atlas-public.pp-about .ab-cta-art{max-height:150px}}
 @media(prefers-reduced-motion:reduce){html body.ui-final.atlas-public.pp-about .ab-page *{animation:none!important;transition:none!important}}
 @media(forced-colors:active){html body.ui-final.atlas-public.pp-about :is(.ab-hero,.ab-glass,.ab-commitment,.ab-commitment-grid article,.ab-cta,.ab-trust-mark){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}html body.ui-final.atlas-public.pp-about .ab-cta :is(h2,p,.ab-kicker){color:CanvasText!important}}
+
+/* Editorial finish: separate the brand narrative from operational proof. */
+html body.ui-final.atlas-public.pp-about .ab-story-copy{gap:16px}
+html body.ui-final.atlas-public.pp-about .ab-story-copy h2{font-size:clamp(1.9rem,3.4vw,3rem)}
+html body.ui-final.atlas-public.pp-about .ab-story-visual{position:relative;overflow:hidden;padding:24px;min-height:300px}
+html body.ui-final.atlas-public.pp-about .ab-story-visual::before{content:"";position:absolute;inset:15% 10%;border:1px solid #a1cfff30;border-radius:50%;transform:rotate(-18deg);pointer-events:none}
+html body.ui-final.atlas-public.pp-about .ab-mission-caption{gap:6px}
+html body.ui-final.atlas-public.pp-about .ab-values .ab-value{grid-template-columns:minmax(0,1fr) 86px;grid-template-rows:auto 1fr;gap:12px}
+html body.ui-final.atlas-public.pp-about .ab-values .ab-number{grid-column:1;grid-row:1;align-self:center}
+html body.ui-final.atlas-public.pp-about .ab-values .ab-value-art{grid-column:2;grid-row:1;width:86px;height:86px}
+html body.ui-final.atlas-public.pp-about .ab-values .ab-value-copy{grid-column:1/-1;grid-row:2;align-content:start}
+html body.ui-final.atlas-public.pp-about .ab-value-detail{display:grid;gap:4px}
+html body.ui-final.atlas-public.pp-about .ab-value-detail h4{margin:0;font-size:.88rem}
+html body.ui-final.atlas-public.pp-about .ab-commitment-grid article{grid-template-rows:auto auto 1fr auto}
+html body.ui-final.atlas-public.pp-about .ab-commitment-grid article>.icon-shell{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#eaf2fc}
+html body.ui-final.atlas-public.pp-about .ab-trust{border-inline-start:3px solid #1259b6}
+html body.ui-final.atlas-public.pp-about .ab-trust-mark{background:linear-gradient(145deg,#fff,#e4effd);border-color:#d6e5f5}
+html body.ui-final.atlas-public.pp-about .ab-section-nav{justify-content:start}
+@media(max-width:760px){html body.ui-final.atlas-public.pp-about .ab-story-visual{min-height:220px}html body.ui-final.atlas-public.pp-about .ab-values .ab-value{padding:18px 4px}html body.ui-final.atlas-public.pp-about .ab-commitment-grid article{padding:16px}}
