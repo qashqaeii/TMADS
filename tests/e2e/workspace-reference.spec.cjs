@@ -705,3 +705,22 @@ test('Public homepage v2 — editorial layout, truthful pricing and accessible a
     expect(links.at(-1)).toContain('gramads-icon-system.css');
   }
 });
+
+test('homepage final polish — section navigation and editorial content',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [320,375,768,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/');
+    const nav=page.locator('.ga-home-journey');
+    await expect(nav.getByRole('link')).toHaveCount(6);
+    for(const href of await nav.getByRole('link').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('href')))){
+      await expect(page.locator(href)).toHaveCount(1);
+    }
+    await expect(page.locator('.ga-home-help')).toBeVisible();
+    await expect(page.locator('.orbit-benefits .orbit-card-art')).toHaveCount(0);
+    await expect(page.locator('.orbit-guide .orbit-card-art')).toHaveCount(0);
+    await nav.getByRole('link',{name:'هزینه‌ها'}).click();
+    await expect(page).toHaveURL(/#ga-home-pricing-title$/);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+  }
+});
