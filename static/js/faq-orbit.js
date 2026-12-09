@@ -10,6 +10,9 @@
   const empty=page.querySelector('[data-fq-empty]');
   const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/ؤ/g,'و').replace(/[\u200c\u200d]/g,' ').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/\s+/g,' ').trim();
   let active='all';
+  const toolbar=page.querySelector('[data-fq-toolbar]');
+  const clearAll=page.querySelector('[data-fq-clear-all]');
+  const selection=page.querySelector('[data-fq-selection]');
   const number=n=>n.toLocaleString('fa-IR');
   function filter(){
     const tokens=normalize(input.value).split(' ').filter(Boolean);
@@ -28,12 +31,16 @@
     count.textContent=number(total)+(tokens.length?' پرسش مطابق جست‌وجو':' پرسش');
     empty.hidden=total!==0;
     buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.fqCategory===active)));
+    if(selection){const selected=buttons.find(button=>button.dataset.fqCategory===active);selection.textContent=selected?selected.querySelector('span').firstChild.textContent.trim():'همه موضوع‌ها';}
+    if(clearAll)clearAll.hidden=active==='all'&&!tokens.length;
   }
   input.addEventListener('input',filter);
   form.addEventListener('submit',event=>event.preventDefault());
   form.querySelector('[data-fq-clear]').addEventListener('click',()=>{input.value='';filter();input.focus();});
   buttons.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.fqCategory;filter();}));
   empty.querySelector('[data-fq-reset]').addEventListener('click',()=>{active='all';input.value='';filter();input.focus();});
+  if(toolbar)toolbar.hidden=false;
+  if(clearAll)clearAll.addEventListener('click',()=>{active='all';input.value='';filter();input.focus();});
   const popular=page.querySelector('[data-fq-popular]');
   if(popular) popular.hidden=false;
   function revealHash(){

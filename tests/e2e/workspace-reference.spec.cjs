@@ -897,3 +897,14 @@ test('FAQ knowledge center — Persian search, category and direct answers',asyn
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
  }
 });
+
+test('FAQ final polish clears topic and search together',async({page})=>{
+ await page.goto('/faq/');
+ await page.locator('[data-fq-category="finance"]').click();
+ await page.locator('#pp-faq-query').fill('عودت وجه');
+ await expect(page.locator('[data-fq-selection]')).toHaveText('هزینه و پرداخت');
+ await page.locator('[data-fq-clear-all]').click();
+ await expect(page.locator('#pp-faq-query')).toHaveValue('');
+ await expect(page.locator('[data-fq-category="all"]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('[data-fq-question]:visible')).toHaveCount(18);
+});
