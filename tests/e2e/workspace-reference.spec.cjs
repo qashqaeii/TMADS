@@ -933,3 +933,20 @@ test('About final polish exposes all brand chapters',async({page})=>{
  await expect(page).toHaveURL(/#about-commitment$/);
  await expect(page.locator('#about-commitment article')).toHaveCount(3);
 });
+
+test('Contact premium care — clear support routes and responsive preparation guide',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/contact/')).status()).toBe(200);
+  await expect(page.locator('main h1')).toHaveCount(1);
+  await expect(page.locator('.ct-float')).toHaveCount(0);
+  await expect(page.locator('.ct-topic')).toHaveCount(3);
+  await expect(page.locator('.ct-ticket-steps li')).toHaveCount(3);
+  await expect(page.locator('.ct-refund-help a')).toHaveAttribute('href','/faq/#faq-q-17');
+  await expect(page.locator('.ct-safety')).toContainText('اطلاعات حساس را ارسال نکنید');
+  await page.locator('.ct-section-nav a[href="#contact-ticket"]').click();
+  await expect(page).toHaveURL(/#contact-ticket$/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+ }
+});

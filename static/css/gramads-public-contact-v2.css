@@ -1,0 +1,54 @@
+/* Public Experience 2.0 — premium customer care; scoped to Contact. */
+html body.ui-final.atlas-public.pp-contact{--ct-ink:#132842;--ct-muted:#435971;--ct-blue:#1259b6;--ct-edge:#dbe5f0;background:#fff;color:var(--ct-ink)}
+html body.ui-final.atlas-public.pp-contact :is(.site-main--public,.ct-page){background:#fff!important}
+html body.ui-final.atlas-public.pp-contact .container{width:min(1200px,calc(100% - 64px));max-width:1200px}
+html body.ui-final.atlas-public.pp-contact .ui-public-header{background:rgba(255,255,255,.97)!important;padding:0!important;border-block-end:1px solid #e3eaf3!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-contact .public-nav-bar{min-height:76px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body.ui-final.atlas-public.pp-contact .public-nav-bar::after{display:none!important}
+html body.ui-final.atlas-public.pp-contact :is(.ui-public-header,.ct-actions) .btn-primary{background:linear-gradient(180deg,#ffffff22,transparent 50%),linear-gradient(140deg,#2366cc,#124da7)!important;color:#fff!important;border:1px solid #194fa6!important;border-radius:12px!important;box-shadow:inset 0 1px 0 #ffffff60,0 6px 15px -8px #124da7!important}
+html body.ui-final.atlas-public.pp-contact :is(.ui-public-header,.ct-actions) .btn-ghost{background:#f5f9ff!important;border:1px solid #ccdaeb!important;border-radius:12px!important;color:var(--ct-ink)!important}
+html body.ui-final.atlas-public.pp-contact .ct-hero{margin:0!important;padding:clamp(32px,5vw,72px) 0!important;background:radial-gradient(ellipse at 18% 45%,#c9e2fc,transparent 58%),linear-gradient(145deg,#fff,#f2f7ff)!important}
+html body.ui-final.atlas-public.pp-contact .ct-hero-copy h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.45;letter-spacing:normal}
+html body.ui-final.atlas-public.pp-contact .ct-hero-scene{padding:18px;border:1px solid white;border-radius:26px;background:linear-gradient(145deg,#ffffffb8,#dcecff80);box-shadow:0 20px 60px -30px #265ba566,inset 0 1px 0 #fff}
+html body.ui-final.atlas-public.pp-contact .ct-page .ct-hero-art{max-height:300px;filter:none;transform:none!important}
+html body.ui-final.atlas-public.pp-contact .ct-kicker{background:none!important;border:0!important;box-shadow:none!important;padding:0;color:var(--ct-blue)}
+html body.ui-final.atlas-public.pp-contact .ct-section-nav{width:100%;margin:0;padding:12px 0;background:none!important;border:0!important;border-bottom:1px solid var(--ct-edge)!important;border-radius:0!important;box-shadow:none!important;justify-content:start}
+html body.ui-final.atlas-public.pp-contact .ct-section-nav a{min-height:44px;border-radius:8px;color:var(--ct-muted)}
+html body.ui-final.atlas-public.pp-contact .ct-section-nav a:is(:hover,[aria-current="location"]){background:#eaf2fc;color:var(--ct-blue)}
+html body.ui-final.atlas-public.pp-contact .ct-section{padding-top:clamp(34px,4.7vw,68px);scroll-margin-top:100px}
+html body.ui-final.atlas-public.pp-contact .ct-page h2{font-size:clamp(1.55rem,2.7vw,2.45rem);line-height:1.55}
+html body.ui-final.atlas-public.pp-contact .ct-centered{justify-items:start;text-align:start;gap:8px;margin-bottom:24px}
+html body.ui-final.atlas-public.pp-contact .ct-glass{backdrop-filter:none!important;transform:none!important;border:1px solid var(--ct-edge);border-radius:18px;box-shadow:none}
+html body.ui-final.atlas-public.pp-contact .ct-topics{gap:14px}
+html body.ui-final.atlas-public.pp-contact .ct-topic{grid-template-columns:minmax(0,1fr) 88px;grid-template-rows:auto 1fr auto;gap:10px 12px;align-items:start;padding:20px;background:linear-gradient(145deg,#fff,#f0f6fd)!important;border-color:var(--ct-edge);box-shadow:inset 0 1px 0 #fff,0 12px 30px -22px #245a9255}
+html body.ui-final.atlas-public.pp-contact .ct-topic :is(h3,p,a){grid-column:1;min-width:0}
+html body.ui-final.atlas-public.pp-contact .ct-topic h3{font-size:1.08rem}
+html body.ui-final.atlas-public.pp-contact .ct-page .ct-topic-art{grid-column:2;grid-row:1/4;align-self:center;width:88px;height:88px;filter:none}
+html body.ui-final.atlas-public.pp-contact .ct-topic .ct-link{margin:0;align-self:end}
+html body.ui-final.atlas-public.pp-contact .ct-link{min-height:44px;font-size:.84rem}
+html body.ui-final.atlas-public.pp-contact .ct-refund-help{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:14px;padding:17px;margin-top:14px;background:#f4f8fc;border:1px solid var(--ct-edge);border-radius:14px}
+html body.ui-final.atlas-public.pp-contact .ct-refund-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#e4f1ea;color:#246548}
+html body.ui-final.atlas-public.pp-contact .ct-refund-help h3{font-size:1rem;margin-bottom:5px}
+html body.ui-final.atlas-public.pp-contact .ct-refund-help p{font-size:.84rem}
+html body.ui-final.atlas-public.pp-contact .ct-ticket-panel{background:radial-gradient(ellipse at 8% 38%,#245e9e,#102b53 76%)!important;border:0;border-radius:24px;box-shadow:none}
+html body.ui-final.atlas-public.pp-contact .ct-ticket-panel::before{content:none}
+html body.ui-final.atlas-public.pp-contact .ct-ticket-panel :is(h2,.ct-kicker){color:white!important}
+html body.ui-final.atlas-public.pp-contact .ct-ticket-panel h2 em{color:#b9ddff!important}
+html body.ui-final.atlas-public.pp-contact .ct-ticket-steps{position:relative;gap:8px}
+html body.ui-final.atlas-public.pp-contact .ct-ticket-steps li{background:#ffffff0b;border-color:#ffffff30;border-radius:12px;padding:14px}
+html body.ui-final.atlas-public.pp-contact .ct-step-no{font-size:.85rem;direction:rtl}
+html body.ui-final.atlas-public.pp-contact .ct-light-button{background:#fff!important;color:#124da7!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-contact .ct-secondary-dark{min-height:44px;color:#e3f3ff!important}
+html body.ui-final.atlas-public.pp-contact .ct-guide-grid{gap:0;border-block:1px solid var(--ct-edge)}
+html body.ui-final.atlas-public.pp-contact .ct-guide-grid .ct-guide-card{background:none!important;border:0!important;border-radius:0!important;padding:22px;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-contact .ct-guide-grid .ct-guide-card+.ct-guide-card{border-inline-start:1px solid var(--ct-edge)!important}
+html body.ui-final.atlas-public.pp-contact .ct-guide-icon{background:#edf4fc;border:1px solid var(--ct-edge);border-radius:11px;color:var(--ct-blue)}
+html body.ui-final.atlas-public.pp-contact .ct-safety{background:#f4f8fc!important;border-color:var(--ct-edge);border-inline-start:3px solid #7da5d5;border-radius:14px}
+html body.ui-final.atlas-public.pp-contact .ct-reading{background:none;border:0;box-shadow:none;padding-inline:0}
+html body.ui-final.atlas-public.pp-contact .ui-public-footer{background:#10233c!important;border:0!important}
+html body.ui-final.atlas-public.pp-contact :is(a,button):focus-visible{outline:3px solid #2563eb!important;outline-offset:3px}
+html body.ui-final.atlas-public.pp-contact .ct-ticket-panel a:focus-visible{outline-color:#a8e0ff!important}
+@media(min-width:761px) and (max-width:1050px){html body.ui-final.atlas-public.pp-contact .ct-topic{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto}html body.ui-final.atlas-public.pp-contact .ct-page .ct-topic-art{grid-column:1;grid-row:1;height:80px}}
+@media(max-width:760px){html body.ui-final.atlas-public.pp-contact .container{width:calc(100% - 36px)}html body.ui-final.atlas-public.pp-contact .public-nav-bar{min-height:64px}html body.ui-final.atlas-public.pp-contact .ct-hero-copy{justify-items:start;text-align:start;gap:14px}html body.ui-final.atlas-public.pp-contact .ct-proof{justify-content:start}html body.ui-final.atlas-public.pp-contact :is(.ct-hero-inner,.ct-topics,.ct-ticket-panel,.ct-guide-grid){grid-template-columns:minmax(0,1fr)}html body.ui-final.atlas-public.pp-contact .ct-page .ct-hero-art{max-height:200px}html body.ui-final.atlas-public.pp-contact .ct-topic{padding:15px;grid-template-columns:minmax(0,1fr) 72px}html body.ui-final.atlas-public.pp-contact .ct-page .ct-topic-art{width:72px;height:72px}html body.ui-final.atlas-public.pp-contact .ct-refund-help{grid-template-columns:42px minmax(0,1fr);padding:14px}html body.ui-final.atlas-public.pp-contact .ct-refund-help .ct-link{grid-column:2}html body.ui-final.atlas-public.pp-contact .ct-guide-grid .ct-guide-card+.ct-guide-card{border-inline-start:0!important;border-block-start:1px solid var(--ct-edge)!important}html body.ui-final.atlas-public.pp-contact .ct-guide-grid .ct-guide-card{padding:18px 4px}}
+@media(prefers-reduced-motion:reduce){html body.ui-final.atlas-public.pp-contact .ct-page *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){html body.ui-final.atlas-public.pp-contact :is(.ct-hero,.ct-glass,.ct-ticket-panel,.ct-ticket-steps li,.ct-refund-help){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}html body.ui-final.atlas-public.pp-contact .ct-ticket-panel :is(h2,em,p,a,small,.ct-kicker){color:CanvasText!important}}
