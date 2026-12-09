@@ -797,3 +797,18 @@ test('workflow journey — six steps, financial outcomes and local checklist',as
   expect(links.at(-1)).toContain('gramads-icon-system.css');
  }
 });
+
+test('workflow route map links point to ordered steps',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,768,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/how-it-works/');
+  const links=page.locator('.wf-route-map a');
+  await expect(links).toHaveCount(6);
+  for(let i=0;i<6;i++)await expect(links.nth(i)).toHaveAttribute('href','#workflow-step-'+(i+1));
+  await links.nth(3).click();
+  await expect(page).toHaveURL(/#workflow-step-4$/);
+  await expect(page.locator('#workflow-step-4')).toBeInViewport();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+ }
+});

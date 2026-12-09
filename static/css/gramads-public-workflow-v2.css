@@ -113,3 +113,35 @@ html body.ui-final.atlas-public.pp-how-it-works :is(.wf-prep-dark,.wf-cta) a:foc
  html body.ui-final.atlas-public.pp-how-it-works :is(.wf-hero,.wf-glass,.wf-decision,.wf-decision-grid article,.wf-cta){background:Canvas!important;border-color:CanvasText!important;color:CanvasText!important;box-shadow:none!important}
  html body.ui-final.atlas-public.pp-how-it-works :is(.wf-prep-dark,.wf-cta) :is(h2,h3,p,a,.wf-kicker,.wf-eyebrow){color:CanvasText!important}
 }
+
+/* Final journey art direction: visible route rail, compact chapter layout,
+   meaningful financial decision cues and calmer checklist. */
+html body.ui-final.atlas-public.pp-how-it-works .wf-route-map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative;padding:16px 10px 24px;margin-bottom:8px;background:linear-gradient(145deg,#fff,#edf5fd);border:1px solid var(--wf-edge);border-radius:18px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-route-map::before{content:"";position:absolute;inset-inline:8.33%;top:34px;height:2px;background:#c6d9ef;pointer-events:none}
+html body.ui-final.atlas-public.pp-how-it-works .wf-route-map a{position:relative;display:grid;justify-items:center;gap:8px;min-width:0;min-height:44px;text-decoration:none;color:var(--wf-ink);font-size:.82rem;font-weight:700}
+html body.ui-final.atlas-public.pp-how-it-works .wf-route-dot{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid #b5cce7;background:linear-gradient(145deg,#fff,#e3efff);box-shadow:inset 0 1px 0 #fff,0 3px 8px #245a921a;color:var(--wf-blue)}
+html body.ui-final.atlas-public.pp-how-it-works .wf-route-map a:hover .wf-route-dot,html body.ui-final.atlas-public.pp-how-it-works .wf-route-map a:focus-visible .wf-route-dot{background:#1259b6;color:#fff;border-color:#1259b6}
+html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step{scroll-margin-top:110px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step:target{background:#eef5ff!important;outline:2px solid #9dbfe9;outline-offset:-2px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step-top{align-items:center}
+html body.ui-final.atlas-public.pp-how-it-works .wf-step-phase{font-size:.76rem;padding:5px 10px}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid article{align-items:start;position:relative}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid article:first-child{border-color:#cddfd7}
+html body.ui-final.atlas-public.pp-how-it-works .wf-decision-grid article:last-child{border-color:#c5d8f1}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-summary{background:radial-gradient(ellipse at 0 0,#e1edfc,transparent 65%),#f5f8fc!important}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-progress progress{height:10px;accent-color:#1259b6}
+html body.ui-final.atlas-public.pp-how-it-works .wf-check-list .wf-check-item.wf-checked .wf-check-index{background:#dceee4;color:#246548}
+html body.ui-final.atlas-public.pp-how-it-works .wf-reset{min-height:44px}
+@media(min-width:901px){
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step:not(:nth-child(3n)){border-inline-end:1px solid var(--wf-edge)!important}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step:nth-child(n+4){border-block-start:1px solid var(--wf-edge)!important}
+}
+@media(max-width:760px){
+ html body.ui-final.atlas-public.pp-how-it-works .wf-route-map{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px;padding:12px}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-route-map::before{content:none}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-route-map a{font-size:.78rem}
+ html body.ui-final.atlas-public.pp-how-it-works .wf-steps .wf-step{border-inline-end:0!important}
+}
+@media(forced-colors:active){
+ html body.ui-final.atlas-public.pp-how-it-works :is(.wf-route-map,.wf-route-dot){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}
+}
