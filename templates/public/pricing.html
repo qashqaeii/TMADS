@@ -2,7 +2,7 @@
 {% load static %}
 {% block title %}تعرفه — {{ PRODUCT_NAME }}{% endblock %}
 {% block public_page_class %} pp-pricing orbit-pricing{% endblock %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-public-pricing-v2.css' %}?v=2">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-public-pricing-v2.css' %}?v=3">{% endblock %}
 {% block content %}
 <div class="pr-page">
   <section class="pr-hero" aria-labelledby="pr-title">
@@ -25,7 +25,7 @@
     </div>
   </section>
   <div class="container pr-content">
-    <nav class="pr-section-nav" aria-label="بخش‌های صفحه"><a href="#pricing-model">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} مدل قیمت</a><a href="#pricing-cpm">{% include "includes/lucide_icon.html" with name="calculator" size="sm" %} محاسبه CPM</a><a href="#budget-decisions">{% include "includes/lucide_icon.html" with name="target" size="sm" %} انتخاب بودجه</a></nav>
+    <nav class="pr-section-nav" aria-label="بخش‌های صفحه"><a href="#pricing-model">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} مدل قیمت</a><a href="#pricing-cpm">{% include "includes/lucide_icon.html" with name="calculator" size="sm" %} محاسبه هزینه</a><a href="#budget-decisions">{% include "includes/lucide_icon.html" with name="target" size="sm" %} انتخاب بودجه</a></nav>
     <section id="pricing-model" class="pr-section" aria-labelledby="pr-model-title">
       <header class="pr-centered" data-pr-reveal><p class="pr-kicker">{% include "includes/lucide_icon.html" with name="layers" size="sm" %} ساختار هزینه</p><h2 id="pr-model-title">بدانید <em>برای چه چیزی</em> هزینه می‌کنید</h2><p>هزینه بر اساس جزئیات سفارش و مدل کارمزد پلتفرم تعیین می‌شود.</p></header>
       <div class="pr-model-grid">
@@ -45,33 +45,39 @@
       <aside class="pr-refund-strip" aria-label="بازپرداخت رزرو"><span class="pr-refund-icon">{% include "includes/lucide_icon.html" with name="wallet" size="lg" %}</span><div><h3>اگر کمپین پیش از ارسال رد شود چه می‌شود؟</h3><p>در رد داخلی کمپین قبل از ارسال، در صورت وجود رزرو مالی معتبر، کل مبلغ رزرو سفارش به کیف پول قابل استفاده بازمی‌گردد.</p></div><a class="pr-link" href="{% url 'public:refund' %}">شرایط بازپرداخت {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></aside>
     </section>
     <section id="pricing-cpm" class="pr-section" aria-labelledby="pr-cpm-title">
-      <header class="pr-centered" data-pr-reveal><p class="pr-kicker">{% include "includes/lucide_icon.html" with name="calculator" size="sm" %} ابزار برنامه‌ریزی</p><h2 id="pr-cpm-title">از <bdi>CPM</bdi> تا <em>تخمین هزینه تبلیغ</em></h2><p>درک رابطه بودجه، نرخ پیشنهادی و تعداد نمایش پیش از ساخت کمپین.</p></header>
+      <header class="pr-centered" data-pr-reveal><p class="pr-kicker">{% include "includes/lucide_icon.html" with name="calculator" size="sm" %} ابزار برنامه‌ریزی</p><h2 id="pr-cpm-title">با بودجه‌تان <em>چقدر تبلیغ می‌گیرید؟</em></h2><p>بودجه یا تعداد نمایش دلخواه را انتخاب کنید؛ هزینه تقریبی را به گرم و تومان ببینید.</p></header>
       <div class="pr-cpm-grid">
         <article class="pr-glass pr-calc" data-pr-reveal>
-          <header class="pr-calc-heading"><div><p class="pr-eyebrow">برآورد آموزشی · نه پیش‌فاکتور</p><h3>بودجه‌تان را آزمایش کنید.</h3></div><img class="pr-calc-art" src="{% static 'img/pricing/tmads_pricing_cpm_calculator.webp' %}" width="1254" height="1254" alt="" loading="lazy" decoding="async" data-pricing-art="cpm_calculator"></header>
+          <header class="pr-calc-heading"><div><p class="pr-eyebrow">برآورد اولیه هزینه تبلیغ</p><h3>هزینه تبلیغت را حساب کن</h3></div><img class="pr-calc-art" src="{% static 'img/pricing/tmads_pricing_cpm_calculator.webp' %}" width="1254" height="1254" alt="" loading="lazy" decoding="async" data-pricing-art="cpm_calculator"></header>
           <div class="pr-calc-example" id="pr-calc-example">
-            <div><span>بودجه خالص (فرضی)</span><strong>۲۰ واحد</strong></div><div><span>CPM (فرضی)</span><strong>۲ واحد</strong></div>
-            <div class="pr-result"><span>تخمین نظری نمایش</span><strong>۱۰٬۰۰۰</strong></div>
+            <div><span>بودجه تبلیغ (نمونه)</span><strong>۲۰ گرم</strong></div><div><span>هزینه هر هزار نمایش</span><strong>۲ گرم</strong></div>
+            <div class="pr-result"><span>نمایش تقریبی</span><strong>۱۰٬۰۰۰</strong></div>
           </div>
-          <div class="pr-calculator" data-pr-calculator hidden>
-            <div class="pr-scenarios"><span>نمونه بودجه خالص (فرضی)</span><div class="pr-scenario-options" role="group" aria-label="انتخاب بودجه نمونه"><button type="button" data-pr-budget-preset="10" aria-pressed="false">۱۰ واحد</button><button type="button" data-pr-budget-preset="20" aria-pressed="true">۲۰ واحد</button><button type="button" data-pr-budget-preset="50" aria-pressed="false">۵۰ واحد</button></div></div><div class="pr-fields">
-              <label for="pr-budget">بودجه خالص (واحد ارز تبلیغاتی)<input id="pr-budget" type="text" inputmode="decimal" dir="ltr" value="۲۰" maxlength="25" autocomplete="off" aria-describedby="pr-input-hint pr-calc-error"></label>
-              <label for="pr-cpm">CPM فرضی (واحد ارز تبلیغاتی)<input id="pr-cpm" type="text" inputmode="decimal" dir="ltr" value="۲" maxlength="25" autocomplete="off" aria-describedby="pr-input-hint pr-calc-error"></label>
-              <label class="pr-target-field" for="pr-impressions">تعداد نمایش مورد نظر<input id="pr-impressions" type="text" inputmode="numeric" dir="ltr" value="۱۰٬۰۰۰" maxlength="25" autocomplete="off" aria-describedby="pr-input-hint pr-calc-error"></label>
-            </div>
-            <p id="pr-input-hint" class="pr-input-hint">ورودی‌ها فرضی هستند؛ اعداد فارسی یا انگلیسی، اعشار تا ۶ رقم و مقادیر تا یک میلیارد. CPM باید بزرگ‌تر از صفر باشد.</p>
-            <p class="pr-input-error" id="pr-calc-error" data-pr-error role="status" hidden></p>
-            <div class="pr-results-heading">نتیجه برآورد <span>محاسبه لحظه‌ای با ورودی‌های شما</span></div><div class="pr-live-results">
-              <div class="pr-live-result"><span>تخمین نظری نمایش با بودجه شما</span><output id="pr-view-result" for="pr-budget pr-cpm" aria-live="polite">۱۰٬۰۰۰</output><small>نمایش</small></div>
-              <div class="pr-live-result pr-cost-result"><span>هزینه نظری نمایش مورد نظر</span><output id="pr-cost-result" for="pr-impressions pr-cpm" aria-live="polite">۲۰</output><small>واحد ارز تبلیغاتی</small></div>
-            </div>
-            <button type="button" class="pr-reset" data-pr-reset>بازنشانی مثال آموزشی {% include "includes/lucide_icon.html" with name="rotate-ccw" size="sm" %}</button>
-          </div>
-          <p class="pr-calc-note">{% include "includes/lucide_icon.html" with name="info" size="sm" %} این محاسبه آموزشی است؛ کارمزد، نرخ تبدیل و ذخیره ریسک در آن لحاظ نشده‌اند و نمایش واقعی تضمین نمی‌شود.</p>
+          <div class="pr-calculator" data-pr-calculator data-rate-url="{% url 'public:gram_rate' %}" hidden>
+  <div class="pr-rate-strip"><span>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} نرخ هر گرم</span><strong data-pr-rate role="status">در حال دریافت نرخ…</strong><small data-pr-rate-time></small></div>
+  <fieldset class="pr-mode"><legend>چه چیزی می‌خواهی حساب کنی؟</legend><div class="pr-mode-options"><label><input type="radio" name="pr-mode" value="budget" checked><span>با بودجه من چند نمایش؟</span></label><label><input type="radio" name="pr-mode" value="impressions"><span>برای تعداد نمایش دلخواه چقدر هزینه؟</span></label></div></fieldset>
+  <div class="pr-scenarios" data-pr-budget-only><span>بودجه نمونه (گرم)</span><div class="pr-scenario-options" role="group" aria-label="انتخاب بودجه نمونه"><button type="button" data-pr-budget-preset="10" aria-pressed="false">۱۰ گرم</button><button type="button" data-pr-budget-preset="20" aria-pressed="true">۲۰ گرم</button><button type="button" data-pr-budget-preset="50" aria-pressed="false">۵۰ گرم</button></div></div>
+  <div class="pr-fields">
+    <label for="pr-budget" data-pr-budget-only>بودجه تبلیغ (گرم)<input id="pr-budget" type="text" inputmode="decimal" dir="ltr" value="۲۰" maxlength="25" autocomplete="off" aria-describedby="pr-input-hint pr-calc-error"><small data-pr-budget-toman>معادل تومانی: —</small></label>
+    <label class="pr-target-field" for="pr-impressions" data-pr-target-only hidden>چند بار تبلیغت نمایش داده شود؟<input id="pr-impressions" type="text" inputmode="numeric" dir="ltr" value="۱۰٬۰۰۰" maxlength="25" autocomplete="off" aria-describedby="pr-input-hint pr-calc-error"></label>
+    <label for="pr-cpm">هزینه هر ۱۰۰۰ نمایش (گرم)<input id="pr-cpm" type="text" inputmode="decimal" dir="ltr" value="۲" maxlength="25" autocomplete="off" aria-describedby="pr-input-hint pr-calc-error"><small data-pr-cpm-toman>معادل تومانی: —</small></label>
+  </div>
+  <p id="pr-input-hint" class="pr-input-hint">هزینه هر هزار نمایش را خودت برای برآورد وارد کن (CPM). اعداد فارسی و انگلیسی پذیرفته می‌شوند؛ این نرخ پیشنهادی است، نه قیمت قطعی تلگرام.</p>
+  <p class="pr-input-error" id="pr-calc-error" data-pr-error role="status" hidden></p>
+  <div class="pr-results-heading">برآورد تبلیغ شما</div>
+  <div class="pr-live-results">
+    <div class="pr-live-result" data-pr-budget-only><span>با این بودجه حدوداً</span><output id="pr-view-result" for="pr-budget pr-cpm" aria-live="polite">۱۰٬۰۰۰</output><small>نمایش تبلیغ</small></div>
+    <div class="pr-live-result" data-pr-target-only hidden><span>بودجه لازم برای این تعداد نمایش</span><output id="pr-cost-result" for="pr-impressions pr-cpm" aria-live="polite">۲۰</output><small>گرم</small></div>
+    <div class="pr-live-result pr-cost-result"><span>معادل تقریبی بودجه تبلیغ</span><output data-pr-toman-result aria-live="polite">—</output><small>تومان (بدون کارمزد و ذخیره ریسک)</small></div>
+  </div>
+  <p class="pr-rate-note" data-pr-rate-note>محاسبه گرم مستقل از دریافت نرخ انجام می‌شود.</p>
+  <div class="pr-estimator-actions"><button type="button" class="pr-reset" data-pr-reset>شروع دوباره {% include "includes/lucide_icon.html" with name="rotate-ccw" size="sm" %}</button>{% if user.is_authenticated %}<a class="pr-link" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'campaigns:wizard_new' %}{% endif %}">شروع ساخت کمپین {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a>{% else %}<a class="pr-link" href="{% url 'accounts:register' %}">شروع ساخت کمپین {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a>{% endif %}</div>
+</div>
+<p class="pr-calc-note">{% include "includes/lucide_icon.html" with name="info" size="sm" %} این فقط برآورد اولیه است. مبلغ نهایی با نرخ معتبر زمان سفارش، کارمزد و ذخیره ریسک احتمالی در پیش‌فاکتور مشخص می‌شود. تعداد نمایش تضمین نمی‌شود.</p>
         </article>
         <article class="pr-glass pr-cpm-guide" data-pr-reveal>
-          <div class="pr-cpm-heading"><div><span class="pr-eyebrow">راهنمای هزینه</span><h3>CPM در Telegram Ads یعنی چه؟</h3></div><img class="pr-wallet-art" src="{% static 'img/pricing/tmads_pricing_wallet_and_coins.webp' %}" width="1254" height="1254" alt="" loading="lazy" decoding="async" data-pricing-art="wallet_and_coins"></div>
-          <p>CPM نرخ پیشنهادی به ازای هزار نمایش تبلیغ است. به صورت نمونه، اگر نرخ ۰٫۵ واحد ارز تبلیغاتی باشد و ۱۰ هزار نمایش با همان نرخ محاسبه شود، هزینه نظری ۵ واحد است.</p>
+          <div class="pr-cpm-heading"><div><span class="pr-eyebrow">راهنمای هزینه</span><h3>هزینه نمایش چگونه حساب می‌شود؟</h3></div><img class="pr-wallet-art" src="{% static 'img/pricing/tmads_pricing_wallet_and_coins.webp' %}" width="1254" height="1254" alt="" loading="lazy" decoding="async" data-pricing-art="wallet_and_coins"></div>
+          <p>فرض کن هزینه هر هزار نمایش ۲ گرم باشد. با ۲۰ گرم بودجه، حدود ۱۰ هزار نمایش برآورد می‌شود. این عدد با شرایط واقعی انتشار تغییر می‌کند.</p>
           <div class="pr-formulas"><div><span>هزینه نظری</span><bdi dir="ltr">CPM × (نمایش ÷ ۱۰۰۰)</bdi></div><div><span>تعداد نمایش نظری</span><bdi dir="ltr">(بودجه ÷ CPM) × ۱۰۰۰</bdi></div></div>
           <details class="pr-detail"><summary>بودجه و کارمزد چه تفاوتی دارند؟</summary><p>بودجه برای اعتبار تبلیغاتی در نظر گرفته می‌شود و کارمزد مربوط به خدمات پلتفرم است. پیش‌فاکتور ممکن است ذخیره موقت ریسک نرخ نیز داشته باشد که طبق شرایط سفارش پس از تخصیص تأییدشده بررسی می‌شود.</p></details>
           <details class="pr-detail"><summary>آیا قیمت ثابت یا حداقل نمایش تضمینی وجود دارد؟</summary><p>نرخ و شرایط هر نوع تبلیغ به قابلیت حساب و شرایط بازار وابسته است. عدد ثابت یا تعداد نمایش و عضو تضمین نمی‌کنیم؛ مبلغ معتبر را در پیش‌فاکتور خود بررسی کنید.</p></details>

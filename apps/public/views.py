@@ -1,4 +1,7 @@
 from django.shortcuts import render
+from django.http import JsonResponse
+from django.views.decorators.http import require_GET
+from django.views.decorators.cache import never_cache
 from django.contrib.staticfiles import finders
 from django.templatetags.static import static
 
@@ -19,6 +22,22 @@ def how_it_works(request):
 
 def pricing(request):
     return render(request, "public/pricing.html")
+
+
+@require_GET
+@never_cache
+def gram_rate(request):
+    """Public indicative customer rate; never create a quote or reserve funds."""
+    from apps.finance.services.ton_exchange_rate import get_ui_rate_snapshot
+
+    snapshot = get_ui_rate_snapshot(refresh=True)
+    if snapshot is None or not snapshot.is_fresh or not snapshot.best_ask_irr.is_finite() or snapshot.best_ask_irr <= 0:
+        return JsonResponse({"status": "unavailable"}, status=503)
+    return JsonResponse({
+        "status": "fresh",
+        "irr_per_gram": str(snapshot.irr_per_ton),
+        "fetched_at": snapshot.fetched_at.isoformat(),
+    })
 
 
 FAQ_ART_FALLBACKS = {

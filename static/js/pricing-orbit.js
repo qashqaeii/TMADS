@@ -105,6 +105,37 @@
     const error=panel.querySelector('[data-pr-error]');
     const scale=1000000n, limit=1000000000n;
     const presets=Array.from(panel.querySelectorAll('[data-pr-budget-preset]'));
+    const modes=Array.from(panel.querySelectorAll('[name="pr-mode"]'));
+    let mode='budget', rate=null;
+    const rateText=panel.querySelector('[data-pr-rate]'), rateTime=panel.querySelector('[data-pr-rate-time]');
+    const rateNote=panel.querySelector('[data-pr-rate-note]'), tomanResult=panel.querySelector('[data-pr-toman-result]');
+    function toman(amountScaled, divisor=scale) {
+      return rate===null||amountScaled===null?'—':format((amountScaled*rate+divisor*5n)/(divisor*10n))+' تومان';
+    }
+    function syncMode() {
+      panel.querySelectorAll('[data-pr-budget-only]').forEach(el=>{el.hidden=mode!=='budget';});
+      panel.querySelectorAll('[data-pr-target-only]').forEach(el=>{el.hidden=mode!=='impressions';});
+      modes.forEach(input=>{input.checked=input.value===mode;});
+    }
+    modes.forEach(input=>input.addEventListener('change',()=>{mode=input.value;syncMode();update();}));
+    async function loadRate() {
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),12000);
+      try {
+        const response=await fetch(panel.dataset.rateUrl,{credentials:'same-origin',cache:'no-store',signal:controller.signal});
+        if(!response.ok)throw Error('rate unavailable');
+        const data=await response.json();
+        if(data.status!=='fresh'||!/^[1-9]\d{0,14}$/.test(String(data.irr_per_gram)))throw Error('invalid rate');
+        rate=BigInt(data.irr_per_gram);
+        rateText.textContent=toman(scale);
+        const date=new Date(data.fetched_at);
+        rateTime.textContent=Number.isFinite(date.getTime())?'زمان دریافت نرخ: '+date.toLocaleString('fa-IR'):'';
+        rateNote.textContent='معادل تومانی با نرخ دریافت‌شده در زمان باز شدن صفحه محاسبه می‌شود.';
+      } catch {
+        rate=null;rateText.textContent='نرخ معتبر فعلاً در دسترس نیست';
+        rateTime.textContent='';rateNote.textContent='محاسبه به گرم فعال است؛ معادل تومان فعلاً قابل نمایش نیست.';
+      } finally {clearTimeout(timer);update();}
+    }
     const faDigits='۰۱۲۳۴۵۶۷۸۹', arDigits='٠١٢٣٤٥٦٧٨٩';
     function normalize(raw) {
       return raw.trim().replace(/[۰-۹]/g,ch=>String(faDigits.indexOf(ch)))
@@ -133,12 +164,16 @@
       const b=parse(budget.value,false), c=parse(cpm.value,false), n=parse(impressions.value,true);
       const cValid=c!==null && c>0n;
       presets.forEach(button=>button.setAttribute('aria-pressed',String(b===parse(button.dataset.prBudgetPreset,false))));
-      validate(budget,b!==null);validate(cpm,cValid);validate(impressions,n!==null);
+      validate(budget,mode!=='budget'||b!==null);validate(cpm,cValid);validate(impressions,mode!=='impressions'||n!==null);
       // Floor impressions: zero budget is valid, a zero or malformed CPM is not.
       viewOutput.textContent=b!==null&&cValid?format(b*1000n/c):'—';
       // n is scaled by 1e6, c by 1e6; cost = n_real*c_real/1000.
       costOutput.textContent=n!==null&&cValid?format((n/scale)*c,9):'—';
-      const invalid=b===null||!cValid||n===null;
+      panel.querySelector('[data-pr-budget-toman]').textContent='معادل: '+toman(b);
+      panel.querySelector('[data-pr-cpm-toman]').textContent='معادل: '+toman(cValid?c:null);
+      const amount=mode==='budget'?b:(n!==null&&cValid?(n/scale)*c:null);
+      tomanResult.textContent=rate===null||amount===null?'—':toman(amount,mode==='budget'?scale:1000000000n).replace(' تومان','');
+      const invalid=!cValid||(mode==='budget'?b===null:n===null);
       error.textContent=invalid?'مقدار فیلدهای مشخص‌شده را بررسی کنید؛ تعداد نمایش باید عدد صحیح و CPM مثبت باشد.':'';
       error.hidden=!invalid;
     }
@@ -147,11 +182,12 @@
       budget.value=localize(button.dataset.prBudgetPreset);update();
     }));
     panel.querySelector('[data-pr-reset]').addEventListener('click',()=>{
-      budget.value='۲۰';cpm.value='۲';impressions.value='۱۰٬۰۰۰';update();budget.focus();
+      budget.value='۲۰';cpm.value='۲';impressions.value='۱۰٬۰۰۰';mode='budget';syncMode();update();budget.focus();
     });
-    update();
+    syncMode();update();
     panel.hidden=false;
     example.hidden=true;
+    loadRate();
   }
   bootCalculator();
 

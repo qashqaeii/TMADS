@@ -110,3 +110,20 @@ html body.ui-final.atlas-public.pp-pricing .pr-cta-receipt ol{list-style:decimal
 html body.ui-final.atlas-public.pp-pricing .pr-cta-receipt li+li{border-top:1px solid #ffffff25;padding-top:12px}
 @media(max-width:760px){html body.ui-final.atlas-public.pp-pricing .pr-cta-receipt{padding:0 24px 24px}html body.ui-final.atlas-public.pp-pricing .pr-scenario-options button{font-size:.78rem}}
 @media(forced-colors:active){html body.ui-final.atlas-public.pp-pricing :is(.pr-scenario-options button,.pr-calc-note,.pr-cta-receipt>div){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}html body.ui-final.atlas-public.pp-pricing .pr-scenario-options button[aria-pressed=true]{outline:2px solid Highlight}}
+
+html body.ui-final.atlas-public.pp-pricing .pr-calculator [hidden]{display:none!important}
+html body.ui-final.atlas-public.pp-pricing .pr-rate-strip{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:13px;border:1px solid #d5e5f4;border-radius:12px;background:#edf5ff;color:#254566;font-size:.84rem}
+html body.ui-final.atlas-public.pp-pricing .pr-rate-strip span{display:inline-flex;align-items:center;gap:5px}
+html body.ui-final.atlas-public.pp-pricing .pr-rate-strip strong{color:#1259b6}
+html body.ui-final.atlas-public.pp-pricing .pr-rate-strip small{flex-basis:100%;font-size:.72rem;color:#435971}
+html body.ui-final.atlas-public.pp-pricing .pr-mode{border:0;padding:0;margin:0;min-width:0}
+html body.ui-final.atlas-public.pp-pricing .pr-mode legend{font-size:.9rem;font-weight:750;margin-bottom:8px}
+html body.ui-final.atlas-public.pp-pricing .pr-mode-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body.ui-final.atlas-public.pp-pricing .pr-mode-options label{display:flex;align-items:center;gap:8px;min-height:54px;padding:10px;border:1px solid #ccdbea;border-radius:12px;background:#fff;cursor:pointer;font-size:.82rem;font-weight:700}
+html body.ui-final.atlas-public.pp-pricing .pr-mode-options label:has(input:checked){background:#e4efff;border-color:#94b6e4;color:#1259b6}
+html body.ui-final.atlas-public.pp-pricing .pr-mode-options input{accent-color:#1259b6;flex:none;width:18px;height:18px}
+html body.ui-final.atlas-public.pp-pricing .pr-fields .pr-target-field{grid-column:auto}
+html body.ui-final.atlas-public.pp-pricing .pr-fields small,html body.ui-final.atlas-public.pp-pricing .pr-rate-note{font-size:.76rem;font-weight:500;color:#435971}
+html body.ui-final.atlas-public.pp-pricing .pr-estimator-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+html body.ui-final.atlas-public.pp-pricing .pr-cpm-grid{align-items:start}
+@media(max-width:440px){html body.ui-final.atlas-public.pp-pricing .pr-mode-options{grid-template-columns:minmax(0,1fr)}}

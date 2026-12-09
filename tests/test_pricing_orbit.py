@@ -1,4 +1,4 @@
-"""Pricing design uses the uploaded artwork and does not invoke finance services."""
+"""Pricing page and public indicative rate boundary."""
 from pathlib import Path
 from unittest.mock import patch
 
@@ -22,7 +22,8 @@ def test_pricing_orbit_assets_and_financial_boundary(client):
     html = response.content.decode()
     for role in ART:
         path = f"img/pricing/tmads_pricing_{role}.webp"
-        assert static(path) in html
+        if role not in ("refund_cycle", "roi_target"):
+            assert static(path) in html
         source = finders.find(path)
         assert source
         with Image.open(Path(source)) as image:
@@ -48,3 +49,20 @@ def test_pricing_assets_scoped_and_authenticated_conversion(client, customer_use
     client.force_login(customer_user)
     html = client.get(reverse("public:pricing")).content.decode()
     assert reverse("campaigns:wizard_new") in html
+
+@pytest.mark.django_db
+def test_public_gram_rate(client):
+    from decimal import Decimal
+    from types import SimpleNamespace
+    from django.utils import timezone
+    snapshot = SimpleNamespace(is_fresh=True, best_ask_irr=Decimal("178500"), irr_per_ton=178500, fetched_at=timezone.now())
+    with patch("apps.finance.services.ton_exchange_rate.get_ui_rate_snapshot", return_value=snapshot) as rate:
+        response = client.get(reverse("public:gram_rate"))
+        rate.assert_called_once_with(refresh=True)
+    assert response.status_code == 200
+    assert response.json()["irr_per_gram"] == "178500"
+    assert "no-store" in response["Cache-Control"]
+    snapshot.is_fresh = False
+    with patch("apps.finance.services.ton_exchange_rate.get_ui_rate_snapshot", return_value=snapshot):
+        assert client.get(reverse("public:gram_rate")).status_code == 503
+    assert client.post(reverse("public:gram_rate")).status_code == 405

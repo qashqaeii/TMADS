@@ -852,3 +852,29 @@ test('pricing presets update only educational budget and reflect manual edits',a
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
  }
 });
+
+test('pricing two modes and one indicative rate fetch',async({page})=>{
+ let calls=0;
+ await page.route('**/api/public/gram-rate/',async route=>{
+  calls++;await route.fulfill({json:{status:'fresh',irr_per_gram:'178500',fetched_at:'2026-12-09T12:00:00Z'}});
+ });
+ await page.goto('/pricing/');
+ await expect(page.locator('[data-pr-rate]')).toHaveText('۱۷٬۸۵۰ تومان');
+ await expect(page.locator('[data-pr-toman-result]')).toHaveText('۳۵۷٬۰۰۰');
+ await page.locator('input[name="pr-mode"][value="impressions"]').check();
+ await expect(page.locator('#pr-budget')).toBeHidden();
+ await page.locator('#pr-impressions').fill('۵۰۰۰');
+ await expect(page.locator('#pr-cost-result')).toHaveText('۱۰');
+ await expect(page.locator('[data-pr-toman-result]')).toHaveText('۱۷۸٬۵۰۰');
+ expect(calls).toBe(1);
+ await page.locator('[data-pr-reset]').click();
+ await expect(page.locator('#pr-budget')).toBeVisible();
+ expect(calls).toBe(1);
+});
+test('pricing without a rate still estimates Gram',async({page})=>{
+ await page.route('**/api/public/gram-rate/',route=>route.fulfill({status:503,json:{status:'unavailable'}}));
+ await page.goto('/pricing/');
+ await expect(page.locator('[data-pr-rate]')).toContainText('در دسترس نیست');
+ await expect(page.locator('#pr-view-result')).toHaveText('۱۰٬۰۰۰');
+ await expect(page.locator('[data-pr-toman-result]')).toHaveText('—');
+});
