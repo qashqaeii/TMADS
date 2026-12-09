@@ -973,3 +973,17 @@ test('Crystal auth keeps forms reachable on short and narrow screens',async({pag
   }
  }
 });
+
+test('Crystal registration preserves native password controls and help',async({page})=>{
+ await page.setViewportSize({width:320,height:568});
+ await page.goto('/accounts/register/');
+ await expect(page.locator('#id_username')).toHaveAttribute('minlength','6');
+ await expect(page.locator('#id_mobile')).toHaveAttribute('autocomplete','tel');
+ await expect(page.locator('#id_password1')).toHaveAttribute('type','password');
+ const toggle=page.locator('button[aria-controls="id_password1"]');
+ await toggle.click();
+ await expect(page.locator('#id_password1')).toHaveAttribute('type','text');
+ await toggle.click();
+ await expect(page.locator('#id_password1')).toHaveAttribute('type','password');
+ await expect(page.locator('.pp-register-terms')).toBeVisible();
+});
