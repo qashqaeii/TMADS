@@ -908,3 +908,19 @@ test('FAQ final polish clears topic and search together',async({page})=>{
  await expect(page.locator('[data-fq-category="all"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('[data-fq-question]:visible')).toHaveCount(18);
 });
+
+test('About luxury storytelling keeps independent brand and concrete commitments',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/about/')).status()).toBe(200);
+  await expect(page.locator('main h1')).toHaveCount(1);
+  await expect(page.locator('.ab-float')).toHaveCount(0);
+  await expect(page.locator('.ab-value')).toHaveCount(3);
+  await expect(page.locator('.ab-commitment-grid article')).toHaveCount(3);
+  await expect(page.locator('#about-independence')).toContainText('نماینده رسمی یا بخشی از شرکت تلگرام معرفی نمی‌کند');
+  await page.locator('.ab-section-nav a[href="#about-independence"]').click();
+  await expect(page).toHaveURL(/#about-independence$/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+ }
+});

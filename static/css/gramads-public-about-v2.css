@@ -1,0 +1,55 @@
+/* Public Experience 2.0 — luxury brand storytelling, scoped to About. */
+html body.ui-final.atlas-public.pp-about{--ab-ink:#132842;--ab-muted:#435971;--ab-blue:#1259b6;--ab-edge:#dbe5f0;background:#fff;color:var(--ab-ink)}
+html body.ui-final.atlas-public.pp-about :is(.site-main--public,.ab-page){background:#fff!important}
+html body.ui-final.atlas-public.pp-about .container{width:min(1200px,calc(100% - 64px));max-width:1200px}
+html body.ui-final.atlas-public.pp-about .ui-public-header{background:rgba(255,255,255,.97)!important;padding:0!important;border-block-end:1px solid #e3eaf3!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-about .public-nav-bar{min-height:76px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body.ui-final.atlas-public.pp-about .public-nav-bar::after{display:none!important}
+html body.ui-final.atlas-public.pp-about :is(.ui-public-header,.ab-actions) .btn-primary{background:linear-gradient(140deg,#2366cc,#124da7)!important;color:#fff!important;border-radius:12px!important}
+html body.ui-final.atlas-public.pp-about :is(.ui-public-header,.ab-actions) .btn-ghost{background:#f5f9ff!important;border:1px solid #ccdaeb!important;border-radius:12px!important;color:var(--ab-ink)!important}
+html body.ui-final.atlas-public.pp-about .ab-hero{margin:0!important;padding:clamp(38px,6vw,88px) 0!important;background:radial-gradient(ellipse at 18% 45%,#c9e2fc,transparent 58%),linear-gradient(145deg,#fff,#f2f7ff)!important}
+html body.ui-final.atlas-public.pp-about .ab-hero-copy h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.45;letter-spacing:normal}
+html body.ui-final.atlas-public.pp-about .ab-hero-scene{padding:18px;border:1px solid white;border-radius:26px;background:linear-gradient(145deg,#ffffffb8,#dcecff80);box-shadow:0 20px 60px -30px #265ba566,inset 0 1px 0 #fff}
+html body.ui-final.atlas-public.pp-about .ab-hero-art{max-height:350px;filter:none;transform:none!important;mask-image:radial-gradient(ellipse,#000 58%,#000e 74%,transparent 100%)}
+html body.ui-final.atlas-public.pp-about .ab-kicker{background:none!important;border:0!important;box-shadow:none!important;padding:0;color:var(--ab-blue)}
+html body.ui-final.atlas-public.pp-about .ab-section-nav{width:100%;margin:0;padding:12px 0;background:none!important;border:0!important;border-bottom:1px solid var(--ab-edge)!important;border-radius:0!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-about .ab-section-nav a{min-height:44px;border-radius:8px;color:var(--ab-muted)}
+html body.ui-final.atlas-public.pp-about .ab-section-nav a:is(:hover,[aria-current="location"]){background:#eaf2fc;color:var(--ab-blue)}
+html body.ui-final.atlas-public.pp-about .ab-section{padding-top:clamp(38px,5vw,76px);scroll-margin-top:100px}
+html body.ui-final.atlas-public.pp-about .ab-page h2{font-size:clamp(1.55rem,2.7vw,2.55rem);line-height:1.55}
+html body.ui-final.atlas-public.pp-about .ab-centered{justify-items:start;text-align:start;gap:8px;margin-bottom:24px}
+html body.ui-final.atlas-public.pp-about .ab-glass{backdrop-filter:none!important;transform:none!important;border:1px solid var(--ab-edge);border-radius:20px;box-shadow:none}
+html body.ui-final.atlas-public.pp-about .ab-story{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+html body.ui-final.atlas-public.pp-about .ab-story-copy>p:last-of-type{max-width:62ch;line-height:2.1}
+html body.ui-final.atlas-public.pp-about .ab-story-visual{min-height:290px;background:radial-gradient(ellipse at 40% 40%,#245e9e,#102b53 76%)!important;border:0;border-radius:24px}
+html body.ui-final.atlas-public.pp-about .ab-story-visual::before{content:none}
+html body.ui-final.atlas-public.pp-about .ab-mission-art{mask-image:radial-gradient(ellipse,#000 52%,transparent 85%);filter:none}
+html body.ui-final.atlas-public.pp-about .ab-values{gap:0;border-block:1px solid var(--ab-edge)}
+html body.ui-final.atlas-public.pp-about .ab-values .ab-value{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:clamp(18px,2.5vw,28px);gap:14px}
+html body.ui-final.atlas-public.pp-about .ab-values .ab-value+.ab-value{border-inline-start:1px solid var(--ab-edge)!important}
+html body.ui-final.atlas-public.pp-about .ab-values .ab-value :is(h3,h4){color:var(--ab-ink)!important}
+html body.ui-final.atlas-public.pp-about .ab-values .ab-value p{color:var(--ab-muted)!important;font-size:.89rem}
+html body.ui-final.atlas-public.pp-about .ab-values .ab-number{position:static;color:var(--ab-blue)!important;font-size:1.6rem;letter-spacing:normal;direction:rtl}
+html body.ui-final.atlas-public.pp-about .ab-value-art{height:120px;filter:none;mask-image:radial-gradient(ellipse,#000 55%,transparent 83%)}
+html body.ui-final.atlas-public.pp-about .ab-value-detail{border-color:var(--ab-edge)!important}
+html body.ui-final.atlas-public.pp-about .ab-link{min-height:44px;font-size:.86rem}
+html body.ui-final.atlas-public.pp-about .ab-commitment{margin-top:clamp(32px,4vw,60px);padding:clamp(20px,3vw,36px);background:radial-gradient(ellipse at 0 0,#e0edfc,transparent 65%),#f4f8fc;border:1px solid #e1eaf4;border-radius:24px}
+html body.ui-final.atlas-public.pp-about .ab-commitment header{display:grid;gap:8px;margin-bottom:20px}
+html body.ui-final.atlas-public.pp-about .ab-commitment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html body.ui-final.atlas-public.pp-about .ab-commitment-grid article{display:grid;align-content:start;justify-items:start;gap:10px;padding:20px;background:#fff;border:1px solid var(--ab-edge);border-radius:14px;min-width:0}
+html body.ui-final.atlas-public.pp-about .ab-commitment-grid article>.icon-shell{color:var(--ab-blue)}
+html body.ui-final.atlas-public.pp-about .ab-commitment-grid h3{font-size:1.06rem}
+html body.ui-final.atlas-public.pp-about .ab-commitment-grid p{font-size:.87rem}
+html body.ui-final.atlas-public.pp-about .ab-trust{background:#fff!important;border:1px solid var(--ab-edge);border-radius:20px}
+html body.ui-final.atlas-public.pp-about .ab-trust-mark{background:#edf4fc;border:1px solid var(--ab-edge);border-radius:16px;box-shadow:none}
+html body.ui-final.atlas-public.pp-about .ab-reading{background:none;border:0;box-shadow:none;padding-inline:0}
+html body.ui-final.atlas-public.pp-about .ab-cta{background:linear-gradient(125deg,#102b53,#174f8d)!important;border:0;border-radius:24px;box-shadow:none;min-height:0}
+html body.ui-final.atlas-public.pp-about .ab-cta::before{content:none}
+html body.ui-final.atlas-public.pp-about .ab-cta :is(h2,p,.ab-kicker){color:white!important}
+html body.ui-final.atlas-public.pp-about .ab-light-button{background:#fff!important;color:#124da7!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-about .ab-cta-art{mask-image:radial-gradient(ellipse,#000 52%,transparent 85%);filter:none}
+html body.ui-final.atlas-public.pp-about .ui-public-footer{background:#10233c!important;border:0!important}
+@media(min-width:761px) and (max-width:980px){html body.ui-final.atlas-public.pp-about .ab-values{grid-template-columns:repeat(3,minmax(0,1fr))}html body.ui-final.atlas-public.pp-about .ab-value:last-child{grid-column:auto;grid-template-columns:minmax(0,1fr)}html body.ui-final.atlas-public.pp-about .ab-value:last-child :is(.ab-value-art,.ab-value-copy){grid-column:auto}}
+@media(max-width:760px){html body.ui-final.atlas-public.pp-about .container{width:calc(100% - 36px)}html body.ui-final.atlas-public.pp-about .public-nav-bar{min-height:64px}html body.ui-final.atlas-public.pp-about .ab-hero-copy{justify-items:start;text-align:start;gap:14px}html body.ui-final.atlas-public.pp-about :is(.ab-hero-inner,.ab-story,.ab-values,.ab-commitment-grid,.ab-trust,.ab-cta){grid-template-columns:minmax(0,1fr)}html body.ui-final.atlas-public.pp-about .ab-value:last-child{grid-column:auto;grid-template-columns:minmax(0,1fr)}html body.ui-final.atlas-public.pp-about .ab-value:last-child :is(.ab-value-art,.ab-value-copy){grid-column:auto}html body.ui-final.atlas-public.pp-about .ab-values .ab-value+.ab-value{border-inline-start:0!important;border-block-start:1px solid var(--ab-edge)!important}html body.ui-final.atlas-public.pp-about .ab-hero-art{max-height:230px}html body.ui-final.atlas-public.pp-about .ab-story-visual{min-height:220px}html body.ui-final.atlas-public.pp-about .ab-commitment{padding:16px}html body.ui-final.atlas-public.pp-about .ab-trust-mark{min-height:120px}html body.ui-final.atlas-public.pp-about .ab-cta-art{max-height:150px}}
+@media(prefers-reduced-motion:reduce){html body.ui-final.atlas-public.pp-about .ab-page *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){html body.ui-final.atlas-public.pp-about :is(.ab-hero,.ab-glass,.ab-commitment,.ab-commitment-grid article,.ab-cta,.ab-trust-mark){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}html body.ui-final.atlas-public.pp-about .ab-cta :is(h2,p,.ab-kicker){color:CanvasText!important}}
