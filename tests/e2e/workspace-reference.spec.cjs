@@ -957,3 +957,19 @@ test('Contact final action uses the same protected support route',async({page})=
  await expect(page.locator('.ct-final-action a')).toHaveAttribute('href',await primary.getAttribute('href'));
  await expect(page.locator('.ct-final-action')).toBeVisible();
 });
+
+test('Crystal auth keeps forms reachable on short and narrow screens',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const size of [{width:320,height:568},{width:375,height:667},{width:768,height:600},{width:1440,height:900}]){
+  await page.setViewportSize(size);
+  for(const route of ['/accounts/login/','/accounts/register/']){
+   expect((await page.goto(route)).status()).toBe(200);
+   await expect(page.locator('main h1')).toHaveCount(1);
+   await expect(page.locator('.ao-form-switch [aria-current="page"]')).toHaveCount(1);
+   const submit=page.locator('.atlas-auth-form button[type="submit"]');
+   await submit.scrollIntoViewIfNeeded();
+   await expect(submit).toBeInViewport();
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+  }
+ }
+});

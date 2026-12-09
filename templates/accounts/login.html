@@ -2,16 +2,17 @@
 {% load static %}
 {% block title %}ورود — {{ PRODUCT_NAME }}{% endblock %}
 {% block public_page_class %} pp-login orbit-auth{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-auth-crystal-v2.css' %}?v=1">{% endblock %}
 {% block content %}
 <section class="auth-screen ui-auth-screen ao-screen"><div class="pp-auth-layout ao-layout">
   <div class="auth-card auth-card--exec ui-auth-card ao-form-card">
-    <div class="ao-form-head"><div class="ao-form-switch" aria-label="دسترسی به حساب"><a href="{% url 'accounts:login' %}" aria-current="page">ورود</a><a href="{% url 'accounts:register' %}">ثبت‌نام</a></div><div class="ao-heading"><span class="ui-auth-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="log-in" size="md" %}</span><div><h1>ورود به گرام‌ادز</h1><p>با نام کاربری یا شماره موبایل و رمز عبور وارد شوید.</p></div></div></div>
+    <div class="ao-form-head"><div class="ao-form-switch" role="navigation" aria-label="دسترسی به حساب"><a href="{% url 'accounts:login' %}" aria-current="page">ورود</a><a href="{% url 'accounts:register' %}">ثبت‌نام</a></div><div class="ao-heading"><span class="ui-auth-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="log-in" size="md" %}</span><div><h1>خوش آمدید.</h1><p>برای ورود به فضای کاری گرام‌ادز، اطلاعات حساب خود را وارد کنید.</p></div></div></div>
     <form method="post" class="form-stack atlas-auth-form">
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
       <div class="field">
         <label for="id_username">نام کاربری یا شماره موبایل</label>
-        <input type="text" name="username" id="id_username" required autocomplete="username" dir="auto" maxlength="150" placeholder="نام کاربری یا شماره موبایل" {% if form.username.errors %}aria-invalid="true" aria-describedby="login-identifier-error"{% endif %} value="{{ form.username.value|default:'' }}">
+        <input type="text" name="username" id="id_username" required autocomplete="username" dir="auto" maxlength="150" placeholder="نام کاربری یا شماره همراه" {% if form.username.errors %}aria-invalid="true" aria-describedby="login-identifier-error"{% endif %} value="{{ form.username.value|default:'' }}">
         {% if form.username.errors %}<div id="login-identifier-error" class="form-error" role="alert">{{ form.username.errors }}</div>{% endif %}
       </div>
       <div class="field">
@@ -27,12 +28,12 @@
 <aside class="pp-auth-aside ao-aside" aria-labelledby="ao-aside-title">
   <div class="atlas-auth-overline">GRAMADS <span>·</span> WORKSPACE</div>
   <figure class="ao-scene" aria-hidden="true">
-    <span class="ao-halo"></span><span class="ao-ring"></span>
+    
     <img class="ao-art" src="{% static 'img/features/telegram_glassmorphism_analytics_hero.webp' %}" width="480" height="360" alt="" decoding="async" fetchpriority="high">
   </figure>
   <div class="ao-aside-copy">
-  <h2 id="ao-aside-title">مدیریت تبلیغات، <em>از یک نقطه.</em></h2>
-  <p>کمپین، بودجه و نتایج را در یک فضای کاری مدیریت کنید.</p>
+  <h2 id="ao-aside-title">فضای کاری شما،<br><em>همیشه در دسترس.</em></h2>
+  <p>کمپین‌ها، هزینه‌ها و گزارش‌های تبلیغاتی را از یک پنل فارسی مدیریت کنید.</p>
   <div class="ao-benefits"><span>{% include "includes/lucide_icon.html" with name="layers" size="sm" %}کمپین‌ها</span><span>{% include "includes/lucide_icon.html" with name="wallet" size="sm" %}مالی</span><span>{% include "includes/lucide_icon.html" with name="line-chart" size="sm" %}گزارش</span></div>
   </div>
  </aside>

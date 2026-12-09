@@ -1,0 +1,67 @@
+/* Luxury Crystal Authentication — login and registration only.
+   Native forms, unrestricted document scrolling and keyboard-first controls. */
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register){
+ --ao-ink:#132842;--ao-muted:#435971;--ao-blue:#1259b6;--ao-border:#dbe5f0;
+ min-height:100vh;min-height:100dvh;height:auto;max-height:none;overflow:visible;
+ background:radial-gradient(ellipse at 12% 18%,#dcecff 0%,transparent 42%),linear-gradient(145deg,#fff,#f1f6fc 70%,#eaf2fc);
+}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .studio-auth-header{padding:18px 0 0;background:none}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .studio-auth-nav{width:min(1120px,calc(100% - 40px));min-height:60px;background:#ffffffd9;border:1px solid #dce7f3;border-radius:16px;box-shadow:inset 0 1px 0 #fff,0 8px 26px -22px #245a9255}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .site-main--public{overflow:visible;min-height:0;flex:1 0 auto}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-screen{height:auto;min-height:0!important;padding:clamp(20px,4vw,48px) 20px!important}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-layout{width:min(100%,1000px);max-width:1000px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);height:auto;max-height:none;min-height:0;gap:10px;padding:10px;overflow:visible;border:1px solid #fff;border-radius:26px;background:#ffffffc9;box-shadow:inset 0 1px 0 #fff,0 20px 70px -35px #27598d59}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-layout .ao-form-card{height:auto;max-height:none;min-height:0;overflow:visible;padding:clamp(24px,3.8vw,48px)!important;gap:20px;border:0;border-radius:18px;background:#fff;box-shadow:none}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-head{gap:20px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-switch{max-width:none;gap:4px;padding:5px;border:1px solid #dbe5f0;background:#f0f5fb;border-radius:13px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-switch a{min-height:44px;border-radius:9px;color:#435971;font-size:.88rem}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-switch a[aria-current=page]{background:#fff;color:#1259b6;box-shadow:0 2px 6px #245a9214}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-heading{gap:12px;align-items:start}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-heading .ui-auth-symbol{width:46px;height:46px;flex-basis:46px;border:1px solid #d8e6f5;border-radius:13px;background:linear-gradient(145deg,#fff,#e5f0ff);color:#1259b6;box-shadow:inset 0 1px 0 #fff}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-heading h1{font-size:clamp(1.6rem,2.7vw,2.15rem)!important;line-height:1.55!important;color:#132842}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-heading p{font-size:.87rem;line-height:1.9;color:#435971}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .form-stack{gap:15px;flex:0 0 auto}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .field{gap:7px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .field label{font-size:.85rem;color:#132842}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .field input:not([type=hidden],[type=checkbox],[type=radio]){min-height:52px!important;height:auto!important;width:100%;border:1px solid #c9d8e9;border-radius:12px;background:#f8fbff;color:#132842;font-size:1rem;box-shadow:inset 0 1px 2px #245a9208}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .field input:focus-visible{background:#fff!important;outline:2px solid #1259b6!important;outline-offset:2px;box-shadow:none!important}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .field input[aria-invalid=true]{border-color:#b3343b!important}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .field input[aria-invalid=true]:focus-visible{outline-color:#b3343b!important}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .field :is(.ui-password-wrap,.pp-password-row)>input{padding-left:54px!important}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) :is(.ui-password-toggle,.pp-password-toggle){width:44px;height:44px;min-width:44px;min-height:44px;border-radius:9px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .pp-password-toggle[hidden]{display:none}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .field-help{display:block;color:#435971;font-size:.77rem;line-height:1.85}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .form-error{font-size:.82rem;padding:10px 12px;border-radius:10px;line-height:1.8}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .studio-login-recovery a{display:inline-flex;align-items:center;min-height:44px;color:#1259b6}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .form-stack>.btn-primary{min-height:52px!important;height:auto;margin-top:3px;border:1px solid #194fa6;border-radius:12px;background:linear-gradient(180deg,#ffffff22,transparent 50%),linear-gradient(140deg,#2366cc,#124da7);box-shadow:inset 0 1px 0 #ffffff60,0 8px 18px -10px #124da7;font-size:.96rem;transform:none}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .form-stack>.btn-primary:hover{background:#124a9d;transform:none}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .atlas-auth-help{padding-top:16px;font-size:.85rem;border-color:#e3eaf3}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .atlas-auth-help a{display:inline-flex;align-items:center;min-height:44px;color:#1259b6}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .pp-register-terms{font-size:.78rem;line-height:1.9;text-align:start}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-layout .ao-aside{min-height:100%;height:auto;gap:24px;padding:clamp(24px,3vw,40px);border:1px solid #244e86;border-radius:18px;background:radial-gradient(ellipse at 20% 28%,#2b65a8,transparent 65%),linear-gradient(145deg,#173e74,#102b53);box-shadow:inset 0 1px 0 #ffffff26;justify-content:space-between}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .atlas-auth-overline{font-size:.72rem;letter-spacing:.12em;color:#d0e4fc}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-scene{flex:1 1 auto;min-height:180px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-art{width:min(100%,340px);max-height:270px;height:auto;filter:none;transform:none!important;mask-image:radial-gradient(ellipse,#000 58%,#000e 74%,transparent 100%)}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-aside-copy{gap:10px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-aside-copy h2{font-size:clamp(1.5rem,2.5vw,2.2rem);line-height:1.55;color:#fff}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-aside-copy h2 em{color:#b9ddff}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-aside-copy>p{color:#e0edff;font-size:.87rem;line-height:1.9}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-benefits{gap:7px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-benefits>span{padding:7px 10px;border-color:#ffffff30;border-radius:8px;font-size:.75rem}
+html body.ui-final.atlas-auth.pp-register .atlas-auth-onboarding{gap:0;margin:8px 0;border-block:1px solid #ffffff30}
+html body.ui-final.atlas-auth.pp-register .atlas-auth-onboarding li{padding:12px 0;font-size:.8rem;color:#e0edff}
+html body.ui-final.atlas-auth.pp-register .atlas-auth-onboarding li+li{border-top:1px solid #ffffff20}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .studio-auth-footer{width:min(1120px,calc(100% - 40px));padding:12px 0 20px}
+@media(max-width:760px){
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .studio-auth-nav,html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .studio-auth-footer{width:calc(100% - 28px)}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .studio-auth-header{padding-top:12px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .studio-auth-nav{min-height:54px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-screen{padding:18px 14px!important}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-layout{grid-template-columns:minmax(0,1fr);max-width:480px;padding:5px;border-radius:21px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-layout .ao-form-card{padding:20px!important;gap:16px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-layout .ao-aside{display:none}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-head{gap:14px}
+html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-form-card .field input:not([type=hidden],[type=checkbox],[type=radio]){font-size:16px}
+}
+@media(max-width:365px){html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-layout .ao-form-card{padding:15px!important}}
+@media(prefers-reduced-motion:reduce){html body.ui-final.atlas-auth:is(.pp-login,.pp-register) *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){html body.ui-final.atlas-auth:is(.pp-login,.pp-register) :is(.ao-layout,.ao-form-card,.ao-aside,.ao-form-switch,.studio-auth-nav){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}html body.ui-final.atlas-auth:is(.pp-login,.pp-register) .ao-aside :is(h2,em,p,li,span){color:CanvasText!important}}
