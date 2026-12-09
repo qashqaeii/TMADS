@@ -760,3 +760,16 @@ test('Features editorial bento — responsive layout and section links',async({p
     expect(links.at(-1)).toContain('gramads-icon-system.css');
   }
 });
+
+test('feature art polish keeps the mosaic complete and sample data labelled',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,768,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/features/');
+  await expect(page.locator('.fx-sample')).toBeVisible();
+  await expect(page.locator('.fx-sample')).toContainText('نمای نمونه');
+  await expect(page.locator('.fx-studio-flow li')).toHaveCount(3);
+  await expect(page.locator('.fx-cta-checklist li')).toHaveCount(3);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+ }
+});

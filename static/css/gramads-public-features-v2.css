@@ -113,3 +113,61 @@ html body.ui-final.atlas-public.pp-features :is(a,button):focus-visible {outline
  html body.ui-final.atlas-public.pp-features :is(.fx-hero,.fx-card,.fx-advanced,.fx-hero-image,.fx-cta) {background:Canvas!important;border-color:CanvasText!important;box-shadow:none!important;color:CanvasText!important}
  html body.ui-final.atlas-public.pp-features :is(.fx-core-1,.fx-cta) :is(h2,h3,p,a) {color:CanvasText!important}
 }
+
+/* Final feature art direction: a complete 3x3 mosaic with an analytical
+   demonstration, quiet editorial cards and compact, real decision cues. */
+html body.ui-final.atlas-public.pp-features .fx-core-grid {
+ grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"studio studio wallet" "report report review" "alerts support support";gap:16px;
+}
+html body.ui-final.atlas-public.pp-features .fx-core-1 {grid-area:studio}
+html body.ui-final.atlas-public.pp-features .fx-core-2 {grid-area:wallet}
+html body.ui-final.atlas-public.pp-features .fx-core-3 {grid-area:report}
+html body.ui-final.atlas-public.pp-features .fx-core-4 {grid-area:review}
+html body.ui-final.atlas-public.pp-features .fx-core-5 {grid-area:alerts;display:flex;flex-direction:column;align-items:stretch}
+html body.ui-final.atlas-public.pp-features .fx-core-6 {grid-area:support;grid-template-columns:minmax(0,1fr) minmax(100px,.55fr)}
+html body.ui-final.atlas-public.pp-features .fx-core-6 .fx-core-visual {height:140px}
+html body.ui-final.atlas-public.pp-features .fx-card-copy {gap:10px}
+html body.ui-final.atlas-public.pp-features .fx-core-card .fx-card-copy {align-self:stretch}
+html body.ui-final.atlas-public.pp-features .fx-core-1 .fx-card-copy {align-content:center}
+html body.ui-final.atlas-public.pp-features .fx-core-1 .fx-core-visual {height:clamp(170px,20vw,255px)}
+html body.ui-final.atlas-public.pp-features .fx-core-1 .fx-card-art {width:100%;max-width:255px}
+html body.ui-final.atlas-public.pp-features .fx-studio-flow {list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:#e5f1ff}
+html body.ui-final.atlas-public.pp-features .fx-studio-flow li {padding:6px 10px;border:1px solid #ffffff38;background:#ffffff10;border-radius:8px;font-size:.8rem}
+html body.ui-final.atlas-public.pp-features .fx-core-3 {background:linear-gradient(130deg,#fff,#edf5ff)!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html body.ui-final.atlas-public.pp-features .fx-core-3 .fx-core-visual {height:auto;min-height:180px;padding:14px 0 0;background:none}
+html body.ui-final.atlas-public.pp-features .fx-sample {width:100%;min-width:0;background:#fff;border:1px solid #d5e4f5;border-radius:14px;padding:13px;box-shadow:0 10px 24px -20px #265ba566}
+html body.ui-final.atlas-public.pp-features .fx-sample-head,html body.ui-final.atlas-public.pp-features .fx-sample-foot {display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;color:#435971;font-size:.73rem}
+html body.ui-final.atlas-public.pp-features .fx-sample-head span {font-weight:750;color:#132842}
+html body.ui-final.atlas-public.pp-features .fx-sample-head small {font-size:.68rem}
+html body.ui-final.atlas-public.pp-features .fx-sample svg {display:block;width:100%;height:auto;margin:12px 0}
+html body.ui-final.atlas-public.pp-features .fx-core-5 .fx-core-visual {height:105px}
+html body.ui-final.atlas-public.pp-features .fx-advanced-grid {gap:12px}
+html body.ui-final.atlas-public.pp-features .fx-advanced-card {border-radius:16px!important;box-shadow:none!important}
+html body.ui-final.atlas-public.pp-features .fx-advanced-card:first-child {background:linear-gradient(145deg,#fff,#eaf3ff)!important}
+html body.ui-final.atlas-public.pp-features .fx-note {padding:13px 15px;border-inline-start:2px solid #93b7e5;background:#ffffff9e;border-radius:0 8px 8px 0}
+html body.ui-final.atlas-public.pp-features .fx-toolkit .fx-guide-card {gap:8px}
+html body.ui-final.atlas-public.pp-features .fx-editorial-number {font-size:1.75rem;color:#1259b6}
+html body.ui-final.atlas-public.pp-features .fx-cta-checklist {padding:clamp(20px,4vw,48px);display:grid;align-content:center;gap:12px;color:#e5f0ff;max-height:none}
+html body.ui-final.atlas-public.pp-features .fx-cta-checklist>span {font-size:.82rem;color:#c5ddfa}
+html body.ui-final.atlas-public.pp-features .fx-cta-checklist ol {display:grid;gap:8px;list-style:none;padding:0;margin:0}
+html body.ui-final.atlas-public.pp-features .fx-cta-checklist li {display:flex;align-items:center;gap:10px;border:1px solid #ffffff29;background:#ffffff0b;padding:12px 14px;border-radius:10px;font-size:.92rem}
+html body.ui-final.atlas-public.pp-features .fx-cta-checklist .icon-shell {color:#b9d8ff}
+@media(min-width:761px) and (max-width:1000px) {
+ html body.ui-final.atlas-public.pp-features .fx-core-grid {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"studio studio" "wallet review" "report report" "alerts support"}
+ html body.ui-final.atlas-public.pp-features .fx-core-6 {display:flex;flex-direction:column;align-items:stretch}
+ html body.ui-final.atlas-public.pp-features .fx-core-6 .fx-core-visual {height:105px}
+}
+@media(max-width:760px) {
+ html body.ui-final.atlas-public.pp-features .fx-core-grid {grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+ html body.ui-final.atlas-public.pp-features .fx-core-grid>.fx-core-card {grid-area:auto;min-width:0}
+ html body.ui-final.atlas-public.pp-features .fx-core-1,html body.ui-final.atlas-public.pp-features .fx-core-3 {grid-template-columns:minmax(0,1fr)}
+ html body.ui-final.atlas-public.pp-features .fx-core-1 .fx-card-copy,html body.ui-final.atlas-public.pp-features .fx-core-3 .fx-card-copy {grid-column:1;grid-row:1}
+ html body.ui-final.atlas-public.pp-features .fx-core-1 .fx-core-visual,html body.ui-final.atlas-public.pp-features .fx-core-3 .fx-core-visual {grid-column:1;grid-row:2;height:auto;min-height:0}
+ html body.ui-final.atlas-public.pp-features .fx-core-1 .fx-core-visual {height:140px}
+ html body.ui-final.atlas-public.pp-features .fx-core-5,html body.ui-final.atlas-public.pp-features .fx-core-6 {display:grid;grid-template-columns:minmax(0,1fr) 80px}
+ html body.ui-final.atlas-public.pp-features .fx-core-5 .fx-core-visual,html body.ui-final.atlas-public.pp-features .fx-core-6 .fx-core-visual {height:86px}
+ html body.ui-final.atlas-public.pp-features .fx-cta-checklist {padding:0 24px 24px;max-height:none}
+}
+@media(forced-colors:active) {
+ html body.ui-final.atlas-public.pp-features .fx-sample,html body.ui-final.atlas-public.pp-features .fx-cta-checklist li,html body.ui-final.atlas-public.pp-features .fx-studio-flow li {background:Canvas!important;border-color:CanvasText!important;color:CanvasText!important}
+}
