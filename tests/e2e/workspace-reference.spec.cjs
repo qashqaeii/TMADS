@@ -987,3 +987,21 @@ test('Crystal registration preserves native password controls and help',async({p
  await expect(page.locator('#id_password1')).toHaveAttribute('type','password');
  await expect(page.locator('.pp-register-terms')).toBeVisible();
 });
+
+test('Crystal recovery pages preserve neutral and invalid-link states',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:600});
+  for(const [route,stage] of [['/accounts/password-reset/',1],['/accounts/password-reset/done/',2],['/accounts/reset/invalid/invalid/',3],['/accounts/reset/complete/',4]]){
+   expect((await page.goto(route)).status()).toBe(200);
+   await expect(page.locator('main h1')).toHaveCount(1);
+   await expect(page.locator('.atlas-recovery-steps li').nth(stage-1)).toHaveAttribute('aria-current','step');
+   const action=page.locator('.atlas-recovery-card .btn-primary');
+   await action.scrollIntoViewIfNeeded();
+   await expect(action).toBeInViewport();
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+   if(stage===2)await expect(page.locator('.atlas-recovery-card')).toContainText('اگر ایمیل واردشده');
+   if(stage===3){await expect(page.locator('.atlas-auth-invalid')).toBeVisible();await expect(page.locator('input[type=password]')).toHaveCount(0);}
+  }
+ }
+});

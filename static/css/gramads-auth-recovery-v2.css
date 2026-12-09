@@ -1,0 +1,38 @@
+/* Luxury Crystal Authentication — recovery flow only. */
+html body.ui-final.atlas-auth:has(.pp-auth-recovery){min-height:100vh;min-height:100dvh;height:auto;max-height:none;overflow:visible;background:radial-gradient(ellipse at 12% 18%,#dcecff,transparent 42%),linear-gradient(145deg,#fff,#f1f6fc 70%,#eaf2fc)}
+html body.ui-final.atlas-auth:has(.pp-auth-recovery) .studio-auth-header{padding:18px 0 0;background:none}
+html body.ui-final.atlas-auth:has(.pp-auth-recovery) .studio-auth-nav{width:min(1120px,calc(100% - 40px));min-height:60px;background:#ffffffd9;border:1px solid #dce7f3;border-radius:16px;box-shadow:inset 0 1px 0 #fff,0 8px 26px -22px #245a9255}
+html body.ui-final.atlas-auth .pp-auth-recovery{padding:clamp(20px,4vw,48px) 16px!important;overflow:visible}
+html body.ui-final.atlas-auth .atlas-recovery-card{width:min(100%,520px);max-width:520px;gap:18px;padding:clamp(20px,4vw,36px);background:#fff;border:1px solid #dbe5f0;border-radius:24px;box-shadow:0 20px 70px -35px #27598d59;text-align:start;overflow:visible}
+html body.ui-final.atlas-auth .atlas-recovery-card h1{font-size:clamp(1.45rem,2.7vw,2rem);line-height:1.55;color:#132842}
+html body.ui-final.atlas-auth .atlas-recovery-card p{color:#435971;font-size:.88rem;line-height:1.95}
+html body.ui-final.atlas-auth .atlas-recovery-card :is(.ui-auth-symbol,.auth-state-icon){display:grid;place-items:center;justify-self:start;width:58px;height:58px;margin:0;border:1px solid #d8e6f5;border-radius:16px;background:linear-gradient(145deg,#fff,#e5f0ff);color:#1259b6;box-shadow:inset 0 1px 0 #fff}
+html body.ui-final.atlas-auth.pp-password-reset-complete .auth-state-icon{background:#e8f4ed;color:#246548;border-color:#cfe6d7}
+html body.ui-final.atlas-auth .atlas-recovery-steps{position:relative;gap:5px;border-bottom:1px solid #dbe5f0;padding-bottom:18px}
+html body.ui-final.atlas-auth .atlas-recovery-steps li{font-size:.76rem;gap:7px;position:relative;color:#435971}
+html body.ui-final.atlas-auth .atlas-recovery-steps li span{width:34px;height:34px;border-radius:50%;border:1px solid #dbe5f0;background:#f4f8fc}
+html body.ui-final.atlas-auth .atlas-recovery-steps li.recovery-previous span{background:#e2edfb;border-color:#c5d9f1;color:#1259b6}
+html body.ui-final.atlas-auth .atlas-recovery-steps li[aria-current=step]{color:#1259b6;font-weight:800}
+html body.ui-final.atlas-auth .atlas-recovery-steps li[aria-current=step] span{background:#1259b6;border-color:#1259b6;color:white}
+html body.ui-final.atlas-auth .atlas-recovery-card .form-stack{display:grid;gap:14px}
+html body.ui-final.atlas-auth .atlas-recovery-card .field{gap:7px}
+html body.ui-final.atlas-auth .atlas-recovery-card .field input:not([type=hidden],[type=checkbox],[type=radio]){width:100%;min-height:52px!important;height:auto!important;border:1px solid #c9d8e9;border-radius:12px;background:#f8fbff;font-size:16px;color:#132842}
+html body.ui-final.atlas-auth .atlas-recovery-card .field input:focus-visible{outline:2px solid #1259b6!important;outline-offset:2px;background:#fff!important}
+html body.ui-final.atlas-auth .atlas-recovery-card .field input[aria-invalid=true]{border-color:#b3343b!important}
+html body.ui-final.atlas-auth .atlas-recovery-card .field input[aria-invalid=true]:focus-visible{outline-color:#b3343b!important}
+html body.ui-final.atlas-auth .atlas-recovery-card .ui-password-wrap{position:relative;width:100%}
+html body.ui-final.atlas-auth .atlas-recovery-card .ui-password-wrap input{padding-left:54px!important;direction:ltr}
+html body.ui-final.atlas-auth .atlas-recovery-card .ui-password-toggle{position:absolute;left:4px;right:auto;top:50%;transform:translateY(-50%);width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#435971}
+html body.ui-final.atlas-auth .atlas-recovery-card .field-help{font-size:.78rem;line-height:1.8}
+html body.ui-final.atlas-auth .atlas-recovery-card .btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px!important;width:100%;border-radius:12px;background:linear-gradient(140deg,#2366cc,#124da7);border:1px solid #194fa6;color:white;box-shadow:inset 0 1px 0 #ffffff60,0 8px 18px -10px #124da7}
+html body.ui-final.atlas-auth .atlas-recovery-card .btn-primary:hover{background:#124a9d}
+html body.ui-final.atlas-auth .atlas-recovery-card :is(.pp-auth-back,.auth-links a){display:flex;align-items:center;justify-content:center;min-height:44px;color:#1259b6;font-size:.85rem}
+html body.ui-final.atlas-auth .atlas-recovery-card .pp-auth-context{background:#f4f8fc;border-color:#dbe5f0;border-radius:12px;padding:14px}
+html body.ui-final.atlas-auth .atlas-recovery-card .recovery-next{padding:16px;border:1px solid #dbe5f0;border-radius:12px;background:#f4f8fc}
+html body.ui-final.atlas-auth .atlas-recovery-card .recovery-next h2{margin:0 0 8px;font-size:.95rem;color:#132842}
+html body.ui-final.atlas-auth .atlas-recovery-card .recovery-next ol{margin:0;padding-inline-start:20px;display:grid;gap:6px;color:#435971;font-size:.85rem;line-height:1.9}
+html body.ui-final.atlas-auth .atlas-recovery-card .atlas-auth-invalid{background:#fff4f3;border-color:#e8b8b6;color:#9e3036;border-radius:12px;padding:14px}
+html body.ui-final.atlas-auth .atlas-recovery-card .atlas-auth-invalid p{color:#733e42}
+@media(max-width:760px){html body.ui-final.atlas-auth:has(.pp-auth-recovery) .studio-auth-nav{width:calc(100% - 28px);min-height:54px}html body.ui-final.atlas-auth .atlas-recovery-card{padding:20px;gap:14px}html body.ui-final.atlas-auth .atlas-recovery-steps li{font-size:.7rem}}
+@media(max-width:365px){html body.ui-final.atlas-auth .atlas-recovery-card{padding:15px}}
+@media(forced-colors:active){html body.ui-final.atlas-auth .atlas-recovery-card :is(.recovery-next,.pp-auth-context,.atlas-auth-invalid,.auth-state-icon,.ui-auth-symbol){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}}

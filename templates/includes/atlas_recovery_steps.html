@@ -1,6 +1,6 @@
 <ol class="atlas-recovery-steps" aria-label="مراحل بازیابی رمز عبور">
-  <li {% if stage == 1 %}aria-current="step"{% endif %}><span>۱</span> ایمیل</li>
-  <li {% if stage == 2 %}aria-current="step"{% endif %}><span>۲</span> لینک</li>
-  <li {% if stage == 3 %}aria-current="step"{% endif %}><span>۳</span> رمز جدید</li>
-  <li {% if stage == 4 %}aria-current="step"{% endif %}><span>۴</span> پایان</li>
+  <li {% if stage == 1 %}aria-current="step"{% elif stage > 1 %}class="recovery-previous"{% endif %}><span>۱</span> ایمیل</li>
+  <li {% if stage == 2 %}aria-current="step"{% elif stage > 2 %}class="recovery-previous"{% endif %}><span>۲</span> لینک</li>
+  <li {% if stage == 3 %}aria-current="step"{% elif stage > 3 %}class="recovery-previous"{% endif %}><span>۳</span> رمز جدید</li>
+  <li {% if stage == 4 %}aria-current="step"{% elif stage > 4 %}class="recovery-previous"{% endif %}><span>۴</span> پایان</li>
 </ol>
