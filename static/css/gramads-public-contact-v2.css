@@ -52,3 +52,15 @@ html body.ui-final.atlas-public.pp-contact .ct-ticket-panel a:focus-visible{outl
 @media(max-width:760px){html body.ui-final.atlas-public.pp-contact .container{width:calc(100% - 36px)}html body.ui-final.atlas-public.pp-contact .public-nav-bar{min-height:64px}html body.ui-final.atlas-public.pp-contact .ct-hero-copy{justify-items:start;text-align:start;gap:14px}html body.ui-final.atlas-public.pp-contact .ct-proof{justify-content:start}html body.ui-final.atlas-public.pp-contact :is(.ct-hero-inner,.ct-topics,.ct-ticket-panel,.ct-guide-grid){grid-template-columns:minmax(0,1fr)}html body.ui-final.atlas-public.pp-contact .ct-page .ct-hero-art{max-height:200px}html body.ui-final.atlas-public.pp-contact .ct-topic{padding:15px;grid-template-columns:minmax(0,1fr) 72px}html body.ui-final.atlas-public.pp-contact .ct-page .ct-topic-art{width:72px;height:72px}html body.ui-final.atlas-public.pp-contact .ct-refund-help{grid-template-columns:42px minmax(0,1fr);padding:14px}html body.ui-final.atlas-public.pp-contact .ct-refund-help .ct-link{grid-column:2}html body.ui-final.atlas-public.pp-contact .ct-guide-grid .ct-guide-card+.ct-guide-card{border-inline-start:0!important;border-block-start:1px solid var(--ct-edge)!important}html body.ui-final.atlas-public.pp-contact .ct-guide-grid .ct-guide-card{padding:18px 4px}}
 @media(prefers-reduced-motion:reduce){html body.ui-final.atlas-public.pp-contact .ct-page *{animation:none!important;transition:none!important}}
 @media(forced-colors:active){html body.ui-final.atlas-public.pp-contact :is(.ct-hero,.ct-glass,.ct-ticket-panel,.ct-ticket-steps li,.ct-refund-help){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}html body.ui-final.atlas-public.pp-contact .ct-ticket-panel :is(h2,em,p,a,small,.ct-kicker){color:CanvasText!important}}
+
+/* Final customer care polish */
+html body.ui-final.atlas-public.pp-contact .ct-topic{position:relative;overflow:hidden}
+html body.ui-final.atlas-public.pp-contact .ct-topic:hover{border-color:#a9c5e8;background:#f5f9ff!important}
+html body.ui-final.atlas-public.pp-contact .ct-ticket-steps li{grid-template-columns:42px minmax(0,1fr) auto;box-shadow:inset 0 1px 0 #ffffff20}
+html body.ui-final.atlas-public.pp-contact .ct-ticket-steps li+li{margin-top:2px}
+html body.ui-final.atlas-public.pp-contact .ct-guide-card p{line-height:2}
+html body.ui-final.atlas-public.pp-contact .ct-final-action{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 0;margin-top:12px;border-block-end:1px solid var(--ct-edge)}
+html body.ui-final.atlas-public.pp-contact .ct-final-action h3{font-size:1.12rem}
+html body.ui-final.atlas-public.pp-contact .ct-final-action p{font-size:.86rem}
+html body.ui-final.atlas-public.pp-contact .ct-final-action .btn{min-height:48px;border-radius:12px;background:#1259b6;color:#fff}
+@media(max-width:760px){html body.ui-final.atlas-public.pp-contact .ct-final-action .btn{width:100%}html body.ui-final.atlas-public.pp-contact .ct-final-action{padding:16px 0}html body.ui-final.atlas-public.pp-contact .ct-ticket-steps li{padding:12px}}

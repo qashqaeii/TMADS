@@ -950,3 +950,10 @@ test('Contact premium care — clear support routes and responsive preparation g
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
  }
 });
+
+test('Contact final action uses the same protected support route',async({page})=>{
+ await page.goto('/contact/');
+ const primary=page.locator('.ct-actions .btn-primary');
+ await expect(page.locator('.ct-final-action a')).toHaveAttribute('href',await primary.getAttribute('href'));
+ await expect(page.locator('.ct-final-action')).toBeVisible();
+});
