@@ -1,4 +1,10 @@
-{% if campaign.status == 'draft' or campaign.status == 'awaiting_payment' %}
+{% if campaign.status == 'rejected' and not campaign.customer_hidden_at %}
+<form method="post" action="{% url 'campaigns:delete' campaign.id %}" class="campaign-delete-form"
+  data-confirm-title="حذف کمپین از فهرست" data-confirm-message="کمپین از فهرست شما حذف می‌شود. سوابق مالی و بازپرداخت محفوظ می‌ماند." data-confirm-label="حذف کمپین" onsubmit="return window.tmadsConfirmReady || confirm('کمپین از فهرست حذف شود؟');">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-ghost btn-sm btn-danger-soft">حذف کمپین</button>
+</form>
+{% elif campaign.status == 'draft' or campaign.status == 'awaiting_payment' %}
 <form
   method="post"
   action="{% url 'campaigns:delete' campaign.id %}"

@@ -78,6 +78,7 @@ class Campaign(TenantOwnedModel):
     ad_settings = models.JSONField(default=dict, blank=True)
     draft_revision = models.PositiveIntegerField(default=0)
     draft_saved_at = models.DateTimeField(null=True, blank=True)
+    customer_hidden_at = models.DateTimeField(null=True, blank=True, db_index=True)
 
     budget_irr = models.BigIntegerField(default=0)
     daily_cap_irr = models.BigIntegerField(default=0)

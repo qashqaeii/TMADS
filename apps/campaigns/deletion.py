@@ -86,3 +86,24 @@ def delete_draft_campaign(campaign: Campaign) -> None:
         order.delete()
 
     campaign.delete()
+
+
+def can_hide_rejected_campaign(campaign: Campaign) -> tuple[bool, str]:
+    if campaign.status != Campaign.Status.REJECTED:
+        return False, "فقط کمپین رد شده قابل حذف از فهرست است."
+    if campaign.customer_hidden_at:
+        return False, "کمپین قبلاً از فهرست حذف شده است."
+    return True, ""
+
+
+@transaction.atomic
+def hide_rejected_campaign(campaign: Campaign) -> None:
+    from django.utils import timezone
+    campaign = Campaign.objects.select_for_update().get(pk=campaign.pk, customer=campaign.customer)
+    ok, reason = can_hide_rejected_campaign(campaign)
+    if not ok:
+        raise ValueError(reason)
+    # Visibility only: even remote rejected campaigns retain all financial records,
+    # reconciliation jobs and operator access. No external delete or wallet write.
+    campaign.customer_hidden_at = timezone.now()
+    campaign.save(update_fields=["customer_hidden_at", "updated_at"])

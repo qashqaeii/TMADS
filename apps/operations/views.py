@@ -165,7 +165,7 @@ def campaign_review(request, campaign_id):
                     campaign.id, actor=request.user, decision=action,
                     reason=request.POST.get("reason", ""), internal_reason=request.POST.get("reason_internal", ""),
                 )
-                messages.success(request, "تصمیم بررسی کمپین ثبت شد.")
+                messages.success(request, "کمپین رد شد و مبلغ رزرو به کیف پول بازگشت." if action == "reject" else "تصمیم بررسی کمپین ثبت شد.")
             except ValueError as exc:
                 messages.error(request, str(exc))
         elif action == "submit_telegram":

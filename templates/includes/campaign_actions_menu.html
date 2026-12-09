@@ -9,6 +9,9 @@
       {% csrf_token %}<button type="submit">کپی به پیش‌نویس جدید</button>
     </form>
     <a class="exec-menu__item" href="{% url 'campaigns:export_csv' campaign.id %}">دریافت فایل گزارش</a>
+    {% if can_hide_rejected %}
+    {% include "includes/campaign_delete_form.html" with campaign=campaign %}
+    {% endif %}
     {% if can_delete_draft %}
     <form method="post" action="{% url 'campaigns:delete' campaign.id %}" class="exec-menu__item exec-menu__item--danger" data-confirm-title="حذف پیش‌نویس" data-confirm-message="این پیش‌نویس برای همیشه حذف می‌شود و قابل بازیابی نیست." data-confirm-label="حذف پیش‌نویس" onsubmit="return window.tmadsConfirmReady || confirm('این پیش‌نویس برای همیشه حذف شود؟');">
       {% csrf_token %}

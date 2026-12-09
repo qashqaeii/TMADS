@@ -50,7 +50,7 @@ from .performance_insights import (
     insight_badges_for_campaign,
 )
 from .creative_templates import CREATIVE_TEMPLATES
-from .deletion import can_delete_draft_campaign, delete_draft_campaign
+from .deletion import can_delete_draft_campaign, delete_draft_campaign, can_hide_rejected_campaign, hide_rejected_campaign
 from .models import AdCreative, Campaign, CampaignStatisticsSnapshot, CampaignTargeting, CampaignStatusHistory, TelegramAdvertisement
 from .ownership import get_customer_campaign
 from .catalog import (
@@ -84,7 +84,7 @@ from .wizard import validate_step
 @customer_required
 def campaign_list(request):
     customer = request.user.customer_profile
-    base_qs = Campaign.objects.filter(customer=customer)
+    base_qs = Campaign.objects.filter(customer=customer, customer_hidden_at__isnull=True)
     has_any_campaigns = base_qs.exists()
     campaigns = optimize_campaign_list_queryset(base_qs)
     q = request.GET.get("q", "").strip()
@@ -219,7 +219,7 @@ def campaign_detail(request, campaign_id):
     ton_irr_per_ton, _ = resolve_ton_display_rate(exchange_rate_id=order_exchange_rate_id)
     portfolio_rows = build_campaign_list_rows(
         optimize_campaign_list_queryset(
-            Campaign.objects.filter(customer=request.user.customer_profile),
+            Campaign.objects.filter(customer=request.user.customer_profile, customer_hidden_at__isnull=True),
         ),
     )
     performance_insights = build_portfolio_performance_insights(portfolio_rows)
@@ -262,6 +262,7 @@ def campaign_detail(request, campaign_id):
             "remote_ads": remote_ads,
             "last_sync": last_sync,
             "can_delete_draft": can_delete_draft_campaign(campaign)[0],
+            "can_hide_rejected": can_hide_rejected_campaign(campaign)[0],
             "order_exchange_rate_id": order_exchange_rate_id,
             "ton_irr_per_ton": int(ton_irr_per_ton) if ton_irr_per_ton else 0,
             "ga_live_boot": has_linked_remote,
@@ -277,6 +278,17 @@ def campaign_detail(request, campaign_id):
 @require_POST
 def campaign_delete(request, campaign_id):
     campaign = get_customer_campaign(request.user.customer_profile, campaign_id)
+    if campaign.status == Campaign.Status.REJECTED:
+        try:
+            with transaction.atomic():
+                hide_rejected_campaign(campaign)
+                AuditLog.objects.create(actor=request.user, action="campaign.hidden", entity_type="campaign",
+                                        entity_id=campaign.pk, new_state={"status": campaign.status})
+        except ValueError as exc:
+            messages.error(request, str(exc))
+        else:
+            messages.success(request, "کمپین از فهرست شما حذف شد؛ سوابق مالی محفوظ است.")
+        return redirect("campaigns:list")
     ok, reason = can_delete_draft_campaign(campaign)
     if not ok:
         messages.error(request, reason)

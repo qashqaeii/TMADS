@@ -16,7 +16,7 @@ from apps.notifications.models import Notification
 @customer_required
 def home(request):
     customer = request.user.customer_profile
-    campaigns = optimize_campaign_list_queryset(Campaign.objects.filter(customer=customer))
+    campaigns = optimize_campaign_list_queryset(Campaign.objects.filter(customer=customer, customer_hidden_at__isnull=True))
     portfolio_rows = build_campaign_list_rows(campaigns)
     portfolio = aggregate_portfolio_kpis(portfolio_rows)
     active_count = portfolio["active_count"]
@@ -25,7 +25,7 @@ def home(request):
 
     recent_rows = sorted(portfolio_rows, key=lambda r: r.campaign.updated_at, reverse=True)[:6]
     activity = (
-        CampaignStatusHistory.objects.filter(campaign__customer=customer)
+        CampaignStatusHistory.objects.filter(campaign__customer=customer, campaign__customer_hidden_at__isnull=True)
         .select_related("campaign")
         .order_by("-created_at")[:20]
     )

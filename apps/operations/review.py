@@ -77,8 +77,11 @@ def review_campaign(campaign_id, *, actor, decision, reason="", internal_reason=
     previous = campaign.status
     campaign.status = Campaign.Status.READY_FOR_SUBMISSION if decision == "approve" else Campaign.Status.REJECTED
     campaign.save(update_fields=["status", "updated_at"])
+    if decision == "reject":
+        from apps.finance.rejection_refunds import refund_internal_rejection
+        refund_internal_rejection(campaign.pk, actor=actor)
     history = CampaignStatusHistory.objects.create(
-        campaign=campaign, from_status=previous, to_status=campaign.status, note=reason,
+        campaign=campaign, from_status=previous, to_status=campaign.status, note=reason[:255],
     )
     notify_customer(campaign.customer,
         "کمپین تأیید شد" if decision == "approve" else "کمپین رد شد",
