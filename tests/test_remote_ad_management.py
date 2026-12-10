@@ -218,3 +218,47 @@ def test_existing_cpm_rejects_unapproved_remote_ad(customer_user, settings):
         api.return_value.edit_advertisement.assert_not_called()
     op.refresh_from_db()
     assert op.status == RemoteAdOperation.Status.PENDING
+
+
+@pytest.mark.django_db
+def test_customer_cpm_post_executes_without_manager(customer_user, client, settings):
+    from apps.finance.models import AdvertisingOrder
+    from apps.telegram_ads.services import manage_ad
+    from apps.core.models import AuditLog
+    settings.TELEGRAM_ADS_WRITE_ENABLED = settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    campaign, ad = setup_ad(customer_user)
+    AdvertisingOrder.objects.create(customer=campaign.customer, campaign_id=campaign.pk,
+                                    status=AdvertisingOrder.Status.COMPLETED)
+    client.force_login(customer_user)
+    with patch.object(manage_ad, "assert_submission_ready") as preflight, patch.object(manage_ad, "campaign_client") as api:
+        api.return_value.get_ad.side_effect = [
+            {"ad_id":101, "status":"active", "currency":"TON", "cpm":"0.80"},
+            {"ad_id":101, "status":"active", "currency":"TON", "cpm":"0.60"},
+        ]
+        response = client.post(reverse("campaigns:remote_management", args=[campaign.pk]),
+                               {"action":"edit_cpm","value":"0.60"})
+        assert response.status_code == 302
+        api.return_value.edit_advertisement.assert_called_once_with("101", {"cpm":0.6})
+        preflight.assert_not_called()
+    op = ad.operations.get()
+    assert op.status == RemoteAdOperation.Status.COMPLETED
+    assert AuditLog.objects.filter(actor=customer_user, entity_id=op.pk, action="remote_ad.self_service_completed").exists()
+
+
+@pytest.mark.django_db
+def test_customer_execution_cannot_execute_other_actions_or_other_customer(customer_user, settings):
+    from django.core.exceptions import PermissionDenied
+    from apps.telegram_ads.services.manage_ad import execute_customer_cpm
+    campaign, ad = setup_ad(customer_user)
+    op = request_operation(campaign.pk, actor=customer_user, action="pause")
+    other = User.objects.create_user(username="other-self-service", role=User.Role.CUSTOMER)
+    with patch("apps.telegram_ads.services.manage_ad.campaign_client") as api:
+        with pytest.raises(PermissionDenied):
+            execute_customer_cpm(op.pk, actor=customer_user)
+        op.action = RemoteAdOperation.Action.EDIT_CPM
+        op.save(update_fields=["action"])
+        with pytest.raises(PermissionDenied):
+            execute_customer_cpm(op.pk, actor=other)
+        api.assert_not_called()
+    op.refresh_from_db()
+    assert op.status == RemoteAdOperation.Status.PENDING

@@ -246,11 +246,34 @@ def _budget_api_call(client, op, ad):
 
 
 def execute_operation(operation_id, *, actor):
-    """Claim before I/O; once a write is attempted, ambiguity blocks retries."""
+    """Manager path; retain authorization for every existing administrative action."""
     _manager(actor)
+    return _execute_operation(operation_id, actor=actor)
+
+
+def execute_customer_cpm(operation_id, *, actor):
+    """Owner-only CPM execution; never grant a customer the manager execution path."""
+    if not actor.is_authenticated or not actor.is_active:
+        raise PermissionDenied
+    return _execute_operation(operation_id, actor=actor, customer_cpm=True)
+
+
+def _authorize_customer_cpm(campaign, op, actor):
+    customer = getattr(actor, "customer_profile", None)
+    if (not actor.is_authenticated or not actor.is_active or not customer
+            or campaign.customer_id != customer.pk or campaign.customer.is_suspended
+            or op.action != Action.EDIT_CPM
+            or op.advertisement.campaign_id != campaign.pk):
+        raise PermissionDenied
+
+
+def _execute_operation(operation_id, *, actor, customer_cpm=False):
+    """Claim before I/O; once a write is attempted, ambiguity blocks retries."""
     stub = RemoteAdOperation.objects.select_related("advertisement__campaign__telegram_connection").get(
         pk=operation_id,
     )
+    if customer_cpm:
+        _authorize_customer_cpm(stub.advertisement.campaign, stub, actor)
     managed_quote = None
     if stub.action == Action.INCREASE_BUDGET:
         direct = bool(
@@ -264,12 +287,14 @@ def execute_operation(operation_id, *, actor):
         with transaction.atomic():
             campaign = Campaign.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=stub.advertisement.campaign_id)
             op = RemoteAdOperation.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=operation_id)
+            if customer_cpm:
+                _authorize_customer_cpm(campaign, op, actor)
             if op.status != Status.PENDING:
                 raise ValueError("درخواست قبلاً بررسی شده است.")
             _guard(campaign, op, preflight=False)
             op.status = Status.EXECUTING
             op.save(update_fields=["status", "updated_at"])
-            _audit(op, actor, "claimed")
+            _audit(op, actor, "self_service_claimed" if customer_cpm else "claimed")
     except OperationalError as exc:
         # MySQL lock timeout/deadlock/NOWAIT conflict; PostgreSQL lock unavailable/deadlock.
         # The claim transaction has rolled back and no provider write was attempted.
@@ -316,6 +341,8 @@ def execute_operation(operation_id, *, actor):
             current_op = RemoteAdOperation.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=op.pk)
             if current_op.status != Status.EXECUTING:
                 raise ValueError("وضعیت درخواست تغییر کرده است.")
+            if customer_cpm:
+                _authorize_customer_cpm(current_campaign, current_op, actor)
             _guard(current_campaign, current_op, preflight=False)
     except Exception as exc:
         logger.exception("remote prewrite guard failed", extra={"event": "remote_prewrite_failed", "operation_id": str(operation_id), "stage": "before_write"})
@@ -363,9 +390,10 @@ def execute_operation(operation_id, *, actor):
             ad.save(update_fields=["remote_status", "remote_status_raw", "placement", "promotion_url", "updated_at"])
             _sync_campaign_from_remote(ad)
             op.status = Status.COMPLETED
+            op.note = ""
             op.result_payload = {"ad_id": ad.remote_ad_id, "status": confirmed.get("status"), "confirmed": True}
-            op.save(update_fields=["status", "result_payload", "updated_at"])
-            _audit(op, actor, "completed")
+            op.save(update_fields=["status", "note", "result_payload", "updated_at"])
+            _audit(op, actor, "self_service_completed" if customer_cpm else "completed")
             notify_customer(
                 locked_campaign.customer,
                 "عملیات تبلیغ تأیید شد",

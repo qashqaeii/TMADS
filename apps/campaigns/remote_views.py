@@ -11,7 +11,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from apps.accounts.permissions import customer_required, staff_ops_required
 from apps.campaigns.ownership import get_customer_campaign
 from apps.campaigns.models import RemoteAdOperation
-from apps.telegram_ads.services.manage_ad import request_operation, execute_operation, reject_operation, withdraw_operation, reconcile_operation_readonly
+from apps.telegram_ads.services.manage_ad import request_operation, execute_operation, execute_customer_cpm, reject_operation, withdraw_operation, reconcile_operation_readonly
 from apps.telegram_ads.exceptions import TelegramAdsError
 from django.shortcuts import get_object_or_404
 from django.views.decorators.vary import vary_on_headers
@@ -69,12 +69,24 @@ def remote_management(request, campaign_id):
                 from apps.finance.budget_management import submit_budget_proposal
                 submit_budget_proposal(campaign.pk,actor=request.user,token=request.POST.get("token",""))
                 return completed("درخواست بررسی بودجه ثبت شد؛ هیچ مبلغی کسر یا منتقل نشده است.")
-            request_operation(campaign.pk,actor=request.user,action=action,value=request.POST.get("value",""))
+            op = request_operation(campaign.pk,actor=request.user,action=action,value=request.POST.get("value",""))
+            if action == RemoteAdOperation.Action.EDIT_CPM:
+                execute_customer_cpm(op.pk, actor=request.user)
+                campaign.refresh_from_db()
+                return completed("هزینه هر هزار نمایش تغییر کرد و نتیجه از تلگرام تأیید شد.")
             return completed("درخواست ثبت شد؛ هنوز تغییری در تلگرام انجام نشده است.")
-        except ValueError as exc:
+        except (ValueError, TelegramAdsError) as exc:
             if modal:
                 return management(error=str(exc))
             messages.error(request,str(exc))
+        except (PermissionDenied, Http404):
+            raise
+        except Exception:
+            logger.exception("customer remote operation failed", extra={"event":"customer_remote_failed", "operation_id":str(op.pk) if "op" in locals() else None})
+            error = "نتیجه درخواست مشخص نیست؛ پیش از اقدام مجدد تاریخچه عملیات را بررسی کنید."
+            if modal:
+                return management(error=error)
+            messages.error(request,error)
         return redirect("campaigns:remote_management",campaign_id=campaign.pk)
     return management()
 
