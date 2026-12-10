@@ -50,7 +50,8 @@ def task_refresh_web_discovery_session():
     logger.info("Telegram Ads web session refreshed")
 
 
-@shared_task(ignore_result=True, acks_late=True, reject_on_worker_lost=True)
+@shared_task(ignore_result=True, acks_late=True, reject_on_worker_lost=True,
+             soft_time_limit=660, time_limit=720)
 def task_execute_customer_settings(operation_id):
     from django.contrib.auth import get_user_model
     from django.core.exceptions import PermissionDenied
@@ -114,3 +115,9 @@ def task_refresh_customer_stats(customer_id, campaign_id=None, force=False):
         if not campaign:
             return
     return refresh_customer_live_stats(customer, campaign=campaign, force=force)
+
+
+@shared_task(ignore_result=True, soft_time_limit=240, time_limit=300)
+def task_recover_remote_settings():
+    from apps.telegram_ads.services.operation_recovery import recover_remote_settings
+    return recover_remote_settings()

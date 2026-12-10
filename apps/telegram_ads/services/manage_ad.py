@@ -319,7 +319,9 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
             _guard(campaign, op, preflight=False)
             op.status = Status.EXECUTING
             op.note = "در حال ارتباط با تلگرام"
-            op.save(update_fields=["status", "note", "updated_at"])
+            if customer_settings and (op.result_payload or {}).get("dispatch") == "self_service_v1":
+                op.result_payload = {**op.result_payload, "recovery": {"stage": "preparing", "attempts": 0}}
+            op.save(update_fields=["status", "note", "result_payload", "updated_at"])
             _audit(op, actor, "self_service_claimed" if customer_settings else "claimed")
     except OperationalError as exc:
         # MySQL lock timeout/deadlock/NOWAIT conflict; PostgreSQL lock unavailable/deadlock.
@@ -340,6 +342,10 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
         # Strict preflight may resolve every target bot over the network. The claim
         # is durable before doing that work; never hold campaign/operation locks here.
         _guard(campaign, op)
+        recovery_binding = None
+        if customer_settings and (op.result_payload or {}).get("dispatch") == "self_service_v1":
+            from .operation_recovery import account_binding
+            recovery_binding = account_binding(campaign, ad.remote_ad_id)
         client = campaign_client(campaign)
         remote = _checked_remote(client, ad)
         payload = _payload(op, remote) if op.action not in (Action.INCREASE_BUDGET, Action.DECREASE_BUDGET) else None
@@ -370,6 +376,17 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
             if customer_settings:
                 _authorize_customer_settings(current_campaign, current_op, actor)
             _guard(current_campaign, current_op, preflight=False)
+            if customer_settings and (current_op.result_payload or {}).get("dispatch") == "self_service_v1":
+                from .operation_recovery import account_binding
+                # Commit the ambiguity barrier before any mutation can be sent.
+                # If recovery already fenced the preparation, the status check above aborts.
+                if account_binding(current_campaign, current_op.advertisement.remote_ad_id) != recovery_binding:
+                    raise ValueError("اتصال تبلیغ هنگام آماده‌سازی تغییر کرد.")
+                current_op.result_payload = {**current_op.result_payload, "recovery": {
+                    "stage": "write_possible", "attempts": 0,
+                    "binding": recovery_binding,
+                }}
+                current_op.save(update_fields=["result_payload", "updated_at"])
     except Exception as exc:
         logger.exception("remote prewrite guard failed", extra={"event": "remote_prewrite_failed", "operation_id": str(operation_id), "stage": "before_write"})
         with transaction.atomic():
@@ -409,14 +426,14 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
             locked_campaign = Campaign.objects.select_for_update().get(pk=campaign.pk)
             op = RemoteAdOperation.objects.select_for_update().get(pk=op.pk)
             ad = TelegramAdvertisement.objects.select_for_update().get(pk=ad.pk)
+            if op.status != Status.EXECUTING:
+                raise ValueError("وضعیت عملیات تغییر کرده است.")
             if managed_quote is not None:
                 from apps.finance.managed_budget_increase import settle_managed_budget_increase
                 settle_managed_budget_increase(campaign.customer, op.pk, managed_quote)
             _apply_remote_ad_payload(ad, confirmed)
             ad.save(update_fields=["remote_status", "remote_status_raw", "placement", "promotion_url", "updated_at"])
             _sync_campaign_from_remote(ad)
-            if op.status != Status.EXECUTING:
-                raise ValueError("وضعیت عملیات تغییر کرده است.")
             op.status = Status.COMPLETED
             op.note = ""
             op.result_payload = {"ad_id": ad.remote_ad_id, "status": confirmed.get("status"), "confirmed": True}
@@ -434,10 +451,12 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
                          "operation_id": str(operation_id), "stage": "write_or_confirmation"})
         with transaction.atomic():
             op=RemoteAdOperation.objects.select_for_update().get(pk=op.pk)
-            op.status=Status.UNCERTAIN
-            op.note="پاسخ قطعی دریافت نشد؛ اجرای دوباره تا تطبیق ممنوع است."
-            op.save(update_fields=["status","note","updated_at"])
-            _audit(op,actor,"uncertain")
+            # A late worker must never overwrite a recovered terminal state.
+            if op.status == Status.EXECUTING:
+                op.status=Status.UNCERTAIN
+                op.note="پاسخ قطعی دریافت نشد؛ اجرای دوباره تا تطبیق ممنوع است."
+                op.save(update_fields=["status","note","updated_at"])
+                _audit(op,actor,"uncertain")
         raise TelegramAdsError("نتیجه عملیات نیازمند تطبیق است. دوباره اجرا نکنید.") from exc
 
 

@@ -155,6 +155,7 @@ GRAMADS_BOT_WEBHOOK_SECRET = env("GRAMADS_BOT_WEBHOOK_SECRET", default="")
 CELERY_BEAT_SCHEDULE = {
     "refresh-treasury-snapshot": {"task": "apps.telegram_ads.tasks.task_refresh_treasury_snapshot", "schedule": 60.0},
     "dispatch-waiting-remote-settings": {"task": "apps.telegram_ads.tasks.task_dispatch_waiting_remote_settings", "schedule": 30.0},
+    "recover-remote-settings": {"task": "apps.telegram_ads.tasks.task_recover_remote_settings", "schedule": 120.0},
     "refresh-telegram-ads-web-session": {
         "task": "apps.telegram_ads.tasks.task_refresh_web_discovery_session",
         "schedule": 300.0,
