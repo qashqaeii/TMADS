@@ -146,3 +146,36 @@ def test_crystal_review_dossier_preserves_customer_boundary(client, platform_adm
         assert f'href="#{anchor}"' in html
     assert "پرونده آزمایشی" in html
     assert html.count('id="ui-confirmation"') == 1
+
+
+@pytest.mark.django_db
+def test_crystal_related_account_disabled_and_uncertain_guards(client, platform_admin, customer_user, monkeypatch):
+    from html.parser import HTMLParser
+
+    class Actions(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.buttons = []
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if tag == "button" and attrs.get("name") == "action":
+                self.buttons.append(attrs)
+
+    row = RelatedAccountRequest.objects.create(customer=customer_user.customer_profile, title="حساب آزمایشی", consent_at=timezone.now())
+    monkeypatch.setattr("apps.telegram_ads.related_views.provisioning_enabled", lambda: False)
+    url = reverse("operations:related_accounts")
+    client.force_login(customer_user)
+    assert client.get(url).status_code == 403
+    client.force_login(platform_admin)
+    html = client.get(url).content.decode()
+    assert "ga-ops-accounts-crystal" in html
+    parser = Actions()
+    parser.feed(html)
+    assert any(b.get("value") == "execute" and "disabled" in b for b in parser.buttons)
+    row.status = RelatedAccountRequest.Status.UNCERTAIN
+    row.save(update_fields=["status"])
+    parser = Actions()
+    html = client.get(url, {"status": "uncertain"}).content.decode()
+    parser.feed(html)
+    assert "نتیجه ایجاد حساب نیازمند تطبیق است" in html
+    assert not parser.buttons

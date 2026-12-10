@@ -1108,3 +1108,18 @@ test('Management crystal phase 4: remote queue shortcuts preserve status filters
   expect(await page.locator('.ga-ops-remote-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 5: related account filters retain search',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/related-accounts/?q=qa-no-such-account')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-accounts-crystal')).toBeVisible();
+  await page.locator('.ops-account-shortcuts a').nth(1).click();
+  await expect(page.locator('#ops-account-status')).toHaveValue('uncertain');
+  await expect(page.locator('#ops-account-query')).toHaveValue('qa-no-such-account');
+  await expect(page.locator('button[name="action"][value="execute"]')).toHaveCount(0);
+  expect(await page.locator('.ga-ops-accounts-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});
