@@ -145,14 +145,14 @@
       ? "نرخ گرام و آمار کمپین در حال همگام‌سازی است"
       : "نرخ لحظه‌ای گرام از بازار در حال به‌روزرسانی است";
 
-    showLoader(title, text, true);
+    // Stored values remain interactive during background refresh.
     // Do not reload while the user is interacting with the current page.
     var interacted = false;
     function noteInteraction() { interacted = true; }
     document.addEventListener("pointerdown", noteInteraction, true);
     document.addEventListener("keydown", noteInteraction, true);
     document.addEventListener("input", noteInteraction, true);
-    markPanelsSyncing(true);
+    // Do not dim or block the dashboard for queued read-only work.
 
     var statsPayload = null;
     try {

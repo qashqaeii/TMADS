@@ -21,7 +21,7 @@
   <section class="ops-command-summary" aria-label="اولویت‌های امروز">
     <div><span>کارهای نیازمند رسیدگی</span><strong>{{ queue_total|format_count }}</strong><small>تعداد وظایف، نه مشتریان یکتا</small></div>
     <div data-critical="{{ critical_total }}"><span>نتایج نامطمئن مالی و عملیاتی</span><strong>{{ critical_total|format_count }}</strong><small>تطبیق قبل از اقدام مجدد</small></div>
-    <a href="{% url 'operations:api_status' %}"><span>دریافت اطلاعات حساب تلگرام</span><strong>{% if ads_treasury.ok %}موفق{% else %}ناموفق{% endif %}</strong><small>نتیجه درخواست فعلی</small></a>
+    <a href="{% url 'operations:api_status' %}"><span>دریافت اطلاعات حساب تلگرام</span><strong>{% if ads_treasury.ok %}موفق{% else %}ناموفق{% endif %}</strong><small>آخرین اطلاعات ذخیره‌شده</small></a>
     <a href="{% url 'operations:sms' %}?status=unknown"><span>پیامک با نتیجه نامشخص</span><strong>{{ sms_unknown|format_count }}</strong><small>سوابق ثبت‌شده، نه تحویل قطعی</small></a>
   </section>
   <div class="ops-section-heading" id="ops-priorities"><div><h2>اولویت‌های رسیدگی</h2><p>موارد نامطمئن دارای کار باز، پیش از سایر درخواست‌ها نمایش داده می‌شوند.</p></div></div>
@@ -93,6 +93,7 @@
       </div>
     </div>
     {% if ads_treasury.ok %}
+    <p class="muted">آخرین دریافت: {{ ads_treasury.fetched_at|jalali_datetime }}{% if ads_treasury.stale %} · اطلاعات قدیمی؛ در انتظار به‌روزرسانی{% endif %}</p>
     <div class="ops-ads-treasury__grid">
       <div class="ops-ads-treasury__primary">
         <span class="ops-ads-treasury__label">باقی‌مانده قابل استفاده</span>

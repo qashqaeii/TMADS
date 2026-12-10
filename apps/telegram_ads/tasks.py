@@ -92,3 +92,25 @@ def task_execute_customer_settings(operation_id):
 def task_dispatch_waiting_remote_settings():
     from apps.telegram_ads.services.operation_queue import dispatch_waiting
     return dispatch_waiting()
+
+
+@shared_task(ignore_result=True)
+def task_refresh_treasury_snapshot():
+    from apps.operations.treasury_cache import refresh_treasury
+    return refresh_treasury()
+
+
+@shared_task(ignore_result=True, soft_time_limit=660, time_limit=720)
+def task_refresh_customer_stats(customer_id, campaign_id=None, force=False):
+    from apps.accounts.models import CustomerProfile
+    from apps.campaigns.models import Campaign
+    from apps.campaigns.live_data import refresh_customer_live_stats
+    customer = CustomerProfile.objects.filter(pk=customer_id, is_suspended=False).first()
+    if not customer:
+        return
+    campaign = None
+    if campaign_id:
+        campaign = Campaign.objects.filter(pk=campaign_id, customer=customer, customer_hidden_at__isnull=True).first()
+        if not campaign:
+            return
+    return refresh_customer_live_stats(customer, campaign=campaign, force=force)

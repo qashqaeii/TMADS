@@ -17,12 +17,12 @@ from apps.campaigns.models import Campaign, TelegramAdvertisement
 logger = logging.getLogger(__name__)
 
 LIVE_STATS_MAX_AGE_SECONDS = int(getattr(settings, "LIVE_STATS_MAX_AGE_SECONDS", 90))
-LIVE_STATS_LOCK_SECONDS = 55
+LIVE_STATS_LOCK_SECONDS = 900
 LIVE_STATS_FRESH_MARK_SECONDS = max(LIVE_STATS_MAX_AGE_SECONDS - 5, 30)
 
 
 def _ads_queryset(customer: CustomerProfile, campaign: Campaign | None) -> QuerySet[TelegramAdvertisement]:
-    qs = TelegramAdvertisement.objects.filter(campaign__customer=customer).exclude(remote_ad_id="")
+    qs = TelegramAdvertisement.objects.filter(campaign__customer=customer, campaign__customer_hidden_at__isnull=True).exclude(remote_ad_id="")
     if campaign is not None:
         qs = qs.filter(campaign=campaign)
     return qs.select_related("campaign")
@@ -126,7 +126,7 @@ def refresh_customer_live_stats(
     finally:
         cache.delete(lock_key)
 
-    if refreshed or not failed:
+    if refreshed and not failed:
         cache.set(fresh_key, 1, timeout=LIVE_STATS_FRESH_MARK_SECONDS)
 
     return {
@@ -136,3 +136,26 @@ def refresh_customer_live_stats(
         "failed": failed,
         "reason": "synced",
     }
+
+def enqueue_customer_live_stats(customer, *, campaign=None, force=False):
+    """Schedule read-only refresh; HTTP callers never contact Telegram."""
+    from apps.telegram_ads.tasks import task_refresh_customer_stats
+    scope = str(campaign.pk) if campaign else "portfolio"
+    key = f"live-stats-dispatch:{customer.pk}:{scope}"
+    base = {"needed": True, "skipped": True, "refreshed": 0, "failed": 0}
+    try:
+        if not force and cache.get(f"live-stats-fresh:{customer.pk}:{scope}"):
+            return {**base, "needed": False, "reason": "fresh"}
+        if not customer_has_linked_ads(customer, campaign=campaign):
+            return {**base, "needed": False, "reason": "no_ads"}
+        if not cache.add(key, 1, timeout=120):
+            return {**base, "reason": "queued"}
+        try:
+            task_refresh_customer_stats.apply_async(args=[str(customer.pk), str(campaign.pk) if campaign else None, force], retry=False)
+        except Exception:
+            cache.delete(key)
+            raise
+        return {**base, "reason": "queued"}
+    except Exception:
+        logger.warning("live stats dispatch unavailable", exc_info=False)
+        return {**base, "reason": "unavailable"}

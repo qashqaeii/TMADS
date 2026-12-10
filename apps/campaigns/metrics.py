@@ -125,11 +125,23 @@ class CampaignListRow:
 
 
 def build_campaign_list_rows(campaigns: QuerySet[Campaign]) -> list[CampaignListRow]:
+    from collections import defaultdict
+    from apps.campaigns.analytics import _period_metrics_from_snapshot
+    campaigns = list(campaigns)
+    by_campaign = defaultdict(dict)
+    snapshots = CampaignStatisticsSnapshot.objects.filter(advertisement__campaign_id__in=[c.pk for c in campaigns]).order_by("advertisement__campaign_id", "-snapshot_date").values("advertisement__campaign_id", "snapshot_date", "impressions", "raw")
+    for item in snapshots.iterator():
+        days = by_campaign[item["advertisement__campaign_id"]]
+        date = item["snapshot_date"]
+        if date not in days and len(days) >= 7:
+            continue
+        days[date] = days.get(date, 0) + _period_metrics_from_snapshot(item)[0]
     rows: list[CampaignListRow] = []
     for campaign in campaigns:
         m = lifetime_metrics_for_campaign(campaign)
         ad = latest_linked_ad(campaign)
-        spark = campaign_sparkline(campaign, days=7)
+        days = by_campaign[campaign.pk]
+        spark = [days[date] for date in sorted(days)]
         rows.append(
             CampaignListRow(
                 campaign=campaign,

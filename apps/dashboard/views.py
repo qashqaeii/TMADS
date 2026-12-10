@@ -37,7 +37,7 @@ def home(request):
 
     from apps.campaigns.analytics import portfolio_timeseries
 
-    chart = portfolio_timeseries(customer, days=30)
+    chart = portfolio_timeseries(customer, days=30, campaign_ids=[r.campaign.pk for r in portfolio_rows])
     has_chart = bool(chart.get("dates"))
     has_linked_ads = customer_has_linked_ads(customer)
 
@@ -55,7 +55,7 @@ def home(request):
         {
             "ton_rate_display": ton_rate_display,
             "active_count": active_count,
-            "total_campaigns": campaigns.count(),
+            "total_campaigns": len(portfolio_rows),
             "impressions": impressions,
             "clicks": clicks,
             "ctr": ctr,
@@ -84,7 +84,7 @@ def live_gram_rate(request):
     try:
         from apps.finance.services.ton_exchange_rate import get_ui_rate_snapshot
 
-        ton_rate_display = get_ui_rate_snapshot(refresh=True)
+        ton_rate_display = get_ui_rate_snapshot()
     except Exception:
         ton_rate_display = None
     return render(

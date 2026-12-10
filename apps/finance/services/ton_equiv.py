@@ -3,7 +3,6 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 from apps.finance.models import ExchangeRate
-from apps.finance.services import resolve_irr_per_ton
 
 
 def irr_per_ton_from_exchange_id(exchange_rate_id) -> int | None:
@@ -31,9 +30,16 @@ def resolve_ton_display_rate(
     locked = irr_per_ton_from_exchange_id(exchange_rate_id)
     if locked and locked > 0:
         return locked, "نرخ زمان ثبت سفارش"
-    market = resolve_irr_per_ton()
-    if market > 0:
-        return market, "برآورد با نرخ فعلی بازار"
+    # Display-only path: never fetch a provider or substitute a guessed rate.
+    from apps.finance.services.ton_exchange_rate import get_ui_rate_snapshot
+    try:
+        snapshot = get_ui_rate_snapshot()
+        market = snapshot.irr_per_ton if snapshot else 0
+        if market > 0:
+            hint = "برآورد با آخرین نرخ ذخیره‌شده بازار" if not snapshot.is_fresh else "برآورد با نرخ فعلی بازار"
+            return market, hint
+    except Exception:
+        pass
     return None, ""
 
 

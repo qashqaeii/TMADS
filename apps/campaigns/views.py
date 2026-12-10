@@ -145,7 +145,7 @@ def campaign_list(request):
 @require_POST
 def campaign_refresh_stats(request):
     """Read-only sync of linked Telegram ads + statistics for current customer."""
-    from apps.campaigns.live_data import customer_has_linked_ads, refresh_customer_live_stats
+    from apps.campaigns.live_data import customer_has_linked_ads, enqueue_customer_live_stats
 
     customer = request.user.customer_profile
     campaign_id = (request.POST.get("campaign_id") or "").strip()
@@ -156,16 +156,11 @@ def campaign_refresh_stats(request):
             return redirect("campaigns:detail", campaign_id=campaign.id)
         return redirect("campaigns:list")
 
-    result = refresh_customer_live_stats(customer, campaign=campaign, force=True)
-    if result.get("reason") == "locked":
-        messages.info(request, "درخواست بروزرسانی اخیر ثبت شده است؛ لطفاً یک دقیقه صبر کنید.")
+    result = enqueue_customer_live_stats(customer, campaign=campaign, force=True)
+    if result.get("reason") == "unavailable":
+        messages.warning(request, "صف به‌روزرسانی در دسترس نیست؛ اطلاعات ذخیره‌شده نمایش داده می‌شود.")
     else:
-        refreshed = int(result.get("refreshed") or 0)
-        failed = int(result.get("failed") or 0)
-        if refreshed:
-            messages.success(request, f"آمار {refreshed} تبلیغ بروزرسانی شد.")
-        if failed:
-            messages.warning(request, f"{failed} تبلیغ بدون آمار جدید (API یا محدودیت).")
+        messages.info(request, "به‌روزرسانی آمار در صف ثبت شد؛ آخرین اطلاعات ذخیره‌شده نمایش داده می‌شود.")
     if campaign:
         return redirect("campaigns:detail", campaign_id=campaign.id)
     return redirect("campaigns:list")
@@ -176,12 +171,12 @@ def campaign_refresh_stats(request):
 @require_POST
 def campaign_live_stats(request):
     """JSON endpoint: ensure campaign/portfolio stats are fresh for the current page load."""
-    from apps.campaigns.live_data import refresh_customer_live_stats
+    from apps.campaigns.live_data import enqueue_customer_live_stats
 
     customer = request.user.customer_profile
     campaign_id = (request.POST.get("campaign_id") or "").strip()
     campaign = get_customer_campaign(customer, campaign_id) if campaign_id else None
-    result = refresh_customer_live_stats(customer, campaign=campaign, force=False)
+    result = enqueue_customer_live_stats(customer, campaign=campaign, force=False)
     return JsonResponse(
         {
             "ok": True,

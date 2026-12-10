@@ -22,7 +22,7 @@ from apps.operations.review import review_campaign, review_payment_order
 from apps.telegram_ads.services.submission_guard import require_submission_order
 
 
-def _telegram_ads_treasury():
+def _fetch_telegram_ads_treasury():
     """Read-only central Telegram Ads balance with optional Toman estimate."""
     from apps.finance.services.money import irr_to_toman_int
     from apps.finance.services.ton_equiv import resolve_ton_display_rate, ton_amount_to_irr
@@ -80,6 +80,11 @@ def _telegram_ads_treasury():
         }
     )
     return snapshot
+
+
+def _telegram_ads_treasury():
+    from apps.operations.treasury_cache import read_treasury
+    return read_treasury()
 
 
 @never_cache
