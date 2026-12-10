@@ -189,7 +189,8 @@ def operation_matches_remote(op, remote):
             after = Decimal(str(remote.get("remaining_budget")))
             before = Decimal(str(op.request_payload.get("budget_before")))
             delta = Decimal(str(op.request_payload["amount_ton"]))
-            if not after.is_finite() or not before.is_finite() or not delta.is_finite():
+            if (remote.get("currency") != "TON" or not after.is_finite() or not before.is_finite()
+                    or not delta.is_finite() or before < 0 or after < 0 or delta <= 0):
                 return False
             expected = before + delta if action == Action.INCREASE_BUDGET else before - delta
             return after == expected
@@ -228,6 +229,14 @@ def reconcile_operation_readonly(operation_id, *, actor):
     op = RemoteAdOperation.objects.select_related("advertisement__campaign").get(pk=operation_id)
     if op.status != Status.UNCERTAIN:
         raise ValueError("فقط عملیات نیازمند تطبیق قابل بررسی است.")
+    # Remaining budget alone cannot establish a financial transfer or wallet settlement.
+    if op.action == Action.INCREASE_BUDGET and getattr(op.advertisement.campaign.telegram_connection, "connection_type", None) != "customer_owned":
+        if (op.result_payload or {}).get("dispatch") == "financial_v1":
+            from apps.finance.automatic_budget import reconcile_confirmed_receipt
+            if reconcile_confirmed_receipt(op.pk, actor=actor):
+                op.refresh_from_db()
+                return op
+        raise ValueError("افزایش اعتبار مدیریت‌شده نیازمند تطبیق سند انتقال و دفتر کیف پول است؛ تطبیق صرفاً از روی مانده مجاز نیست.")
     ad = op.advertisement
     if not ad.remote_ad_id.isdigit() or len(ad.remote_ad_id) > 20:
         raise ValueError("شناسه تبلیغ برای بررسی معتبر نیست.")
@@ -292,13 +301,16 @@ def _authorize_customer_settings(campaign, op, actor):
         raise PermissionDenied
 
 
-def _execute_operation(operation_id, *, actor, customer_settings=False):
+def _execute_operation(operation_id, *, actor, customer_settings=False, customer_budget=False):
     """Claim before I/O; once a write is attempted, ambiguity blocks retries."""
     stub = RemoteAdOperation.objects.select_related("advertisement__campaign__telegram_connection").get(
         pk=operation_id,
     )
     if customer_settings:
         _authorize_customer_settings(stub.advertisement.campaign, stub, actor)
+    if customer_budget:
+        from apps.finance.automatic_budget import authorize_queued_increase
+        authorize_queued_increase(stub.advertisement.campaign, stub, actor)
     managed_quote = None
     if stub.action == Action.INCREASE_BUDGET:
         direct = bool(
@@ -314,13 +326,17 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
             op = RemoteAdOperation.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=operation_id)
             if customer_settings:
                 _authorize_customer_settings(campaign, op, actor)
-            elif (op.result_payload or {}).get("dispatch") == "self_service_v1":
+            elif customer_budget:
+                authorize_queued_increase(campaign, op, actor)
+            elif (op.result_payload or {}).get("dispatch") in {"self_service_v1", "financial_v1"}:
                 raise ValueError("درخواست در صف اجرای خودکار است.")
             if op.status != Status.PENDING:
                 raise ValueError("درخواست قبلاً بررسی شده است.")
             _guard(campaign, op, preflight=False)
             op.status = Status.EXECUTING
             op.note = "در حال ارتباط با تلگرام"
+            if customer_budget:
+                op.result_payload = {**op.result_payload, "financial": {"stage": "preparing"}}
             if customer_settings and (op.result_payload or {}).get("dispatch") == "self_service_v1":
                 op.result_payload = {**op.result_payload, "recovery": {"stage": "preparing", "attempts": 0}}
             op.save(update_fields=["status", "note", "result_payload", "updated_at"])
@@ -350,19 +366,27 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
             recovery_binding = account_binding(campaign, ad.remote_ad_id)
         client = campaign_client(campaign)
         remote = _checked_remote(client, ad)
+        if customer_budget:
+            from apps.finance.automatic_budget import validate_live_increase
+            recovery_binding = validate_live_increase(campaign, ad, client, remote)
         payload = _payload(op, remote) if op.action not in (Action.INCREASE_BUDGET, Action.DECREASE_BUDGET) else None
         if op.action in (Action.INCREASE_BUDGET, Action.DECREASE_BUDGET):
             request_payload = dict(op.request_payload or {})
             request_payload["budget_before"] = str(remote.get("remaining_budget"))
+            with transaction.atomic():
+                current = RemoteAdOperation.objects.select_for_update().get(pk=op.pk)
+                if current.status != Status.EXECUTING:
+                    raise ValueError("وضعیت عملیات تغییر کرده است.")
+                current.request_payload = request_payload
+                current.save(update_fields=["request_payload", "updated_at"])
             op.request_payload = request_payload
-            op.save(update_fields=["request_payload", "updated_at"])
     except Exception as exc:
         logger.exception("remote preparation failed", extra={"event": "remote_prepare_failed",
                          "operation_id": str(operation_id), "stage": "before_write"})
         with transaction.atomic():
             op = RemoteAdOperation.objects.select_for_update().get(pk=operation_id)
             if op.status == Status.EXECUTING:
-                op.status = Status.REJECTED if customer_settings else Status.PENDING
+                op.status = Status.REJECTED if (customer_settings or customer_budget) else Status.PENDING
                 op.note = "آماده‌سازی انجام نشد؛ هیچ درخواست تغییری ارسال نشده است."
                 op.save(update_fields=["status", "note", "updated_at"])
                 _audit(op, actor, "prepare_failed")
@@ -378,6 +402,19 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
             if customer_settings:
                 _authorize_customer_settings(current_campaign, current_op, actor)
             _guard(current_campaign, current_op, preflight=False)
+            if customer_budget:
+                from apps.finance.automatic_budget import binding
+                from apps.finance.managed_budget_increase import reserve_managed_budget_increase, parse_managed_increase_quote
+                authorize_queued_increase(current_campaign, current_op, actor)
+                if binding(current_campaign, current_op.advertisement) != recovery_binding:
+                    raise ValueError("هویت حساب تبلیغ تغییر کرده است.")
+                managed_quote = parse_managed_increase_quote(current_op.request_payload)
+                # Reserve and commit the write barrier atomically; a failed reserve sends no API write.
+                reserve_managed_budget_increase(current_campaign.customer, current_op.pk, managed_quote.total)
+                current_op.result_payload = {**current_op.result_payload, "financial": {
+                    "stage": "funding_possible", "binding": recovery_binding,
+                }}
+                current_op.save(update_fields=["result_payload", "updated_at"])
             if customer_settings and (current_op.result_payload or {}).get("dispatch") == "self_service_v1":
                 from .operation_recovery import account_binding
                 # Commit the ambiguity barrier before any mutation can be sent.
@@ -394,7 +431,7 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
         with transaction.atomic():
             current_op = RemoteAdOperation.objects.select_for_update().get(pk=op.pk)
             if current_op.status == Status.EXECUTING:
-                current_op.status = Status.REJECTED if customer_settings else Status.PENDING
+                current_op.status = Status.REJECTED if (customer_settings or customer_budget) else Status.PENDING
                 current_op.note = "بررسی نهایی ناموفق بود؛ هیچ تغییر تبلیغی ارسال نشد."
                 current_op.save(update_fields=["status", "note", "updated_at"])
                 _audit(current_op, actor, "prepare_failed")
@@ -407,15 +444,22 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
                 settle_managed_budget_increase,
             )
 
-            reserve_managed_budget_increase(campaign.customer, op.pk, managed_quote.total)
-            fund_platform_managed_transfer(
+            if not customer_budget:
+                reserve_managed_budget_increase(campaign.customer, op.pk, managed_quote.total)
+            transfer = fund_platform_managed_transfer(
                 campaign,
                 amount=managed_quote.ton,
                 idempotency_key=f"tmads-budget-fund-{op.pk}",
                 operation=op,
             )
+            if customer_budget:
+                from apps.finance.automatic_budget import mark_ad_write_possible
+                mark_ad_write_possible(op.pk, recovery_binding, transfer)
         if op.action in (Action.INCREASE_BUDGET, Action.DECREASE_BUDGET):
-            _budget_api_call(client, op, ad)
+            budget_response = _budget_api_call(client, op, ad)
+            if customer_budget:
+                from apps.finance.automatic_budget import record_ad_receipt
+                record_ad_receipt(op.pk, recovery_binding, budget_response)
         elif op.action == Action.REVIEW:
             client.submit_ad_for_review(ad.remote_ad_id)
         else:
@@ -430,6 +474,11 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
             ad = TelegramAdvertisement.objects.select_for_update().get(pk=ad.pk)
             if op.status != Status.EXECUTING:
                 raise ValueError("وضعیت عملیات تغییر کرده است.")
+            if customer_budget:
+                from apps.finance.automatic_budget import assert_settlement_evidence
+                if has_financial_lock(locked_campaign):
+                    raise ValueError("وضعیت مالی کمپین تغییر کرده است.")
+                assert_settlement_evidence(locked_campaign, op, ad)
             if managed_quote is not None:
                 from apps.finance.managed_budget_increase import settle_managed_budget_increase
                 settle_managed_budget_increase(campaign.customer, op.pk, managed_quote)
@@ -439,7 +488,7 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
             _sync_campaign_from_remote(ad)
             op.status = Status.COMPLETED
             op.note = ""
-            op.result_payload = {"ad_id": ad.remote_ad_id, "status": confirmed.get("status"), "confirmed": True}
+            op.result_payload = {**(op.result_payload or {}), "ad_id": ad.remote_ad_id, "status": confirmed.get("status"), "confirmed": True}
             op.save(update_fields=["status", "note", "result_payload", "updated_at"])
             _audit(op, actor, "self_service_completed" if customer_settings else "completed")
             notify_customer(

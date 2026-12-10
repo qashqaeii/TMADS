@@ -63,7 +63,14 @@ def preview_budget(campaign, *, actor, action, value):
         data={"amount_ton":str(amount)}
     else:
         raise ValueError("نوع درخواست معتبر نیست.")
+    from apps.finance.automatic_budget import automatic_increase_allowed, binding
     data.update({"action":action,"campaign_id":str(campaign.pk),"ad_id":str(ad.pk),"customer_id":str(campaign.customer_id)})
+    identity = binding(campaign, ad)
+    data["automatic_execution"] = (automatic_increase_allowed(campaign, action, data)
+        and identity["ad_id"].isdigit() and len(identity["ad_id"]) <= 20
+        and identity["ad_account_id"] == identity["account_id"])
+    if data["automatic_execution"]:
+        data["consent_binding"] = identity
     return data, signing.dumps(data,salt=SALT,compress=True)
 
 @transaction.atomic
@@ -84,8 +91,16 @@ def submit_budget_proposal(campaign_id, *, actor, token):
     fingerprint=salted_hmac(SALT,token).hexdigest()
     if ad.operations.filter(request_payload__proposal_key=fingerprint).exists():
         raise ValueError("این پیش‌نمایش قبلاً ثبت شده است.")
+    from apps.finance.automatic_budget import automatic_increase_allowed, binding, MARKER, dispatch_after_commit
+    automatic = bool(data.get("automatic_execution")) and automatic_increase_allowed(campaign, action, data)
+    if data.get("automatic_execution") and (not automatic or data.get("consent_binding") != binding(campaign, ad)):
+        raise ValueError("شرایط اجرای خودکار تغییر کرده است؛ پیش‌فاکتور جدید دریافت کنید.")
     op=RemoteAdOperation.objects.create(advertisement=ad,action=action,
         request_payload={**data,"proposal_key":fingerprint},
-        note="درخواست بررسی مالی؛ هنوز هیچ مبلغی برداشت یا منتقل نشده است.")
-    _audit(op,actor,"budget_proposed")
+        result_payload={"dispatch": MARKER, "actor_id": str(actor.pk)} if automatic else {},
+        note="در صف اجرای مالی خودکار؛ هنوز مبلغی برداشت نشده است." if automatic else
+             "درخواست بررسی مالی؛ هنوز هیچ مبلغی برداشت یا منتقل نشده است.")
+    _audit(op,actor,"budget_auto_queued" if automatic else "budget_proposed")
+    if automatic:
+        dispatch_after_commit(op.pk)
     return op

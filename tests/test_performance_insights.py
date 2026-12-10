@@ -1,5 +1,6 @@
 import pytest
 from decimal import Decimal
+from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.campaigns.metrics import build_campaign_list_rows
@@ -15,7 +16,7 @@ def test_performance_insights_picks_champion_and_lenses():
     weak = Campaign.objects.create(customer=customer, name="Weak", status=Campaign.Status.ACTIVE)
     TelegramAdvertisement.objects.create(
         campaign=strong,
-        remote_ad_id="1",
+        remote_ad_id="1", detail_synced_at=timezone.now(),
         remote_status_raw={
             "views": 10000,
             "clicks": 400,
@@ -25,7 +26,7 @@ def test_performance_insights_picks_champion_and_lenses():
     )
     TelegramAdvertisement.objects.create(
         campaign=weak,
-        remote_ad_id="2",
+        remote_ad_id="2", detail_synced_at=timezone.now(),
         remote_status_raw={"views": 200, "clicks": 4, "actions": 0, "currency": "TON", "spent_budget": "0.1"},
     )
     rows = build_campaign_list_rows(Campaign.objects.filter(customer=customer))
@@ -46,3 +47,13 @@ def test_performance_insights_empty_without_stats():
     insights = build_portfolio_performance_insights(rows)
     assert insights.champion is None
     assert insights.note
+
+
+@pytest.mark.django_db
+def test_unverified_sync_timestamp_is_not_used_for_champion():
+    user = User.objects.create_user(username="ins-unknown", password="x")
+    campaign = Campaign.objects.create(customer=user.customer_profile, status=Campaign.Status.ACTIVE)
+    TelegramAdvertisement.objects.create(campaign=campaign, remote_ad_id="11",
+        remote_status_raw={"views": 1000, "clicks": 100, "currency": "TON"})
+    result = build_portfolio_performance_insights(build_campaign_list_rows(Campaign.objects.filter(pk=campaign.pk)))
+    assert result.champion is None

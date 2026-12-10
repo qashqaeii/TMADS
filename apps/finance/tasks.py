@@ -45,3 +45,23 @@ def task_settle_pending_allocations():
             logger.warning("Allocation settlement deferred campaign=%s error=%s",
                            campaign_id, type(exc).__name__)
     return result
+
+
+@shared_task(ignore_result=True, acks_late=True, reject_on_worker_lost=True,
+             soft_time_limit=660, time_limit=720)
+def task_execute_automatic_budget(operation_id):
+    from apps.finance.automatic_budget import execute_queued
+    return execute_queued(operation_id)
+
+
+@shared_task(ignore_result=True)
+def task_dispatch_automatic_budgets():
+    from apps.finance.automatic_budget import dispatch_waiting, fence_stale
+    fence_stale()
+    return dispatch_waiting()
+
+
+@shared_task(ignore_result=True, soft_time_limit=100, time_limit=120)
+def task_reconcile_automatic_budgets():
+    from apps.finance.automatic_budget import reconcile_waiting
+    return reconcile_waiting()

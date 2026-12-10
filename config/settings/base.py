@@ -152,7 +152,13 @@ CELERY_TIMEZONE = TIME_ZONE
 GRAMADS_BOT_TOKEN = env("GRAMADS_BOT_TOKEN", default="")
 GRAMADS_BOT_WEBHOOK_SECRET = env("GRAMADS_BOT_WEBHOOK_SECRET", default="")
 
+# Explicit rollout gate and per-operation total cap (IRR, inclusive of fees and buffer).
+GRAMADS_AUTO_BUDGET_ENABLED = env.bool("GRAMADS_AUTO_BUDGET_ENABLED", default=False)
+GRAMADS_AUTO_BUDGET_MAX_IRR = env.int("GRAMADS_AUTO_BUDGET_MAX_IRR", default=0)
+
 CELERY_BEAT_SCHEDULE = {
+    "dispatch-automatic-budgets": {"task": "apps.finance.tasks.task_dispatch_automatic_budgets", "schedule": 30.0},
+    "reconcile-automatic-budgets": {"task": "apps.finance.tasks.task_reconcile_automatic_budgets", "schedule": 120.0, "options": {"expires": 110}},
     "refresh-treasury-snapshot": {"task": "apps.telegram_ads.tasks.task_refresh_treasury_snapshot", "schedule": 60.0},
     "dispatch-waiting-remote-settings": {"task": "apps.telegram_ads.tasks.task_dispatch_waiting_remote_settings", "schedule": 30.0},
     "recover-remote-settings": {"task": "apps.telegram_ads.tasks.task_recover_remote_settings", "schedule": 120.0},

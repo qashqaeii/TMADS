@@ -20,8 +20,8 @@ def _parse_status(status_payload: dict, *, transfer: AccountFundingTransfer) -> 
     if status not in {"completed", "failed"}:
         raise ValueError("تراکنش هنوز کامل نشده یا وضعیت آن قابل تأیید نیست.")
     transaction_id = str(status_payload.get("transaction_id") or transfer.transaction_id or "").strip()
-    if not transaction_id:
-        raise ValueError("شناسه تراکنش در پاسخ تلگرام موجود نیست.")
+    if not transaction_id or (transfer.transaction_id and transaction_id != transfer.transaction_id):
+        raise ValueError("شناسه تراکنش در پاسخ تلگرام معتبر نیست.")
     try:
         amount = Decimal(str(status_payload.get("amount")))
     except (InvalidOperation, TypeError, ValueError):
@@ -48,6 +48,8 @@ def _validate_evidence_against_transfer(transfer: AccountFundingTransfer, eviden
     status = evidence.get("status")
     if status not in {"completed", "failed"}:
         raise ValueError("وضعیت تطبیق معتبر نیست.")
+    if str(evidence.get("transaction_id") or "") != str(transfer.transaction_id or "") or not transfer.transaction_id:
+        raise ValueError("شناسه تراکنش با سند انتقال مطابقت ندارد.")
     if status == "completed":
         try:
             amount = Decimal(str(evidence.get("amount")))
@@ -68,6 +70,8 @@ def apply_reconciled_transfer(transfer_id, *, actor, evidence: dict) -> AccountF
         raise ValueError("فقط انتقال‌های نیازمند تطبیق قابل بررسی هستند.")
     _validate_evidence_against_transfer(transfer, evidence)
 
+    if evidence["status"] == "failed" and (transfer.response_payload or {}).get("status") == "completed":
+        raise ValueError("پاسخ جدید با رسید ثبت‌شده انتقال متناقض است؛ بررسی دستی لازم است.")
     if evidence["status"] == "completed":
         transfer.status = AccountFundingTransfer.Status.COMPLETED
         transfer.transaction_id = evidence["transaction_id"]
@@ -76,7 +80,8 @@ def apply_reconciled_transfer(transfer_id, *, actor, evidence: dict) -> AccountF
         transfer.status = AccountFundingTransfer.Status.FAILED
         if transfer.operation_id:
             operation = transfer.operation
-            if operation and operation.action == "increase_budget":
+            if (operation and operation.action == "increase_budget"
+                    and not (operation.result_payload or {}).get("financial", {}).get("ad_write_possible")):
                 from apps.finance.managed_budget_increase import release_managed_budget_reservation
 
                 campaign = operation.advertisement.campaign

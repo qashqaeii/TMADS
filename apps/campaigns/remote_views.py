@@ -80,7 +80,9 @@ def remote_management(request, campaign_id):
                 return response
             if action=="confirm_budget_proposal":
                 from apps.finance.budget_management import submit_budget_proposal
-                submit_budget_proposal(campaign.pk,actor=request.user,token=request.POST.get("token",""))
+                op = submit_budget_proposal(campaign.pk,actor=request.user,token=request.POST.get("token",""))
+                if (op.result_payload or {}).get("dispatch") == "financial_v1":
+                    return completed("افزایش اعتبار در صف اجرای مالی خودکار ثبت شد؛ نتیجه در تاریخچه نمایش داده می‌شود.")
                 return completed("درخواست بررسی بودجه ثبت شد؛ هیچ مبلغی کسر یا منتقل نشده است.")
             automatic = action in SELF_SERVICE_ACTIONS
             op = request_operation(campaign.pk,actor=request.user,action=action,value=request.POST.get("value",""), self_service=automatic)

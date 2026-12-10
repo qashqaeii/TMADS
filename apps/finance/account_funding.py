@@ -53,8 +53,8 @@ def fund_platform_managed_transfer(
         return transfer
     if transfer.status == AccountFundingTransfer.Status.FAILED:
         raise ValueError("انتقال اعتبار قبلی ناموفق بوده است؛ بررسی مالی لازم است.")
-    if transfer.status == AccountFundingTransfer.Status.UNCERTAIN:
-        raise ValueError("انتقال اعتبار نیازمند تطبیق است؛ اجرای مجدد ممنوع است.")
+    if transfer.status == AccountFundingTransfer.Status.UNCERTAIN or not created:
+        raise ValueError("انتقال اعتبار قبلی نیازمند تطبیق است؛ اجرای مجدد ممنوع است.")
 
     try:
         result = TelegramAdsClient().transfer_to_related_account(
@@ -76,6 +76,14 @@ def fund_platform_managed_transfer(
         )
         if not valid:
             raise ValueError("پاسخ انتقال اعتبار کامل یا منطبق نیست.")
+        # Persist the verified provider transaction id before any further network read.
+        AccountFundingTransfer.objects.filter(pk=transfer.pk, status=AccountFundingTransfer.Status.EXECUTING).update(
+            transaction_id=transaction_id, updated_at=timezone.now(),
+            response_payload={"status": "completed", "transaction_id": transaction_id,
+                              "currency": "TON", "amount": str(moved),
+                              "main_account_id": related.main_account_id,
+                              "related_account_id": related.remote_account_id},
+        )
         child_snapshot = campaign_account_snapshot(campaign)
         if child_snapshot["currency"] != "TON" or child_snapshot["remaining_budget"] < amount:
             raise ValueError("موجودی حساب مرتبط پس از انتقال قابل تأیید نیست.")
@@ -95,9 +103,9 @@ def fund_platform_managed_transfer(
         ])
         return transfer
     except Exception as exc:
-        AccountFundingTransfer.objects.filter(pk=transfer.pk).update(
+        AccountFundingTransfer.objects.filter(pk=transfer.pk, status=AccountFundingTransfer.Status.EXECUTING).update(
             status=AccountFundingTransfer.Status.UNCERTAIN,
-            error_code=type(exc).__name__,
+            error_code=type(exc).__name__, updated_at=timezone.now(),
         )
         raise TelegramAdsError(
             "نتیجه انتقال اعتبار به حساب اختصاصی مشتری نیازمند تطبیق است."
