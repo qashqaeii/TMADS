@@ -1,6 +1,8 @@
 {% extends "public_base.html" %}
+{% load static %}
 {% block title %}{{ title }} — {{ PRODUCT_NAME }}{% endblock %}
 {% block public_page_class %} pp-legal-page orbit-legal{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-public-legal-v2.css' %}?v=1">{% endblock %}
 {% block content %}
 <div class="lg-page">
   <section class="container lg-hero" aria-labelledby="lg-title">
@@ -8,9 +10,9 @@
       <nav class="lg-crumb" aria-label="مسیر صفحه"><a href="{% url 'public:home' %}">صفحه اصلی</a>{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}<span aria-current="page">{{ title }}</span></nav>
       <p class="lg-kicker">{% include "includes/lucide_icon.html" with name="shield-check" size="sm" %} مرکز حقوقی گرام‌ادز</p>
       <h1 id="lg-title">{{ title }}</h1>
-      <p>اسناد و سیاست‌های استفاده از پلتفرم تبلیغات تلگرام گرام‌ادز</p>
+      <p>اسناد و سیاست‌های گرام‌ادز را به تفکیک موضوع مطالعه کنید.</p>
     </div>
-    <figure class="lg-hero-scene"><div class="lg-ring" aria-hidden="true"></div><img src="{{ legal_art }}" alt="" width="400" height="400" fetchpriority="high" decoding="async" data-legal-art></figure>
+    <figure class="lg-hero-scene"><img src="{{ legal_art }}" alt="" width="400" height="400" fetchpriority="high" decoding="async" data-legal-art></figure>
   </section>
   <div class="container lg-content">
     <nav class="lg-tabs" aria-label="صفحات حقوقی">
@@ -22,7 +24,7 @@
     <div class="lg-layout">
       <aside class="lg-sidebar" aria-label="دسترسی سریع">
         <nav class="lg-glass lg-toc" aria-label="فهرست مطالب">
-          <h2>{% include "includes/lucide_icon.html" with name="list" size="sm" %} فهرست مطالب</h2>
+          <h2>{% include "includes/lucide_icon.html" with name="list" size="sm" %} فهرست مطالب</h2><span class="lg-toc-count">{{ legal_document.sections|length }} بند دارای عنوان</span>
           <a href="#legal-document" data-legal-section-link>متن سند</a>
           {% for clause in legal_document.sections %}<a href="#{{ clause.id }}" data-legal-section-link>{{ clause.title }}</a>{% endfor %}
         </nav>
@@ -39,6 +41,7 @@
             {% endfor %}
           {% else %}<p>متن این صفحه در حال آماده‌سازی است.</p>{% endif %}
         </article>
+        <nav class="lg-document-actions" aria-label="پایان سند"><a href="#legal-document">بازگشت به ابتدای سند</a><a href="{% url 'public:contact' %}">پرسش درباره این سند</a></nav>
         <div class="lg-support lg-glass">
           <div><h2>برای درک شرایط نیاز به راهنمایی دارید؟</h2><p>برای پرسش درباره متن این صفحه یا وضعیت سفارش، از <a href="{% url 'public:contact' %}">پشتیبانی گرام‌ادز</a> راهنمایی بگیرید.</p><a class="btn btn-primary" href="{% url 'public:contact' %}">ارتباط با پشتیبانی {% include "includes/lucide_icon.html" with name="arrow-left" size="sm" %}</a></div>
           <img src="{{ legal_support_art }}" alt="" width="150" height="150" loading="lazy" decoding="async" data-legal-art>

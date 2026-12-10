@@ -1005,3 +1005,25 @@ test('Crystal recovery pages preserve neutral and invalid-link states',async({pa
   }
  }
 });
+
+test('Legal editorial pages preserve native document and navigation',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,768,1440]){
+  await page.setViewportSize({width,height:800});
+  for(const path of ['/legal/terms/','/legal/privacy/','/legal/refund/','/legal/content-policy/']){
+   expect((await page.goto(path)).status()).toBe(200);
+   await expect(page.locator('.lg-tabs [aria-current="page"]')).toHaveCount(1);
+   await expect(page.locator('#legal-document')).toBeVisible();
+   await expect(page.locator('.lg-notice')).toContainText('در مرحله بررسی حقوقی');
+   await expect(page.locator('[data-legal-print]')).toBeVisible();
+   const links=page.locator('[data-legal-section-link]');
+   for(const link of await links.all()){const href=await link.getAttribute('href');await expect(page.locator(href)).toHaveCount(1);}
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+   await page.emulateMedia({media:'print'});
+   await expect(page.locator('#legal-document')).toBeVisible();
+   await expect(page.locator('.lg-sidebar')).toBeHidden();
+   await expect(page.locator('.lg-document-actions')).toBeHidden();
+   await page.emulateMedia({media:'screen'});
+  }
+ }
+});
