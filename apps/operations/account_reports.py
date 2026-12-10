@@ -149,6 +149,53 @@ def _rows(items, section):
     return [[value if value is not None and value != "" else "—" for value in row] for row in output]
 
 
+
+def _performance_summary(rows, section):
+    """Summarize only complete, nonnegative count columns in returned rows."""
+    if section not in ("report", "stats") or not rows:
+        return []
+    from decimal import Decimal, InvalidOperation
+    keys = [key for key, _ in COLS[section]]
+    result = []
+    for key, label in (("views", "نمایش"), ("clicks", "کلیک"), ("actions", "اقدام")):
+        values = []
+        for row in rows:
+            try:
+                value = Decimal(str(row[keys.index(key)]))
+                if not value.is_finite() or value < 0 or value != value.to_integral_value():
+                    break
+                values.append(int(value))
+            except (InvalidOperation, ValueError, TypeError):
+                break
+        total = sum(values) if len(values) == len(rows) else None
+        result.append({"label": label, "value": total})
+    return result
+
+
+def _performance_chart(rows, section):
+    """Chronological views, with missing observations omitted (never zero-filled)."""
+    if section != "stats" or not rows:
+        return []
+    from decimal import Decimal, InvalidOperation
+    points = []
+    for row in rows:
+        try:
+            value = Decimal(str(row[1]))
+            if not value.is_finite() or value < 0 or value != value.to_integral_value():
+                continue
+            if row[0] == "—":
+                continue
+            points.append({"label": str(row[0]), "value": int(value)})
+        except (InvalidOperation, ValueError, TypeError):
+            continue
+    # Retain provider order and show at most the last 30 returned valid observations.
+    points = points[-30:]
+    peak = max((point["value"] for point in points), default=0)
+    for point in points:
+        point["percent"] = point["value"] * 100 // peak if peak else 0
+    return points
+
+
 @login_required
 @staff_ops_required
 @require_GET
@@ -237,6 +284,8 @@ def account_workspace(request):
             "rows": rows,
             "next_offset": next_offset,
             "row_count": len(rows),
+            "performance_summary": _performance_summary(rows, section),
+            "performance_chart": _performance_chart(rows, section),
             "fetched_at": timezone.now(),
         })
         if request.GET.get("export") == "csv":

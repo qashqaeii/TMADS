@@ -1123,3 +1123,19 @@ test('Management crystal phase 5: related account filters retain search',async({
   expect(await page.locator('.ga-ops-accounts-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 6: report selection is read-only and responsive',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/telegram-account/')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-analytics-crystal')).toBeVisible();
+  await expect(page.locator('.ops-report-tabs a')).toHaveCount(7);
+  await page.locator('.ops-report-tabs a[href="?section=stats"]').click();
+  await expect(page.locator('#report-interval')).toBeVisible();
+  await expect(page.locator('.ops-report-empty')).toBeVisible();
+  await expect(page.locator('.ops-analytics-summary')).toHaveCount(0);
+  expect(await page.locator('.ga-ops-analytics-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});

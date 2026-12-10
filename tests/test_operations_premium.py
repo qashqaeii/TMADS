@@ -179,3 +179,13 @@ def test_crystal_related_account_disabled_and_uncertain_guards(client, platform_
     parser.feed(html)
     assert "نتیجه ایجاد حساب نیازمند تطبیق است" in html
     assert not parser.buttons
+
+
+def test_analytics_summary_does_not_invent_missing_counts():
+    from apps.operations.account_reports import _performance_summary, _performance_chart
+    rows = [["day1", 10, 0, 3, 1, "1.2", "TON"], ["day2", 0, 0, "—", 2, "2", "TON"]]
+    result = _performance_summary(rows, "stats")
+    assert [item["value"] for item in result] == [10, None, 3]
+    assert [item["percent"] for item in _performance_chart(rows, "stats")] == [100, 0]
+    assert _performance_summary(rows, "transactions") == []
+    assert _performance_chart([["day", "—"]], "stats") == []
