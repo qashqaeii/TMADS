@@ -66,7 +66,7 @@ def lifetime_metrics_for_advertisement(ad: TelegramAdvertisement | None) -> AdLi
     remaining = _decimal(raw.get("remaining_budget", raw.get("remaining"))) if currency == "TON" else None
     cpm = _decimal(raw.get("cpm")) if currency == "TON" else None
     has_stats = any(value is not None for value in (impressions, clicks, actions))
-    last_updated = ad.updated_at
+    last_updated = ad.detail_synced_at
     return AdLifetimeMetrics(
         impressions=impressions or 0,
         clicks=clicks or 0,
@@ -76,7 +76,7 @@ def lifetime_metrics_for_advertisement(ad: TelegramAdvertisement | None) -> AdLi
         cpm=cpm,
         has_stats=has_stats,
         stats_source="remote_raw" if has_stats else "none",
-        stats_stale=bool(last_updated and (timezone.now() - last_updated).total_seconds() > 21600),
+        stats_stale=bool(has_stats and (not last_updated or (timezone.now() - last_updated).total_seconds() > 21600)),
         last_updated=last_updated,
         has_impressions=impressions is not None,
         has_clicks=clicks is not None,

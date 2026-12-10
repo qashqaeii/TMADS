@@ -164,7 +164,8 @@ CELERY_BEAT_SCHEDULE = {
     "flush-telegram-outbox": {"task": "apps.telegram_bot.tasks.flush_telegram_outbox", "schedule": 30.0},
     "sync-active-ad-stats-hourly": {
         "task": "apps.telegram_ads.tasks.task_sync_active_ad_stats",
-        "schedule": 3600.0,
+        "schedule": 120.0,
+        "options": {"expires": 110},
     },
     "budget-alerts-hourly": {
         "task": "apps.telegram_ads.tasks.task_emit_budget_alerts",
@@ -176,7 +177,8 @@ CELERY_BEAT_SCHEDULE = {
     },
     "sync-remote-ads-list-periodic": {
         "task": "apps.telegram_ads.tasks.task_sync_remote_ads",
-        "schedule": 300.0,
+        "schedule": 60.0,
+        "options": {"expires": 55},
     },
     "refresh-ton-exchange-rate": {
         "task": "apps.finance.tasks.refresh_ton_exchange_rate",

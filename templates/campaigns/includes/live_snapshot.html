@@ -1,0 +1,12 @@
+{% load core_filters %}
+<div class="ga-live-panel" data-ga-live-panel data-ga-poll-kind="snapshot"
+     data-ga-poll-url="{% url 'campaigns:live_snapshot' campaign.pk %}"
+     data-ga-poll-version="{{ campaign.updated_at|date:'U.u' }}:{{ last_sync|date:'U.u' }}:{{ last_stats_sync|date:'U.u' }}:{{ metrics.impressions }}:{{ metrics.clicks }}:{{ metrics.actions }}:{{ metrics.spent_ton }}:{{ metrics.stats_stale }}"
+     data-campaign-status="{{ campaign.get_status_display }}" data-campaign-status-class="{{ campaign.status|campaign_status_class }}">
+  <p class="muted" role="status" aria-live="polite">
+    {% if last_sync %}آخرین دریافت از تلگرام: <time datetime="{{ last_sync|date:'c' }}">{{ last_sync|jalali_datetime }}</time>{% else %}زمان دریافت موفق از تلگرام هنوز ثبت نشده است.{% endif %}
+    {% if last_stats_sync %} · آمار روزانه: <time datetime="{{ last_stats_sync|date:'c' }}">{{ last_stats_sync|jalali_datetime }}</time>{% endif %}
+    {% if metrics.stats_stale %} · آمار ذخیره‌شده نیازمند به‌روزرسانی است{% endif %}
+  </p>
+  {% include "includes/campaign_metrics_strip.html" with kpi_ribbon_mode="workbench" %}
+</div>

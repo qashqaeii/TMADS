@@ -3,6 +3,7 @@ import logging
 from decimal import Decimal, InvalidOperation
 
 from django.conf import settings
+from django.utils import timezone
 from django.db import connection, transaction, OperationalError
 from django.core.exceptions import PermissionDenied
 
@@ -240,7 +241,8 @@ def reconcile_operation_readonly(operation_id, *, actor):
             raise ValueError("وضعیت عملیات در حین بررسی تغییر کرد.")
         ad = TelegramAdvertisement.objects.select_for_update().get(pk=ad.pk)
         _apply_remote_ad_payload(ad, remote)
-        ad.save(update_fields=["remote_status", "remote_status_raw", "placement", "promotion_url", "updated_at"])
+        ad.detail_synced_at = timezone.now()
+        ad.save(update_fields=["remote_status", "remote_status_raw", "placement", "promotion_url", "detail_synced_at", "updated_at"])
         _sync_campaign_from_remote(ad)
         op.status = Status.COMPLETED
         op.note = "انجام عملیات از طریق استعلام خواندنی تلگرام تأیید شد."
@@ -432,7 +434,8 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
                 from apps.finance.managed_budget_increase import settle_managed_budget_increase
                 settle_managed_budget_increase(campaign.customer, op.pk, managed_quote)
             _apply_remote_ad_payload(ad, confirmed)
-            ad.save(update_fields=["remote_status", "remote_status_raw", "placement", "promotion_url", "updated_at"])
+            ad.detail_synced_at = timezone.now()
+            ad.save(update_fields=["remote_status", "remote_status_raw", "placement", "promotion_url", "detail_synced_at", "updated_at"])
             _sync_campaign_from_remote(ad)
             op.status = Status.COMPLETED
             op.note = ""

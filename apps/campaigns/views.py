@@ -206,7 +206,7 @@ def campaign_detail(request, campaign_id):
     history = campaign.status_history.all()[:30]
     remote_ads = campaign.remote_ads.all()
     last_sync = (
-        campaign.remote_ads.order_by("-updated_at").values_list("updated_at", flat=True).first()
+        campaign.remote_ads.exclude(remote_ad_id="").order_by("-detail_synced_at").values_list("detail_synced_at", flat=True).first()
     )
 
     has_chart = bool(chart.get("dates"))
@@ -256,6 +256,7 @@ def campaign_detail(request, campaign_id):
             "history": history,
             "remote_ads": remote_ads,
             "last_sync": last_sync,
+            "last_stats_sync": remote_ads.exclude(remote_ad_id="").order_by("-stats_synced_at").values_list("stats_synced_at", flat=True).first(),
             "can_delete_draft": can_delete_draft_campaign(campaign)[0],
             "can_hide_rejected": can_hide_rejected_campaign(campaign)[0],
             "order_exchange_rate_id": order_exchange_rate_id,
@@ -1383,3 +1384,24 @@ def campaign_budget_alert_settings(request, campaign_id):
     )
     messages.success(request, "ترجیحات هشدار بودجه ذخیره شد؛ هیچ بودجه‌ای تغییر نکرد.")
     return redirect("campaigns:detail", campaign_id=campaign.pk)
+
+
+@login_required
+@customer_required
+@require_GET
+def campaign_live_snapshot(request, campaign_id):
+    """Render a database-only snapshot; never enqueue or call Telegram."""
+    campaign = get_customer_campaign(request.user.customer_profile, campaign_id)
+    if campaign.customer_hidden_at is not None:
+        raise Http404
+    metrics = aggregate_campaign_metrics(campaign)
+    ads = campaign.remote_ads.exclude(remote_ad_id="")
+    last_sync = ads.order_by("-detail_synced_at").values_list("detail_synced_at", flat=True).first()
+    order = AdvertisingOrder.objects.filter(campaign_id=campaign.pk).first()
+    response = render(request, "campaigns/includes/live_snapshot.html", {
+        "campaign": campaign, "metrics": metrics, "last_sync": last_sync,
+        "last_stats_sync": ads.order_by("-stats_synced_at").values_list("stats_synced_at", flat=True).first(),
+        "order_exchange_rate_id": order.exchange_rate_id if order else None,
+    })
+    response["Cache-Control"] = "private, no-store"
+    return response

@@ -8,7 +8,7 @@ from django.utils import timezone
 from django.db import transaction
 
 from apps.campaigns.metrics import _decimal, _int
-from apps.campaigns.models import Campaign, CampaignStatisticsSnapshot, CampaignTargeting, TelegramAdvertisement
+from apps.campaigns.models import Campaign, CampaignStatisticsSnapshot, CampaignTargeting, RemoteAdOperation, TelegramAdvertisement
 from apps.telegram_ads.constants import API_TO_TMADS_PLACEMENT, STATS_INTERVAL_DAY
 from apps.telegram_ads.exceptions import TelegramAdsError
 from apps.telegram_ads.models import APIRequestLog
@@ -39,9 +39,9 @@ def sync_remote_advertisements_readonly() -> int:
     )
     for ad in ads.iterator():
         try:
-            sync_advertisement_detail(ad)
-            updated += 1
-        except TelegramAdsError:
+            if sync_advertisement_detail(ad):
+                updated += 1
+        except Exception:
             failures += 1
             logger.warning(
                 "scoped Telegram Ads sync failed for campaign=%s ad=%s",
@@ -51,33 +51,66 @@ def sync_remote_advertisements_readonly() -> int:
     return updated
 
 
-def sync_advertisement_detail(ad: TelegramAdvertisement) -> None:
-    """Fetch single Ad via getAdsById with return_target."""
-    if not ad.remote_ad_id:
-        return
-    client = campaign_client(ad.campaign)
+def _binding(ad):
+    campaign = ad.campaign
+    connection = campaign.telegram_connection
+    return (ad.campaign_id, ad.remote_ad_id, ad.remote_account_id,
+            campaign.customer_id, campaign.telegram_connection_id,
+            connection.remote_account_id if connection else None)
+
+
+def _locked_read_target(ad, binding):
+    # All settings/financial mutations lock the campaign first.
+    campaign = Campaign.objects.select_for_update().filter(pk=ad.campaign_id).first()
+    if campaign is None:
+        return None, None
+    current = TelegramAdvertisement.objects.select_for_update().filter(pk=ad.pk, campaign=campaign).first()
+    if current is None or _binding(current) != binding:
+        return None, None
+    return campaign, current
+
+
+def _detail_blocked(campaign, ad):
+    return (has_financial_lock(campaign)
+            or campaign.status in {Campaign.Status.CANCELLED, Campaign.Status.FAILED, Campaign.Status.DRAFT}
+            or ad.operations.filter(status__in=[RemoteAdOperation.Status.EXECUTING,
+                                                 RemoteAdOperation.Status.UNCERTAIN]).exists())
+
+
+def sync_advertisement_detail(ad: TelegramAdvertisement) -> bool:
+    """Read outside locks; discard replies superseded by a local write or newer read."""
+    current = TelegramAdvertisement.objects.select_related("campaign__telegram_connection").filter(pk=ad.pk).first()
+    if current is None or not current.remote_ad_id or _detail_blocked(current.campaign, current):
+        return False
+    binding = _binding(current)
+    baseline = current.updated_at
+    campaign_baseline = current.campaign.updated_at
+    started = timezone.now()
+    client = campaign_client(current.campaign)
     try:
-        data = client.get_ad(ad.remote_ad_id, return_target=True)
-        log_api_request("get_ad", True, {"ad_id": ad.remote_ad_id})
+        data = client.get_ad(current.remote_ad_id, return_target=True)
+        if not isinstance(data, dict) or str(data.get("ad_id")) != str(current.remote_ad_id) or not data.get("status"):
+            raise TelegramAdsError("Remote ad identity or status missing.")
+        log_api_request("get_ad", True, {"ad_id": current.remote_ad_id})
     except TelegramAdsError:
-        log_api_request("get_ad", False, {"ad_id": ad.remote_ad_id})
+        log_api_request("get_ad", False, {"ad_id": current.remote_ad_id})
         raise
-    if str(data.get("ad_id")) != str(ad.remote_ad_id):
-        raise TelegramAdsError("Remote ad identity mismatch.")
-    _apply_remote_ad_payload(ad, data)
-    if not ad.remote_account_id and ad.campaign.telegram_connection_id:
-        ad.remote_account_id = ad.campaign.telegram_connection.remote_account_id
-    ad.save(
-        update_fields=[
-            "remote_status",
-            "remote_status_raw",
-            "remote_account_id",
-            "placement",
-            "promotion_url",
-            "updated_at",
-        ]
-    )
-    _sync_campaign_from_remote(ad, include_target=True)
+    with transaction.atomic():
+        campaign, locked = _locked_read_target(current, binding)
+        if (locked is None or locked.updated_at != baseline
+                or campaign.updated_at != campaign_baseline
+                or (locked.detail_synced_at and locked.detail_synced_at >= started)
+                or _detail_blocked(campaign, locked)):
+            return False
+        _apply_remote_ad_payload(locked, data)
+        if not locked.remote_account_id and campaign.telegram_connection_id:
+            locked.remote_account_id = campaign.telegram_connection.remote_account_id
+        locked.detail_synced_at = started
+        locked.save(update_fields=["remote_status", "remote_status_raw", "remote_account_id",
+                                   "placement", "promotion_url", "detail_synced_at", "updated_at"])
+        _sync_campaign_from_remote(locked, include_target=True)
+    ad.refresh_from_db()
+    return True
 
 
 def _apply_remote_ad_payload(ad: TelegramAdvertisement, item: dict) -> None:
@@ -217,8 +250,11 @@ def sync_ad_statistics_for(ad: TelegramAdvertisement, *, days: int | None = None
 
     Lifetime KPIs must come from ``remote_status_raw`` (Ad object) via metrics module.
     """
-    if not ad.remote_ad_id:
+    current = TelegramAdvertisement.objects.select_related("campaign__telegram_connection").filter(pk=ad.pk).first()
+    if current is None or not current.remote_ad_id:
         return 0
+    ad = current
+    binding = _binding(ad)
     campaign = ad.campaign
     if days is None:
         days = stats_sync_days(ad, campaign) if campaign else 30
@@ -237,35 +273,42 @@ def sync_ad_statistics_for(ad: TelegramAdvertisement, *, days: int | None = None
         log_api_request("get_ad_stats", False, {"ad_id": ad.remote_ad_id})
         raise
 
-    items = stats.get("items") if isinstance(stats, dict) else []
+    items = stats.get("items") if isinstance(stats, dict) else None
     if not isinstance(items, list):
-        return 0
+        raise TelegramAdsError("Invalid daily statistics response.")
+    if any(not isinstance(row, dict) or not _snapshot_date_from_stat(row) for row in items):
+        raise TelegramAdsError("Incomplete daily statistics response.")
 
-    written = 0
-    for row in items:
-        if not isinstance(row, dict):
-            continue
-        snapshot_date = _snapshot_date_from_stat(row)
-        if not snapshot_date:
-            continue
-        impressions = _int(row.get("views", row.get("impressions"))) or 0
-        clicks = _int(row.get("clicks")) or 0
-        actions = _int(row.get("actions", row.get("joins"))) or 0
-        currency = str(row.get("currency") or (ad.remote_status_raw or {}).get("currency") or "").upper()
-        spent = _decimal(row.get("spent_budget", row.get("spent"))) if currency == "TON" else None
-        CampaignStatisticsSnapshot.objects.update_or_create(
-            advertisement=ad,
-            snapshot_date=snapshot_date,
-            defaults={
-                "impressions": impressions,
-                "clicks": clicks,
-                "actions": actions,
-                "spent_ton": spent if spent is not None else Decimal("0"),
-                "raw": {**row, "kind": "period", "interval": STATS_INTERVAL_DAY, "currency": currency, "spent_verified": spent is not None},
-            },
-        )
-        written += 1
-    return written
+    with transaction.atomic():
+        locked_campaign, locked = _locked_read_target(ad, binding)
+        if (locked is None or (locked.stats_synced_at and locked.stats_synced_at >= now)):
+            return 0
+        written = 0
+        for row in items:
+            if not isinstance(row, dict):
+                continue
+            snapshot_date = _snapshot_date_from_stat(row)
+            if not snapshot_date:
+                continue
+            impressions = _int(row.get("views", row.get("impressions"))) or 0
+            clicks = _int(row.get("clicks")) or 0
+            actions = _int(row.get("actions", row.get("joins"))) or 0
+            currency = str(row.get("currency") or (ad.remote_status_raw or {}).get("currency") or "").upper()
+            spent = _decimal(row.get("spent_budget", row.get("spent"))) if currency == "TON" else None
+            CampaignStatisticsSnapshot.objects.update_or_create(
+                advertisement=ad,
+                snapshot_date=snapshot_date,
+                defaults={
+                    "impressions": impressions,
+                    "clicks": clicks,
+                    "actions": actions,
+                    "spent_ton": spent if spent is not None else Decimal("0"),
+                    "raw": {**row, "kind": "period", "interval": STATS_INTERVAL_DAY, "currency": currency, "spent_verified": spent is not None},
+                },
+            )
+            written += 1
+        TelegramAdvertisement.objects.filter(pk=ad.pk).update(stats_synced_at=now)
+        return written
 
 
 def _snapshot_date_from_stat(row: dict):

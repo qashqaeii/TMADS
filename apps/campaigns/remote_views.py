@@ -47,6 +47,19 @@ def remote_management(request, campaign_id):
         messages.success(request,message)
         return redirect("campaigns:remote_management",campaign_id=campaign.pk)
 
+    if request.method == "GET" and request.GET.get("history") == "1":
+        if campaign.customer_hidden_at is not None:
+            raise Http404
+        budget_only = request.GET.get("scope") == "budget"
+        operations = RemoteAdOperation.objects.filter(advertisement__campaign=campaign)
+        if budget_only:
+            operations = operations.filter(action__in=("increase_budget", "decrease_budget"))
+        response = render(request, "campaigns/includes/remote_history.html", {
+            "campaign": campaign, "operations": operations[:30], "budget_only": budget_only,
+        })
+        response["Cache-Control"] = "private, no-store"
+        return response
+
     if request.method=="POST":
         try:
             action=request.POST.get("action","")

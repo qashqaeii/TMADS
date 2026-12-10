@@ -150,7 +150,8 @@ def reconcile_queued(operation_id, *, cutoff):
             _audit(current, None, "recovery_read_unconfirmed")
             return False
         _apply_remote_ad_payload(ad, remote)
-        ad.save(update_fields=["remote_status", "remote_status_raw", "placement", "promotion_url", "updated_at"])
+        ad.detail_synced_at = timezone.now()
+        ad.save(update_fields=["remote_status", "remote_status_raw", "placement", "promotion_url", "detail_synced_at", "updated_at"])
         _sync_campaign_from_remote(ad)
         current.status = Status.COMPLETED
         current.note = "نتیجه با استعلام خودکار از تلگرام تأیید شد."

@@ -38,7 +38,8 @@ def ads_needing_live_refresh(
     cutoff = timezone.now() - timedelta(seconds=max_age)
     stale: list[TelegramAdvertisement] = []
     for ad in _ads_queryset(customer, campaign):
-        if ad.updated_at is None or ad.updated_at < cutoff:
+        if (ad.detail_synced_at is None or ad.detail_synced_at < cutoff
+                or ad.stats_synced_at is None or ad.stats_synced_at < timezone.now() - timedelta(hours=1)):
             stale.append(ad)
     return stale
 
@@ -117,9 +118,12 @@ def refresh_customer_live_stats(
     try:
         for ad in targets:
             try:
-                sync_advertisement_detail(ad)
-                sync_ad_statistics_for(ad, days=stats_sync_days(ad, ad.campaign))
-                refreshed += 1
+                detail_ok = sync_advertisement_detail(ad)
+                sync_ad_statistics_for(ad, days=7 if ad.stats_synced_at and not force else stats_sync_days(ad, ad.campaign))
+                if detail_ok:
+                    refreshed += 1
+                else:
+                    failed += 1
             except Exception:
                 failed += 1
                 logger.exception("live_stats_sync_failed ad=%s", getattr(ad, "remote_ad_id", ""))

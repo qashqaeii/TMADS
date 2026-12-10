@@ -12,6 +12,7 @@ urlpatterns = [
     path("<uuid:campaign_id>/", views.campaign_detail, name="detail"),
     path("<uuid:campaign_id>/intraday/", intraday_views.campaign_intraday, name="intraday"),
     path("<uuid:campaign_id>/manage/", remote_views.remote_management, name="remote_management"),
+    path("<uuid:campaign_id>/live-snapshot/", views.campaign_live_snapshot, name="live_snapshot"),
     path("<uuid:campaign_id>/alerts/budget/", views.campaign_budget_alert_settings, name="budget_alert_settings"),
     path("<uuid:campaign_id>/ai/plan/", ai_views.plan, name="ai_plan"),
     path("<uuid:campaign_id>/ai/analysis/", ai_views.analysis, name="ai_analysis"),

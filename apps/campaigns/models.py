@@ -119,6 +119,10 @@ class TelegramAdvertisement(TenantOwnedModel):
     remote_account_id = models.CharField(max_length=256, blank=True, db_index=True)
     remote_status = models.CharField(max_length=64, blank=True)
     remote_status_raw = models.JSONField(default=dict, blank=True)
+    detail_synced_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    stats_synced_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    detail_attempted_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    stats_attempted_at = models.DateTimeField(null=True, blank=True, db_index=True)
     placement = models.CharField(max_length=64, blank=True)
     promotion_url = models.URLField(max_length=500, blank=True)
 

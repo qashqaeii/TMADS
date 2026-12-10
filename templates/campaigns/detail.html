@@ -15,12 +15,11 @@
     <div class="ga-cockpit-identity">
       <span class="ga-cockpit-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="megaphone" size="md" %}</span>
       <div class="ga-cockpit-title">
-        <div class="ga-cockpit-title-line"><h1>{{ campaign.name|default:"بدون نام" }}</h1><span class="status status--pill status--compact {{ campaign.status|campaign_status_class }}" role="status">{{ campaign.get_status_display }}</span></div>
+        <div class="ga-cockpit-title-line"><h1>{{ campaign.name|default:"بدون نام" }}</h1><span class="status status--pill status--compact {{ campaign.status|campaign_status_class }}" data-ga-live-campaign-status role="status">{{ campaign.get_status_display }}</span></div>
         <div class="ga-cockpit-meta">
           {% if campaign.placement %}<span>{{ campaign.get_placement_display }}</span>{% endif %}
           {% if destination_link %}<a href="{{ destination_link }}" target="_blank" rel="noopener noreferrer" dir="ltr" title="{{ campaign.destination }}">{{ campaign.destination|shorten_url:38 }}</a>{% endif %}
-          {% if last_sync %}<span>آخرین همگام‌سازی: <time datetime="{{ last_sync|date:'c' }}">{{ last_sync|jalali_datetime }}</time></span>{% endif %}
-          {% if metrics.stats_stale %}<span class="ga-cockpit-warning">آمار نیازمند به‌روزرسانی</span>{% endif %}
+
         </div>
       </div>
     </div>
@@ -37,9 +36,11 @@
   {% elif campaign.status == "reconciliation" %}
   <section class="ga-panel" role="status"><div class="ga-panel-body"><strong>در حال بررسی نتیجه ارسال</strong><p class="muted">تیم عملیات نتیجه را تطبیق می‌دهد. سفارش جدید ثبت نکنید.</p></div></section>
   {% endif %}
-  <div class="ga-live-panel" data-ga-live-panel>
-  {% include "includes/campaign_metrics_strip.html" with kpi_ribbon_mode="workbench" %}
-  </div>
+  {% if budget.has_remote %}
+  {% include "campaigns/includes/live_snapshot.html" %}
+  {% else %}
+  <div class="ga-live-panel" data-ga-live-panel>{% include "includes/campaign_metrics_strip.html" with kpi_ribbon_mode="workbench" %}</div>
+  {% endif %}
 
   <div class="detail-tabs campaign-detail__tabs" x-data="{ tab: 'overview' }">
     <div class="tab-bar tab-bar--exec tab-bar--ref ga-signature-detail-tabs" role="tablist" aria-label="بخش‌های کمپین" data-ga-keyboard-tabs>
@@ -745,6 +746,7 @@
   <script defer src="{% static 'js/campaign-remote-modal.js' %}?v=2"></script>
   {% endif %}
   <script defer src="{% static 'js/budget-hero-tip.js' %}"></script>
+  <script defer src="{% static 'js/campaign-live-sync.js' %}?v=1"></script>
   {% if ai_analysis_available %}<script defer src="{% static 'js/ui-ai.js' %}"></script>{% endif %}
 </div>
 {% endblock %}
