@@ -1055,3 +1055,21 @@ test('Management crystal phase 1: overview preserves live queues and anchor navi
   expect(await page.locator('.ga-ops-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 2: campaign filters and local table overflow',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/campaigns/')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-campaign-crystal')).toBeVisible();
+  await expect(page.locator('#ops-campaign-status')).toHaveValue('pending_review');
+  await page.locator('#ops-campaign-search').fill('qa-no-such-campaign');
+  await page.locator('.ops-filter-actions button').click();
+  await expect(page.locator('#ops-campaign-search')).toHaveValue('qa-no-such-campaign');
+  await page.locator('.ops-campaign-shortcuts a').last().click();
+  await expect(page.locator('#ops-campaign-status')).toHaveValue('all');
+  await expect(page.locator('#ops-campaign-search')).toHaveValue('qa-no-such-campaign');
+  expect(await page.locator('.ga-ops-campaign-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});
