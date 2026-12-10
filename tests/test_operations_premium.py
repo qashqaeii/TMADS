@@ -380,3 +380,33 @@ def test_command_desk_prioritizes_unresolved_accounts_and_hides_audit_payload(cl
     assert "qa.command" in html
     assert "never-render-command-secret" not in html
     assert "no-store" in response["Cache-Control"]
+
+
+@pytest.mark.django_db
+def test_customer_center_is_read_only_and_isolates_dossiers(client, platform_admin, customer_user):
+    from apps.accounts.models import CustomerProfile
+    other = User.objects.create_user(username="other_customer", role=User.Role.CUSTOMER)
+    CustomerProfile.objects.get_or_create(user=platform_admin)
+    customer = customer_user.customer_profile
+    Campaign.objects.create(customer=customer, name="own-campaign-qa")
+    Campaign.objects.create(customer=other.customer_profile, name="other-campaign-qa")
+    directory = reverse("operations:customers")
+    detail = reverse("operations:customer_detail", args=[customer.pk])
+    client.force_login(customer_user)
+    assert client.get(directory).status_code == 403
+    assert client.get(detail).status_code == 403
+    client.force_login(platform_admin)
+    response = client.get(directory, {"q": customer_user.username})
+    assert response.status_code == 200
+    assert response.context["page_obj"].paginator.count == 1
+    assert response.context["summary"]["total"] == 2
+    assert "no-store" in response["Cache-Control"]
+    response = client.get(detail)
+    assert response.status_code == 200
+    assert "own-campaign-qa" in response.content.decode()
+    assert "other-campaign-qa" not in response.content.decode()
+    assert client.get(detail, {"tab": "invalid"}).context["tab"] == "campaigns"
+    assert client.post(detail).status_code == 405
+    assert client.get(reverse("operations:customer_detail", args=[platform_admin.customer_profile.pk])).status_code == 404
+    for tab in ("orders", "ledger", "refunds", "tickets"):
+        assert client.get(detail, {"tab": tab}).status_code == 200

@@ -1,0 +1,29 @@
+{% extends "app_shell.html" %}
+{% load static core_filters %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-customers.css' %}?v=1">{% endblock %}
+{% block page_title %}مدیریت مشتریان{% endblock %}
+{% block content %}
+<div class="app-stack operations-page ga-ops-premium ga-customer-center">
+  {% include "includes/dash_header.html" with page_icon="users" title="مدیریت مشتریان" subtitle="جستجو و بررسی پرونده مشتریان، وضعیت حساب و اعتبار شخصی" %}
+  <section class="customer-summary" aria-label="خلاصه مشتریان">
+    <a href="?q={{ query|urlencode }}"><span>کل مشتریان</span><strong>{{ summary.total|format_count }}</strong></a>
+    <a href="?status=active&amp;q={{ query|urlencode }}"><span>فعال</span><strong>{{ summary.active|format_count }}</strong></a>
+    <a href="?status=suspended&amp;q={{ query|urlencode }}"><span>تعلیق‌شده</span><strong>{{ summary.suspended|format_count }}</strong></a>
+    <a href="?status=inactive&amp;q={{ query|urlencode }}"><span>غیرفعال</span><strong>{{ summary.inactive|format_count }}</strong></a>
+  </section>
+  <section class="ga-panel"><header class="ga-panel-head"><div><h2>فهرست مشتریان</h2><p>{{ page_obj.paginator.count|format_count }} نتیجه مطابق فیلتر</p></div></header>
+    <div class="ga-panel-body">
+      <form method="get" class="customer-filter">
+        <div class="field"><label for="customer-query">جستجو</label><input id="customer-query" name="q" type="search" maxlength="100" value="{{ query }}" placeholder="نام، نام کاربری، کسب‌وکار یا موبایل"></div>
+        <div class="field"><label for="customer-status">وضعیت</label><select id="customer-status" name="status"><option value="">همه</option><option value="active" {% if status == 'active' %}selected{% endif %}>فعال</option><option value="suspended" {% if status == 'suspended' %}selected{% endif %}>تعلیق‌شده</option><option value="inactive" {% if status == 'inactive' %}selected{% endif %}>غیرفعال</option></select></div>
+        <button class="btn btn-primary" type="submit">جستجو</button><a class="btn btn-ghost" href="{% url 'operations:customers' %}">پاک کردن</a>
+      </form>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="جدول مشتریان"><table class="data-table"><thead><tr><th>مشتری</th><th>وضعیت</th><th>کمپین‌ها</th><th>اعتبار قابل استفاده (تومان)</th><th>عضویت</th><th>پرونده</th></tr></thead><tbody>
+      {% for row in page_obj %}<tr><td><strong>{{ row }}</strong><small class="customer-muted">{{ row.user.username }}{% if row.company_name %} · {{ row.company_name }}{% endif %}</small></td><td>{% if row.is_suspended %}تعلیق‌شده{% elif not row.user.is_active %}غیرفعال{% else %}فعال{% endif %}</td><td>{{ row.campaign_count|format_count }}</td><td>{% if row.wallet %}{{ row.wallet.available_irr|irr_to_toman|format_count }}{% else %}—{% endif %}</td><td>{{ row.user.date_joined|jalali_date }}</td><td><a class="btn btn-ghost" href="{% url 'operations:customer_detail' row.pk %}">مشاهده پرونده</a></td></tr>
+      {% empty %}<tr><td colspan="6">مشتری مطابق فیلتر یافت نشد.</td></tr>{% endfor %}
+      </tbody></table></div>
+      {% include "operations/includes/customer_pager.html" %}
+    </div>
+  </section>
+</div>
+{% endblock %}

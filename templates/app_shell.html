@@ -69,6 +69,7 @@
             <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="ops" %}</span>
             <span class="nav-label">نمای کلی</span>
           </a>
+          <a href="{% url 'operations:customers' %}" class="sidebar-link {% if request.resolver_match.url_name == 'customers' or request.resolver_match.url_name == 'customer_detail' %}active{% endif %}"{% if request.resolver_match.url_name == 'customers' or request.resolver_match.url_name == 'customer_detail' %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="audience" %}</span><span class="nav-label">مدیریت مشتریان</span></a>
           <h2 class="ga-atlas-nav-label ga-atlas-ops-nav-heading">تبلیغات و حساب‌ها</h2>
           <a href="{% url 'operations:campaigns' %}" class="sidebar-link {% if '/ops/campaigns' in request.path %}active{% endif %}"{% if '/ops/campaigns' in request.path %} aria-current="page"{% endif %}>
             <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="review" %}</span>

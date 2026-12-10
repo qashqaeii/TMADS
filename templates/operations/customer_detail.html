@@ -1,0 +1,26 @@
+{% extends "app_shell.html" %}
+{% load static core_filters %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-customers.css' %}?v=1">{% endblock %}
+{% block page_title %}پرونده مشتری{% endblock %}
+{% block content %}
+<div class="app-stack operations-page ga-ops-premium ga-customer-center">
+  {% include "includes/dash_header.html" with page_icon="users" title="پرونده مشتری" subtitle="اطلاعات ثبت‌شده، بدون تغییر مستقیم حساب یا موجودی" %}
+  <section class="ga-panel customer-identity"><header class="ga-panel-head"><div><h2>{{ customer }}</h2><p>{{ customer.user.username }}</p></div><a class="btn btn-ghost" href="{% url 'operations:customers' %}">بازگشت به مشتریان</a></header>
+    <dl class="ga-panel-body customer-facts"><div><dt>کسب‌وکار</dt><dd>{{ customer.company_name|default:"—" }}</dd></div><div><dt>موبایل ثبت‌شده حساب</dt><dd><bdi>{{ customer.user.mobile|default:"—" }}</bdi></dd></div><div><dt>وضعیت</dt><dd>{% if customer.is_suspended %}تعلیق‌شده{% elif not customer.user.is_active %}غیرفعال{% else %}فعال{% endif %}</dd></div><div><dt>عضویت</dt><dd>{{ customer.user.date_joined|jalali_date }}</dd></div><div><dt>آخرین ورود</dt><dd>{% if customer.user.last_login %}{{ customer.user.last_login|jalali_datetime }}{% else %}—{% endif %}</dd></div></dl>
+  </section>
+  <section class="customer-summary" aria-label="خلاصه پرونده"><div><span>اعتبار قابل استفاده (تومان)</span><strong>{% if wallet %}{{ wallet.available_irr|irr_to_toman|format_count }}{% else %}—{% endif %}</strong></div><div><span>اعتبار رزروشده (تومان)</span><strong>{% if wallet %}{{ wallet.reserved_irr|irr_to_toman|format_count }}{% else %}—{% endif %}</strong></div><div><span>کل کمپین‌ها</span><strong>{{ counts.campaigns|format_count }}</strong></div><div><span>کل سفارش‌ها</span><strong>{{ counts.orders|format_count }}</strong></div></section>
+  <section class="ga-panel"><header class="ga-panel-head"><div><h2>سوابق مشتری</h2><p>آخرین سوابق ابتدا نمایش داده می‌شوند؛ پرونده فقط خواندنی است.</p></div></header>
+    <nav class="customer-tabs" aria-label="بخش‌های پرونده">{% for key,label,count in tabs %}<a href="?tab={{ key }}" {% if tab == key %}aria-current="page"{% endif %}>{{ label }} <span>{{ count|format_count }}</span></a>{% endfor %}</nav>
+    <div class="ga-panel-body"><div class="table-wrap" tabindex="0" role="region" aria-label="سوابق مشتری"><table class="data-table"><thead><tr><th>شرح</th><th>{% if tab == 'ledger' %}مبلغ (ریال){% else %}وضعیت{% endif %}</th><th>{% if tab == 'ledger' %}مانده قابل استفاده پس از ثبت (ریال){% else %}جزئیات{% endif %}</th><th>زمان ثبت</th></tr></thead><tbody>
+    {% for row in page_obj %}<tr>
+      {% if tab == 'campaigns' %}<td><a href="{% url 'operations:campaign_review' row.pk %}">{{ row.name|default:"کمپین بدون نام" }}</a>{% if row.customer_hidden_at %}<small class="customer-muted">پنهان‌شده از مشتری</small>{% endif %}</td><td>{{ row.get_status_display }}</td><td><bdi>{{ row.pk }}</bdi></td>
+      {% elif tab == 'orders' %}<td><bdi>{{ row.pk }}</bdi></td><td>{{ row.get_status_display }}</td><td>{{ row.total_irr|irr_to_toman|format_count }} تومان (مبلغ سفارش)</td>
+      {% elif tab == 'ledger' %}<td>{{ row.get_entry_type_display }}</td><td>{{ row.amount_irr|format_irr }}</td><td>{{ row.balance_after_available|format_irr }}</td>
+      {% elif tab == 'refunds' %}<td><bdi>{{ row.pk }}</bdi></td><td>{{ row.get_status_display }}</td><td>{{ row.amount_irr|irr_to_toman|format_count }} تومان</td>
+      {% else %}<td>{{ row.subject }}</td><td>{{ row.get_status_display }}</td><td>{{ row.get_priority_display }}</td>{% endif %}
+      <td>{{ row.created_at|jalali_datetime }}</td></tr>
+    {% empty %}<tr><td colspan="4">سابقه‌ای ثبت نشده است.</td></tr>{% endfor %}
+    </tbody></table></div>{% include "operations/includes/customer_pager.html" %}</div>
+  </section>
+</div>
+{% endblock %}
