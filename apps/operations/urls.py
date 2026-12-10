@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import customer_views, views, account_reports, release_views, sms_views, funding_views
+from . import business_views, customer_views, views, account_reports, release_views, sms_views, funding_views
 from apps.telegram_ads.related_views import ops_related_accounts
 from apps.telegram_ads.platform_token_views import platform_api_token
 from apps.campaigns.remote_views import remote_operations
@@ -9,6 +9,7 @@ app_name = "operations"
 
 urlpatterns = [
     path("", views.overview, name="overview"),
+    path("business-analytics/", business_views.business_analytics, name="business_analytics"),
     path("customers/", customer_views.customer_directory, name="customers"),
     path("customers/<uuid:customer_id>/", customer_views.customer_detail, name="customer_detail"),
     path("remote-operations/", remote_operations, name="remote_operations"),

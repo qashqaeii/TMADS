@@ -1,0 +1,24 @@
+/* Business analytics: compact, quiet executive layout */
+html body.ui-final.is-app #main-content .ga-business-center{min-inline-size:0;gap:14px}
+html body.ui-final.is-app #main-content .ga-business-center>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-business-center .business-period{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;background:#fff;border:1px solid #dbe5f0;border-radius:12px}
+html body.ui-final.is-app #main-content .ga-business-center .business-period>div{display:grid;gap:5px}
+html body.ui-final.is-app #main-content .ga-business-center small{color:#435971;font-size:.75rem;line-height:1.8}
+html body.ui-final.is-app #main-content .ga-business-center .business-period nav{display:flex;flex-wrap:wrap;gap:5px}
+html body.ui-final.is-app #main-content .ga-business-center .business-period a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:8px;color:#435971}
+html body.ui-final.is-app #main-content .ga-business-center .business-period a[aria-current=page]{background:#e8f1ff;color:#1259b6;font-weight:700}
+html body.ui-final.is-app #main-content .ga-business-center .business-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+html body.ui-final.is-app #main-content .ga-business-center .business-kpis article{display:grid;align-content:start;gap:8px;padding:16px;background:#fff;border:1px solid #dbe5f0;border-radius:12px;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-business-center .business-kpis span{font-size:.8rem;color:#435971}
+html body.ui-final.is-app #main-content .ga-business-center .business-kpis strong{font-size:clamp(1.2rem,2vw,1.9rem);color:#132842;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-business-center .business-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html body.ui-final.is-app #main-content .ga-business-center .business-bars{display:flex;direction:ltr;align-items:end;gap:2px;height:120px;border-bottom:1px solid #dbe5f0;padding-top:8px}
+html body.ui-final.is-app #main-content .ga-business-center .business-bars span{flex:1;min-width:0;height:var(--bar-height);background:#1259b6;border-radius:2px 2px 0 0}
+html body.ui-final.is-app #main-content .ga-business-center .business-axis{display:flex;direction:ltr;justify-content:space-between;font-size:.7rem;color:#435971;margin:8px 0}
+html body.ui-final.is-app #main-content .ga-business-center details summary{cursor:pointer;color:#1259b6;padding:10px 0}
+html body.ui-final.is-app #main-content .ga-business-center .business-status{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #e3eaf3}
+html body.ui-final.is-app #main-content .ga-business-center .business-conversion>strong{font-size:2rem;color:#1259b6}
+html body.ui-final.is-app #main-content .ga-business-center .business-note p{color:#435971;line-height:1.9;font-size:.85rem}
+@media(max-width:1050px){html body.ui-final.is-app #main-content .ga-business-center .business-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){html body.ui-final.is-app #main-content .ga-business-center .business-charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){html body.ui-final.is-app #main-content .ga-business-center .business-kpis article{padding:10px}}
