@@ -3,7 +3,7 @@ import logging
 from decimal import Decimal, InvalidOperation
 
 from django.conf import settings
-from django.db import transaction
+from django.db import connection, transaction, OperationalError
 from django.core.exceptions import PermissionDenied
 
 from apps.campaigns.models import Campaign, RemoteAdOperation, TelegramAdvertisement
@@ -249,15 +249,28 @@ def execute_operation(operation_id, *, actor):
         if not direct:
             from apps.finance.managed_budget_increase import parse_managed_increase_quote
             managed_quote = parse_managed_increase_quote(stub.request_payload or {})
-    with transaction.atomic():
-        campaign = Campaign.objects.select_for_update().get(pk=stub.advertisement.campaign_id)
-        op = RemoteAdOperation.objects.select_for_update().get(pk=operation_id)
-        if op.status != Status.PENDING:
-            raise ValueError("درخواست قبلاً بررسی شده است.")
-        _guard(campaign, op)
-        op.status = Status.EXECUTING
-        op.save(update_fields=["status", "updated_at"])
-        _audit(op, actor, "claimed")
+    try:
+        with transaction.atomic():
+            campaign = Campaign.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=stub.advertisement.campaign_id)
+            op = RemoteAdOperation.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=operation_id)
+            if op.status != Status.PENDING:
+                raise ValueError("درخواست قبلاً بررسی شده است.")
+            _guard(campaign, op)
+            op.status = Status.EXECUTING
+            op.save(update_fields=["status", "updated_at"])
+            _audit(op, actor, "claimed")
+    except OperationalError as exc:
+        # MySQL lock timeout/deadlock/NOWAIT conflict; PostgreSQL lock unavailable/deadlock.
+        # The claim transaction has rolled back and no provider write was attempted.
+        cause = exc.__cause__ or exc
+        code = cause.args[0] if cause.args else None
+        sqlstate = getattr(cause, "sqlstate", None) or getattr(cause, "pgcode", None)
+        if (connection.vendor == "mysql" and code in (1205, 1213, 3572)
+                or connection.vendor == "postgresql" and sqlstate in ("55P03", "40P01")):
+            logger.warning("remote claim lock conflict", exc_info=True, extra={
+                "event": "remote_claim_busy", "operation_id": str(operation_id), "stage": "claim"})
+            raise TelegramAdsError("کمپین هم‌اکنون در حال پردازش است. هیچ تغییر تبلیغی از این درخواست ارسال نشد؛ وضعیت را بررسی کنید.") from exc
+        raise
     # No remote mutation has occurred in this preparation stage.
     try:
         ad = op.advertisement

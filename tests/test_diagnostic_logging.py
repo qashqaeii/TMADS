@@ -17,3 +17,15 @@ def test_diagnostics_omit_exception_values_and_arbitrary_messages():
     assert "test_diagnostics_omit_exception_values" in result
     assert "SECRET_TOKEN_TEST" not in result
     assert "SECRET_BODY_TEST" not in result
+
+
+def test_database_error_code_without_raw_message():
+    from django.db import OperationalError
+    try:
+        raise OperationalError(1205, "PRIVATE_SQL_TEXT")
+    except OperationalError:
+        record = logging.LogRecord("gramads.diagnostics", logging.ERROR, __file__, 1,
+                                   "ignored", (), sys.exc_info())
+    result = SafeDiagnosticFormatter().format(record)
+    assert "db_error_code=1205" in result
+    assert "PRIVATE_SQL_TEXT" not in result

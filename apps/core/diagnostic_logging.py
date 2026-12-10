@@ -26,8 +26,22 @@ class SafeDiagnosticFormatter(logging.Formatter):
             if value is not None:
                 parts.append(key + "=" + str(value).replace("\n", "").replace("\r", "")[:160])
         if record.exc_info and record.exc_info[0]:
-            exc_type, _, tb = record.exc_info
+            exc_type, exc, tb = record.exc_info
             parts.append("exception=" + exc_type.__name__)
+            # Numeric database error codes only, never SQL or raw exception messages.
+            from django.db import DatabaseError
+            seen = set()
+            current = exc
+            while current is not None and id(current) not in seen:
+                seen.add(id(current))
+                if isinstance(current, DatabaseError):
+                    for candidate in (current, current.__cause__):
+                        args = getattr(candidate, "args", ())
+                        if args and type(args[0]) is int and 0 <= args[0] <= 99999:
+                            parts.append("db_error_code=" + str(args[0]))
+                            break
+                    break
+                current = current.__cause__
             for frame in traceback.extract_tb(tb):
                 parts.append("\n  " + frame.filename + ":" + str(frame.lineno) + " in " + frame.name)
         return " ".join(parts)

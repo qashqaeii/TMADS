@@ -127,3 +127,21 @@ def test_prepare_failure_never_writes_or_leaves_executing(customer_user, setting
         api.return_value.edit_advertisement.assert_not_called()
     op.refresh_from_db()
     assert op.status == RemoteAdOperation.Status.PENDING
+
+
+@pytest.mark.django_db
+def test_claim_lock_conflict_never_calls_provider(customer_user, settings, monkeypatch):
+    from django.db import OperationalError
+    from apps.telegram_ads.services import manage_ad
+    settings.TELEGRAM_ADS_WRITE_ENABLED = settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    campaign, ad = setup_ad(customer_user)
+    op = request_operation(campaign.pk, actor=customer_user, action="pause")
+    manager = User.objects.create_user(username="ops-lock-conflict", role=User.Role.ADMIN)
+    monkeypatch.setattr(manage_ad.connection, "vendor", "mysql")
+    with patch.object(Campaign.objects, "select_for_update") as lock, patch.object(manage_ad, "campaign_client") as api:
+        lock.return_value.get.side_effect = OperationalError(3572, "private SQL text")
+        with pytest.raises(TelegramAdsError, match="هیچ تغییر تبلیغی"):
+            execute_operation(op.pk, actor=manager)
+        api.assert_not_called()
+    op.refresh_from_db()
+    assert op.status == RemoteAdOperation.Status.PENDING
