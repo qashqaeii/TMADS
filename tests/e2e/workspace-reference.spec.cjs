@@ -98,7 +98,7 @@ for (const role of Object.keys(routes)) {
               expect(geometry.labelValue).toBe(false);
               expect(geometry.iconValue).toBe(false);
               expect(geometry.contained).toBe(true);
-              expect(geometry.bodyRatio).toBeGreaterThan(.55);
+              expect(geometry.bodyRatio,route+" @ "+width+" KPI body").toBeGreaterThan(.55);
               expect(geometry.valueOverflow).toBe(false);
             }
           }
@@ -167,7 +167,8 @@ for (const role of Object.keys(routes)) {
           expect(subtitleBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height - 1);
         }
         await expect(page.locator('#ui-confirmation')).toHaveCount(1);
-        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' @ '+width).toBe(true);
+        const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('#main-content *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+2||r.left< -2)&&!el.closest('.table-wrap');}).slice(0,12).map(el=>({tag:el.tagName,cls:String(el.className).slice(0,160)}))}));
+        expect(overflow.scroll,route+' @ '+width+' '+JSON.stringify(overflow.offenders)).toBeLessThanOrEqual(overflow.width+2);
         const css=await page.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--gw-radius').trim());
         expect(css).toBe('12px');
         expect(css).toBe(await page.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--ga-radius-card').trim()));
@@ -1249,5 +1250,17 @@ test('Management crystal phase 13: readiness and audit responsive governance',as
   await expect(page.locator('#audit-entity')).toHaveValue('campaign');
   await expect(page.locator('#audit-search')).toHaveValue('qa-no-such-event');
   expect(await page.locator('.ga-ops-governance-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});
+
+test('Management final layer is scoped and loads before icon reset',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const route of routes.ops){
+  await page.goto(route);
+  await expect(page.locator('body')).toHaveClass(/ga-ops-final-shell/);
+  const links=await page.locator('link[rel=stylesheet]').evaluateAll(nodes=>nodes.map(n=>n.href));
+  expect(links.findIndex(x=>x.includes('gramads-ops-final.css'))).toBeGreaterThan(links.findIndex(x=>x.includes('gramads-workspace-glass.css')));
+  expect(links.at(-1)).toContain('gramads-icon-system.css');
  }
 });

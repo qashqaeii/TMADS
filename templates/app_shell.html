@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% load static core_filters %}
-{% block page_styles %}{{ block.super }}{% if user.is_platform_manager %}<link rel="stylesheet" href="{% static 'css/gramads-ops-premium.css' %}">{% endif %}{% endblock %}
+{% block page_styles %}{{ block.super }}{% if request.resolver_match.namespace == "operations" or user.is_platform_manager %}<link rel="stylesheet" href="{% static 'css/gramads-ops-premium.css' %}">{% endif %}{% endblock %}
 {% block workspace_design %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-next.css' %}">{% endblock %}
-{% block body_class %}is-app ga-workspace-system ga-workspace-next{% endblock %}
+{% block body_class %}is-app ga-workspace-system ga-workspace-next{% if request.resolver_match.namespace == "operations" %} ga-ops-final-shell{% endif %}{% endblock %}
 {% block body %}
 <div class="app-layout ui-shell" data-ga-atlas-shell x-data="{ open: false, accountOpen: false }" @keydown.escape.window="if (accountOpen) { accountOpen = false; $refs.accountTrigger.focus(); } else { open = false; }">
   <div class="sidebar-backdrop mobile-only" x-show="open" x-transition.opacity @click="open = false" x-cloak aria-hidden="true"></div>

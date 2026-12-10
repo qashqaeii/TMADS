@@ -1,0 +1,46 @@
+/* Management final: calm editorial surfaces, scoped to operations routes.
+   Loaded after generic workspace glass, before the global icon reset. */
+html body.ui-final.is-app.ga-ops-final-shell{--ops-final-ink:#132842;--ops-final-muted:#435971;--ops-final-line:#dbe5f0;--ops-final-blue:#1259b6;--ops-final-radius:14px}
+html body.ui-final.is-app.ga-ops-final-shell [data-ga-atlas-shell]>.app-main>main#main-content{background:#f4f7fb!important;min-inline-size:0}
+html body.ui-final.is-app.ga-ops-final-shell [data-ga-atlas-shell] #app-sidebar.sidebar--premium{background:#fff!important;box-shadow:none!important;border-inline-end:1px solid #e1e8f0!important}
+html body.ui-final.is-app.ga-ops-final-shell [data-ga-atlas-shell]>.app-main>.topbar{background:#fff!important;box-shadow:none!important;border-bottom:1px solid #e1e8f0}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .sidebar-admin-group{border:0!important;background:transparent!important;box-shadow:none!important}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .sidebar-admin-group>summary{background:transparent!important;color:#435971!important;border:0!important}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .ga-atlas-ops-nav-heading{border:0!important;color:#435971!important;font-size:.7rem;letter-spacing:0}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .sidebar-link[aria-current=page]{background:#e8f1ff!important;color:#1259b6!important;box-shadow:none!important}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .sidebar-admin-block{padding:4px;gap:3px}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .sidebar-admin-block .sidebar-link{min-height:40px}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .sidebar-scroll{min-block-size:0;overscroll-behavior:contain}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .page-frame{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium{min-inline-size:0;max-inline-size:100%;gap:16px}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .page-frame .ga-ops-premium :is(.dash-header,.ops-lead){background:linear-gradient(125deg,#fff,#edf4fc)!important;border:1px solid #dbe5f0!important;border-radius:16px!important;box-shadow:none!important;padding:clamp(16px,2.1vw,25px)!important;min-block-size:0}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(.dash-header__main,.dash-header__title-row,.dash-header__actions){min-inline-size:0;max-inline-size:100%;flex-wrap:wrap}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium h1{color:#132842!important;overflow-wrap:anywhere;line-height:1.55!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ga-atlas-ops-nav{display:flex;flex-wrap:wrap;gap:5px;max-inline-size:100%;min-inline-size:0;background:#fff!important;border:0!important;border-bottom:1px solid #dbe5f0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;padding:4px 0 10px}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ga-atlas-ops-nav>a{min-inline-size:0;min-block-size:44px;white-space:normal!important;overflow-wrap:anywhere;border:0!important;box-shadow:none!important;border-radius:8px!important;color:#435971}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ga-atlas-ops-nav>a[aria-current=page]{background:#e8f1ff!important;color:#1259b6!important;font-weight:750}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ga-atlas-ops-nav-label{color:#435971;border:0!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .page-frame .ga-ops-premium :is(.ga-panel,.sms-panel){min-inline-size:0;max-inline-size:100%;border-radius:14px!important;background:#fff!important;box-shadow:none!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(.ga-panel-title,.ga-panel-body,.field,.form-stack,.ops-filter-actions){min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ga-panel-head{flex-wrap:wrap;gap:10px;background:#fff!important;border-color:#e3eaf3!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .kpi-exec{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding:12px!important;min-inline-size:0;background:#fff!important;border:1px solid #dbe5f0!important;box-shadow:none!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .kpi-exec__icon{align-self:flex-start;flex:0 0 auto!important;min-width:0!important;width:26px!important;height:26px!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .kpi-exec__body{flex:1 1 auto!important;inline-size:100%!important;min-inline-size:0;max-inline-size:100%;overflow:visible!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(.kpi-exec__label,.kpi-exec__value){color:#132842!important;white-space:normal!important;overflow-wrap:anywhere!important;overflow:visible!important;text-overflow:clip!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .kpi-exec--focus{background:#eaf2fe!important;border-color:#b6cdea!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .kpi-exec--focus .kpi-exec__icon{color:#1259b6!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-context-strip{flex-wrap:wrap;min-inline-size:0;max-inline-size:100%;gap:8px}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .table-wrap{inline-size:100%;max-inline-size:100%;min-inline-size:0;overflow-x:auto;overscroll-behavior-inline:contain}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .data-table th{background:#edf3fa!important;color:#435971!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .data-table td{border-color:#e7edf4!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(.btn-primary,.btn-ghost,.btn-secondary):not(:disabled):not([aria-disabled=true]){box-shadow:none!important;border-radius:9px!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .btn-primary:not(:disabled):not([aria-disabled=true]){background:#1259b6!important;color:#fff!important;border-color:#1259b6!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .btn-primary:not(:disabled):not([aria-disabled=true]):hover{background:#104b98!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(.btn-ghost,.btn-secondary):not(:disabled):not([aria-disabled=true]){background:#fff!important;color:#132842!important;border-color:#c9d8e9!important}
+html body.ui-final.is-app.ga-ops-final-shell dialog#ui-confirmation{background:#fff!important;border:1px solid #dbe5f0!important;border-radius:16px!important;box-shadow:0 18px 48px #13284226!important;max-inline-size:calc(100vw - 24px);max-block-size:calc(100dvh - 24px)}
+html body.ui-final.is-app.ga-ops-final-shell :is(#main-content,#app-sidebar,#ui-confirmation) :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid #1259b6!important;outline-offset:2px}
+@media(max-width:900px){html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .sidebar-admin-block .sidebar-link{min-height:44px}html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .btn{min-height:44px;white-space:normal}}
+@media(max-width:560px){html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ga-ops-center-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .kpi-exec{padding:10px!important}html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .kpi-exec__value{font-size:1.2rem!important}}
+@media(prefers-reduced-motion:reduce){html body.ui-final.is-app.ga-ops-final-shell :is(#main-content,#app-sidebar,#ui-confirmation) *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(.dash-header,.ops-lead,.ga-panel,.kpi-exec,.sms-panel){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(h1,.kpi-exec__label,.kpi-exec__value){color:CanvasText!important}}
