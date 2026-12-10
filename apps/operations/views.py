@@ -345,6 +345,11 @@ def api_status(request):
     account = None
     error = None
     capabilities = APICapability.objects.order_by("feature_key")
+    capability_states = list(APICapability.State.choices)
+    selected_state = request.GET.get("state", "")
+    if selected_state not in APICapability.State.values:
+        selected_state = ""
+    filtered_capabilities = capabilities.filter(state=selected_state) if selected_state else capabilities
     try:
         account = TelegramAdsClient().get_account()
     except TelegramAdsError as exc:
@@ -361,7 +366,9 @@ def api_status(request):
             "error": error,
             "last_ok": last_ok,
             "last_fail": last_fail,
-            "capabilities": capabilities,
+            "capabilities": filtered_capabilities,
+            "capability_states": capability_states,
+            "selected_state": selected_state,
             "capability_count": capabilities.count(),
             "supported_count": capabilities.filter(state=APICapability.State.SUPPORTED).count(),
             "blocked_count": capabilities.filter(state__in=[APICapability.State.UNSUPPORTED, APICapability.State.PERMISSION_DENIED]).count(),

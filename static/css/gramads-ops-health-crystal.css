@@ -1,0 +1,42 @@
+/* Management phase 12: API health and monitoring. */
+html body.ui-final.is-app #main-content .ga-ops-health-crystal{--ops-ink:#132842;--ops-muted:#435971;--ops-line:#dbe5f0;gap:14px;min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .dash-header{padding:clamp(16px,2.4vw,26px)!important;border:1px solid #d5e4f4;border-radius:20px;background:radial-gradient(ellipse at 12% 0%,#d1e5fc,transparent 58%),linear-gradient(145deg,#fff,#edf5ff)!important;box-shadow:inset 0 1px 0 #fff!important}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .dash-header h1{color:#132842;font-size:clamp(1.45rem,2.4vw,1.95rem)}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ga-atlas-ops-nav{background:#fff!important;box-shadow:none!important;flex-wrap:wrap}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-context-strip{background:#f2f7fd;border:1px solid #d5e4f4;border-radius:12px;padding:12px 14px}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ga-panel{background:white!important;border:1px solid #dbe5f0;border-radius:16px;box-shadow:none!important;min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ga-panel-head{padding:15px 16px;background:white!important;border-color:#e3eaf3;flex-wrap:wrap}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ga-panel-head h2{color:#132842;font-size:1.04rem}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ga-panel-body{padding:16px;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .form-stack,html body.ui-final.is-app #main-content .ga-ops-health-crystal .field{min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal input:not([type=hidden]){width:100%;min-height:46px;border:1px solid #c9d8e9;background:#f8fbff;border-radius:11px}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .btn{min-height:44px;border-radius:11px;white-space:normal}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal :is(a,button,input,.table-wrap):focus-visible{outline:2px solid #1259b6;outline-offset:3px}
+
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-health-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 14px;border:1px solid #d5e4f4;border-radius:12px;background:#f2f7fd;color:#435971;font-size:.82rem}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-health-toolbar>span{flex:1 1 240px;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-signal{min-inline-size:0;border:1px solid #dbe5f0;background:linear-gradient(145deg,#fff,#f3f8fe);box-shadow:none}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-signal--ok{border-color:#c9e8d9;background:#f7fcfa}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-signal--warn{border-color:#e8d2a4;background:#fffbf2}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-signal strong{overflow-wrap:anywhere;color:#132842}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-health-history{margin-top:0}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-health-history>div{background:white;border-color:#dbe5f0;padding:14px}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-layout{min-inline-size:0;grid-template-columns:minmax(0,1fr)}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-facts .finance-line{min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-health-filter{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-block:12px;color:#435971}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-health-filter select{min-height:44px;min-inline-size:0;max-inline-size:100%;border:1px solid #c9d8e9;background:#f8fbff;border-radius:11px}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .table-wrap{width:100%;min-inline-size:0;max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-table{min-width:680px;table-layout:fixed}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-col-key{width:25%}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-col-status{width:22%}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-col-details{width:30%}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-col-time{width:23%}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .data-table th{background:#edf4fc;color:#435971}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .data-table td{overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .operations-error{border:1px solid #e8b8b6;background:#fff4f3;color:#8f3036;border-radius:14px;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-notes{background:#fff;border:1px solid #dbe5f0;box-shadow:none}
+html body.ui-final.is-app #main-content .ga-ops-health-crystal :is(a,button,select,.table-wrap):focus-visible{outline:2px solid #1259b6;outline-offset:3px}
+@media(min-width:1200px){html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-api-layout:has(.ops-api-account){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){html body.ui-final.is-app #main-content .ga-ops-health-crystal .ga-panel-body{padding:12px}html body.ui-final.is-app #main-content .ga-ops-health-crystal .ops-health-filter select{font-size:16px;flex:1}}
+@media(prefers-reduced-motion:reduce){html body.ui-final.is-app #main-content .ga-ops-health-crystal *{transition:none!important;animation:none!important}}

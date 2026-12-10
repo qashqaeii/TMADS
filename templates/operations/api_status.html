@@ -1,19 +1,22 @@
 {% extends "app_shell.html" %}
-{% load core_filters ton_display %}
+{% load static core_filters ton_display %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-health-crystal.css' %}?v=1">{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block page_title %}وضعیت اتصال تلگرام{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ga-api-workspace ops-api-page">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ga-api-workspace ops-api-page ga-ops-health-crystal">
 {% url 'operations:telegram_account' as report_url %}
-{% include "includes/dash_header.html" with page_icon="activity" eyebrow="عملیات" title="وضعیت اتصال تلگرام" action_url=report_url action_label="گزارش حساب تلگرام" %}
+{% include "includes/dash_header.html" with page_icon="activity" eyebrow="عملیات" title="وضعیت اتصال تلگرام" subtitle="نتیجه دریافت حساب، قابلیت‌های ثبت‌شده و سوابق ارتباط را بررسی کنید." action_url=report_url action_label="گزارش حساب تلگرام" %}
 {% include "operations/includes/atlas_ops_nav.html" with section_group="health" %}
+<div class="ops-health-toolbar"><span>نتیجه اتصال مربوط به درخواست فعلی است؛ قابلیت‌ها بر اساس آخرین بررسی ثبت‌شده‌اند.</span><a class="btn btn-ghost" href="?state={{ selected_state|urlencode }}">بررسی دوباره اتصال</a>{% if request.user.is_platform_manager %}<a class="btn btn-ghost" href="{% url 'operations:platform_api_token' %}">مدیریت اتصال مرکزی</a>{% endif %}</div>
 <section class="ops-api-pulse" aria-label="وضعیت سرویس">
   <article class="ops-api-signal {% if account %}ops-api-signal--ok{% else %}ops-api-signal--warn{% endif %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="activity" %}</span><div><span>وضعیت حساب مرکزی</span><strong>{% if account %}اطلاعات دریافت شد{% else %}ارتباط قابل تأیید نیست{% endif %}</strong></div></article>
   <article class="ops-api-signal"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="check-circle" %}</span><div><span>قابلیت‌های تأییدشده</span><strong>{{ supported_count|format_count }} از {{ capability_count|format_count }}</strong></div></article>
   <article class="ops-api-signal"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}</span><div><span>قابلیت‌های محدودشده</span><strong>{{ blocked_count|format_count }}</strong></div></article>
 </section>
-{% if error %}<article class="card card-pad operations-error" role="alert"><strong>خطا</strong><p class="muted">{{ error|user_message_fa }}</p></article>{% endif %}
+{% if error %}<article class="card card-pad operations-error" role="alert"><strong>دریافت اطلاعات حساب ناموفق بود</strong><p class="muted">{{ error|user_message_fa }}</p></article>{% endif %}
 
+<section class="ops-api-last-seen ops-health-history" aria-label="سوابق ارتباط ثبت‌شده"><div><span>آخرین ارتباط موفق ثبت‌شده</span><strong>{% if last_ok %}{{ last_ok.created_at|jalali_datetime }}{% else %}ثبت نشده{% endif %}</strong></div><div><span>آخرین ارتباط ناموفق ثبت‌شده</span><strong>{% if last_fail %}{{ last_fail.created_at|jalali_datetime }}{% else %}ثبت نشده{% endif %}</strong></div></section>
 <div class="ui-ops-api-layout ops-api-layout">
   {% if account %}
   <section class="ga-panel ops-api-account"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" %}</span><div><h2>حساب جاری</h2><p>اطلاعات حساب متصل</p></div></div></header><div class="ga-panel-body ga-api-facts ops-api-facts">
@@ -28,26 +31,27 @@
   {% endif %}
   <section class="ga-panel ga-data-panel ops-api-capabilities"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}</span><div><h2>قابلیت‌های سرویس تلگرام</h2><p>نتیجه آزمون‌های فقط‌خواندنی، بدون تغییر حساب</p></div></div></header><div class="ga-panel-body">
     <p class="muted" style="font-size:.85rem">این بررسی‌ها فقط اطلاعات را می‌خوانند و هیچ تغییری در حساب ایجاد نمی‌کنند. وضعیت «بررسی‌نشده» به معنی نبود قابلیت نیست.</p>
+    <form method="get" class="ops-health-filter"><label for="api-capability-state">وضعیت قابلیت</label><select id="api-capability-state" name="state"><option value="">همه وضعیت‌ها</option>{% for value,label in capability_states %}<option value="{{ value }}" {% if selected_state == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn btn-ghost" type="submit">اعمال فیلتر</button></form>
     <div class="table-wrap" tabindex="0" role="region" aria-label="قابلیت‌های سرویس تلگرام"><table class="data-table ops-api-table"><caption class="sr-only">قابلیت‌های سرویس تلگرام</caption>
-      <colgroup><col class="ops-api-col-key"><col class="ops-api-col-status"><col class="ops-api-col-details"></colgroup>
-      <thead><tr><th scope="col">کلید</th><th scope="col">وضعیت</th><th scope="col">جزئیات</th></tr></thead>
+      <colgroup><col class="ops-api-col-key"><col class="ops-api-col-status"><col class="ops-api-col-details"><col class="ops-api-col-time"></colgroup>
+      <thead><tr><th scope="col">کلید</th><th scope="col">وضعیت</th><th scope="col">جزئیات</th><th scope="col">آخرین بررسی</th></tr></thead>
       <tbody>
       {% for c in capabilities %}
-      <tr>
+      <tr data-capability-state="{{ c.state }}">
         <td>{{ c.feature_key|telegram_feature_label_fa }}</td>
         <td><span class="status {% if c.state == 'supported' %}status-active{% elif c.state == 'permission_denied' or c.state == 'unsupported' %}status-danger{% elif c.state == 'temporary' %}status-warn{% else %}status-draft{% endif %}">{{ c.get_state_display }}</span></td>
-        <td class="muted" style="font-size:.82rem">{% if c.details.reason %}{{ c.details.reason|telegram_error_fa }}{% elif c.details.error %}{{ c.details.error|telegram_error_fa }}{% else %}—{% endif %}</td>
+        <td class="muted" style="font-size:.82rem">{% if c.details.reason %}{{ c.details.reason|telegram_error_fa }}{% elif c.details.error %}{{ c.details.error|telegram_error_fa }}{% else %}—{% endif %}</td><td>{% if c.last_checked_at %}<time datetime="{{ c.last_checked_at|date:'c' }}">{{ c.last_checked_at|jalali_datetime }}</time>{% else %}—{% endif %}</td>
       </tr>
       {% empty %}
-      <tr><td colspan="3" class="muted">هنوز قابلیتی بررسی نشده است.</td></tr>
+      <tr><td colspan="4" class="muted">{% if selected_state %}قابلیتی با این وضعیت یافت نشد.{% else %}هنوز قابلیتی بررسی نشده است.{% endif %}</td></tr>
       {% endfor %}
       </tbody>
     </table></div>
-    <div class="ops-api-last-seen"><div><span>آخرین ارتباط موفق</span><strong>{{ last_ok.created_at|jalali_datetime|default:"ثبت نشده" }}</strong></div><div><span>آخرین ارتباط ناموفق</span><strong>{{ last_fail.created_at|jalali_datetime|default:"ثبت نشده" }}</strong></div></div>
+
   </div></section>
 </div>
 
-<article class="card card--lift card-pad ops-api-notes">
+<article class="card card-pad ops-api-notes">
   <h2 class="section-title">مستندات داخلی</h2>
   <ul class="muted" style="margin:0;padding-inline-start:1.2rem">
     <li>مستندات فنی سرویس تلگرام</li>

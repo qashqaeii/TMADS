@@ -301,3 +301,32 @@ def test_crystal_sms_report_masks_phone_and_preserves_read_only(client, platform
     assert 'data-sms-state="unknown"' in html
     assert "no-store" in response["Cache-Control"]
     assert client.get(url, {"status": "invalid"}).context["status"] == ""
+
+
+@pytest.mark.django_db
+def test_crystal_api_health_filters_preserve_global_counts(client, platform_admin, customer_user, monkeypatch):
+    from apps.telegram_ads.models import APICapability
+    from apps.telegram_ads.exceptions import TelegramAdsError
+    from apps.operations import views
+
+    class OfflineTelegram:
+        def get_account(self):
+            raise TelegramAdsError("offline")
+
+    monkeypatch.setattr(views, "TelegramAdsClient", OfflineTelegram)
+    APICapability.objects.create(feature_key="qa-supported", state=APICapability.State.SUPPORTED)
+    APICapability.objects.create(feature_key="qa-unverified", state=APICapability.State.UNVERIFIED)
+    url = reverse("operations:api_status")
+    client.force_login(customer_user)
+    assert client.get(url).status_code == 403
+    client.force_login(platform_admin)
+    response = client.get(url, {"state": "unverified"})
+    assert response.status_code == 200
+    assert response.context["capability_count"] >= 2
+    assert response.context["supported_count"] >= 1
+    assert all(c.state == "unverified" for c in response.context["capabilities"])
+    html = response.content.decode()
+    assert "ga-ops-health-crystal" in html
+    assert "دریافت اطلاعات حساب ناموفق بود" in html
+    assert 'data-capability-state="supported"' not in html
+    assert client.get(url, {"state": "invalid"}).context["selected_state"] == ""

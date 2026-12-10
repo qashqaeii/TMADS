@@ -1218,3 +1218,19 @@ test('Management crystal phase 11: SMS report filters and private read-only layo
   expect(await page.locator('.ga-ops-sms-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 12: API health capability filters and responsive layout',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/api-status/')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-health-crystal')).toBeVisible();
+  await expect(page.locator('.ops-api-signal')).toHaveCount(3);
+  await page.locator('#api-capability-state').selectOption('unverified');
+  await page.locator('.ops-health-filter button').click();
+  await expect(page.locator('#api-capability-state')).toHaveValue('unverified');
+  await expect(page.locator('tr[data-capability-state]:not([data-capability-state="unverified"])')).toHaveCount(0);
+  expect(await page.locator('.ga-ops-health-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});
