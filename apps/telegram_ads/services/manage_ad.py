@@ -82,6 +82,10 @@ def request_operation(campaign_id, *, actor, action, value="", self_service=Fals
     if self_service:
         _authorize_customer_settings(campaign, op, actor)
         _guard(campaign, op, preflight=False)
+    if self_service:
+        op.result_payload = {"dispatch": "self_service_v1", "actor_id": str(actor.pk)}
+        op.note = "در صف اجرای خودکار"
+        op.save(update_fields=["result_payload", "note", "updated_at"])
     _audit(op,actor,"self_service_requested" if self_service else "requested")
     return op
 
@@ -308,11 +312,14 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
             op = RemoteAdOperation.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=operation_id)
             if customer_settings:
                 _authorize_customer_settings(campaign, op, actor)
+            elif (op.result_payload or {}).get("dispatch") == "self_service_v1":
+                raise ValueError("درخواست در صف اجرای خودکار است.")
             if op.status != Status.PENDING:
                 raise ValueError("درخواست قبلاً بررسی شده است.")
             _guard(campaign, op, preflight=False)
             op.status = Status.EXECUTING
-            op.save(update_fields=["status", "updated_at"])
+            op.note = "در حال ارتباط با تلگرام"
+            op.save(update_fields=["status", "note", "updated_at"])
             _audit(op, actor, "self_service_claimed" if customer_settings else "claimed")
     except OperationalError as exc:
         # MySQL lock timeout/deadlock/NOWAIT conflict; PostgreSQL lock unavailable/deadlock.
@@ -408,6 +415,8 @@ def _execute_operation(operation_id, *, actor, customer_settings=False):
             _apply_remote_ad_payload(ad, confirmed)
             ad.save(update_fields=["remote_status", "remote_status_raw", "placement", "promotion_url", "updated_at"])
             _sync_campaign_from_remote(ad)
+            if op.status != Status.EXECUTING:
+                raise ValueError("وضعیت عملیات تغییر کرده است.")
             op.status = Status.COMPLETED
             op.note = ""
             op.result_payload = {"ad_id": ad.remote_ad_id, "status": confirmed.get("status"), "confirmed": True}

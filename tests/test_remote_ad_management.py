@@ -238,6 +238,11 @@ def test_customer_cpm_post_executes_without_manager(customer_user, client, setti
         response = client.post(reverse("campaigns:remote_management", args=[campaign.pk]),
                                {"action":"edit_cpm","value":"0.60"})
         assert response.status_code == 302
+        api.assert_not_called()
+        from apps.telegram_ads.tasks import task_execute_customer_settings
+        queued = ad.operations.get()
+        assert queued.status == RemoteAdOperation.Status.PENDING
+        task_execute_customer_settings.run(str(queued.pk))
         api.return_value.edit_advertisement.assert_called_once_with("101", {"cpm":0.6})
         preflight.assert_not_called()
     op = ad.operations.get()
@@ -285,6 +290,11 @@ def test_customer_self_service_settings(customer_user, client, settings, action,
         ]
         response = client.post(reverse("campaigns:remote_management", args=[campaign.pk]), {"action":action,"value":value})
         assert response.status_code == 302
+        api.assert_not_called()
+        from apps.telegram_ads.tasks import task_execute_customer_settings
+        queued = ad.operations.get()
+        assert queued.status == RemoteAdOperation.Status.PENDING
+        task_execute_customer_settings.run(str(queued.pk))
         api.return_value.edit_advertisement.assert_called_once_with("101", payload)
         preflight.assert_not_called()
         approval.assert_not_called()
@@ -321,3 +331,24 @@ def test_self_service_cannot_execute_admin_actions(customer_user, action):
         with pytest.raises(PermissionDenied):
             manage_ad.execute_customer_settings(op.pk,actor=customer_user)
         api.assert_not_called()
+
+
+@pytest.mark.django_db
+def test_queued_operation_is_not_replayed(customer_user, settings):
+    from apps.finance.models import AdvertisingOrder
+    from apps.telegram_ads.tasks import task_execute_customer_settings
+    from apps.telegram_ads.services import manage_ad
+    settings.TELEGRAM_ADS_WRITE_ENABLED = settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    campaign, ad = setup_ad(customer_user)
+    AdvertisingOrder.objects.create(customer=campaign.customer,campaign_id=campaign.pk,status=AdvertisingOrder.Status.COMPLETED)
+    op = request_operation(campaign.pk, actor=customer_user, action="edit_cpm", value="0.60", self_service=True)
+    with patch.object(manage_ad,"campaign_client") as api:
+        api.return_value.get_ad.side_effect = [
+            {"ad_id":101,"status":"active","currency":"TON","cpm":"0.80"},
+            {"ad_id":101,"status":"active","currency":"TON","cpm":"0.60"},
+        ]
+        task_execute_customer_settings.run(str(op.pk))
+        task_execute_customer_settings.run(str(op.pk))
+        api.return_value.edit_advertisement.assert_called_once()
+    op.refresh_from_db()
+    assert op.status == RemoteAdOperation.Status.COMPLETED

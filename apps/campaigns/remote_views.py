@@ -11,7 +11,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from apps.accounts.permissions import customer_required, staff_ops_required
 from apps.campaigns.ownership import get_customer_campaign
 from apps.campaigns.models import RemoteAdOperation
-from apps.telegram_ads.services.manage_ad import request_operation, execute_operation, execute_customer_settings, SELF_SERVICE_ACTIONS, reject_operation, withdraw_operation, reconcile_operation_readonly
+from apps.telegram_ads.services.manage_ad import request_operation, execute_operation, SELF_SERVICE_ACTIONS, reject_operation, withdraw_operation, reconcile_operation_readonly
 from apps.telegram_ads.exceptions import TelegramAdsError
 from django.shortcuts import get_object_or_404
 from django.views.decorators.vary import vary_on_headers
@@ -72,9 +72,9 @@ def remote_management(request, campaign_id):
             automatic = action in SELF_SERVICE_ACTIONS
             op = request_operation(campaign.pk,actor=request.user,action=action,value=request.POST.get("value",""), self_service=automatic)
             if automatic:
-                execute_customer_settings(op.pk, actor=request.user)
-                campaign.refresh_from_db()
-                return completed("نتیجه «" + op.get_action_display() + "» از تلگرام تأیید شد.")
+                from apps.telegram_ads.services.operation_queue import dispatch_after_commit
+                dispatch_after_commit(op.pk)
+                return completed("درخواست «" + op.get_action_display() + "» در صف اجرای خودکار ثبت شد. نتیجه را در تاریخچه بررسی کنید.")
             return completed("درخواست ثبت شد؛ هنوز تغییری در تلگرام انجام نشده است.")
         except (ValueError, TelegramAdsError) as exc:
             if modal:
