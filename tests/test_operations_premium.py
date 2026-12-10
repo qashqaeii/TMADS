@@ -219,3 +219,20 @@ def test_crystal_platform_api_token_never_renders_secret(client, platform_admin,
     html = client.get(url).content.decode()
     assert 'name="api_token"' not in html
     assert "رمزنگاری هنوز آماده نیست" in html
+
+
+@pytest.mark.django_db
+def test_crystal_funding_queue_staff_only_and_empty_state(client, platform_admin, customer_user):
+    url = reverse("operations:funding_transfers")
+    client.force_login(customer_user)
+    assert client.get(url).status_code == 403
+    client.force_login(platform_admin)
+    response = client.get(url)
+    assert response.status_code == 200
+    assert response.context["filter_status"] == "uncertain"
+    assert response.context["uncertain_count"] == 0
+    html = response.content.decode()
+    assert "ga-ops-funding-crystal" in html
+    assert "انتقالی یافت نشد" in html
+    assert 'name="transfer_id"' not in html
+    assert client.get(url, {"status": "invalid"}).context["filter_status"] == "uncertain"

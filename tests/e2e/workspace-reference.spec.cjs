@@ -1157,3 +1157,18 @@ test('Management crystal phase 7: credential center stays private and responsive
   expect(await page.locator('.ga-ops-api-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 8: funding reconciliation filters and responsive layout',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/funding-transfers/')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-funding-crystal')).toBeVisible();
+  await expect(page.locator('#fund-status')).toHaveValue('uncertain');
+  await page.locator('.ops-funding-shortcuts a[href="?status=completed"]').click();
+  await expect(page.locator('#fund-status')).toHaveValue('completed');
+  await expect(page.locator('input[name="action"][value="reconcile"]')).toHaveCount(0);
+  expect(await page.locator('.ga-ops-funding-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});

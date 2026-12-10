@@ -1,15 +1,17 @@
 {% extends "app_shell.html" %}
-{% load core_filters %}
+{% load static core_filters %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-funding-crystal.css' %}?v=1">{% endblock %}
 {% block page_title %}تطبیق انتقال اعتبار{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace">
-{% include "includes/dash_header.html" with page_icon="repeat" eyebrow="مالی" title="انتقال‌های اعتبار حساب" subtitle="بررسی نتایج نامطمئن بدون اجرای مجدد انتقال" %}
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ga-ops-funding-crystal">
+{% include "includes/dash_header.html" with page_icon="repeat" eyebrow="مالی" title="انتقال‌های اعتبار حساب" subtitle="وضعیت انتقال اعتبار را بررسی کنید و نتیجه‌های نامطمئن را بدون ارسال مجدد تطبیق دهید." %}
 {% include "operations/includes/atlas_ops_nav.html" with section_group="finance" %}
 <div class="ops-context-strip">
-  <div><strong>{{ uncertain_count|format_count }} انتقال</strong><span>نیازمند تطبیق</span></div>
-  <a href="{% url 'operations:overview' %}">مرکز عملیات</a>
+  <div><strong>{{ page_obj.paginator.count|format_count }} انتقال</strong><span>در فیلتر فعلی</span></div>
+  <nav class="ops-funding-shortcuts" aria-label="صف‌های انتقال"><a href="?status=uncertain" {% if filter_status == "uncertain" %}aria-current="page"{% endif %}>نیازمند تطبیق</a><a href="?status=completed" {% if filter_status == "completed" %}aria-current="page"{% endif %}>تأییدشده</a><a href="?status=all" {% if filter_status == "all" %}aria-current="page"{% endif %}>همه انتقال‌ها</a></nav>
 </div>
+<section class="ops-funding-overview" aria-label="خلاصه تطبیق"><div><span>کل انتقال‌های نیازمند تطبیق</span><strong>{{ uncertain_count|format_count }}</strong></div><p>{% include "includes/gramads_workspace_icon.html" with name="shield-check" %} استعلام فقط وضعیت را از تلگرام می‌خواند. نتیجه معتبر در سامانه ثبت می‌شود؛ انتقال دوباره انجام نمی‌شود.</p></section>
 <section class="filter-exec-shell ga-ops-table-filter" aria-label="فیلتر انتقال">
   <form method="get" class="filter-exec ops-filter-bar">
     <div class="filter-exec__grid filter-exec__grid--inline">
@@ -28,17 +30,17 @@
   </form>
 </section>
 {% if transfers %}
-<div class="table-wrap" tabindex="0" role="region" aria-label="فهرست انتقال اعتبار">
-  <table class="data-table">
-    <thead><tr><th scope="col">مشتری</th><th scope="col">مبلغ</th><th scope="col">وضعیت</th><th scope="col">شناسه تراکنش</th><th scope="col">منبع</th><th scope="col">اقدام</th></tr></thead>
+<section class="ga-panel ops-funding-results"><header class="ga-panel-head"><div><h2>اسناد انتقال اعتبار</h2><p>آخرین تغییرات ابتدا نمایش داده می‌شوند.</p></div></header><p class="ops-funding-scroll-hint">برای مشاهده ستون‌های بیشتر، جدول را افقی حرکت دهید.</p><div class="table-wrap" tabindex="0" role="region" aria-label="فهرست انتقال اعتبار">
+  <table class="data-table"><caption class="sr-only">اسناد انتقال اعتبار حساب</caption>
+    <thead><tr><th scope="col">مشتری</th><th scope="col">مبلغ</th><th scope="col">وضعیت</th><th scope="col">شناسه تراکنش</th><th scope="col">منبع و مسیر انتقال</th><th scope="col">آخرین تغییر</th><th scope="col">اقدام</th></tr></thead>
     <tbody>
     {% for t in transfers %}
-      <tr>
+      <tr data-transfer-status="{{ t.status }}">
         <td>{{ t.connection.customer }}</td>
-        <td dir="ltr"><bdi>{{ t.amount }} {{ t.currency }}</bdi></td>
+        <td dir="ltr"><bdi class="ops-funding-amount">{{ t.amount }} {{ t.currency }}</bdi></td>
         <td><span class="status {% if t.status == 'completed' %}status-active{% elif t.status == 'uncertain' %}status-warn{% elif t.status == 'failed' %}status-danger{% else %}status-info{% endif %}">{{ t.get_status_display }}</span></td>
         <td class="tabnums"><bdi>{{ t.transaction_id|default:"—" }}</bdi></td>
-        <td>{% if t.order_id %}سفارش{% elif t.operation_id %}عملیات بودجه{% else %}—{% endif %}</td>
+        <td>{% if t.order_id %}سفارش{% elif t.operation_id %}عملیات بودجه{% else %}—{% endif %}<small class="ops-funding-direction">{{ t.get_direction_display }}</small></td><td><time datetime="{{ t.updated_at|date:'c' }}">{{ t.updated_at|jalali_datetime }}</time>{% if t.confirmed_at %}<small class="ops-funding-direction">تأیید: {{ t.confirmed_at|jalali_datetime }}</small>{% endif %}</td>
         <td>
           {% if t.status == 'uncertain' and t.transaction_id %}
           <form method="post" class="ui-inline-form">{% csrf_token %}
@@ -47,16 +49,16 @@
             <button type="submit" class="btn btn-secondary btn-sm" data-confirm-title="تطبیق انتقال" data-confirm-message="وضعیت از تلگرام فقط خوانده می‌شود و انتقال دوباره اجرا نمی‌شود." data-confirm-label="تطبیق" data-confirm-tone="primary">تطبیق با تلگرام</button>
           </form>
           {% elif t.status == 'uncertain' %}
-          <span class="muted">شناسه تراکنش ندارد</span>
-          {% else %}—{% endif %}
+          <span class="muted">شناسه تراکنش ندارد؛ بررسی دستی لازم است</span>
+          {% elif t.status == "executing" %}<span class="muted">در انتظار نتیجه</span>{% else %}<span class="muted">بدون اقدام</span>{% endif %}
         </td>
       </tr>
     {% endfor %}
     </tbody>
   </table>
-</div>
+</div></section>
 {% else %}
-<div class="ui-empty"><h2>انتقالی یافت نشد</h2><p>با فیلتر انتخابی موردی برای نمایش وجود ندارد.</p></div>
+<section class="ga-panel ops-funding-empty"><div class="ui-empty"><h2>انتقالی یافت نشد</h2><p>با فیلتر انتخابی موردی برای نمایش وجود ندارد.</p>{% if filter_status != "all" %}<a class="btn btn-ghost" href="?status=all">مشاهده همه انتقال‌ها</a>{% endif %}</div></section>
 {% endif %}
 {% if page_obj.has_other_pages %}<nav class="ops-pager" aria-label="صفحه‌بندی انتقال اعتبار">{% if page_obj.has_previous %}<a class="btn btn-ghost btn-sm" href="?status={{ filter_status|urlencode }}&amp;page={{ page_obj.previous_page_number }}">قبلی</a>{% endif %}<span>صفحه {{ page_obj.number|persian_digits }} از {{ page_obj.paginator.num_pages|persian_digits }}</span>{% if page_obj.has_next %}<a class="btn btn-ghost btn-sm" href="?status={{ filter_status|urlencode }}&amp;page={{ page_obj.next_page_number }}">بعدی</a>{% endif %}</nav>{% endif %}
 </div>
