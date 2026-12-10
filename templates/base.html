@@ -51,6 +51,7 @@
   {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-glass.css' %}?v=3">{% endif %}
   {# Global icon rules must be last so every page uses the same glyph-only treatment. #}
   {% if request.resolver_match.namespace == "operations" %}<link rel="stylesheet" href="{% static 'css/gramads-ops-final.css' %}?v=2">{% endif %}
+  {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-switch.css' %}?v=1">{% endif %}
   <link rel="stylesheet" href="{% static 'css/gramads-icon-system.css' %}?v=2">
   <script defer src="{% static 'js/ga-live-panels.js' %}"></script>
 </head>

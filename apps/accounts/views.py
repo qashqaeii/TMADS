@@ -10,8 +10,8 @@ from .permissions import customer_required
 
 
 def _account_landing(user):
-    """Operators do not require customer profiles; redirect to their workspace."""
-    return "operations:overview" if user.is_platform_manager else "dashboard:home"
+    """All users start in the advertiser workspace; management is an explicit switch."""
+    return "dashboard:home"
 
 
 def register_view(request):

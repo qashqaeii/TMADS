@@ -1,0 +1,9 @@
+/* Explicit workspace switch: no mixed advertiser/operator navigation. */
+html body.ui-final.is-app #app-sidebar .ga-system-switch-section{margin-block:14px 8px;padding-inline:6px}
+html body.ui-final.is-app #app-sidebar .ga-system-switch{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border:1px solid #d5e4f4!important;border-radius:10px!important;background:#f0f5fc!important;color:#1259b6!important;box-shadow:none!important;font-weight:700;text-decoration:none}
+html body.ui-final.is-app #app-sidebar .ga-system-switch>.nav-label{flex:1;min-inline-size:0;white-space:normal}
+html body.ui-final.is-app #app-sidebar .ga-system-switch:hover{background:#e5effd!important}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .ga-system-navigation{display:grid;gap:3px;padding:0 6px;border:0;background:transparent}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .ga-system-switch--back{margin-block:0 8px}
+html body.ui-final.is-app #app-sidebar .ga-system-switch:focus-visible{outline:2px solid #1259b6!important;outline-offset:2px}
+@media(max-width:900px){html body.ui-final.is-app #app-sidebar .ga-system-switch{min-height:44px}}

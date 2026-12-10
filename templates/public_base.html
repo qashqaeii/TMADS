@@ -27,7 +27,7 @@
       </div>
       <div class="nav-actions nav-actions--desktop">
         {% if user.is_authenticated %}
-          <a class="btn btn-primary" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'dashboard:home' %}{% endif %}">داشبورد</a>
+          <a class="btn btn-primary" href="{% url 'dashboard:home' %}">داشبورد</a>
         {% else %}
           <a class="btn btn-ghost" href="{% url 'accounts:login' %}">ورود</a>
           <a class="btn btn-primary" href="{% url 'accounts:register' %}">شروع تبلیغات</a>
@@ -35,7 +35,7 @@
       </div>
       <div class="public-nav-bar__tools mobile-only">
         {% if user.is_authenticated %}
-          <a class="btn btn-ghost btn-sm public-nav-bar__dash" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'dashboard:home' %}{% endif %}">پنل</a>
+          <a class="btn btn-ghost btn-sm public-nav-bar__dash" href="{% url 'dashboard:home' %}">پنل</a>
         {% endif %}
         <button
           type="button"
@@ -111,7 +111,7 @@
 
       <footer class="public-nav-sheet__foot">
         {% if user.is_authenticated %}
-          <a class="btn btn-primary" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'dashboard:home' %}{% endif %}" @click="open = false">ورود به داشبورد</a>
+          <a class="btn btn-primary" href="{% url 'dashboard:home' %}" @click="open = false">ورود به داشبورد</a>
         {% else %}
           <a class="btn btn-primary" href="{% url 'accounts:register' %}" @click="open = false">شروع تبلیغات</a>
           <a class="btn btn-ghost" href="{% url 'accounts:login' %}" @click="open = false">ورود</a>
@@ -127,7 +127,7 @@
 {% else %}
 <footer class="site-footer site-footer--exec section-muted ui-public-footer">
   {% if request.resolver_match.namespace == "public" and request.resolver_match.url_name == "home" %}<img class="orbit-footer-art" src="{% landing_asset 'orbit-dark' %}" width="1440" height="810" alt="" loading="lazy" decoding="async" data-landing-art>{% elif request.resolver_match.namespace == 'public' and request.resolver_match.url_name == 'features' %}<img class="fx-footer-art" src="{% feature_asset 'features-bg-wave' %}" width="470" height="260" alt="" loading="lazy" decoding="async" data-feature-art="features-bg-wave">{% endif %}
-  {% if request.resolver_match.namespace == "public" %}<div class="container atlas-footer-intro"><div><span>GRAMADS / TELEGRAM ADS WORKSPACE</span><h2>از ایده تا مدیریت تبلیغ</h2><p>کمپین خود را طراحی کنید، هزینه را پیش از سفارش بررسی کنید و نتیجه را بسنجید.</p></div><div class="atlas-footer-actions">{% if user.is_authenticated %}<a class="btn btn-primary" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'dashboard:home' %}{% endif %}">ورود به داشبورد</a>{% else %}<a class="btn btn-primary" href="{% url 'accounts:register' %}">ایجاد حساب</a>{% endif %}<a class="btn btn-ghost" href="{% url 'public:contact' %}">ارتباط با پشتیبانی</a></div></div>{% endif %}
+  {% if request.resolver_match.namespace == "public" %}<div class="container atlas-footer-intro"><div><span>GRAMADS / TELEGRAM ADS WORKSPACE</span><h2>از ایده تا مدیریت تبلیغ</h2><p>کمپین خود را طراحی کنید، هزینه را پیش از سفارش بررسی کنید و نتیجه را بسنجید.</p></div><div class="atlas-footer-actions">{% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'dashboard:home' %}">ورود به داشبورد</a>{% else %}<a class="btn btn-primary" href="{% url 'accounts:register' %}">ایجاد حساب</a>{% endif %}<a class="btn btn-ghost" href="{% url 'public:contact' %}">ارتباط با پشتیبانی</a></div></div>{% endif %}
   <div class="container footer-grid footer-grid--rich footer-grid--public">
     <div class="footer-col">
       <a href="{% url 'public:home' %}" class="brand brand-lockup gramads-footer-lockup">{% include "includes/brand_full.html" %}<span class="gramads-footer-name">{{ PRODUCT_NAME }}<small>تبلیغات تلگرام</small></span></a>

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static core_filters %}
-{% block page_styles %}{{ block.super }}{% if request.resolver_match.namespace == "operations" or user.is_platform_manager %}<link rel="stylesheet" href="{% static 'css/gramads-ops-premium.css' %}">{% endif %}{% endblock %}
+{% block page_styles %}{{ block.super }}{% if request.resolver_match.namespace == "operations" %}<link rel="stylesheet" href="{% static 'css/gramads-ops-premium.css' %}">{% endif %}{% endblock %}
 {% block workspace_design %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-next.css' %}">{% endblock %}
 {% block body_class %}is-app ga-workspace-system ga-workspace-next{% if request.resolver_match.namespace == "operations" %} ga-ops-final-shell{% endif %}{% endblock %}
 {% block body %}
@@ -8,19 +8,19 @@
   <div class="sidebar-backdrop mobile-only" x-show="open" x-transition.opacity @click="open = false" x-cloak aria-hidden="true"></div>
   <aside class="sidebar sidebar--premium atlas-sidebar-v2" :class="{ 'is-open': open }" id="app-sidebar" aria-label="ناوبری پنل" data-mobile-drawer>
     <header class="sidebar-head">
-      <a class="sidebar-brand brand-lockup" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'dashboard:home' %}{% endif %}">
+      <a class="sidebar-brand brand-lockup" href="{% if request.resolver_match.namespace == 'operations' %}{% url 'operations:overview' %}{% else %}{% url 'dashboard:home' %}{% endif %}">
         {% include "includes/brand_mark.html" %}
         <span class="sidebar-brand-text">
           <strong>{{ PRODUCT_NAME }}</strong>
-          <small>{% if user.is_platform_manager %}مرکز عملیات{% else %}مدیریت تبلیغات تلگرام{% endif %}</small>
+          <small>{% if request.resolver_match.namespace == "operations" %}مدیریت سیستم{% else %}مدیریت تبلیغات تلگرام{% endif %}</small>
         </span>
       </a>
       <button type="button" class="sidebar-close mobile-only" @click="open = false" aria-label="بستن منو">{% include "includes/lucide_icon.html" with name="x" size="btn" %}</button>
     </header>
 
     <div class="sidebar-scroll">
-      <nav class="sidebar-nav{% if user.role == 'customer' %} ga-customer-nav{% endif %}" aria-label="منوی اصلی">
-        {% if user.role == "customer" %}
+      <nav class="sidebar-nav{% if request.resolver_match.namespace != 'operations' %} ga-customer-nav{% endif %}" aria-label="منوی اصلی">
+        {% if request.resolver_match.namespace != "operations" %}
         <div class="ga-atlas-nav-section ga-customer-nav-section" role="group" aria-label="فضای کار">
         <a href="{% url 'dashboard:home' %}" class="sidebar-link {% if request.path == '/app/' or request.path == '/app' %}active{% endif %}"{% if request.path == '/app/' or request.path == '/app' %} aria-current="page"{% endif %}>
           <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="dashboard" %}</span>
@@ -60,15 +60,11 @@
         </a>
 
         </div>
-        {% endif %}
-
         {% if user.is_platform_manager %}
-        <details class="sidebar-admin-group" {% if '/ops/' in request.path %}open{% endif %}>
-          <summary class="sidebar-group-label sidebar-group-label--admin">
-            <span>مدیریت پلتفرم</span>
-            <span class="sidebar-admin-chevron" aria-hidden="true">{% include "includes/lucide_icon.html" with name="chevron-down" size="sm" %}</span>
-          </summary>
-          <div class="sidebar-admin-block ga-atlas-ops-sidebar">
+        <div class="ga-system-switch-section"><a class="sidebar-link ga-system-switch" data-workspace-switch="management" href="{% url 'operations:overview' %}"><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="ops" %}</span><span class="nav-label">مدیریت سیستم</span>{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}</a></div>
+        {% endif %}
+        {% elif user.is_platform_manager %}
+          <div class="sidebar-admin-block ga-atlas-ops-sidebar ga-system-navigation">
           <a href="{% url 'operations:overview' %}" class="sidebar-link {% if request.path == '/ops/' or request.path == '/ops' %}active{% endif %}"{% if request.path == '/ops/' or request.path == '/ops' %} aria-current="page"{% endif %}>
             <span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="ops" %}</span>
             <span class="nav-label">نمای کلی</span>
@@ -104,13 +100,13 @@
             <span class="nav-label">ممیزی</span>
           </a>
           </div>
-        </details>
+
         {% endif %}
       </nav>
     </div>
 
     <footer class="sidebar-foot sidebar-foot--compact">
-      {% if wallet_hint %}
+      {% if request.resolver_match.namespace == "operations" %}<a class="sidebar-link ga-system-switch ga-system-switch--back" data-workspace-switch="customer" href="{% url 'dashboard:home' %}"><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="dashboard" %}</span><span class="nav-label">بازگشت به پنل کاربری</span>{% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}</a>{% elif wallet_hint %}
       <div class="sidebar-foot__row">
         <a class="sidebar-foot__balance" href="{% url 'finance:wallet' %}">
           <span class="sidebar-foot__balance-label">موجودی قابل استفاده</span>
@@ -119,8 +115,8 @@
         <a class="sidebar-foot__topup" href="{% url 'finance:topup' %}" title="شارژ کیف پول" aria-label="شارژ کیف پول">{% include "includes/lucide_icon.html" with name="plus" size="sm" %}</a>
       </div>
       {% endif %}
-      {% if user.role == "customer" and request.resolver_match.namespace == "dashboard" and request.resolver_match.url_name == "home" or user.role == "customer" and request.resolver_match.namespace == "campaigns" and request.resolver_match.url_name == "list" or user.role == "customer" and request.resolver_match.namespace == "campaigns" and request.resolver_match.url_name == "wizard" %}<div class="ga-ref-support"><div class="ga-ref-support-head"><span class="ga-ref-support-icon">{% include "includes/lucide_icon.html" with name="message-circle" size="md" %}</span><div><strong>پشتیبانی گرام‌ادز</strong><small>پاسخ‌گوی سوالات شما</small></div></div><a href="{% url 'support:list' %}">{% include "includes/lucide_icon.html" with name="message-circle" size="sm" %} شروع گفتگو</a></div>{% endif %}
-      <a class="sidebar-foot__user{% if not user.is_platform_manager and request.resolver_match.namespace == 'accounts' and request.resolver_match.url_name == 'profile' %} is-current{% endif %}" href="{% if user.is_platform_manager %}{% url 'operations:overview' %}{% else %}{% url 'accounts:profile' %}{% endif %}"{% if not user.is_platform_manager and request.resolver_match.namespace == 'accounts' and request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}{% if not user.is_platform_manager %} title="پروفایل و تنظیمات حساب" aria-label="پروفایل و تنظیمات حساب"{% endif %}>
+      {% if request.resolver_match.namespace == "dashboard" and request.resolver_match.url_name == "home" or request.resolver_match.namespace == "campaigns" and request.resolver_match.url_name == "list" or request.resolver_match.namespace == "campaigns" and request.resolver_match.url_name == "wizard" %}<div class="ga-ref-support"><div class="ga-ref-support-head"><span class="ga-ref-support-icon">{% include "includes/lucide_icon.html" with name="message-circle" size="md" %}</span><div><strong>پشتیبانی گرام‌ادز</strong><small>پاسخ‌گوی سوالات شما</small></div></div><a href="{% url 'support:list' %}">{% include "includes/lucide_icon.html" with name="message-circle" size="sm" %} شروع گفتگو</a></div>{% endif %}
+      <a class="sidebar-foot__user{% if request.resolver_match.namespace == 'accounts' and request.resolver_match.url_name == 'profile' %} is-current{% endif %}" href="{% if request.resolver_match.namespace == 'operations' %}{% url 'operations:overview' %}{% else %}{% url 'accounts:profile' %}{% endif %}"{% if request.resolver_match.namespace == 'accounts' and request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}{% if request.resolver_match.namespace != "operations" %} title="پروفایل و تنظیمات حساب" aria-label="پروفایل و تنظیمات حساب"{% endif %}>
         {% if customer_profile %}
         {% include "includes/user_avatar.html" with avatar=customer_profile.avatar class_name="sidebar-foot__avatar ui-user-avatar" size=28 %}
         {% else %}
@@ -141,13 +137,13 @@
         <button type="button" class="topbar-menu mobile-only" @click="accountOpen = false; open = !open" :aria-expanded="open" aria-controls="app-sidebar" aria-label="باز کردن یا بستن منوی اصلی">
           <span class="topbar-menu__bars" aria-hidden="true"></span>
         </button>
-        <span class="ui-workspace-label">{% include "includes/lucide_icon.html" with name="layout-grid" size="sm" %}<span>{% if user.is_platform_manager %}مرکز عملیات گرام‌ادز{% else %}فضای کار گرام‌ادز{% endif %}</span></span>
+        <span class="ui-workspace-label">{% include "includes/lucide_icon.html" with name="layout-grid" size="sm" %}<span>{% if request.resolver_match.namespace == "operations" %}مرکز عملیات گرام‌ادز{% else %}فضای کار گرام‌ادز{% endif %}</span></span>
         <span class="ga-atlas-breadcrumb-separator" aria-hidden="true">/</span><span class="topbar-title" aria-current="page">{% block page_title %}داشبورد{% endblock %}</span>
       </div>
       <div class="topbar__cluster topbar__cluster--end topbar-actions" role="group" aria-label="میانبرهای حساب">
         <div class="ga-header-rate" data-ga-live-rate data-ga-header-rate-url="{% url 'dashboard:live_gram_rate' %}">{% include "includes/live_gram_rate_chip.html" with ton_rate_display=header_gram_rate %}</div>
         <span class="ga-header-divider" aria-hidden="true"></span>
-        {% if user.role == "customer" %}
+        {% if request.resolver_match.namespace != "operations" %}
         <a
           class="topbar-action topbar-action--ghost topbar-notify"
           href="{% url 'dashboard:notifications' %}"
@@ -169,7 +165,7 @@
           </button>
           <div id="account-navigation" class="topbar-account-menu" x-show="accountOpen" x-transition.opacity @click.outside="accountOpen = false" x-cloak aria-label="پیوندهای حساب">
             <div class="topbar-account-menu__identity"><strong>{% if customer_profile and customer_profile.display_name %}{{ customer_profile.display_name }}{% else %}{{ user.get_full_name|default:user.get_username }}{% endif %}</strong><small>حساب کاربری</small></div>
-            {% if user.is_platform_manager %}<a class="topbar-account-menu__item" href="{% url 'operations:overview' %}">{% include "includes/lucide_icon.html" with name="layout-dashboard" size="sm" %} مرکز عملیات</a>{% else %}
+            {% if request.resolver_match.namespace == "operations" %}<a class="topbar-account-menu__item" href="{% url 'dashboard:home' %}">{% include "includes/lucide_icon.html" with name="layout-dashboard" size="sm" %} بازگشت به پنل کاربری</a>{% else %}
             <a class="topbar-account-menu__item" href="{% url 'accounts:profile' %}">{% include "includes/lucide_icon.html" with name="user" size="sm" %} پروفایل</a>
             <a class="topbar-account-menu__item" href="{% url 'finance:wallet' %}">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} کیف پول</a>
             {% endif %}

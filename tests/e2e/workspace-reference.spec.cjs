@@ -74,7 +74,8 @@ for (const role of Object.keys(routes)) {
         await expect(page.locator('body')).toHaveClass(/ga-workspace-system/);
         await assertGlobalIconSystem(page, route);
         if (role === 'ops') {
-          await expect(page.locator('.sidebar-admin-group')).toHaveAttribute('open', '');
+          await expect(page.locator('.ga-system-navigation')).toBeVisible();
+          await expect(page.locator('.ga-customer-nav-section')).toHaveCount(0);
           await expect(page.locator('.ga-ops-premium')).toBeVisible();
           if (route === '/ops/') {
             const cards = page.locator('.ga-ops-center-metrics .kpi-exec');
@@ -1263,4 +1264,20 @@ test('Management final layer is scoped and loads before icon reset',async({page}
   expect(links.findIndex(x=>x.includes('gramads-ops-final.css'))).toBeGreaterThan(links.findIndex(x=>x.includes('gramads-workspace-glass.css')));
   expect(links.at(-1)).toContain('gramads-icon-system.css');
  }
+});
+
+test('manager switches between independent workspaces without logout',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await page.setViewportSize({width:1440,height:900});
+ await login(page,users.ops);
+ await expect(page).toHaveURL(/\/app\/$/);
+ await expect(page.locator('#app-sidebar .ga-customer-nav-section').first()).toBeVisible();
+ await expect(page.locator('#app-sidebar .ga-system-navigation')).toHaveCount(0);
+ await page.locator('[data-workspace-switch="management"]').click();
+ await expect(page).toHaveURL(/\/ops\/$/);
+ await expect(page.locator('#app-sidebar .ga-system-navigation')).toBeVisible();
+ await expect(page.locator('#app-sidebar .ga-customer-nav-section')).toHaveCount(0);
+ await expect(page.locator('#app-sidebar .sidebar-foot__balance')).toHaveCount(0);
+ await page.locator('[data-workspace-switch="customer"]').click();
+ await expect(page).toHaveURL(/\/app\/$/);
 });
