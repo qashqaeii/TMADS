@@ -1073,3 +1073,21 @@ test('Management crystal phase 2: campaign filters and local table overflow',asy
   expect(await page.locator('.ga-ops-campaign-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 3: review dossier navigation and responsive layout',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ await page.goto('/ops/campaigns/?status=all');
+ const link=page.locator('.data-table a[href^="/ops/campaigns/"]').first();
+ test.skip(!(await link.count()),'No disposable campaign available');
+ const route=await link.getAttribute('href');
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto(route)).status()).toBe(200);
+  await expect(page.locator('.ga-ops-review-crystal')).toBeVisible();
+  await expect(page.locator('.ops-review-stage')).toHaveCount(3);
+  await page.locator('.ops-dossier-nav a[href="#ops-review-decisions"]').click();
+  await expect(page).toHaveURL(/#ops-review-decisions$/);
+  expect(await page.locator('.ga-ops-review-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});

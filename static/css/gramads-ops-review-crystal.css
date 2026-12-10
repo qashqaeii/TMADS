@@ -1,0 +1,47 @@
+/* Management Experience 2.0 — phase 3: decision dossier, no action logic changes. */
+html body.ui-final.is-app #main-content .ga-ops-review-crystal{--ops-ink:#132842;--ops-muted:#435971;--ops-line:#dbe5f0;gap:14px;min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-head{padding:clamp(16px,2.4vw,26px)!important;border:1px solid #d5e4f4;border-radius:20px;background:radial-gradient(ellipse at 12% 0%,#d1e5fc,transparent 58%),linear-gradient(145deg,#fff,#edf5ff)!important;box-shadow:inset 0 1px 0 #fff!important}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .dash-header__main,html body.ui-final.is-app #main-content .ga-ops-review-crystal .dash-header__title-row{min-inline-size:0;flex-wrap:wrap}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal h1{overflow-wrap:anywhere;font-size:clamp(1.45rem,2.4vw,1.95rem);color:#132842}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .dash-header .page-sub{color:#435971}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ga-atlas-ops-nav{background:#fff!important;box-shadow:none!important;flex-wrap:wrap}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-journey{border-color:#dbe5f0;border-radius:14px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-stage{padding:14px;gap:10px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-stage strong{font-size:.86rem}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-stage small{font-size:.75rem;color:#435971}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-dossier-nav{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid #dbe5f0;padding-bottom:8px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-dossier-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;color:#435971;font-size:.82rem;text-decoration:none;border-radius:8px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-dossier-nav a:hover{background:#e8f1ff;color:#1259b6}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal [id^="ops-review-"]{scroll-margin-block-start:90px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ui-ops-review-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:14px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal :is(.ga-panel,.ga-panel-body,.form-stack,.field,.ops-review-secondary){min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ga-panel{background:white!important;border:1px solid #dbe5f0;border-radius:16px;box-shadow:none!important}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ga-panel-head{padding:15px 16px;background:white!important;border-color:#e3eaf3}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ga-panel-head h2{color:#132842;font-size:1.04rem}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ga-panel-body{padding:16px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-dossier-section-title{font-size:.92rem;margin:0;color:#132842}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-facts{gap:0;border-block:1px solid #dbe5f0}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-fact{background:none;border:0;border-bottom:1px solid #e8eef5;border-radius:0;padding:12px 10px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-fact>span{font-size:.76rem;color:#435971}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-fact>strong{font-size:.9rem;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-block__head h3{font-size:.92rem;color:#132842}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-ad-preview{display:grid;gap:12px;padding:16px;border:1px solid #d5e4f4;border-radius:14px;background:#f4f8fe;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-ad-preview__label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.77rem;font-weight:700;color:#1259b6}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-ad-preview__label span{font-size:.7rem;font-weight:400;color:#435971}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-copy{background:#fff;padding:14px;border:1px solid #dbe5f0;border-radius:10px;overflow-wrap:anywhere;line-height:2;font-size:.9rem}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-ad-preview__destination{margin:0;color:#435971;font-size:.78rem;overflow-wrap:anywhere;text-align:start}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .policy-panel__summary{flex-wrap:wrap;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ui-policy-counts{flex-wrap:wrap;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-decisions{position:static}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-decision-form{gap:12px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal textarea{width:100%;min-height:80px;border:1px solid #c9d8e9;border-radius:11px;background:#f8fbff;resize:vertical;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-decision-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-decision-actions .btn{width:100%;white-space:normal;min-height:46px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-policy-rerun{width:100%;min-height:44px}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-secondary{padding-top:16px;border-top:1px solid #dbe5f0}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-review-secondary .btn{min-height:44px;max-inline-size:100%;white-space:normal}
+html body.ui-final.is-app #main-content .ga-ops-review-crystal :is(a,button,textarea,summary):focus-visible{outline:2px solid #1259b6;outline-offset:3px}
+@media(max-width:1100px){html body.ui-final.is-app #main-content .ga-ops-review-crystal .ui-ops-review-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){html body.ui-final.is-app #main-content .ga-ops-review-crystal .ga-panel-body{padding:12px}html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-dossier-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}html body.ui-final.is-app #main-content .ga-ops-review-crystal .ops-ad-preview{padding:12px}html body.ui-final.is-app #main-content .ga-ops-review-crystal textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html body.ui-final.is-app #main-content .ga-ops-review-crystal *{animation:none!important;transition:none!important}}

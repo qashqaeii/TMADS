@@ -1,9 +1,10 @@
 {% extends "app_shell.html" %}
-{% load core_filters %}
+{% load static core_filters %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-review-crystal.css' %}?v=1">{% endblock %}
 {% block page_title %}بررسی کمپین{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-review-workspace">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-review-workspace ga-ops-review-crystal">
   <nav class="ui-breadcrumb" aria-label="مسیر صفحه">
     <a href="{% url 'operations:campaigns' %}">صف کمپین‌ها</a>
     {% include "includes/lucide_icon.html" with name="chevron-left" size="sm" %}
@@ -50,6 +51,7 @@
     </div>
   </section>
 
+  <nav class="ops-dossier-nav" aria-label="بخش‌های پرونده"><a href="#ops-review-facts">خلاصه سفارش</a><a href="#ops-review-creative">محتوای تبلیغ</a>{% if policy_run %}<a href="#ops-review-policy">بررسی قوانین</a>{% endif %}<a href="#ops-review-decisions">میز تصمیم</a></nav>
   <div class="panel-grid panel-2 ui-ops-review-layout">
     <section class="ga-panel ops-review-detail">
       <header class="ga-panel-head">
@@ -62,6 +64,7 @@
         </div>
       </header>
       <div class="ga-panel-body">
+        <h3 class="ops-dossier-section-title" id="ops-review-facts">خلاصه سفارش</h3>
         <div class="ops-review-facts" aria-label="خلاصه سفارش">
           <div class="ops-review-fact">
             <span>مقصد</span>
@@ -91,21 +94,19 @@
           {% endif %}
         </div>
 
-        {% if creative %}
-        <div class="ops-review-block">
+        <div class="ops-review-block" id="ops-review-creative">
           <div class="ops-review-block__head">
             <h3>محتوای تبلیغ</h3>
-            {% if creative.media %}
+            {% if creative and creative.media %}
             <a class="btn btn-ghost btn-sm" href="{% url 'campaigns:creative_media' campaign.id creative.id %}">دریافت رسانه</a>
             {% endif %}
           </div>
-          <p class="ops-review-copy">{{ creative.ad_text|default:"—"|linebreaksbr }}</p>
+          {% if creative %}<div class="ops-ad-preview"><div class="ops-ad-preview__label">پیش‌نمایش متن تبلیغ <span>نمایش واقعی تلگرام ممکن است متفاوت باشد</span></div><p class="ops-review-copy">{{ creative.ad_text|default:"—"|linebreaksbr }}</p>{% if campaign.destination %}<p class="ops-ad-preview__destination" dir="ltr">{{ campaign.destination }}</p>{% endif %}</div>{% else %}<p class="ops-review-footnote">هنوز محتوای تبلیغ ثبت نشده است.</p>{% endif %}
         </div>
-        {% endif %}
 
         {% if policy_run %}
-        <div class="ops-review-block ops-review-block--policy">
-          {% include "campaigns/includes/policy_panel.html" %}
+        <div class="ops-review-block ops-review-block--policy" id="ops-review-policy">
+          {% include "campaigns/includes/policy_panel.html" with ops_review=True %}
         </div>
         {% endif %}
 
@@ -133,13 +134,13 @@
       </div>
     </section>
 
-    <section class="ga-panel ga-review-actions ops-review-decisions">
+    <section class="ga-panel ga-review-actions ops-review-decisions" id="ops-review-decisions">
       <header class="ga-panel-head">
         <div class="ga-panel-title">
           <span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="clipboard-check" %}</span>
           <div>
             <h2>میز تصمیم</h2>
-            <p>اقدام حساس با تأیید نهایی</p>
+            <p>بررسی داخلی، ارسال و تطبیق مالی، سه اقدام مستقل هستند.</p>
           </div>
         </div>
       </header>
@@ -156,6 +157,7 @@
 
         {% if not review_block %}
         <form method="post" class="form-stack ops-review-decision-form">
+          <h3 class="ops-dossier-section-title">تصمیم بررسی داخلی</h3>
           {% csrf_token %}
           <p class="ops-review-hint">در صورت رد، علت را برای مشتری روشن و محترمانه بنویسید. یادداشت داخلی جدا ثبت می‌شود.</p>
           <div class="field">
@@ -169,8 +171,9 @@
           <div class="hero-actions ops-decision-actions">
             <button class="btn btn-primary" name="action" value="approve" type="submit" {% if review_block %}disabled{% endif %}>تأیید داخلی</button>
             <button class="btn btn-danger" name="action" value="reject" type="submit" data-confirm-title="رد کمپین" data-confirm-message="تصمیم رد و دلیل آن برای مشتری ثبت می‌شود. ادامه می‌دهید؟" data-confirm-label="رد کمپین" data-confirm-tone="danger" onclick="return window.tmadsConfirmReady || confirm('تصمیم رد و دلیل آن برای مشتری ثبت می‌شود. ادامه می‌دهید؟');" {% if review_block %}disabled{% endif %}>رد کمپین</button>
-            <button class="btn btn-ghost" name="action" value="rerun_policy" type="submit">بررسی دوباره قوانین</button>
+            
           </div>
+          <button class="btn btn-ghost ops-policy-rerun" name="action" value="rerun_policy" type="submit">بررسی دوباره قوانین</button>
         </form>
         {% endif %}
 

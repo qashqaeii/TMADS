@@ -127,3 +127,22 @@ def test_customer_cannot_enter_any_premium_operations_view(client, customer_user
     client.force_login(customer_user)
     for name in ("overview", "campaigns", "refunds", "audit"):
         assert client.get(reverse("operations:" + name)).status_code == 403
+
+
+@pytest.mark.django_db
+def test_crystal_review_dossier_preserves_customer_boundary(client, platform_admin, customer_user):
+    campaign = Campaign.objects.create(customer=customer_user.customer_profile, name="پرونده آزمایشی")
+    url = reverse("operations:campaign_review", args=[campaign.pk])
+    client.force_login(customer_user)
+    assert client.get(url).status_code == 403
+    client.force_login(platform_admin)
+    response = client.get(url)
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-ops-review-crystal" in html
+    assert static("css/gramads-ops-review-crystal.css") in html
+    for anchor in ("ops-review-facts", "ops-review-creative", "ops-review-decisions"):
+        assert f'id="{anchor}"' in html
+        assert f'href="#{anchor}"' in html
+    assert "پرونده آزمایشی" in html
+    assert html.count('id="ui-confirmation"') == 1

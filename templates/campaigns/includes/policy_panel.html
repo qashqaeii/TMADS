@@ -5,13 +5,13 @@
 <details class="policy-panel"
          id="studio-policy-panel"
          data-policy-panel
-         aria-live="polite">
+         aria-live="polite"{% if ops_review %} open{% endif %}>
   <summary class="policy-panel__summary">
     <span class="policy-panel__summary-main">
       <span class="policy-panel__icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="shield-check" size="sm" %}</span>
       <span class="policy-panel__summary-copy">
         <strong id="studio-policy-title">بررسی قوانین</strong>
-        <small class="policy-panel__hint">با تغییر اطلاعات تبلیغ به‌روز می‌شود</small>
+        <small class="policy-panel__hint">{% if ops_review %}نتیجه بررسی فعلی؛ پیش از تصمیم مطالعه کنید{% else %}با تغییر اطلاعات تبلیغ به‌روز می‌شود{% endif %}</small>
       </span>
     </span>
     <span class="ui-policy-counts" data-policy-counts role="group" aria-label="خلاصه نتیجه بررسی قوانین">
