@@ -1,0 +1,34 @@
+/* Quiet support inbox: content before decoration. */
+html body.ui-final.is-app #main-content .ga-support-center{min-inline-size:0;gap:14px}
+html body.ui-final.is-app #main-content .ga-support-center>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-support-center .support-inbox-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #dbe5f0;background:#fff;border-radius:12px}
+html body.ui-final.is-app #main-content .ga-support-center .support-inbox-summary a{display:grid;gap:5px;padding:14px;min-inline-size:0;color:#435971;text-decoration:none}
+html body.ui-final.is-app #main-content .ga-support-center .support-inbox-summary a[aria-current=page]{background:#edf4fc;color:#1259b6;border-radius:10px}
+html body.ui-final.is-app #main-content .ga-support-center .support-inbox-summary strong{font-size:1.55rem;color:#132842}
+html body.ui-final.is-app #main-content .ga-support-center .support-search{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+html body.ui-final.is-app #main-content .ga-support-center .support-search input{flex:1 1 200px;min-width:0}
+html body.ui-final.is-app #main-content .ga-support-center :is(input,textarea,select){border:1px solid #c9d8e9;background:#fff;border-radius:9px;min-height:44px;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-support-center .support-ticket-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #e3eaf3;color:#132842;text-decoration:none;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-support-center .support-ticket-row:last-child{border:0}
+html body.ui-final.is-app #main-content .ga-support-center .support-ticket-row:hover{background:#f8fbff}
+html body.ui-final.is-app #main-content .ga-support-center .support-ticket-row>div{display:grid;gap:5px;min-inline-size:0;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-support-center :is(small,time){font-size:.75rem;color:#435971}
+html body.ui-final.is-app #main-content .ga-support-center .support-priority{color:#94671d;font-size:.75rem}
+html body.ui-final.is-app #main-content .ga-support-center .support-waiting{color:#1259b6;font-size:.75rem}
+html body.ui-final.is-app #main-content .ga-support-center :is(.support-context,.support-pager){display:flex;flex-wrap:wrap;align-items:center;gap:14px;color:#435971}
+html body.ui-final.is-app #main-content .ga-support-center .support-conversation-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start}
+html body.ui-final.is-app #main-content .ga-support-center .support-thread{display:grid;gap:12px}
+html body.ui-final.is-app #main-content .ga-support-center .support-message{border:1px solid #e3eaf3;border-radius:12px;padding:12px;max-inline-size:90%;min-inline-size:0;background:#fff}
+html body.ui-final.is-app #main-content .ga-support-center .support-message--staff{background:#edf4fc;justify-self:end}
+html body.ui-final.is-app #main-content .ga-support-center .support-message header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:.8rem}
+html body.ui-final.is-app #main-content .ga-support-center .support-message p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin:8px 0 0}
+html body.ui-final.is-app #main-content .ga-support-center :is(.support-compose,.support-control,.support-details){display:grid;gap:10px;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-support-center .support-compose{border-top:1px solid #dbe5f0;padding:16px}
+html body.ui-final.is-app #main-content .ga-support-center .support-compose textarea{width:100%;resize:vertical;padding:10px}
+html body.ui-final.is-app #main-content .ga-support-center .support-compose button{justify-self:start}
+html body.ui-final.is-app #main-content .ga-support-center .support-details dl{margin:0;display:grid;gap:5px}
+html body.ui-final.is-app #main-content .ga-support-center .support-details dt{font-size:.75rem;color:#435971}
+html body.ui-final.is-app #main-content .ga-support-center .support-details dd{margin:0 0 10px;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-support-center .support-empty{padding:16px;color:#435971}
+@media(max-width:850px){html body.ui-final.is-app #main-content .ga-support-center .support-conversation-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){html body.ui-final.is-app #main-content .ga-support-center .support-inbox-summary{grid-template-columns:repeat(2,minmax(0,1fr))}html body.ui-final.is-app #main-content .ga-support-center .support-ticket-row{align-items:start;flex-wrap:wrap}html body.ui-final.is-app #main-content .ga-support-center .support-message{max-inline-size:100%}}

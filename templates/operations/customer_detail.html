@@ -17,7 +17,7 @@
       {% elif tab == 'orders' %}<td><bdi>{{ row.pk }}</bdi></td><td>{{ row.get_status_display }}</td><td>{{ row.total_irr|irr_to_toman|format_count }} تومان (مبلغ سفارش)</td>
       {% elif tab == 'ledger' %}<td>{{ row.get_entry_type_display }}</td><td>{{ row.amount_irr|format_irr }}</td><td>{{ row.balance_after_available|format_irr }}</td>
       {% elif tab == 'refunds' %}<td><bdi>{{ row.pk }}</bdi></td><td>{{ row.get_status_display }}</td><td>{{ row.amount_irr|irr_to_toman|format_count }} تومان</td>
-      {% else %}<td>{{ row.subject }}</td><td>{{ row.get_status_display }}</td><td>{{ row.get_priority_display }}</td>{% endif %}
+      {% else %}<td><a href="{% url 'operations:support_detail' row.pk %}">{{ row.subject }}</a></td><td>{{ row.get_status_display }}</td><td>{{ row.get_priority_display }}</td>{% endif %}
       <td>{{ row.created_at|jalali_datetime }}</td></tr>
     {% empty %}<tr><td colspan="4">سابقه‌ای ثبت نشده است.</td></tr>{% endfor %}
     </tbody></table></div>{% include "operations/includes/customer_pager.html" %}</div>

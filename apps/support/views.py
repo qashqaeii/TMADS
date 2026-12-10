@@ -61,4 +61,4 @@ def ticket_detail(request, ticket_id):
             SupportMessage.objects.create(ticket=ticket, author=request.user, body=body)
             ticket.save(update_fields=["updated_at"])
         return redirect("support:detail", ticket_id=ticket.id)
-    return render(request, "support/detail.html", {"ticket": ticket})
+    return render(request, "support/detail.html", {"ticket": ticket, "thread_messages": ticket.messages.select_related("author").order_by("created_at", "pk")})

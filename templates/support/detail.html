@@ -12,9 +12,9 @@
 {% include "accounts/includes/atlas_personal_nav.html" %}
 <div class="ga-split ga-ticket-detail ga-signature-conversation"><section class="card ui-conversation"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="message-square" %}</span><h2>گفتگو با پشتیبانی</h2></div></header>
   <div class="chat-thread" role="region" tabindex="0" aria-label="تاریخچه گفتگو">
-    {% for m in ticket.messages.all %}
-    <article class="msg-bubble {% if m.author.is_staff_ops %}is-staff{% endif %}">
-      <div class="ui-message-author"><span class="ui-message-avatar" aria-hidden="true">{% if m.author.is_staff_ops %}{% include "includes/lucide_icon.html" with name="headphones" size="sm" %}{% else %}{% include "includes/lucide_icon.html" with name="user" size="sm" %}{% endif %}</span><strong>{% if m.author.is_staff_ops %}پشتیبانی{% else %}{{ m.author.get_username }}{% endif %}</strong><time datetime="{{ m.created_at|date:'c' }}">{{ m.created_at|jalali_datetime }}</time></div>
+    {% for m in thread_messages %}
+    <article class="msg-bubble {% if m.is_staff %}is-staff{% endif %}">
+      <div class="ui-message-author"><span class="ui-message-avatar" aria-hidden="true">{% if m.is_staff %}{% include "includes/lucide_icon.html" with name="headphones" size="sm" %}{% else %}{% include "includes/lucide_icon.html" with name="user" size="sm" %}{% endif %}</span><strong>{% if m.is_staff %}پشتیبانی{% else %}{{ m.author.get_username }}{% endif %}</strong><time datetime="{{ m.created_at|date:'c' }}">{{ m.created_at|jalali_datetime }}</time></div>
       <p class="message-text" dir="auto">{{ m.body }}</p>
     </article>
     {% empty %}

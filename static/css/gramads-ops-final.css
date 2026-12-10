@@ -52,3 +52,15 @@ html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ga-o
 html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ga-ops-priorities>*{min-inline-size:0}
 html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-liability-reserve{flex-wrap:wrap}
 html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-liability-reserve strong{white-space:normal!important;overflow-wrap:anywhere}
+
+/* Shared editorial polish for newly introduced management centers.
+   One continuous KPI surface instead of a wall of individually framed cards. */
+html body.ui-final.is-app.ga-ops-final-shell #main-content :is(.ga-customer-center,.ga-business-center,.ga-financial-center) :is(.customer-summary,.business-kpis,.financial-kpis,.financial-attention){gap:0;border:1px solid #dbe5f0;border-radius:12px;background:#fff}
+html body.ui-final.is-app.ga-ops-final-shell #main-content :is(.ga-customer-center,.ga-business-center,.ga-financial-center) :is(.customer-summary,.business-kpis,.financial-kpis,.financial-attention)>*{border:0;border-radius:0;background:transparent;box-shadow:none;padding:14px}
+html body.ui-final.is-app.ga-ops-final-shell #main-content :is(.ga-customer-center,.ga-business-center,.ga-financial-center) :is(.customer-summary,.business-kpis,.financial-kpis,.financial-attention)>*+*{border-inline-start:1px solid #e3eaf3}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-financial-center .financial-hero{background:#fff;border:1px solid #dbe5f0;color:#132842}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-financial-center .financial-hero strong{color:#132842}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-financial-center .financial-hero :is(span,small){color:#435971}
+html body.ui-final.is-app.ga-ops-final-shell #main-content :is(.ga-customer-center,.ga-business-center,.ga-financial-center,.ga-support-center) .ga-panel-head h2{font-size:1rem;font-weight:700}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-crystal .ops-lead__actions{gap:7px;flex-wrap:wrap}
+@media(max-width:1050px){html body.ui-final.is-app.ga-ops-final-shell #main-content :is(.ga-customer-center,.ga-business-center,.ga-financial-center) :is(.customer-summary,.business-kpis,.financial-kpis,.financial-attention)>*:nth-child(3){border-inline-start:0;border-block-start:1px solid #e3eaf3}html body.ui-final.is-app.ga-ops-final-shell #main-content :is(.ga-customer-center,.ga-business-center,.ga-financial-center) :is(.customer-summary,.business-kpis,.financial-kpis,.financial-attention)>*:nth-child(4){border-block-start:1px solid #e3eaf3}}
