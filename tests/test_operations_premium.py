@@ -236,3 +236,20 @@ def test_crystal_funding_queue_staff_only_and_empty_state(client, platform_admin
     assert "انتقالی یافت نشد" in html
     assert 'name="transfer_id"' not in html
     assert client.get(url, {"status": "invalid"}).context["filter_status"] == "uncertain"
+
+
+@pytest.mark.django_db
+def test_crystal_refunds_empty_filters_and_staff_boundary(client, platform_admin, customer_user):
+    url = reverse("operations:refunds")
+    client.force_login(customer_user)
+    assert client.get(url).status_code == 403
+    client.force_login(platform_admin)
+    response = client.get(url, {"status": "review", "q": "qa-no-such-refund"})
+    assert response.status_code == 200
+    assert response.context["filter_status"] == "review"
+    html = response.content.decode()
+    assert "ga-ops-refunds-crystal" in html
+    assert html.count('id="ops-refund-status"') == 1
+    assert html.count('id="ops-refund-query"') == 1
+    assert "درخواستی با این فیلتر یافت نشد" in html
+    assert 'name="refund_id"' not in html

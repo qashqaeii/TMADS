@@ -1172,3 +1172,19 @@ test('Management crystal phase 8: funding reconciliation filters and responsive 
   expect(await page.locator('.ga-ops-funding-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 9: refund filters retain search and empty state',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/refunds/?q=qa-no-such-refund')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-refunds-crystal')).toBeVisible();
+  await page.locator('.ops-refund-shortcuts a').nth(1).click();
+  await expect(page.locator('#ops-refund-status')).toHaveValue('review');
+  await expect(page.locator('#ops-refund-query')).toHaveValue('qa-no-such-refund');
+  await expect(page.locator('.ops-refund-empty')).toBeVisible();
+  await expect(page.locator('input[name="refund_id"]')).toHaveCount(0);
+  expect(await page.locator('.ga-ops-refunds-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});
