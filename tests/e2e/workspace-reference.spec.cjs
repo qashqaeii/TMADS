@@ -1091,3 +1091,20 @@ test('Management crystal phase 3: review dossier navigation and responsive layou
   expect(await page.locator('.ga-ops-review-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 4: remote queue shortcuts preserve status filters',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/remote-operations/')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-remote-crystal')).toBeVisible();
+  await expect(page.locator('#remote-status')).toHaveValue('pending');
+  await page.locator('.ops-remote-shortcuts a[href="?status=uncertain"]').click();
+  await expect(page.locator('#remote-status')).toHaveValue('uncertain');
+  await expect(page.locator('button[name="decision"][value="execute"]')).toHaveCount(0);
+  await page.locator('.ops-remote-shortcuts a[href="?status=all"]').click();
+  await expect(page.locator('#remote-status')).toHaveValue('all');
+  expect(await page.locator('.ga-ops-remote-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});

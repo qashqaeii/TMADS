@@ -1,0 +1,38 @@
+/* Management Experience 2.0 — phase 4: remote operations queue. */
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal{--ops-ink:#132842;--ops-muted:#435971;--ops-line:#dbe5f0;gap:14px;min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .dash-header{padding:clamp(16px,2.4vw,26px)!important;border:1px solid #d5e4f4;border-radius:20px;background:radial-gradient(ellipse at 12% 0%,#d1e5fc,transparent 58%),linear-gradient(145deg,#fff,#edf5ff)!important;box-shadow:inset 0 1px 0 #fff!important}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .dash-header h1{color:#132842;font-size:clamp(1.45rem,2.4vw,1.95rem)}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .dash-header .page-sub{color:#435971}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-atlas-ops-nav{background:#fff!important;box-shadow:none!important;flex-wrap:wrap}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-context-strip{background:transparent;border:0;border-bottom:1px solid #dbe5f0;border-radius:0;padding:4px 0 12px}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-context-strip strong{color:#132842;font-size:1rem}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-remote-shortcuts{display:flex;flex-wrap:wrap;gap:6px;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-remote-shortcuts a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #dbe5f0;border-radius:9px;background:#fff;color:#435971}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-remote-shortcuts a[aria-current=page]{background:#e8f1ff;color:#1259b6;border-color:#a6c4eb}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-inline-note{padding:12px 14px;border:1px solid #d5e4f4;border-radius:12px;background:#f2f7fd;color:#435971;line-height:1.85}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-panel{background:#fff!important;border:1px solid #dbe5f0;border-radius:16px;box-shadow:none!important;min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-remote-filter{width:100%;padding:12px 16px;gap:10px}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-remote-filter>.field{min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-remote-filter select{min-height:44px;border:1px solid #c9d8e9;border-radius:11px;background:#f8fbff}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-remote-filter>.btn{min-height:44px;border-radius:11px}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-queue-card[data-operation-status=pending]{border-inline-start:3px solid #8db4e5}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-queue-card[data-operation-status=uncertain]{border-inline-start:3px solid #c99738}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-panel-head{padding:15px 16px;background:#fff!important;border-bottom:1px solid #e3eaf3;flex-wrap:wrap;align-items:start}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-row-identity{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-row-identity>div{min-inline-size:0;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-row-identity .section-title{font-size:1rem;color:#132842}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-queue-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 16px}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-queue-body>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .finance-line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 0;border-bottom:1px solid #e3eaf3}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .finance-line strong{overflow-wrap:anywhere;white-space:normal;color:#132842}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-remote-note{grid-column:1/-1;margin:0;padding:10px 12px;background:#f4f8fc;border-radius:9px;color:#435971;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-reconcile-box{grid-column:1/-1;border:1px solid #e8d2a4;background:#fffbf2;padding:14px;border-radius:12px}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-queue-decision{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:12px;padding-top:14px;border-top:1px solid #dbe5f0}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-queue-decision input:not([type=hidden]){width:100%;min-height:44px;border:1px solid #c9d8e9;border-radius:11px;background:#f8fbff}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-queue-decision .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-queue-decision .btn{min-height:44px;white-space:normal;border-radius:11px}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-queue-empty{border:1px solid #dbe5f0;background:#fff;border-radius:16px;box-shadow:none}
+html body.ui-final.is-app #main-content .ga-ops-remote-crystal :is(a,button,input,select):focus-visible{outline:2px solid #1259b6;outline-offset:3px}
+@media(max-width:740px){html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-queue-body,html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ga-queue-decision{grid-template-columns:minmax(0,1fr)}html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-remote-filter{display:grid;grid-template-columns:minmax(0,1fr)}html body.ui-final.is-app #main-content .ga-ops-remote-crystal .ops-remote-filter>.field{max-width:none}html body.ui-final.is-app #main-content .ga-ops-remote-crystal input:not([type=hidden]),html body.ui-final.is-app #main-content .ga-ops-remote-crystal select{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html body.ui-final.is-app #main-content .ga-ops-remote-crystal *{animation:none!important;transition:none!important}}
