@@ -262,3 +262,62 @@ def test_customer_execution_cannot_execute_other_actions_or_other_customer(custo
         api.assert_not_called()
     op.refresh_from_db()
     assert op.status == RemoteAdOperation.Status.PENDING
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("action,value,before,after,payload", [
+    ("pause", "", {"status":"active","is_paused":False}, {"status":"stopped","is_paused":True}, {"is_paused":True}),
+    ("resume", "", {"status":"stopped","is_paused":True,"remaining_budget":"1.0"}, {"status":"active","is_paused":False}, {"is_paused":False}),
+    ("edit_daily_limit", "0.50", {"status":"active","daily_budget_limit":"1.0"}, {"status":"active","daily_budget_limit":"0.50"}, {"daily_budget_limit":0.5}),
+    ("edit_title", "New title", {"status":"active","title":"Old title"}, {"status":"active","title":"New title"}, {"title":"New title"}),
+])
+def test_customer_self_service_settings(customer_user, client, settings, action, value, before, after, payload):
+    from apps.finance.models import AdvertisingOrder
+    from apps.telegram_ads.services import manage_ad
+    from apps.core.models import AuditLog
+    settings.TELEGRAM_ADS_WRITE_ENABLED = settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    campaign, ad = setup_ad(customer_user)
+    AdvertisingOrder.objects.create(customer=campaign.customer, campaign_id=campaign.pk, status=AdvertisingOrder.Status.COMPLETED)
+    client.force_login(customer_user)
+    with patch.object(manage_ad, "assert_submission_ready", side_effect=AssertionError("unexpected preflight")) as preflight, patch.object(manage_ad, "require_recorded_approval", side_effect=AssertionError("unexpected approval")) as approval, patch.object(manage_ad, "campaign_client") as api:
+        api.return_value.get_ad.side_effect = [
+            {"ad_id":101,"currency":"TON",**before}, {"ad_id":101,"currency":"TON",**after},
+        ]
+        response = client.post(reverse("campaigns:remote_management", args=[campaign.pk]), {"action":action,"value":value})
+        assert response.status_code == 302
+        api.return_value.edit_advertisement.assert_called_once_with("101", payload)
+        preflight.assert_not_called()
+        approval.assert_not_called()
+    op = ad.operations.get()
+    assert op.status == RemoteAdOperation.Status.COMPLETED
+    assert AuditLog.objects.filter(actor=customer_user, entity_id=op.pk, action="remote_ad.self_service_completed").exists()
+
+
+@pytest.mark.django_db
+def test_self_service_resume_requires_positive_remote_budget(customer_user, settings):
+    from apps.finance.models import AdvertisingOrder
+    from apps.telegram_ads.services import manage_ad
+    settings.TELEGRAM_ADS_WRITE_ENABLED = settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    campaign, ad = setup_ad(customer_user)
+    AdvertisingOrder.objects.create(customer=campaign.customer, campaign_id=campaign.pk,status=AdvertisingOrder.Status.COMPLETED)
+    op = request_operation(campaign.pk, actor=customer_user, action="resume", self_service=True)
+    with patch.object(manage_ad, "campaign_client") as api:
+        api.return_value.get_ad.return_value = {"ad_id":101,"status":"stopped","currency":"TON","remaining_budget":"0"}
+        with pytest.raises(TelegramAdsError):
+            manage_ad.execute_customer_settings(op.pk, actor=customer_user)
+        api.return_value.edit_advertisement.assert_not_called()
+    op.refresh_from_db()
+    assert op.status == RemoteAdOperation.Status.REJECTED
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("action", ["review","increase_budget","decrease_budget"])
+def test_self_service_cannot_execute_admin_actions(customer_user, action):
+    from django.core.exceptions import PermissionDenied
+    from apps.telegram_ads.services import manage_ad
+    campaign, ad = setup_ad(customer_user)
+    op = RemoteAdOperation.objects.create(advertisement=ad,action=action)
+    with patch.object(manage_ad, "campaign_client") as api:
+        with pytest.raises(PermissionDenied):
+            manage_ad.execute_customer_settings(op.pk,actor=customer_user)
+        api.assert_not_called()

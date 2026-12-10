@@ -1,4 +1,4 @@
-"""Audited, operator-mediated ad management; no financial balance mutations."""
+"""Audited self-service ad settings and operator-mediated financial operations."""
 import logging
 from decimal import Decimal, InvalidOperation
 
@@ -21,6 +21,9 @@ logger = logging.getLogger("gramads.diagnostics")
 Action = RemoteAdOperation.Action
 Status = RemoteAdOperation.Status
 OPEN = [Status.PENDING, Status.EXECUTING, Status.UNCERTAIN]
+SELF_SERVICE_ACTIONS = frozenset({Action.EDIT_CPM, Action.PAUSE, Action.RESUME, Action.EDIT_DAILY_LIMIT, Action.EDIT_TITLE})
+EXISTING_CAMPAIGN_STATES = {Campaign.Status.ACTIVE, Campaign.Status.PAUSED, Campaign.Status.COMPLETED}
+EXISTING_REMOTE_STATES = {"active", "stopped", "on_hold"}
 
 
 def parse_request(action, value="", *, currency="TON"):
@@ -56,7 +59,7 @@ def _audit(op, actor, action):
 
 
 @transaction.atomic
-def request_operation(campaign_id, *, actor, action, value=""):
+def request_operation(campaign_id, *, actor, action, value="", self_service=False):
     customer = getattr(actor, "customer_profile", None)
     if not customer or customer.is_suspended:
         raise PermissionDenied
@@ -76,7 +79,10 @@ def request_operation(campaign_id, *, actor, action, value=""):
         action=action,
         request_payload=parse_request(action, value, currency=currency),
     )
-    _audit(op,actor,"requested")
+    if self_service:
+        _authorize_customer_settings(campaign, op, actor)
+        _guard(campaign, op, preflight=False)
+    _audit(op,actor,"self_service_requested" if self_service else "requested")
     return op
 
 
@@ -108,24 +114,24 @@ def _guard(campaign, op, *, preflight=True):
         raise ValueError("عملیات زنده تبلیغات غیرفعال است.")
     if has_financial_lock(campaign) or campaign.status in {Campaign.Status.CANCELLED,Campaign.Status.FAILED,Campaign.Status.DRAFT}:
         raise ValueError("کمپین نیازمند تطبیق است.")
-    existing_cpm = op.action == Action.EDIT_CPM
-    if existing_cpm and campaign.status not in {Campaign.Status.ACTIVE, Campaign.Status.PAUSED, Campaign.Status.COMPLETED}:
-        raise ValueError("تغییر CPM فقط برای تبلیغ قبلاً فعال‌شده مجاز است.")
+    existing_settings = op.action in SELF_SERVICE_ACTIONS
+    if existing_settings and campaign.status not in EXISTING_CAMPAIGN_STATES:
+        raise ValueError("این تغییر فقط برای تبلیغ قبلاً فعال‌شده مجاز است.")
     if op.action != Action.PAUSE:
         if campaign.customer.is_suspended:
             raise ValueError("حساب مشتری غیرفعال است.")
         if direct:
-            if preflight and not existing_cpm:
+            if preflight and not existing_settings:
                 assert_submission_ready(campaign)
         else:
             if not AdvertisingOrder.objects.filter(
                 campaign_id=campaign.pk, customer=campaign.customer, status=AdvertisingOrder.Status.COMPLETED,
             ).exists():
                 raise ValueError("برای این عملیات، سفارش تسویه‌شده و تأیید قبلی لازم است.")
-            if not existing_cpm:
+            if not existing_settings:
                 require_recorded_approval(campaign)
             # Existing approved ads do not need a new submission policy review.
-            if preflight and not existing_cpm:
+            if preflight and not existing_settings:
                 assert_submission_ready(campaign)
 
 
@@ -139,17 +145,22 @@ def _checked_remote(client, ad):
 def _payload(op, remote):
     action = op.action
     status = remote.get("status")
+    if action in SELF_SERVICE_ACTIONS and str(status or "").lower() not in EXISTING_REMOTE_STATES:
+        raise ValueError("تلگرام وضعیت تبلیغ قبلاً فعال‌شده را تأیید نکرد.")
     if action in (Action.PAUSE, Action.RESUME):
-        if status not in {"active","on_hold"}:
-            raise ValueError("وضعیت فعلی تبلیغ امکان توقف یا ادامه را نمی‌دهد.")
+        if action == Action.RESUME:
+            try:
+                remaining = Decimal(str(remote.get("remaining_budget")))
+                if not remaining.is_finite() or remaining <= 0:
+                    raise ValueError
+            except (InvalidOperation, ValueError, TypeError):
+                raise ValueError("برای ادامه تبلیغ، اعتبار باقی‌مانده مثبت و تأییدشده لازم است.") from None
         return {"is_paused": action == Action.PAUSE}
     if action == Action.REVIEW:
         if status != "ready_for_review":
             raise ValueError("تبلیغ در وضعیت آماده بررسی نیست.")
         return {}
     if action in (Action.EDIT_CPM, Action.EDIT_DAILY_LIMIT):
-        if action == Action.EDIT_CPM and str(status or "").lower() not in {"active", "stopped", "on_hold"}:
-            raise ValueError("تلگرام وضعیت تبلیغ قبلاً فعال‌شده را تأیید نکرد.")
         expected_currency = str(
             getattr(getattr(op.advertisement.campaign, "telegram_connection", None), "currency", None) or "TON"
         ).upper()
@@ -158,6 +169,8 @@ def _payload(op, remote):
         field = "cpm" if action == Action.EDIT_CPM else "daily_budget_limit"
         validated = parse_request(action, op.request_payload.get(field), currency=expected_currency)
         return {field: float(validated[field])}
+    if action == Action.EDIT_TITLE:
+        return parse_request(action, op.request_payload.get("title", ""))
     return op.request_payload
 
 
@@ -182,13 +195,12 @@ def operation_matches_remote(op, remote):
     if action in (Action.PAUSE, Action.RESUME):
         state = str(remote.get("status") or "").lower()
         if action == Action.PAUSE:
-            return remote.get("is_paused") is True or state in {"stopped", "on_hold"}
+            return remote.get("is_paused") is True or (state in {"stopped", "on_hold"} and remote.get("is_paused") is not False)
         return state == "active" and remote.get("is_paused") is not True
     if action in (Action.EDIT_CPM, Action.EDIT_DAILY_LIMIT):
-        expected_currency = str(op.request_payload.get("currency") or remote.get("currency") or "TON").upper()
-        if str(remote.get("currency") or "").upper() != expected_currency and expected_currency == "TON":
-            if remote.get("currency") != "TON":
-                return False
+        expected_currency = str(getattr(getattr(op.advertisement.campaign, "telegram_connection", None), "currency", None) or "TON").upper()
+        if str(remote.get("currency") or "").upper() != expected_currency:
+            return False
         field = "cpm" if action == Action.EDIT_CPM else "daily_budget_limit"
         try:
             observed = Decimal(str(remote[field]))
@@ -251,29 +263,36 @@ def execute_operation(operation_id, *, actor):
     return _execute_operation(operation_id, actor=actor)
 
 
-def execute_customer_cpm(operation_id, *, actor):
-    """Owner-only CPM execution; never grant a customer the manager execution path."""
+def execute_customer_settings(operation_id, *, actor):
+    """Owner-only approved ad settings; never grant the administrative execution path."""
     if not actor.is_authenticated or not actor.is_active:
         raise PermissionDenied
-    return _execute_operation(operation_id, actor=actor, customer_cpm=True)
+    return _execute_operation(operation_id, actor=actor, customer_settings=True)
 
 
-def _authorize_customer_cpm(campaign, op, actor):
+def execute_customer_cpm(operation_id, *, actor):
+    """Compatibility entry point restricted to CPM."""
+    if not RemoteAdOperation.objects.filter(pk=operation_id, action=Action.EDIT_CPM).exists():
+        raise PermissionDenied
+    return execute_customer_settings(operation_id, actor=actor)
+
+
+def _authorize_customer_settings(campaign, op, actor):
     customer = getattr(actor, "customer_profile", None)
     if (not actor.is_authenticated or not actor.is_active or not customer
             or campaign.customer_id != customer.pk or campaign.customer.is_suspended
-            or op.action != Action.EDIT_CPM
+            or op.action not in SELF_SERVICE_ACTIONS
             or op.advertisement.campaign_id != campaign.pk):
         raise PermissionDenied
 
 
-def _execute_operation(operation_id, *, actor, customer_cpm=False):
+def _execute_operation(operation_id, *, actor, customer_settings=False):
     """Claim before I/O; once a write is attempted, ambiguity blocks retries."""
     stub = RemoteAdOperation.objects.select_related("advertisement__campaign__telegram_connection").get(
         pk=operation_id,
     )
-    if customer_cpm:
-        _authorize_customer_cpm(stub.advertisement.campaign, stub, actor)
+    if customer_settings:
+        _authorize_customer_settings(stub.advertisement.campaign, stub, actor)
     managed_quote = None
     if stub.action == Action.INCREASE_BUDGET:
         direct = bool(
@@ -287,14 +306,14 @@ def _execute_operation(operation_id, *, actor, customer_cpm=False):
         with transaction.atomic():
             campaign = Campaign.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=stub.advertisement.campaign_id)
             op = RemoteAdOperation.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=operation_id)
-            if customer_cpm:
-                _authorize_customer_cpm(campaign, op, actor)
+            if customer_settings:
+                _authorize_customer_settings(campaign, op, actor)
             if op.status != Status.PENDING:
                 raise ValueError("درخواست قبلاً بررسی شده است.")
             _guard(campaign, op, preflight=False)
             op.status = Status.EXECUTING
             op.save(update_fields=["status", "updated_at"])
-            _audit(op, actor, "self_service_claimed" if customer_cpm else "claimed")
+            _audit(op, actor, "self_service_claimed" if customer_settings else "claimed")
     except OperationalError as exc:
         # MySQL lock timeout/deadlock/NOWAIT conflict; PostgreSQL lock unavailable/deadlock.
         # The claim transaction has rolled back and no provider write was attempted.
@@ -328,7 +347,7 @@ def _execute_operation(operation_id, *, actor, customer_cpm=False):
         with transaction.atomic():
             op = RemoteAdOperation.objects.select_for_update().get(pk=operation_id)
             if op.status == Status.EXECUTING:
-                op.status = Status.PENDING
+                op.status = Status.REJECTED if customer_settings else Status.PENDING
                 op.note = "آماده‌سازی انجام نشد؛ هیچ درخواست تغییری ارسال نشده است."
                 op.save(update_fields=["status", "note", "updated_at"])
                 _audit(op, actor, "prepare_failed")
@@ -341,15 +360,15 @@ def _execute_operation(operation_id, *, actor, customer_cpm=False):
             current_op = RemoteAdOperation.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=op.pk)
             if current_op.status != Status.EXECUTING:
                 raise ValueError("وضعیت درخواست تغییر کرده است.")
-            if customer_cpm:
-                _authorize_customer_cpm(current_campaign, current_op, actor)
+            if customer_settings:
+                _authorize_customer_settings(current_campaign, current_op, actor)
             _guard(current_campaign, current_op, preflight=False)
     except Exception as exc:
         logger.exception("remote prewrite guard failed", extra={"event": "remote_prewrite_failed", "operation_id": str(operation_id), "stage": "before_write"})
         with transaction.atomic():
             current_op = RemoteAdOperation.objects.select_for_update().get(pk=op.pk)
             if current_op.status == Status.EXECUTING:
-                current_op.status = Status.PENDING
+                current_op.status = Status.REJECTED if customer_settings else Status.PENDING
                 current_op.note = "بررسی نهایی ناموفق بود؛ هیچ تغییر تبلیغی ارسال نشد."
                 current_op.save(update_fields=["status", "note", "updated_at"])
                 _audit(current_op, actor, "prepare_failed")
@@ -393,7 +412,7 @@ def _execute_operation(operation_id, *, actor, customer_cpm=False):
             op.note = ""
             op.result_payload = {"ad_id": ad.remote_ad_id, "status": confirmed.get("status"), "confirmed": True}
             op.save(update_fields=["status", "note", "result_payload", "updated_at"])
-            _audit(op, actor, "self_service_completed" if customer_cpm else "completed")
+            _audit(op, actor, "self_service_completed" if customer_settings else "completed")
             notify_customer(
                 locked_campaign.customer,
                 "عملیات تبلیغ تأیید شد",
