@@ -108,19 +108,24 @@ def _guard(campaign, op, *, preflight=True):
         raise ValueError("عملیات زنده تبلیغات غیرفعال است.")
     if has_financial_lock(campaign) or campaign.status in {Campaign.Status.CANCELLED,Campaign.Status.FAILED,Campaign.Status.DRAFT}:
         raise ValueError("کمپین نیازمند تطبیق است.")
+    existing_cpm = op.action == Action.EDIT_CPM
+    if existing_cpm and campaign.status not in {Campaign.Status.ACTIVE, Campaign.Status.PAUSED, Campaign.Status.COMPLETED}:
+        raise ValueError("تغییر CPM فقط برای تبلیغ قبلاً فعال‌شده مجاز است.")
     if op.action != Action.PAUSE:
         if campaign.customer.is_suspended:
             raise ValueError("حساب مشتری غیرفعال است.")
         if direct:
-            if preflight:
+            if preflight and not existing_cpm:
                 assert_submission_ready(campaign)
         else:
             if not AdvertisingOrder.objects.filter(
                 campaign_id=campaign.pk, customer=campaign.customer, status=AdvertisingOrder.Status.COMPLETED,
             ).exists():
                 raise ValueError("برای این عملیات، سفارش تسویه‌شده و تأیید قبلی لازم است.")
-            require_recorded_approval(campaign)
-            if preflight:
+            if not existing_cpm:
+                require_recorded_approval(campaign)
+            # Existing approved ads do not need a new submission policy review.
+            if preflight and not existing_cpm:
                 assert_submission_ready(campaign)
 
 
@@ -143,12 +148,16 @@ def _payload(op, remote):
             raise ValueError("تبلیغ در وضعیت آماده بررسی نیست.")
         return {}
     if action in (Action.EDIT_CPM, Action.EDIT_DAILY_LIMIT):
+        if action == Action.EDIT_CPM and str(status or "").lower() not in {"active", "stopped", "on_hold"}:
+            raise ValueError("تلگرام وضعیت تبلیغ قبلاً فعال‌شده را تأیید نکرد.")
         expected_currency = str(
             getattr(getattr(op.advertisement.campaign, "telegram_connection", None), "currency", None) or "TON"
         ).upper()
         if remote.get("currency") != expected_currency:
             raise ValueError("ارز تبلیغ با حساب متصل مطابقت ندارد.")
-        return {k: float(v) for k, v in op.request_payload.items()}
+        field = "cpm" if action == Action.EDIT_CPM else "daily_budget_limit"
+        validated = parse_request(action, op.request_payload.get(field), currency=expected_currency)
+        return {field: float(validated[field])}
     return op.request_payload
 
 

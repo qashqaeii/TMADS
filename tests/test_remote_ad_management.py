@@ -172,3 +172,49 @@ def test_remote_strict_preflight_runs_outside_claim_transaction(customer_user, s
     assert calls == [(False, True), (True, False)]
     op.refresh_from_db()
     assert op.status == RemoteAdOperation.Status.PENDING
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("local_status,remote_status", [
+    ("active", "active"), ("paused", "stopped"), ("completed", "stopped"),
+])
+def test_existing_cpm_does_not_repeat_submission_preflight(customer_user, settings, local_status, remote_status):
+    from apps.finance.models import AdvertisingOrder
+    from apps.telegram_ads.services import manage_ad
+    settings.TELEGRAM_ADS_WRITE_ENABLED = settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    campaign, ad = setup_ad(customer_user)
+    campaign.status = local_status
+    campaign.save(update_fields=["status"])
+    AdvertisingOrder.objects.create(customer=campaign.customer, campaign_id=campaign.pk,
+                                    status=AdvertisingOrder.Status.COMPLETED)
+    op = request_operation(campaign.pk, actor=customer_user, action="edit_cpm", value="0.60")
+    manager = User.objects.create_user(username="ops-existing-cpm", role=User.Role.ADMIN)
+    with patch.object(manage_ad, "assert_submission_ready", side_effect=AssertionError("unexpected preflight")) as preflight, patch.object(manage_ad, "require_recorded_approval") as approval, patch.object(manage_ad, "campaign_client") as api:
+        api.return_value.get_ad.side_effect = [
+            {"ad_id":101, "status":remote_status, "currency":"TON", "cpm":"0.80"},
+            {"ad_id":101, "status":remote_status, "currency":"TON", "cpm":"0.60"},
+        ]
+        result = execute_operation(op.pk, actor=manager)
+        assert result.status == RemoteAdOperation.Status.COMPLETED
+        api.return_value.edit_advertisement.assert_called_once_with("101", {"cpm":0.6})
+        preflight.assert_not_called()
+        approval.assert_not_called()
+
+
+@pytest.mark.django_db
+def test_existing_cpm_rejects_unapproved_remote_ad(customer_user, settings):
+    from apps.finance.models import AdvertisingOrder
+    from apps.telegram_ads.services import manage_ad
+    settings.TELEGRAM_ADS_WRITE_ENABLED = settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    campaign, ad = setup_ad(customer_user)
+    AdvertisingOrder.objects.create(customer=campaign.customer, campaign_id=campaign.pk,
+                                    status=AdvertisingOrder.Status.COMPLETED)
+    op = request_operation(campaign.pk, actor=customer_user, action="edit_cpm", value="0.60")
+    manager = User.objects.create_user(username="ops-unapproved-cpm", role=User.Role.ADMIN)
+    with patch.object(manage_ad, "campaign_client") as api:
+        api.return_value.get_ad.return_value = {"ad_id":101, "status":"ready_for_review", "currency":"TON"}
+        with pytest.raises(TelegramAdsError):
+            execute_operation(op.pk, actor=manager)
+        api.return_value.edit_advertisement.assert_not_called()
+    op.refresh_from_db()
+    assert op.status == RemoteAdOperation.Status.PENDING
