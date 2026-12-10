@@ -1,0 +1,36 @@
+/* Management phase 7 — central API connection, write-only credential form. */
+html body.ui-final.is-app #main-content .ga-ops-api-crystal{--ops-ink:#132842;--ops-muted:#435971;--ops-line:#dbe5f0;gap:14px;min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .dash-header{padding:clamp(16px,2.4vw,26px)!important;border:1px solid #d5e4f4;border-radius:20px;background:radial-gradient(ellipse at 12% 0%,#d1e5fc,transparent 58%),linear-gradient(145deg,#fff,#edf5ff)!important;box-shadow:inset 0 1px 0 #fff!important}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .dash-header h1{color:#132842;font-size:clamp(1.45rem,2.4vw,1.95rem)}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ga-atlas-ops-nav{background:#fff!important;box-shadow:none!important;flex-wrap:wrap}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-context-strip{background:#f2f7fd;border:1px solid #d5e4f4;border-radius:12px;padding:12px 14px}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-context-strip a{display:inline-flex;align-items:center;min-height:44px}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-crystal-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ga-panel{background:white!important;border:1px solid #dbe5f0;border-radius:16px;box-shadow:none!important;min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ga-panel-head{padding:15px 16px;background:white!important;border-color:#e3eaf3;flex-wrap:wrap}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ga-panel-head h2{color:#132842;font-size:1.04rem}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ga-panel-body{display:grid;gap:14px;padding:16px;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-account-state{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-account-state h3{margin:0;color:#132842;font-size:1rem;overflow-wrap:anywhere;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-balance{display:grid;gap:8px;padding:18px;border-radius:14px;background:linear-gradient(140deg,#102b53,#1a467b);color:white;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-balance span,html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-balance small{color:#dbeaff;font-size:.8rem}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-balance strong{font-size:clamp(1.3rem,2.4vw,1.9rem);color:white;overflow-wrap:anywhere;white-space:normal}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-facts{margin:0;display:grid;gap:0;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-facts>div{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #e3eaf3}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-facts dt{color:#435971;font-size:.8rem}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-facts dd{margin:0;color:#132842;font-weight:650;min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-note{margin:0;font-size:.8rem;line-height:1.85;color:#435971;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .form-stack,html body.ui-final.is-app #main-content .ga-ops-api-crystal .field{min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal input[type=password]{width:100%;min-height:48px;border:1px solid #c9d8e9;background:#f8fbff;border-radius:11px;font-size:16px}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .btn{min-height:44px;border-radius:11px;white-space:normal}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-process{border-top:1px solid #dbe5f0;padding-top:14px}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-process h3{font-size:.9rem;color:#132842;margin:0 0 10px}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-process ol{display:grid;gap:9px;list-style:none;padding:0;margin:0}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-process li{display:flex;align-items:center;gap:10px;color:#435971;font-size:.82rem}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-process li span{display:grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:#edf4fc;color:#1259b6;font-weight:700}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal .ui-studio-warning{overflow-wrap:anywhere;line-height:1.85}
+html body.ui-final.is-app #main-content .ga-ops-api-crystal :is(a,button,input):focus-visible{outline:2px solid #1259b6;outline-offset:3px}
+@media(max-width:1000px){html body.ui-final.is-app #main-content .ga-ops-api-crystal .ops-api-crystal-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:530px){html body.ui-final.is-app #main-content .ga-ops-api-crystal .ga-panel-body{padding:12px}html body.ui-final.is-app #main-content .ga-ops-api-crystal .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html body.ui-final.is-app #main-content .ga-ops-api-crystal *{transition:none!important;animation:none!important}}

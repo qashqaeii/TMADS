@@ -1139,3 +1139,21 @@ test('Management crystal phase 6: report selection is read-only and responsive',
   expect(await page.locator('.ga-ops-analytics-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 7: credential center stays private and responsive',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/telegram-account/credentials/')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-api-crystal')).toBeVisible();
+  await expect(page.locator('.ops-api-identity')).toBeVisible();
+  await expect(page.locator('.ops-api-registration')).toBeVisible();
+  const field=page.locator('#platform-api-token');
+  if(await field.count()){
+   await expect(field).toHaveAttribute('type','password');
+   await expect(field).toHaveValue('');
+  }else await expect(page.locator('.ops-api-registration .ui-studio-warning')).toBeVisible();
+  expect(await page.locator('.ga-ops-api-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});

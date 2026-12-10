@@ -189,3 +189,33 @@ def test_analytics_summary_does_not_invent_missing_counts():
     assert [item["percent"] for item in _performance_chart(rows, "stats")] == [100, 0]
     assert _performance_summary(rows, "transactions") == []
     assert _performance_chart([["day", "—"]], "stats") == []
+
+
+@pytest.mark.django_db
+def test_crystal_platform_api_token_never_renders_secret(client, platform_admin, customer_user, settings):
+    from apps.telegram_ads.models import TelegramAdsPlatformCredential
+    settings.TELEGRAM_ADS_TOKEN_ENCRYPTION_KEY = "x" * 32
+    TelegramAdsPlatformCredential.objects.create(
+        encrypted_access_token="test-encrypted-secret-never-render",
+        token_fingerprint="test-fingerprint-never-render",
+        remote_account_id="test-central-account",
+        account_title="حساب مرکزی آزمایشی",
+        currency="TON",
+    )
+    url = reverse("operations:platform_api_token")
+    client.force_login(customer_user)
+    assert client.get(url).status_code == 403
+    client.force_login(platform_admin)
+    response = client.get(url)
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-ops-api-crystal" in html
+    assert "test-central-account" in html
+    assert "test-encrypted-secret-never-render" not in html
+    assert "test-fingerprint-never-render" not in html
+    assert 'type="password"' in html
+    assert "no-store" in response["Cache-Control"]
+    settings.TELEGRAM_ADS_TOKEN_ENCRYPTION_KEY = ""
+    html = client.get(url).content.decode()
+    assert 'name="api_token"' not in html
+    assert "رمزنگاری هنوز آماده نیست" in html
