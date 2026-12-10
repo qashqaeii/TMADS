@@ -1,4 +1,9 @@
+import logging
 import uuid
+from django.core.exceptions import PermissionDenied
+from django.http import Http404
+
+logger = logging.getLogger("gramads.diagnostics")
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
@@ -94,7 +99,13 @@ def remote_operations(request):
             else:
                 raise ValueError("تصمیم معتبر نیست.")
         except (ValueError,TelegramAdsError) as exc:
+            logger.warning("remote decision rejected", extra={"event": "remote_decision_rejected", "stage": "decision", "operation_id": str(op.pk) if "op" in locals() else None}, exc_info=True)
             messages.error(request,str(exc))
+        except (PermissionDenied, Http404):
+            raise
+        except Exception:
+            logger.exception("remote decision failed", extra={"event": "remote_decision_failed", "stage": "decision", "operation_id": str(op.pk) if "op" in locals() else None})
+            messages.error(request,"خطای داخلی در بررسی عملیات رخ داد. پیش از هر اقدام مجدد، وضعیت ثبت‌شده و نتیجه تلگرام را بررسی کنید.")
         return redirect("operations:remote_operations")
     from django.core.paginator import Paginator
     qs=RemoteAdOperation.objects.select_related("advertisement__campaign__customer")

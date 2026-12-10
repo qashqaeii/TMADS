@@ -112,3 +112,18 @@ def test_uncertain_operation_never_reconciles_money(customer_user):
     op = RemoteAdOperation(advertisement=ad, action=RemoteAdOperation.Action.INCREASE_BUDGET,
         status=RemoteAdOperation.Status.UNCERTAIN, request_payload={"amount_ton": "2.00"})
     assert not operation_matches_remote(op, {"ad_id": int(ad.remote_ad_id), "remaining_budget": "2.00"})
+
+
+@pytest.mark.django_db
+def test_prepare_failure_never_writes_or_leaves_executing(customer_user, settings):
+    settings.TELEGRAM_ADS_WRITE_ENABLED = settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    campaign, ad = setup_ad(customer_user)
+    op = request_operation(campaign.pk, actor=customer_user, action="pause")
+    manager = User.objects.create_user(username="ops-prepare-fail", role=User.Role.ADMIN)
+    with patch("apps.telegram_ads.services.manage_ad.campaign_client") as api:
+        api.return_value.get_ad.side_effect = TimeoutError("private-provider-error")
+        with pytest.raises(TelegramAdsError):
+            execute_operation(op.pk, actor=manager)
+        api.return_value.edit_advertisement.assert_not_called()
+    op.refresh_from_db()
+    assert op.status == RemoteAdOperation.Status.PENDING

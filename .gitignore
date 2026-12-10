@@ -20,3 +20,5 @@ media/
 
 # Private persistent web-session state (never commit credentials).
 /runtime/
+
+/logs/

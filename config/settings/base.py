@@ -49,6 +49,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "apps.core.request_diagnostics.RequestDiagnosticsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -293,3 +294,21 @@ MISSING_PRODUCTION_SECRETS = _missing_secrets()
 ARVAN_AI_BILLING_MODEL = env("ARVAN_AI_BILLING_MODEL", default="")
 ARVAN_AI_INPUT_IRR_PER_MILLION = env("ARVAN_AI_INPUT_IRR_PER_MILLION", default="")
 ARVAN_AI_OUTPUT_IRR_PER_MILLION = env("ARVAN_AI_OUTPUT_IRR_PER_MILLION", default="")
+
+# Private Django diagnostics, also emitted to systemd stderr.
+LOG_DIR = BASE_DIR / "logs"
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"safe_diagnostic": {"()": "apps.core.diagnostic_logging.SafeDiagnosticFormatter"}},
+    "handlers": {
+        "diagnostic_console": {"class": "logging.StreamHandler", "formatter": "safe_diagnostic", "level": "WARNING"},
+        "diagnostic_file": {"()": "apps.core.diagnostic_logging.private_file_handler",
+                            "filename": str(LOG_DIR / "django.log"), "formatter": "safe_diagnostic", "level": "WARNING"},
+    },
+    "loggers": {
+        "django.request": {"handlers": ["diagnostic_console", "diagnostic_file"], "level": "ERROR", "propagate": False},
+        "django.security": {"handlers": ["diagnostic_console", "diagnostic_file"], "level": "WARNING", "propagate": False},
+        "gramads.diagnostics": {"handlers": ["diagnostic_console", "diagnostic_file"], "level": "WARNING", "propagate": False},
+    },
+}

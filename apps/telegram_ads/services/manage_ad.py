@@ -1,4 +1,5 @@
 """Audited, operator-mediated ad management; no financial balance mutations."""
+import logging
 from decimal import Decimal, InvalidOperation
 
 from django.conf import settings
@@ -14,6 +15,8 @@ from apps.policies.services.preflight import assert_submission_ready
 from apps.telegram_ads.exceptions import TelegramAdsError
 from apps.telegram_ads.services.account_connections import campaign_client
 from apps.telegram_ads.services.sync import has_financial_lock, _apply_remote_ad_payload, _sync_campaign_from_remote
+
+logger = logging.getLogger("gramads.diagnostics")
 
 Action = RemoteAdOperation.Action
 Status = RemoteAdOperation.Status
@@ -255,16 +258,29 @@ def execute_operation(operation_id, *, actor):
         op.status = Status.EXECUTING
         op.save(update_fields=["status", "updated_at"])
         _audit(op, actor, "claimed")
-    ad = op.advertisement
-    campaign = ad.campaign
-    client = campaign_client(campaign)
-    remote = _checked_remote(client, ad)
-    payload = _payload(op, remote) if op.action not in (Action.INCREASE_BUDGET, Action.DECREASE_BUDGET) else None
-    if op.action in (Action.INCREASE_BUDGET, Action.DECREASE_BUDGET):
-        request_payload = dict(op.request_payload or {})
-        request_payload["budget_before"] = str(remote.get("remaining_budget"))
-        op.request_payload = request_payload
-        op.save(update_fields=["request_payload", "updated_at"])
+    # No remote mutation has occurred in this preparation stage.
+    try:
+        ad = op.advertisement
+        campaign = ad.campaign
+        client = campaign_client(campaign)
+        remote = _checked_remote(client, ad)
+        payload = _payload(op, remote) if op.action not in (Action.INCREASE_BUDGET, Action.DECREASE_BUDGET) else None
+        if op.action in (Action.INCREASE_BUDGET, Action.DECREASE_BUDGET):
+            request_payload = dict(op.request_payload or {})
+            request_payload["budget_before"] = str(remote.get("remaining_budget"))
+            op.request_payload = request_payload
+            op.save(update_fields=["request_payload", "updated_at"])
+    except Exception as exc:
+        logger.exception("remote preparation failed", extra={"event": "remote_prepare_failed",
+                         "operation_id": str(operation_id), "stage": "before_write"})
+        with transaction.atomic():
+            op = RemoteAdOperation.objects.select_for_update().get(pk=operation_id)
+            if op.status == Status.EXECUTING:
+                op.status = Status.PENDING
+                op.note = "آماده‌سازی انجام نشد؛ هیچ درخواست تغییری ارسال نشده است."
+                op.save(update_fields=["status", "note", "updated_at"])
+                _audit(op, actor, "prepare_failed")
+        raise TelegramAdsError("آماده‌سازی عملیات ناموفق بود؛ هیچ تغییر تبلیغی ارسال نشد.") from exc
     try:
         if managed_quote is not None:
             from apps.finance.account_funding import fund_platform_managed_transfer
@@ -312,6 +328,8 @@ def execute_operation(operation_id, *, actor):
             )
         return op
     except Exception as exc:
+        logger.exception("remote execution failed", extra={"event": "remote_execution_failed",
+                         "operation_id": str(operation_id), "stage": "write_or_confirmation"})
         with transaction.atomic():
             op=RemoteAdOperation.objects.select_for_update().get(pk=op.pk)
             op.status=Status.UNCERTAIN

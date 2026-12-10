@@ -1,0 +1,10 @@
+/root/GramAds/logs/django.log {
+    size 10M
+    rotate 7
+    missingok
+    notifempty
+    compress
+    delaycompress
+    create 0600 gramads gramads
+    su gramads gramads
+}
