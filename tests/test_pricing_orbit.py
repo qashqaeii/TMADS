@@ -36,6 +36,7 @@ def test_pricing_orbit_assets_and_financial_boundary(client):
     for section in ("pricing-model", "pricing-cpm", "budget-decisions"):
         assert f'id="{section}"' in html
     assert "data-pr-calculator hidden" in html
+    assert reverse("public:gram_rate") in html
     assert 'id="pr-calc-example"' in html
     assert reverse("accounts:register") in html
 

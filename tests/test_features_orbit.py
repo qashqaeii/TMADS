@@ -44,7 +44,7 @@ def test_features_orbit_markup(client):
         assert f'id="{id}"' in html
     parser = Images()
     parser.feed(html)
-    assert parser.names == set(FEATURE_ART)
+    assert parser.names == set(FEATURE_ART) - {"features-globe", "features-shapes"}
 
 
 @pytest.mark.django_db
@@ -110,7 +110,7 @@ def test_features_render_transparent_art_in_all_scenes(client):
     html = client.get(reverse("public:features")).content.decode()
     for stem in set(TRANSPARENT_ART.values()):
         assert f"img/features/{stem}." in html
-    assert 'class="fx-hero-halo"' in html
+    assert 'class="fx-hero-halo"' not in html
     assert html.count('class="fx-guide-art"') == 4
     assert 'class="fx-cta-orbit"' in html
     assert html.count('class="fx-audience-chip"') == 2

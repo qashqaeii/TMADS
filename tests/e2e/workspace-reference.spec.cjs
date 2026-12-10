@@ -1027,3 +1027,14 @@ test('Legal editorial pages preserve native document and navigation',async({page
   }
  }
 });
+
+test('Public final audit: invalid CPM never shows a valid-looking total',async({page})=>{
+ await page.route('**/api/public/gram-rate/',route=>route.fulfill({json:{status:'fresh',irr_per_gram:'178500',fetched_at:'2026-12-10T06:00:00Z'}}));
+ await page.goto('/pricing/');
+ await expect(page.locator('[data-pr-toman-result]')).toHaveText('۳۵۷٬۰۰۰');
+ await page.locator('#pr-cpm').fill('۰');
+ await expect(page.locator('[data-pr-toman-result]')).toHaveText('—');
+ await expect(page.locator('#pr-view-result')).toHaveText('—');
+ await page.locator('#pr-cpm').fill('۲');
+ await expect(page.locator('[data-pr-toman-result]')).toHaveText('۳۵۷٬۰۰۰');
+});

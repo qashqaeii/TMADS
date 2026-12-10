@@ -1,4 +1,4 @@
-/* Pricing-only motion and educational calculator. No requests or finance writes. */
+/* Pricing estimator: one indicative rate request, no finance writes. */
 (function () {
   'use strict';
   const root = document.querySelector('body.orbit-pricing');
@@ -171,7 +171,7 @@
       costOutput.textContent=n!==null&&cValid?format((n/scale)*c,9):'—';
       panel.querySelector('[data-pr-budget-toman]').textContent='معادل: '+toman(b);
       panel.querySelector('[data-pr-cpm-toman]').textContent='معادل: '+toman(cValid?c:null);
-      const amount=mode==='budget'?b:(n!==null&&cValid?(n/scale)*c:null);
+      const amount=!cValid?null:mode==='budget'?b:(n!==null&&cValid?(n/scale)*c:null);
       tomanResult.textContent=rate===null||amount===null?'—':toman(amount,mode==='budget'?scale:1000000000n).replace(' تومان','');
       const invalid=!cValid||(mode==='budget'?b===null:n===null);
       error.textContent=invalid?'مقدار فیلدهای مشخص‌شده را بررسی کنید؛ تعداد نمایش باید عدد صحیح و CPM مثبت باشد.':'';

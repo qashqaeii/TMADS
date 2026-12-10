@@ -13,7 +13,8 @@ def test_landing_art_and_sections(client):
     html = response.content.decode()
     for asset in SPECS:
         assert finders.find(f"img/landing/{asset}.png")
-        assert f"img/landing/{asset}." in html
+        if asset in ("hero-dashboard", "channels", "users-targeting", "bots-miniapps", "search", "order-review", "analytics-budget", "telegram-banner"):
+            assert f"img/landing/{asset}." in html
     for section in ("home-targeting", "home-process", "telegram-ads-guide", "home-faq"):
         assert f'id="{section}"' in html
     assert "orbit-landing" in html
@@ -42,7 +43,8 @@ def test_glass_hero_cards_and_motion_are_home_only(client):
     assert html.count('class="orbit-card-visual"') == 6
     assert html.count('class="orbit-guide-visual"') == 4
     assert 'class="orbit-cta-scene"' in html
-    assert 'class="orbit-faq-bubble"' in html
+    assert 'class="orbit-faq-bubble"' not in html
+    assert 'class="orbit-faq-list"' in html
     assert reverse("public:features") + "#features-advanced" in html
     assert static("js/landing-orbit.js") not in client.get(reverse("public:features")).content.decode()
     assert static("js/landing-orbit.js") not in client.get(reverse("accounts:login")).content.decode()

@@ -1,0 +1,17 @@
+/* Final public audit — shared accessibility and responsive guardrails.
+   Preserve page-specific editorial layouts and native document scrolling. */
+html body.ui-final:is(.atlas-public,.atlas-auth) .site-main--public{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.atlas-public .ui-public-header .public-nav-bar{min-inline-size:0}
+html body.ui-final.atlas-public .ui-public-header .public-nav-bar::after{display:none!important}
+html body.ui-final.atlas-public .ui-public-footer :is(.footer-col,.atlas-footer-intro,.atlas-footer-actions){min-inline-size:0;overflow-wrap:anywhere}
+html body.ui-final:is(.atlas-public,.atlas-auth) main :is(h1,h2,h3,p,li){overflow-wrap:break-word}
+html body.ui-final:is(.atlas-public,.atlas-auth) main img{max-inline-size:100%}
+html body.ui-final:is(.atlas-public,.atlas-auth) main :is(a,button,input,summary):focus-visible{outline:2px solid #1259b6;outline-offset:3px}
+html body.ui-final.atlas-public main :is(.lg-hero,.ct-ticket-panel,.ab-cta,.fq-cta) a:focus-visible{outline-color:#b9ddff}
+html body.ui-final.atlas-public main :is(.fq-question,.lg-clause){scroll-margin-block-start:100px}
+html body.ui-final.atlas-public main :is(.pr-fields,.pr-live-results,.fq-answer-layout,.lg-layout)>*{min-inline-size:0}
+html body.ui-final.atlas-public main :is(.pr-live-result output,.pr-rate-strip strong){overflow-wrap:anywhere}
+html body.ui-final:is(.atlas-public,.atlas-auth) main [hidden]{display:none!important}
+@media(max-width:760px){html body.ui-final.atlas-public .ui-public-header .public-nav-bar{min-height:64px}html body.ui-final.atlas-public main :is(.fq-question,.lg-clause){scroll-margin-block-start:90px}}
+@media(prefers-reduced-motion:reduce){html body.ui-final:is(.atlas-public,.atlas-auth) *,html body.ui-final:is(.atlas-public,.atlas-auth) *::before,html body.ui-final:is(.atlas-public,.atlas-auth) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{html body.ui-final.atlas-public main :is(.lg-clause,.lg-document){outline:none!important}}

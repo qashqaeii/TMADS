@@ -93,7 +93,7 @@ def test_atlas_authentication_shell(client, route, args, stage):
         assert 'aria-describedby="id_username_helptext"' in html
         assert "atlas-auth-onboarding" in html
     elif route == "password_reset":
-        assert "بازیابی آنلاین فقط از طریق ایمیل" in html
+        assert "ایمیلی را که قبلاً در حساب گرام‌ادز ثبت کرده‌اید" in html
     elif route == "password_reset_confirm":
         assert "atlas-auth-invalid" in html
         assert 'name="new_password1"' not in html
