@@ -5,7 +5,7 @@ const users = {
 };
 const routes = {
   customer: ['/app/','/campaigns/','/accounts/telegram-connections/','/accounts/advertiser-account/','/accounts/advertiser-account/ads/','/accounts/advertiser-assets/','/finance/wallet/','/finance/invoices/','/finance/refunds/','/finance/transactions/','/finance/wallet/topup/','/app/ad-policies/','/support/','/support/new/','/accounts/profile/','/accounts/profile/sms/','/app/notifications/'],
-  ops: ['/ops/','/ops/business-analytics/','/ops/customers/','/ops/campaigns/','/ops/remote-operations/','/ops/related-accounts/','/ops/telegram-account/','/ops/telegram-account/credentials/','/ops/funding-transfers/','/ops/refunds/','/ops/exchange-rates/','/ops/sms/','/ops/api-status/','/ops/release-readiness/','/ops/audit/'],
+  ops: ['/ops/','/ops/financial-center/','/ops/business-analytics/','/ops/customers/','/ops/campaigns/','/ops/remote-operations/','/ops/related-accounts/','/ops/telegram-account/','/ops/telegram-account/credentials/','/ops/funding-transfers/','/ops/refunds/','/ops/exchange-rates/','/ops/sms/','/ops/api-status/','/ops/release-readiness/','/ops/audit/'],
 };
 async function login(page, credentials) {
   await page.goto('/accounts/login/');
@@ -1308,5 +1308,18 @@ test('business analytics period controls and responsive layout',async({page})=>{
   await page.locator('.business-period a[href="?days=30"]').click();
   await expect(page.locator('.business-bars').first().locator('span')).toHaveCount(30);
   expect(await page.locator('.ga-business-center').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});
+
+test('financial center supports responsive read-only reconciliation views',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/financial-center/?days=7')).status()).toBe(200);
+  await expect(page.locator('.financial-kpis article')).toHaveCount(4);
+  await page.locator('.financial-tabs a[href*="tab=wallet_flags"]').click();
+  await expect(page.locator('.financial-tabs a[aria-current=page]')).toContainText('مغایرت مانده');
+  expect(await page.locator('.ga-financial-center').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });

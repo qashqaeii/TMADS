@@ -42,7 +42,7 @@
         <span>رزرو کل (ریال)</span>
         <strong><bdi>{{ wallet_liabilities.reserved|default:0|format_irr }}</bdi></strong>
       </div>
-      <small class="ops-liability-footnote">مقادیر بر اساس اطلاعات دفتر مالی سامانه نمایش داده می‌شوند.</small>
+      <a class="btn btn-ghost" href="{% url 'operations:financial_center' %}">مشاهده مرکز مالی</a><small class="ops-liability-footnote">مقادیر بر اساس اطلاعات دفتر مالی سامانه نمایش داده می‌شوند.</small>
     </section>
   </div>
   <div class="ops-section-heading" id="ops-metrics"><div><h2>وضعیت پلتفرم</h2><p>خلاصه مشتریان، سفارش‌ها و صف‌های بررسی</p></div></div>
