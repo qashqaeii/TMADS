@@ -1,25 +1,28 @@
 {% extends "app_shell.html" %}
-{% load core_filters %}
+{% load static core_filters %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-governance-crystal.css' %}?v=1">{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block page_title %}ممیزی{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ops-audit-page">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ops-audit-page ga-ops-governance-crystal">
 {% include "includes/dash_header.html" with page_icon="file-text" eyebrow="امنیت" title="ممیزی عملیات" subtitle="ردیابی تصمیم‌های مدیریتی بدون افشای اطلاعات حساس" %}
 {% include "operations/includes/atlas_ops_nav.html" with section_group="health" %}
-<div class="ops-context-strip"><div><strong>{{ page_obj.paginator.count|format_count }} رویداد</strong><span>در محدوده جستجوی فعلی</span></div><a href="{% url 'operations:overview' %}">مرکز عملیات</a></div>
+<div class="ops-context-strip"><div><strong>{{ page_obj.paginator.count|format_count }} رویداد</strong><span>در محدوده جستجوی فعلی</span></div><a href="{% url 'operations:release_readiness' %}">آمادگی انتشار</a></div>
+<div class="ops-audit-shortcuts" aria-label="فیلترهای سریع ممیزی"><a href="?q={{ query|urlencode }}" {% if not entity %}aria-current="page"{% endif %}>همه رویدادها</a>{% for value,label in entity_choices %}<a href="?entity={{ value|urlencode }}&amp;q={{ query|urlencode }}" {% if entity == value %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</div>
 <form method="get" class="ga-panel ga-panel-body ops-audit-filter" aria-label="جستجو و فیلتر رویدادها">
   <div class="field"><label for="audit-search">جستجوی کاربر یا اقدام</label><input id="audit-search" type="search" name="q" value="{{ query }}" maxlength="100" placeholder="نام کاربری یا عنوان عملیات"></div>
   <div class="field"><label for="audit-entity">نوع رویداد</label><select id="audit-entity" name="entity"><option value="">همه رویدادها</option>{% for value,label in entity_choices %}<option value="{{ value }}" {% if entity == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
   <button class="btn btn-primary" type="submit">اعمال فیلتر</button>
   <a class="btn btn-ghost" href="{% url 'operations:audit' %}">پاک‌کردن فیلترها</a>
 </form>
-<article class="ga-panel ga-data-panel ga-ops-table"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}</span><div><h2>رویدادهای ممیزی</h2><p>اقدام، کاربر، موجودیت و زمان ثبت</p></div></div></header>
+<article class="ga-panel ga-data-panel ga-ops-table"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}</span><div><h2>رویدادهای ممیزی</h2><p>آخرین رویدادها ابتدا نمایش داده می‌شوند؛ جزئیات محرمانه نمایش داده نمی‌شوند.</p></div></div></header>
+  <p class="ops-audit-scroll-hint">برای مشاهده ستون‌های بیشتر، جدول را افقی حرکت دهید.</p>
   <div class="table-wrap" tabindex="0" role="region" aria-label="رویدادهای ممیزی">
     <table class="data-table"><caption class="sr-only">رویدادهای ممیزی</caption>
       <thead><tr><th scope="col">اقدام</th><th scope="col">اجراکننده</th><th scope="col">نوع و شناسه</th><th scope="col">زمان (شمسی)</th></tr></thead>
       <tbody>
         {% for log in logs %}
-          <tr>
+          <tr data-audit-entity="{{ log.entity_type }}">
             <td><div class="ga-row-identity"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" %}</span><span class="ui-audit-action">{{ log.action|audit_action_fa }}</span></div></td>
             <td><strong class="ops-audit-actor">{{ log.actor|default:"کاربر سیستمی" }}</strong></td>
             <td><span class="ops-audit-type">{{ log.entity_type|audit_entity_type_fa }}</span>{% if log.entity_id %}<small class="ops-audit-id" dir="ltr">{{ log.entity_id }}</small>{% endif %}</td>

@@ -330,3 +330,24 @@ def test_crystal_api_health_filters_preserve_global_counts(client, platform_admi
     assert "دریافت اطلاعات حساب ناموفق بود" in html
     assert 'data-capability-state="supported"' not in html
     assert client.get(url, {"state": "invalid"}).context["selected_state"] == ""
+
+
+@pytest.mark.django_db
+def test_crystal_governance_keeps_release_fail_closed_and_audit_private(client, platform_admin, customer_user):
+    for name in ("release_readiness", "audit"):
+        client.force_login(customer_user)
+        assert client.get(reverse("operations:" + name)).status_code == 403
+        client.force_login(platform_admin)
+        response = client.get(reverse("operations:" + name))
+        assert response.status_code == 200
+        assert "ga-ops-governance-crystal" in response.content.decode()
+    readiness = client.get(reverse("operations:release_readiness"))
+    assert not readiness.context["can_launch"]
+    assert readiness.context["pending"] > 0
+    assert "no-store" in readiness["Cache-Control"]
+    assert client.post(reverse("operations:release_readiness")).status_code == 405
+    AuditLog.objects.create(actor=platform_admin, action="qa.audit", entity_type="campaign",
+                            new_state={"secret": "qa-private-audit-payload"})
+    audit = client.get(reverse("operations:audit"), {"entity": "campaign", "q": "qa.audit"})
+    assert audit.context["page_obj"].paginator.count == 1
+    assert "qa-private-audit-payload" not in audit.content.decode()

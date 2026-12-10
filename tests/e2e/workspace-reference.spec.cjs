@@ -1234,3 +1234,20 @@ test('Management crystal phase 12: API health capability filters and responsive 
   expect(await page.locator('.ga-ops-health-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 13: readiness and audit responsive governance',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/release-readiness/')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-governance-crystal')).toBeVisible();
+  await expect(page.locator('[data-release-state="pending"]').first()).toBeVisible();
+  expect(await page.locator('.ga-ops-governance-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+  expect((await page.goto('/ops/audit/?q=qa-no-such-event')).status()).toBe(200);
+  await page.locator('.ops-audit-shortcuts a').nth(1).click();
+  await expect(page.locator('#audit-entity')).toHaveValue('campaign');
+  await expect(page.locator('#audit-search')).toHaveValue('qa-no-such-event');
+  expect(await page.locator('.ga-ops-governance-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});
