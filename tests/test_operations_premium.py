@@ -277,3 +277,27 @@ def test_crystal_exchange_rates_manual_priority_is_displayed(client, platform_ad
     assert "نرخ دستی فعال؛ افزایش نرخ نوبیتکس اعمال نمی‌شود." in html
     assert 'name="action" value="manual"' in html
     assert 'name="action" value="save_markup"' in html
+
+
+@pytest.mark.django_db
+def test_crystal_sms_report_masks_phone_and_preserves_read_only(client, platform_admin, customer_user, monkeypatch):
+    from apps.notifications.models import SmsOutbox
+    from apps.operations import sms_views
+    SmsOutbox.objects.create(customer=customer_user.customer_profile, event_key="qa-crystal-sms",
+                            purpose="wallet_credit", phone="09123456789", status=SmsOutbox.Status.UNKNOWN)
+    def unexpected_balance():
+        raise AssertionError("GET must not call provider")
+    monkeypatch.setattr(sms_views, "get_balance", unexpected_balance)
+    url = reverse("operations:sms")
+    client.force_login(customer_user)
+    assert client.get(url).status_code == 403
+    client.force_login(platform_admin)
+    response = client.get(url, {"status": "unknown"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "ga-ops-sms-crystal" in html
+    assert "0912•••••89" in html
+    assert "09123456789" not in html
+    assert 'data-sms-state="unknown"' in html
+    assert "no-store" in response["Cache-Control"]
+    assert client.get(url, {"status": "invalid"}).context["status"] == ""

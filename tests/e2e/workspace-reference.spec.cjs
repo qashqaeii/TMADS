@@ -1202,3 +1202,19 @@ test('Management crystal phase 10: rate center separates effective pricing from 
   expect(await page.locator('.ga-ops-rates-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 11: SMS report filters and private read-only layout',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/sms/')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-sms-crystal')).toBeVisible();
+  await expect(page.locator('.ops-sms-metrics .sms-kpi')).toHaveCount(4);
+  await expect(page.locator('#sms-provider')).toBeVisible();
+  await page.locator('.ops-sms-shortcuts a').nth(1).click();
+  await expect(page.locator('#sms-status')).toHaveValue('unknown');
+  await expect(page.locator('.sms-log li[data-sms-state]:not([data-sms-state="unknown"])')).toHaveCount(0);
+  expect(await page.locator('.ga-ops-sms-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});
