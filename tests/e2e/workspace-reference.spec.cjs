@@ -1038,3 +1038,20 @@ test('Public final audit: invalid CPM never shows a valid-looking total',async({
  await page.locator('#pr-cpm').fill('۲');
  await expect(page.locator('[data-pr-toman-result]')).toHaveText('۳۵۷٬۰۰۰');
 });
+
+test('Management crystal phase 1: overview preserves live queues and anchor navigation',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-center.ga-ops-crystal')).toBeVisible();
+  await expect(page.locator('.ga-ops-center-metrics .kpi-exec')).toHaveCount(4);
+  await expect(page.locator('.ga-ops-queue .ga-queue-item')).toHaveCount(4);
+  await expect(page.locator('.ops-center-jump a')).toHaveCount(4);
+  await page.locator('.ops-center-jump a[href="#ops-treasury"]').click();
+  await expect(page).toHaveURL(/#ops-treasury$/);
+  expect(await page.locator('.ga-ops-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});

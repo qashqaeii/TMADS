@@ -1,0 +1,52 @@
+/* Management Experience 2.0 — phase 1, operations overview only. */
+html body.ui-final.is-app #main-content .ga-ops-center.ga-ops-crystal{--ops-ink:#132842;--ops-muted:#435971;--ops-line:#dbe5f0;--ops-accent:#1259b6;gap:16px;min-inline-size:0;max-inline-size:100%;padding-bottom:24px}
+html body.ui-final.is-app #main-content .ga-ops-crystal>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;min-height:0;padding:clamp(18px,2.7vw,32px);border:1px solid #d5e4f4;border-radius:20px;background:radial-gradient(ellipse at 12% 0%,#d1e5fc,transparent 58%),linear-gradient(145deg,#fff,#edf5ff)!important;box-shadow:inset 0 1px 0 #fff,0 8px 22px -18px #245a9266!important}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead::after{content:none}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead__eyebrow{color:#1259b6;font-size:.78rem}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead h1{color:#132842;font-size:clamp(1.55rem,2.6vw,2.1rem);line-height:1.55}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead p{color:#435971;font-size:.87rem}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead__meta{color:#435971;margin-top:8px;font-size:.75rem}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead__actions{min-inline-size:0;max-inline-size:100%;width:auto;flex-wrap:wrap}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead .btn-primary{background:linear-gradient(140deg,#2366cc,#124da7)!important;color:white!important;border-color:#194fa6!important;border-radius:12px!important;box-shadow:inset 0 1px 0 #ffffff60!important}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead .btn-ghost{background:#fff!important;color:#132842!important;border:1px solid #c9d8e9!important;border-radius:12px!important}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-center-jump{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:4px 0 10px;border-bottom:1px solid var(--ops-line)}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-center-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;color:#435971;text-decoration:none;font-size:.82rem;font-weight:700;border-radius:8px}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-center-jump a:hover{background:#e8f1ff;color:#1259b6}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-section-heading{scroll-margin-block-start:90px;align-items:center;flex-wrap:wrap;padding:6px 0 0}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-section-heading h2{color:#132842;font-size:1.12rem}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-section-heading p{color:#435971;font-size:.78rem}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-section-heading__count{white-space:normal;background:transparent;color:#1259b6;padding:0}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-ops-center-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html body.ui-final.is-app #main-content .ga-ops-crystal .kpi-exec{min-inline-size:0;min-height:104px;gap:10px;padding:14px;border:1px solid #dbe5f0;border-radius:15px;background:linear-gradient(150deg,#fff,#f3f8fe)!important;box-shadow:inset 0 1px 0 #fff!important}
+html body.ui-final.is-app #main-content .ga-ops-crystal .kpi-exec__body{min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-crystal .kpi-exec__label{color:#435971;font-size:.78rem}
+html body.ui-final.is-app #main-content .ga-ops-crystal .kpi-exec__value{color:#132842;font-size:clamp(1.35rem,2.1vw,1.9rem);overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-crystal .kpi-exec--focus{background:linear-gradient(150deg,#fff,#e5efff)!important;border-color:#a6c4eb}
+html body.ui-final.is-app #main-content .ga-ops-crystal .kpi-exec--focus .kpi-exec__value{color:#1259b6}
+html body.ui-final.is-app #main-content .ga-ops-crystal :is(.ga-ops-priorities,.ops-link-sections){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html body.ui-final.is-app #main-content .ga-ops-crystal :is(.ga-panel,.ga-panel-body,.ga-panel-title,.ga-ops-liabilities){min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-panel{background:white!important;border:1px solid var(--ops-line);border-radius:16px;box-shadow:none!important}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-panel-head{padding:14px 16px;border-color:#e3eaf3;background:#fff!important}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-panel-body{padding:12px 16px}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-symbol{background:#edf4fc;color:#1259b6;border-radius:11px;flex-shrink:0}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-queue-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;min-height:62px;padding:12px 4px;border-radius:0;border-bottom:1px solid #e8eef5;transform:none}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-queue-item:last-child{border-bottom:0}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-queue-item>div{min-inline-size:0;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-queue-item small{color:#435971;line-height:1.7}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-queue-number{color:#1259b6;background:#edf4fc;border-radius:9px}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-ops-liabilities{background:radial-gradient(ellipse at 10% 10%,#245e9e,transparent 75%),#102b53!important;border:1px solid #244e86;border-radius:18px;padding:22px;box-shadow:inset 0 1px 0 #ffffff30!important;color:white}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-ops-liabilities :is(.ga-amount,.ops-liability-reserve strong){color:white;overflow-wrap:anywhere;white-space:normal}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-ops-liabilities :is(small,.ops-liability-label,.ops-liability-reserve span){color:#dbeaff}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-ads-treasury{min-inline-size:0;border:1px solid var(--ops-line);border-radius:18px;background:linear-gradient(145deg,#fff,#f2f7ff)!important;box-shadow:none!important}
+html body.ui-final.is-app #main-content .ga-ops-crystal :is(.ops-ads-treasury__head,.ops-ads-treasury__links){flex-wrap:wrap;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-crystal :is(.ops-ads-treasury__grid,.ops-ads-treasury__metrics)>*{min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-crystal :is(.ops-ads-treasury__ton,.ops-ads-treasury__toman,.ops-ads-treasury__metric strong){overflow-wrap:anywhere;white-space:normal}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-link-tile{min-height:48px;border-radius:8px;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-crystal :is(a,button):focus-visible{outline:2px solid #1259b6;outline-offset:3px}
+@media(max-width:1100px){html body.ui-final.is-app #main-content .ga-ops-crystal .ga-ops-center-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){html body.ui-final.is-app #main-content .ga-ops-crystal :is(.ga-ops-priorities,.ops-link-sections){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead__actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr)}html body.ui-final.is-app #main-content .ga-ops-crystal .ops-lead__actions .btn{min-height:44px;white-space:normal}html body.ui-final.is-app #main-content .ga-ops-crystal .ga-ops-center-metrics{gap:8px}html body.ui-final.is-app #main-content .ga-ops-crystal .kpi-exec{padding:10px;min-height:96px}html body.ui-final.is-app #main-content .ga-ops-crystal .ga-panel-body{padding:10px}html body.ui-final.is-app #main-content .ga-ops-crystal .ga-queue-item{gap:6px}html body.ui-final.is-app #main-content .ga-ops-crystal .ops-center-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){html body.ui-final.is-app #main-content .ga-ops-crystal .kpi-exec{flex-direction:column;align-items:start}}
+@media(prefers-reduced-motion:reduce){html body.ui-final.is-app #main-content .ga-ops-crystal *{transition:none!important;animation:none!important}}
+@media(forced-colors:active){html body.ui-final.is-app #main-content .ga-ops-crystal :is(.ops-lead,.kpi-exec,.ga-panel,.ga-ops-liabilities,.ops-ads-treasury){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}html body.ui-final.is-app #main-content .ga-ops-crystal .ga-ops-liabilities :is(strong,small,span){color:CanvasText!important}}
