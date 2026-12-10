@@ -1,9 +1,10 @@
 {% extends "app_shell.html" %}
-{% load core_filters %}
+{% load static core_filters %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-rates-crystal.css' %}?v=1">{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block page_title %}نرخ گرام{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ga-rate-workspace ops-rates-page">
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ga-rate-workspace ops-rates-page ga-ops-rates-crystal">
 <header class="dash-header ui-page-heading dash-header--luxe dash-header--editorial ga-page-head">
   <div class="dash-header__main">
     <div class="dash-header__title-row">
@@ -11,11 +12,12 @@
       <span class="ga-page-heading-icon ga-page-heading-icon--gram" aria-hidden="true">{% include "includes/gram_icon.html" with size="md" decorative=1 %}</span>
       <h1>نرخ گرام</h1>
     </div>
-    <p class="page-sub">شفافیت مبنای نرخ‌گذاری و کنترل تغییرات دستی</p>
+    <p class="page-sub">نرخ بازار، مبنای قیمت مشتری و تنظیمات مالی را جداگانه بررسی کنید.</p>
   </div>
 </header>
 {% include "operations/includes/atlas_ops_nav.html" with section_group="finance" %}
-<div class="ops-context-strip"><div><strong>{% if live_rate %}{% if live_rate.is_fresh %}نرخ جاری به‌روز است{% else %}نرخ جاری نیازمند بازبینی است{% endif %}{% else %}نرخ فعلی در دسترس نیست{% endif %}</strong><span>تغییر نرخ مستقیماً بر محاسبات بعدی اثر می‌گذارد.</span></div><a href="{% url 'operations:overview' %}">مرکز عملیات</a></div>
+<div class="ops-context-strip"><div><strong>{% if live_rate %}{% if live_rate.is_fresh %}نرخ بازار به‌روز است{% else %}نرخ بازار نیازمند بازبینی است{% endif %}{% else %}نرخ بازار در دسترس نیست{% endif %}</strong><span>تغییر نرخ مستقیماً بر محاسبات بعدی اثر می‌گذارد.</span></div><a href="{% url 'operations:overview' %}">مرکز عملیات</a></div>
+<section class="ops-rate-effective" aria-label="مبنای نرخ مشتری"><div class="ops-rate-effective__primary"><span>مبنای نرخ مشتری (ریال / گرام)</span><strong>{% if manual_rate %}<bdi>{{ manual_rate.irr_per_ton|format_count }}</bdi>{% elif live_rate and live_rate.is_fresh and customer_ask_irr %}<bdi>{{ customer_ask_irr|format_count }}</bdi>{% else %}—{% endif %}</strong><small>{% if manual_rate %}نرخ دستی فعال؛ افزایش نرخ نوبیتکس اعمال نمی‌شود.{% elif live_rate and live_rate.is_fresh and customer_ask_irr %}بر اساس نرخ فروش نوبیتکس و درصد افزایش ثبت‌شده{% else %}نرخ معتبر فعلی در دسترس نیست.{% endif %}</small></div><div class="ops-rate-effective__details"><div><span>افزایش نرخ نوبیتکس</span><strong>{{ markup_percent|persian_digits }}٪</strong></div><div><span>کارمزد پلتفرم</span><strong>{{ fee_percent|persian_digits }}٪</strong></div><div><span>بافر نوسان</span><strong>{{ buffer_percent|persian_digits }}٪</strong></div><p>مبنای نرخ با مبلغ نهایی سفارش یکسان نیست.</p></div></section>
 {% if live_rate %}
 <div class="kpi-exec-grid kpi-exec-grid--5 ui-ops-kpis ops-rate-metrics">
   <article class="kpi-exec">
@@ -35,7 +37,7 @@
   <article class="kpi-exec kpi-exec--focus">
     <span class="kpi-exec__icon kpi-exec__icon--gram">{% include "includes/gram_icon.html" with size="md" decorative=1 %}</span>
     <div class="kpi-exec__body">
-      <span class="kpi-exec__label">تومان به ازای هر گرام</span>
+      <span class="kpi-exec__label">نرخ بازار (تومان / گرام)</span>
       <span class="kpi-exec__value"><bdi class="ops-rate-number" dir="ltr">{{ live_rate.irr_per_ton|irr_to_toman|format_count }}</bdi></span>
     </div>
   </article>
@@ -68,7 +70,7 @@
     <p class="muted" style="margin-top:1rem;font-size:.82rem">کارمزد پلتفرم: {{ fee_percent|persian_digits }}٪ · بافر نوسان: {{ buffer_percent|persian_digits }}٪</p>
     {% if live_rate %}<p class="muted" style="font-size:.82rem">آخرین دریافت: {{ live_rate.fetched_at|jalali_datetime }}</p>{% endif %}
   </div></section>
-  <section class="ga-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="settings" %}</span><div><h2>افزایش نرخ مشتری</h2><p>روی نرخ نوبیتکس اعمال می‌شود؛ کاربر آن را جدا نمی‌بیند</p></div></div></header><div class="ga-panel-body form-stack">
+  <section class="ga-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="settings" %}</span><div><h2>افزایش نرخ مشتری</h2><p>فقط روی نرخ نوبیتکس اعمال می‌شود؛ نرخ دستی مستثنا است.</p></div></div></header><div class="ga-panel-body form-stack">
     <form method="post" class="form-stack">{% csrf_token %}<input type="hidden" name="action" value="save_markup">
       <div class="field">
         <label for="markup-percent">درصد افزایش روی نرخ نوبیتکس</label>
@@ -76,9 +78,9 @@
         <small class="field-help">پیش‌فرض ۰٪. مثلاً ۵ یعنی نرخ مشتری ۵٪ بالاتر از پیشنهاد فروش نوبیتکس است.</small>
       </div>
       {% if live_rate and customer_ask_irr %}
-      <p class="muted" style="font-size:.82rem;margin:0">نرخ خام نوبیتکس: <bdi dir="ltr">{{ live_rate.best_ask_irr|format_count }}</bdi> ریال · نرخ مشتری: <bdi dir="ltr">{{ customer_ask_irr|format_count }}</bdi> ریال</p>
+      <p class="muted" style="font-size:.82rem;margin:0">مقایسه بر مبنای آخرین نرخ بازار: <bdi dir="ltr">{{ live_rate.best_ask_irr|format_count }}</bdi> ریال · نرخ بازار پس از افزایش: <bdi dir="ltr">{{ customer_ask_irr|format_count }}</bdi> ریال</p>
       {% endif %}
-      <button class="btn btn-primary" type="submit">ذخیره درصد</button>
+      <button class="btn btn-primary" type="submit" data-confirm-title="تغییر درصد افزایش نرخ" data-confirm-message="این تنظیم بر قیمت‌گذاری بعدی مبتنی بر نرخ نوبیتکس اثر می‌گذارد. ادامه می‌دهید؟" data-confirm-label="ذخیره درصد" data-confirm-tone="primary" onclick="return window.tmadsConfirmReady || confirm('این تنظیم بر قیمت‌گذاری بعدی مبتنی بر نرخ نوبیتکس اثر می‌گذارد. ادامه می‌دهید؟');">ذخیره درصد</button>
     </form>
   </div></section>
   <section class="ga-panel ops-rate-manual"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="settings" %}</span><div><h2>نرخ دستی جایگزین</h2><p>اقدام حساس؛ نیازمند بررسی دلیل و مقدار</p></div></div></header><div class="ga-panel-body">
@@ -91,17 +93,17 @@
 </div>
 <section class="ga-panel ga-data-panel ops-rate-history"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="chart-no-axes-combined" %}</span><div><h2>تاریخچه نرخ</h2><p>سوابق زمان‌دار برای ممیزی و مقایسه تغییرات</p></div></div></header>
   <div class="table-wrap" tabindex="0" role="region" aria-label="تاریخچه نرخ گرام"><table class="data-table"><caption class="sr-only">تاریخچه نرخ گرام</caption>
-    <thead><tr><th scope="col">منبع</th><th scope="col">نرخ (ریال)</th><th scope="col">فعال</th><th scope="col">زمان</th></tr></thead>
+    <thead><tr><th scope="col">منبع</th><th scope="col">نرخ (ریال)</th><th scope="col">پرچم فعال</th><th scope="col">زمان ثبت</th><th scope="col">دلیل نرخ دستی</th></tr></thead>
     <tbody>
     {% for r in rates %}
     <tr>
       <td>{{ r.source|rate_source_fa }}</td>
       <td class="tabnums">{% if r.details.irr_per_ton %}{{ r.details.irr_per_ton|format_count }}{% else %}—{% endif %}</td>
       <td>{% if r.is_active %}بله{% else %}—{% endif %}</td>
-      <td><time datetime="{{ r.created_at|date:'c' }}">{{ r.created_at|jalali_datetime }}</time></td>
+      <td><time datetime="{{ r.created_at|date:'c' }}">{{ r.created_at|jalali_datetime }}</time></td><td>{% if r.source == "manual" %}{{ r.details.manual_reason|default:"—" }}{% else %}—{% endif %}</td>
     </tr>
     {% empty %}
-    <tr><td colspan="4"><div class="empty-state card-pad" style="border:none;background:transparent;text-align:center"><p class="muted" style="margin:0">هنوز نرخی ثبت نشده است.</p></div></td></tr>
+    <tr><td colspan="5"><div class="empty-state card-pad" style="border:none;background:transparent;text-align:center"><p class="muted" style="margin:0">هنوز نرخی ثبت نشده است.</p></div></td></tr>
     {% endfor %}
     </tbody>
   </table></div>

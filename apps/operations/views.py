@@ -255,7 +255,7 @@ def exchange_rates(request):
         active_gram_markup_percent,
         apply_gram_markup_amount,
     )
-    from apps.finance.services.ton_exchange_rate import fetch_live_snapshot, get_cached_snapshot
+    from apps.finance.services.ton_exchange_rate import fetch_live_snapshot, get_cached_snapshot, resolve_manual_snapshot
 
     rates = ExchangeRate.objects.order_by("-created_at")[:30]
     live = get_cached_snapshot(allow_stale_display=True)
@@ -323,6 +323,7 @@ def exchange_rates(request):
     customer_ask = None
     if live and live.best_ask_irr is not None:
         customer_ask = apply_gram_markup_amount(live.best_ask_irr, percent=markup_percent)
+    manual_rate = resolve_manual_snapshot()
     return render(
         request,
         "operations/exchange_rates.html",
@@ -333,6 +334,7 @@ def exchange_rates(request):
             "buffer_percent": settings.TON_PRICING_RISK_BUFFER_PERCENT,
             "markup_percent": markup_percent,
             "customer_ask_irr": customer_ask,
+            "manual_rate": manual_rate,
         },
     )
 

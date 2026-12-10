@@ -1188,3 +1188,17 @@ test('Management crystal phase 9: refund filters retain search and empty state',
   expect(await page.locator('.ga-ops-refunds-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('Management crystal phase 10: rate center separates effective pricing from market',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/exchange-rates/')).status()).toBe(200);
+  await expect(page.locator('.ga-ops-rates-crystal')).toBeVisible();
+  await expect(page.locator('.ops-rate-effective')).toBeVisible();
+  await expect(page.locator('#markup-percent')).toHaveAttribute('max','100');
+  await expect(page.locator('#manual-rate')).toHaveAttribute('min','1');
+  expect(await page.locator('.ga-ops-rates-crystal').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});

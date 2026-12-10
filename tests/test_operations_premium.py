@@ -253,3 +253,27 @@ def test_crystal_refunds_empty_filters_and_staff_boundary(client, platform_admin
     assert html.count('id="ops-refund-query"') == 1
     assert "درخواستی با این فیلتر یافت نشد" in html
     assert 'name="refund_id"' not in html
+
+
+@pytest.mark.django_db
+def test_crystal_exchange_rates_manual_priority_is_displayed(client, platform_admin, customer_user, monkeypatch):
+    from types import SimpleNamespace
+    from decimal import Decimal
+    from apps.finance.services import ton_exchange_rate
+    market = SimpleNamespace(best_ask_irr=Decimal("100000"), best_bid_irr=Decimal("99000"),
+                             irr_per_ton=100000, source="nobitex", is_fresh=True, fetched_at=timezone.now())
+    manual = SimpleNamespace(irr_per_ton=123456)
+    monkeypatch.setattr(ton_exchange_rate, "get_cached_snapshot", lambda **kwargs: market)
+    monkeypatch.setattr(ton_exchange_rate, "resolve_manual_snapshot", lambda: manual)
+    url = reverse("operations:exchange_rates")
+    client.force_login(customer_user)
+    assert client.get(url).status_code == 403
+    client.force_login(platform_admin)
+    response = client.get(url)
+    assert response.status_code == 200
+    assert response.context["manual_rate"] is manual
+    html = response.content.decode()
+    assert "ga-ops-rates-crystal" in html
+    assert "نرخ دستی فعال؛ افزایش نرخ نوبیتکس اعمال نمی‌شود." in html
+    assert 'name="action" value="manual"' in html
+    assert 'name="action" value="save_markup"' in html

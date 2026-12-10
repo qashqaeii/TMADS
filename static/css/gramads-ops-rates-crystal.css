@@ -1,0 +1,36 @@
+/* Management phase 10: exchange rate center. */
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal{--ops-ink:#132842;--ops-muted:#435971;--ops-line:#dbe5f0;gap:14px;min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .dash-header{padding:clamp(16px,2.4vw,26px)!important;border:1px solid #d5e4f4;border-radius:20px;background:radial-gradient(ellipse at 12% 0%,#d1e5fc,transparent 58%),linear-gradient(145deg,#fff,#edf5ff)!important;box-shadow:inset 0 1px 0 #fff!important}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .dash-header h1{color:#132842;font-size:clamp(1.45rem,2.4vw,1.95rem)}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ga-atlas-ops-nav{background:#fff!important;box-shadow:none!important;flex-wrap:wrap}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-context-strip{background:#f2f7fd;border:1px solid #d5e4f4;border-radius:12px;padding:12px 14px}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-effective{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-effective__primary{display:grid;gap:8px;padding:20px;background:linear-gradient(140deg,#102b53,#1a467b);border-radius:16px;color:#dbeaff;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-effective__primary strong{color:white;font-size:clamp(1.6rem,3vw,2.4rem);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-effective__primary small{color:#dbeaff;line-height:1.8}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-effective__details{display:grid;gap:8px;padding:16px;border:1px solid #dbe5f0;border-radius:16px;background:#fff;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-effective__details>div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e3eaf3;padding-bottom:7px;color:#435971;font-size:.82rem}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-effective__details strong{color:#132842}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-effective__details p{margin:0;color:#435971;font-size:.75rem}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-metrics .kpi-exec{background:linear-gradient(145deg,#fff,#f3f8fe)!important;border:1px solid #dbe5f0;box-shadow:none!important;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-metrics .kpi-exec--focus{background:#e8f1ff!important;border-color:#a6c4eb}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-metrics .kpi-exec__label{color:#435971}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-metrics :is(.kpi-exec__value,.kpi-exec__unit){color:#132842}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-panels{min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ga-panel{background:white!important;border:1px solid #dbe5f0;border-radius:16px;box-shadow:none!important;min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ga-panel-head{padding:15px 16px;background:white!important;border-color:#e3eaf3;flex-wrap:wrap}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ga-panel-head h2{color:#132842;font-size:1.04rem}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ga-panel-body{padding:16px;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .form-stack,html body.ui-final.is-app #main-content .ga-ops-rates-crystal .field{min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal input:not([type=hidden]){width:100%;min-height:46px;border:1px solid #c9d8e9;background:#f8fbff;border-radius:11px}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .btn{min-height:44px;border-radius:11px;white-space:normal}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-manual{border-color:#e8d2a4}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-manual .ops-review-note{background:#fffbf2;border-color:#e8d2a4}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-history .table-wrap{width:100%;min-inline-size:0;max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-history .data-table th{background:#edf4fc;color:#435971}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-history .data-table td{overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-rates-crystal :is(a,button,input,.table-wrap):focus-visible{outline:2px solid #1259b6;outline-offset:3px}
+@media(max-width:800px){html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ops-rate-effective{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:530px){html body.ui-final.is-app #main-content .ga-ops-rates-crystal .ga-panel-body{padding:12px}html body.ui-final.is-app #main-content .ga-ops-rates-crystal input:not([type=hidden]){font-size:16px}}
+@media(prefers-reduced-motion:reduce){html body.ui-final.is-app #main-content .ga-ops-rates-crystal *{transition:none!important;animation:none!important}}
