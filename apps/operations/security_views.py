@@ -46,7 +46,7 @@ def security_center(request):
         ("کوکی CSRF امن", settings.CSRF_COOKIE_SECURE),
         ("هدایت HTTPS در Django", settings.SECURE_SSL_REDIRECT),
         ("HSTS حداقل یک سال", settings.SECURE_HSTS_SECONDS >= 31536000),
-        ("محدودیت میزبان‌های مجاز", bool(settings.ALLOWED_HOSTS) and "*" not in settings.ALLOWED_HOSTS),
+        ("محدودیت میزبان‌های مجاز", bool(settings.ALLOWED_HOSTS) and not any("*" in host for host in settings.ALLOWED_HOSTS)),
     ]
     events = AuditLog.objects.filter(actor__isnull=False).filter(
         Q(actor__role__in=[User.Role.ADMIN, User.Role.SUPERADMIN]) | Q(actor__is_superuser=True)
@@ -54,5 +54,5 @@ def security_center(request):
     return render(request, "operations/security_center.html", {
         "summary": summary, "page_obj": Paginator(accounts, 25).get_page(request.GET.get("page")),
         "query": query, "scope": scope, "roles": roles, "checks": checks,
-        "events": events[:10], "recent_count": events.filter(created_at__gte=timezone.now()-timedelta(days=7)).count(),
+        "events": events[:10], "review_count": sum(not valid for _, valid in checks), "recent_count": events.filter(created_at__gte=timezone.now()-timedelta(days=7)).count(),
     })

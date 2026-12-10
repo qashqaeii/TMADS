@@ -19,3 +19,9 @@ html body.ui-final.is-app #main-content .ga-security-center :is(.security-note,s
 html body.ui-final.is-app #main-content .ga-security-center .security-pager{display:flex;justify-content:center;gap:16px;margin-top:12px}
 @media(max-width:1000px){html body.ui-final.is-app #main-content .ga-security-center .security-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){html body.ui-final.is-app #main-content .ga-security-center .security-split{grid-template-columns:minmax(0,1fr)}}
+
+html body.ui-final.is-app #main-content .ga-security-center .security-summary a[aria-current=page]{background:#edf4fc;color:#1259b6}
+html body.ui-final.is-app #main-content .ga-security-center .security-summary a:focus-visible{outline:2px solid #1259b6;outline-offset:-3px}
+html body.ui-final.is-app #main-content .ga-security-center .security-filter .btn{min-height:44px}
+@media(max-width:1000px){html body.ui-final.is-app #main-content .ga-security-center .security-summary a:nth-child(3){border-inline-start:0}html body.ui-final.is-app #main-content .ga-security-center .security-summary a:nth-child(n+3){border-block-start:1px solid #e3eaf3}}
+@media(max-width:420px){html body.ui-final.is-app #main-content .ga-security-center .security-summary a{padding:10px;overflow-wrap:anywhere}}

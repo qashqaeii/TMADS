@@ -24,3 +24,15 @@ def test_security_center_effective_roles_and_private_read_only(client, customer_
     assert client.post(url, {"role":"superadmin"}).status_code == 405
     manager.refresh_from_db()
     assert manager.role == User.Role.ADMIN
+
+
+@pytest.mark.django_db
+def test_security_checks_and_search_preserved(client, settings):
+    manager = User.objects.create_user(username="security_check_manager", role=User.Role.ADMIN)
+    settings.ALLOWED_HOSTS = ["testserver", "*"]
+    client.force_login(manager)
+    response = client.get(reverse("operations:security_center"), {"scope":"manager", "q":"security_check"})
+    assert response.status_code == 200
+    assert dict(response.context["checks"])["محدودیت میزبان‌های مجاز"] is False
+    assert response.context["review_count"] >= 1
+    assert "scope=manager&amp;q=security_check" in response.content.decode()
