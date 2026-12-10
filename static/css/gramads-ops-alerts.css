@@ -1,0 +1,18 @@
+/* Minimal actionable alert list: restrained severity, no decorative cards. */
+html body.ui-final.is-app #main-content .ga-alert-center{gap:14px;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-alert-center>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-filters{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;border-bottom:1px solid #dbe5f0}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-filters a{display:flex;align-items:center;min-height:44px;padding:8px 12px;color:#435971;border-radius:8px;text-decoration:none}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-filters a[aria-current=page]{background:#e8f1ff;color:#1259b6;font-weight:700}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #e3eaf3;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-row:last-child{border-bottom:0}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-row>div{min-inline-size:0;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-row h3{font-size:.95rem;color:#132842;margin:4px 0}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-row p{font-size:.8rem;color:#435971;margin:4px 0;line-height:1.8}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-level{font-size:.72rem;color:#94671d}
+html body.ui-final.is-app #main-content .ga-alert-center [data-severity=critical] .alert-level{color:#a43d47;font-weight:700}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-action{display:flex;align-items:center;gap:12px;flex-shrink:0}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-action strong{font-size:1.3rem;color:#132842}
+html body.ui-final.is-app #main-content .ga-alert-center .alert-action .btn{min-height:44px}
+html body.ui-final.is-app #main-content .ga-alert-center :is(.alert-footnote,.alert-row small,.alert-empty){font-size:.78rem;color:#435971;line-height:1.9}
+@media(max-width:560px){html body.ui-final.is-app #main-content .ga-alert-center .alert-row{align-items:start;flex-wrap:wrap}html body.ui-final.is-app #main-content .ga-alert-center .alert-action{width:100%;justify-content:space-between}}

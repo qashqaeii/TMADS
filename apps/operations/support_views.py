@@ -1,4 +1,5 @@
 """Manager-only support inbox and conversation actions."""
+from datetime import timedelta
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -30,9 +31,9 @@ def inbox(request):
         high=Count("pk", filter=Q(status__in=OPEN, priority=SupportTicket.Priority.HIGH)),
         resolved=Count("pk", filter=Q(status=SupportTicket.Status.RESOLVED)))
     queue = request.GET.get("queue", "waiting")
-    if queue not in {"waiting", "open", "high", "resolved", "all"}:
+    if queue not in {"waiting", "overdue", "open", "high", "resolved", "all"}:
         queue = "waiting"
-    filters = {"waiting": waiting, "open": Q(status__in=OPEN),
+    filters = {"waiting": waiting, "overdue": waiting & Q(last_message_at__lte=timezone.now()-timedelta(hours=24)), "open": Q(status__in=OPEN),
                "high": Q(status__in=OPEN, priority=SupportTicket.Priority.HIGH),
                "resolved": Q(status=SupportTicket.Status.RESOLVED), "all": Q()}
     rows = rows.filter(filters[queue])

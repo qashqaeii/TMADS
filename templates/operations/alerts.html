@@ -1,0 +1,12 @@
+{% extends "app_shell.html" %}
+{% load static core_filters %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-alerts.css' %}?v=1">{% endblock %}
+{% block page_title %}هشدارهای مدیریت{% endblock %}
+{% block content %}
+<div class="app-stack operations-page ga-ops-premium ga-alert-center">
+{% include "includes/dash_header.html" with page_icon="bell" title="هشدارهای مدیریت" subtitle="موارد نیازمند بررسی و مسیر مستقیم رسیدگی" %}
+<section class="ga-panel"><header class="ga-panel-head"><div><h2>{{ total|format_count }} نوع هشدار فعال · {{ critical|format_count }} فوری</h2><p>آخرین بررسی: {{ checked_at|jalali_datetime }} · بر اساس داده‌های ثبت‌شده</p></div><a class="btn btn-ghost" href="?group={{ group|urlencode }}">به‌روزرسانی</a></header>
+<nav class="alert-filters" aria-label="دسته هشدار">{% for value,label in groups %}<a href="?group={{ value }}" {% if group == value %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<div class="ga-panel-body alert-list">{% for row in alerts %}<article class="alert-row" data-alert="{{ row.key }}" data-severity="{{ row.severity }}"><div><span class="alert-level">{% if row.severity == "critical" %}فوری{% else %}نیازمند بررسی{% endif %}</span><h3>{{ row.title }}</h3><p>{{ row.note }}</p>{% if row.since %}<small>قدیمی‌ترین تغییر یا زمان بررسی ثبت‌شده: {{ row.since|jalali_datetime }}</small>{% endif %}</div><div class="alert-action"><strong>{{ row.count|format_count }}</strong><a class="btn btn-ghost" href="{{ row.url }}">بررسی</a></div></article>{% empty %}<p class="alert-empty">در این دسته هشدار فعالی بر اساس کنترل‌های موجود ثبت نشده است.</p>{% endfor %}</div>
+</section><p class="alert-footnote">هشدارها هنگام باز کردن صفحه محاسبه می‌شوند؛ شمارنده بالای صفحه تعداد انواع هشدار است، نه تعداد مشتریان یکتا. آستانه‌های ۲۴ و ۴۸ ساعت معیار اولیه داخلی هستند. این صفحه پایش لحظه‌ای یا تضمین سلامت کامل نیست و هیچ پیامک، اقدام مالی یا درخواست خارجی ایجاد نمی‌کند.</p>
+</div>{% endblock %}

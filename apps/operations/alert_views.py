@@ -1,0 +1,92 @@
+"""Computed management alerts; no messages, external calls or financial writes."""
+from datetime import timedelta
+from django.contrib.auth.decorators import login_required
+from django.db.models import Count, Min, OuterRef, Subquery
+from django.shortcuts import render
+from django.urls import reverse
+from django.utils import timezone
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET
+from apps.accounts.permissions import staff_ops_required
+from apps.campaigns.models import Campaign, RemoteAdOperation
+from apps.finance.models import AccountFundingTransfer, RefundRequest
+from apps.finance.services.ton_exchange_rate import get_cached_snapshot, resolve_manual_snapshot
+from apps.notifications.models import SmsOutbox
+from apps.support.models import SupportTicket, SupportMessage
+from apps.telegram_ads.models import RelatedAccountRequest, APIRequestLog
+from .reconciliation_queries import reconciliation_flags
+
+
+def collect_alerts(now=None):
+    now = now or timezone.now()
+    rows = []
+
+    def add(key, title, group, severity, count, route, query="", note="", since=None):
+        if count:
+            rows.append(dict(key=key, title=title, group=group, severity=severity, count=count,
+                             url=reverse("operations:"+route)+query, note=note, since=since))
+
+    def queue(key, title, group, severity, qs, route, query, note):
+        result = qs.aggregate(count=Count("pk"), oldest=Min("updated_at"))
+        add(key, title, group, severity, result["count"], route, query, note, result["oldest"])
+
+    wallet_flags, payment_flags = reconciliation_flags()
+    add("wallet", "اختلاف احتمالی مانده کیف پول", "finance", "critical", wallet_flags.count(),
+        "financial_center", "?tab=wallet_flags#financial-records", "مانده فعلی را با آخرین سند بررسی کنید؛ اصلاح خودکار انجام نمی‌شود.")
+    add("payment", "شارژ تأییدشده بدون سند منطبق", "finance", "critical", payment_flags.count(),
+        "financial_center", "?tab=payment_flags#financial-records", "مالک، مبلغ و شناسه سند واریز را تطبیق دهید.")
+    for key, title, model, route, group in [
+        ("funding", "انتقال اعتبار نامطمئن", AccountFundingTransfer, "funding_transfers", "finance"),
+        ("remote", "عملیات تبلیغ نامطمئن", RemoteAdOperation, "remote_operations", "operations"),
+        ("account", "ایجاد حساب نامطمئن", RelatedAccountRequest, "related_accounts", "operations"),
+    ]:
+        queue(key, title, group, "critical", model.objects.filter(status=model.Status.UNCERTAIN),
+              route, "?status=uncertain", "ابتدا نتیجه عملیات را تطبیق دهید؛ اجرای دوباره توصیه نمی‌شود.")
+    cutoff = now-timedelta(hours=24)
+    queue("campaign", "کمپین معطل بررسی", "operations", "attention",
+          Campaign.objects.filter(status=Campaign.Status.PENDING_REVIEW, updated_at__lte=cutoff),
+          "campaigns", "?status=pending_review", "حداقل ۲۴ ساعت از آخرین تغییر گذشته؛ صف کامل بررسی باز می‌شود.")
+    for status in (RefundRequest.Status.OPEN, RefundRequest.Status.REVIEW):
+        queue("refund_"+status, "بازپرداخت معطل ("+status.label+")", "finance", "attention",
+              RefundRequest.objects.filter(status=status, updated_at__lte=now-timedelta(hours=48)),
+              "refunds", "?status="+status, "حداقل ۴۸ ساعت بدون تغییر؛ صف همان وضعیت باز می‌شود.")
+    latest = SupportMessage.objects.filter(ticket_id=OuterRef("pk")).order_by("-created_at", "-pk")
+    overdue = SupportTicket.objects.filter(status__in=[SupportTicket.Status.OPEN, SupportTicket.Status.IN_PROGRESS]).annotate(
+        last_staff=Subquery(latest.values("is_staff")[:1]), last_message_at=Subquery(latest.values("created_at")[:1])
+    ).filter(last_staff=False, last_message_at__lte=cutoff)
+    add("support", "تیکت منتظر پاسخ بیش از ۲۴ ساعت", "support", "attention", overdue.count(),
+        "support_inbox", "?queue=overdue", "به گفتگوهای منتظر پاسخ رسیدگی کنید.")
+    queue("sms", "پیامک با نتیجه نامشخص", "services", "attention",
+          SmsOutbox.objects.filter(status=SmsOutbox.Status.UNKNOWN), "sms", "?status=unknown",
+          "نتیجه ارسال نامشخص است؛ ارسال مجدد خودکار انجام نمی‌شود.")
+    last = APIRequestLog.objects.filter(operation="get_account").order_by("-created_at", "-pk").first()
+    if last is None or last.created_at <= cutoff:
+        add("api_unknown", "بررسی تازه حساب تلگرام ثبت نشده", "services", "attention", 1,
+            "api_status", note="آخرین استعلام ثبت نشده یا بیش از ۲۴ ساعت گذشته است؛ این نشانه قطع اتصال نیست.",
+            since=last.created_at if last else None)
+    elif not last.success:
+        add("api_failed", "آخرین استعلام ثبت‌شده حساب ناموفق", "services", "attention", 1,
+            "api_status", note="آخرین درخواست get_account ناموفق بوده؛ برای بررسی اتصال فعلی به سلامت API بروید.", since=last.created_at)
+    if not resolve_manual_snapshot():
+        rate = get_cached_snapshot(allow_stale=False)
+        if not rate or not rate.is_fresh:
+            add("rate", "نرخ معتبر قیمت‌گذاری در داده محلی موجود نیست", "services", "attention", 1,
+                "exchange_rates", note="نرخ دستی فعال یا نرخ تازه ذخیره‌شده یافت نشد؛ وضعیت منبع نرخ را بررسی کنید.")
+    return sorted(rows, key=lambda row: (row["severity"] != "critical", row["group"], row["key"]))
+
+
+@never_cache
+@login_required
+@staff_ops_required
+@require_GET
+def alerts(request):
+    now = timezone.now()
+    rows = collect_alerts(now)
+    group = request.GET.get("group", "")
+    groups = [("", "همه"), ("finance", "مالی"), ("operations", "عملیات"), ("support", "پشتیبانی"), ("services", "سرویس‌ها")]
+    if group not in dict(groups):
+        group = ""
+    return render(request, "operations/alerts.html", dict(
+        alerts=[row for row in rows if not group or row["group"] == group],
+        groups=groups, group=group, checked_at=now,
+        critical=sum(row["severity"] == "critical" for row in rows), total=len(rows)))
