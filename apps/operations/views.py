@@ -82,33 +82,55 @@ def _telegram_ads_treasury():
     return snapshot
 
 
+@never_cache
 @login_required
 @staff_ops_required
 def overview(request):
-    return render(
-        request,
-        "operations/overview.html",
-        {
-            "today": timezone.localdate(),
-            "remote_pending": RemoteAdOperation.objects.filter(status=RemoteAdOperation.Status.PENDING).count(),
-            "customer_count": CustomerProfile.objects.count(),
-            "order_count": AdvertisingOrder.objects.count(),
-            "pending_campaigns": Campaign.objects.filter(
-                status=Campaign.Status.PENDING_REVIEW,
-            ).count(),
-            "open_refunds": RefundRequest.objects.filter(
-                status__in=[RefundRequest.Status.OPEN, RefundRequest.Status.REVIEW],
-            ).count(),
-            "uncertain_funding": AccountFundingTransfer.objects.filter(
-                status=AccountFundingTransfer.Status.UNCERTAIN,
-            ).count(),
-            "wallet_liabilities": Wallet.objects.aggregate(
-                available=Sum("available_irr"),
-                reserved=Sum("reserved_irr"),
-            ),
-            "ads_treasury": _telegram_ads_treasury(),
-        },
-    )
+    from django.db.models import Count, Min
+    from django.urls import reverse
+    from apps.telegram_ads.models import RelatedAccountRequest
+    from apps.notifications.models import SmsOutbox
+
+    # Each queue is counted separately: a case can have more than one task.
+    specs = [
+        ("funding", "انتقال اعتبار نامطمئن", AccountFundingTransfer, AccountFundingTransfer.Status.UNCERTAIN, "funding_transfers", "critical", "repeat"),
+        ("remote_uncertain", "عملیات تبلیغ نامطمئن", RemoteAdOperation, RemoteAdOperation.Status.UNCERTAIN, "remote_operations", "critical", "alert-triangle"),
+        ("account_uncertain", "ایجاد حساب نامطمئن", RelatedAccountRequest, RelatedAccountRequest.Status.UNCERTAIN, "related_accounts", "critical", "building-2"),
+        ("campaign", "کمپین در انتظار بررسی", Campaign, Campaign.Status.PENDING_REVIEW, "campaigns", "review", "megaphone"),
+        ("refund_open", "بازپرداخت باز", RefundRequest, RefundRequest.Status.OPEN, "refunds", "review", "wallet"),
+        ("refund_review", "بازپرداخت در حال بررسی", RefundRequest, RefundRequest.Status.REVIEW, "refunds", "review", "wallet"),
+        ("remote", "درخواست تغییر تبلیغ", RemoteAdOperation, RemoteAdOperation.Status.PENDING, "remote_operations", "review", "settings"),
+        ("account", "درخواست ایجاد حساب", RelatedAccountRequest, RelatedAccountRequest.Status.PENDING, "related_accounts", "review", "building-2"),
+    ]
+    queues = []
+    counts = {}
+    for key, label, model, status, route, priority, icon in specs:
+        result = model.objects.filter(status=status).aggregate(count=Count("pk"), oldest=Min("updated_at"))
+        counts[key] = result["count"]
+        queues.append(dict(key=key, label=label, priority=priority, icon=icon,
+                           count=result["count"], oldest=result["oldest"],
+                           url=reverse("operations:" + route) + "?status=" + status))
+    queues.sort(key=lambda row: (not bool(row["count"]), row["priority"] != "critical"))
+    today = timezone.localdate()
+    treasury = _telegram_ads_treasury()
+    sms_unknown = SmsOutbox.objects.filter(status=SmsOutbox.Status.UNKNOWN).count()
+    return render(request, "operations/overview.html", {
+        "today": today,
+        "customer_count": CustomerProfile.objects.filter(user__role="customer", user__is_superuser=False).count(),
+        "order_count": AdvertisingOrder.objects.count(),
+        "today_orders": AdvertisingOrder.objects.filter(created_at__date=today).count(),
+        "pending_campaigns": counts["campaign"],
+        "remote_pending": counts["remote"],
+        "open_refunds": counts["refund_open"] + counts["refund_review"],
+        "uncertain_funding": counts["funding"],
+        "queues": queues,
+        "queue_total": sum(counts.values()),
+        "critical_total": sum(row["count"] for row in queues if row["priority"] == "critical"),
+        "sms_unknown": sms_unknown,
+        "wallet_liabilities": Wallet.objects.aggregate(available=Sum("available_irr"), reserved=Sum("reserved_irr")),
+        "ads_treasury": treasury,
+        "recent_events": AuditLog.objects.select_related("actor").order_by("-created_at", "-pk")[:5],
+    })
 
 
 @login_required

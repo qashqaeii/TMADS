@@ -1,6 +1,6 @@
 {% extends "app_shell.html" %}
 {% load static core_filters ton_display %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-center-crystal.css' %}?v=1">{% endblock %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-center-crystal.css' %}?v=2">{% endblock %}
 {% block page_title %}مرکز عملیات{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
@@ -8,55 +8,29 @@
   <section class="ops-lead" aria-label="نمای عملیات پلتفرم">
     <div class="ops-lead__content">
       <span class="ops-lead__eyebrow">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %} مدیریت پلتفرم</span>
-      <h1>مرکز عملیات</h1>
-      <p>صف تصمیم‌ها، تعهدات مالی و سلامت سرویس‌ها؛ همه در یک نمای مدیریتی.</p>
-      <div class="ops-lead__meta"><span>امروز: {{ today|jalali_date }}</span><span>نمای تجمیعی وضعیت سامانه</span></div>
+      <h1>میز کار مدیریت</h1>
+      <p>اولویت‌های رسیدگی، وضعیت مالی و سلامت سرویس‌ها در یک نگاه.</p>
+      <div class="ops-lead__meta"><span>امروز: {{ today|jalali_date }}</span><span>اطلاعات در زمان بارگذاری صفحه</span></div>
     </div>
     <div class="ops-lead__actions" aria-label="اقدام‌های سریع">
       <a class="btn btn-primary" href="{% url 'operations:campaigns' %}?status=pending_review">بررسی کمپین‌ها {% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
       <a class="btn btn-ghost" href="{% url 'operations:release_readiness' %}">آمادگی انتشار</a>
     </div>
   </section>
-  <nav class="ops-center-jump" aria-label="دسترسی سریع میز کار"><a href="#ops-metrics">وضعیت پلتفرم</a><a href="#ops-priorities">صف رسیدگی</a><a href="#ops-treasury">اعتبار مرکزی</a><a href="#ops-services">مدیریت و پایش</a></nav>
-  <div class="ops-section-heading" id="ops-metrics"><div><h2>وضعیت پلتفرم</h2><p>خلاصه مشتریان، سفارش‌ها و صف‌های بررسی</p></div></div>
-  <div class="kpi-exec-grid ui-ops-kpis ga-ops-center-metrics" role="region" aria-label="خلاصه عملیات">
-    <article class="kpi-exec">
-      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="users" %}</span>
-      <div class="kpi-exec__body">
-        <span class="kpi-exec__label">مشتری</span>
-        <span class="kpi-exec__value">{{ customer_count|format_count }}</span>
-      </div>
-    </article>
-    <article class="kpi-exec">
-      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="grid" %}</span>
-      <div class="kpi-exec__body">
-        <span class="kpi-exec__label">سفارش</span>
-        <span class="kpi-exec__value">{{ order_count|format_count }}</span>
-      </div>
-    </article>
-    <article class="kpi-exec kpi-exec--focus">
-      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="clock" %}</span>
-      <div class="kpi-exec__body">
-        <span class="kpi-exec__label">در انتظار تصمیم</span>
-        <span class="kpi-exec__value">{{ pending_campaigns|format_count }}</span>
-      </div>
-    </article>
-    <article class="kpi-exec">
-      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="repeat" %}</span>
-      <div class="kpi-exec__body">
-        <span class="kpi-exec__label">بازپرداخت باز</span>
-        <span class="kpi-exec__value">{{ open_refunds|format_count }}</span>
-      </div>
-    </article>
-  </div>
-
-  <div class="ops-section-heading" id="ops-priorities"><div><h2>صف‌های نیازمند رسیدگی</h2><p>پرونده‌های باز و درخواست‌های نیازمند تصمیم</p></div><span class="ops-section-heading__count">{{ pending_campaigns|add:open_refunds|add:remote_pending|add:uncertain_funding|format_count }} مورد در صف</span></div>
+  <nav class="ops-center-jump" aria-label="دسترسی سریع میز کار"><a href="#ops-priorities">صف رسیدگی</a><a href="#ops-metrics">وضعیت پلتفرم</a><a href="#ops-treasury">اعتبار مرکزی</a><a href="#ops-events">آخرین فعالیت‌ها</a><a href="#ops-services">مدیریت و پایش</a></nav>
+  <section class="ops-command-summary" aria-label="اولویت‌های امروز">
+    <div><span>کارهای نیازمند رسیدگی</span><strong>{{ queue_total|format_count }}</strong><small>تعداد وظایف، نه مشتریان یکتا</small></div>
+    <div data-critical="{{ critical_total }}"><span>نتایج نامطمئن مالی و عملیاتی</span><strong>{{ critical_total|format_count }}</strong><small>تطبیق قبل از اقدام مجدد</small></div>
+    <a href="{% url 'operations:api_status' %}"><span>دریافت اطلاعات حساب تلگرام</span><strong>{% if ads_treasury.ok %}موفق{% else %}ناموفق{% endif %}</strong><small>نتیجه درخواست فعلی</small></a>
+    <a href="{% url 'operations:sms' %}?status=unknown"><span>پیامک با نتیجه نامشخص</span><strong>{{ sms_unknown|format_count }}</strong><small>سوابق ثبت‌شده، نه تحویل قطعی</small></a>
+  </section>
+  <div class="ops-section-heading" id="ops-priorities"><div><h2>اولویت‌های رسیدگی</h2><p>موارد نامطمئن دارای کار باز، پیش از سایر درخواست‌ها نمایش داده می‌شوند.</p></div></div>
   <div class="ga-split ga-ops-priorities">
-    <section class="ga-panel"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="activity" %}</span><div><h2>صف رسیدگی</h2><p>اقدام‌های اصلی اپراتور</p></div></div></header><div class="ga-panel-body ga-ops-queue">
-      <a class="ga-queue-item" href="{% url 'operations:campaigns' %}?status=pending_review"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="megaphone" %}</span><div><strong>کمپین‌های در انتظار بررسی</strong><small>بررسی محتوای تبلیغ و شرایط سفارش</small></div><strong class="ga-queue-number">{{ pending_campaigns|format_count }}</strong>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
-      <a class="ga-queue-item" href="{% url 'operations:refunds' %}?status=open"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="refresh-cw" %}</span><div><strong>بازپرداخت‌های باز</strong><small>پیگیری درخواست‌های مالی مشتریان</small></div><strong class="ga-queue-number">{{ open_refunds|format_count }}</strong>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
-      <a class="ga-queue-item" href="{% url 'operations:remote_operations' %}?status=pending"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="settings" %}</span><div><strong>درخواست‌های اجرای تبلیغ</strong><small>تصمیم قبل از هر تغییر در تلگرام</small></div><strong class="ga-queue-number">{{ remote_pending|format_count }}</strong>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
-      <a class="ga-queue-item" href="{% url 'operations:funding_transfers' %}?status=uncertain"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="alert-triangle" %}</span><div><strong>انتقال‌های نامطمئن</strong><small>تطبیق اعتبار حساب‌های زیرمجموعه</small></div><strong class="ga-queue-number">{{ uncertain_funding|format_count }}</strong>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
+    <section class="ga-panel"><header class="ga-panel-head"><div><h2>صف کار مدیر</h2><p>انتخاب هر ردیف، فهرست دقیق همان وضعیت را باز می‌کند.</p></div></header>
+    <div class="ga-panel-body ga-ops-queue">
+    {% for row in queues %}
+      <a class="ga-queue-item ops-command-task" data-task="{{ row.key }}" data-priority="{{ row.priority }}" data-count="{{ row.count }}" href="{{ row.url }}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name=row.icon %}</span><div><strong>{{ row.label }}</strong>{% if row.oldest %}<small>قدیمی‌ترین آخرین تغییر: {{ row.oldest|jalali_datetime }}</small>{% else %}<small>موردی در صف نیست</small>{% endif %}</div><strong class="ga-queue-number">{{ row.count|format_count }}</strong>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
+    {% endfor %}
     </div></section>
     <section class="ga-feature ga-ops-liabilities" aria-label="تعهدات کیف پول مشتریان">
       <div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}</span><small>تعهدات کیف پول مشتریان</small></div>
@@ -71,6 +45,38 @@
       <small class="ops-liability-footnote">مقادیر بر اساس اطلاعات دفتر مالی سامانه نمایش داده می‌شوند.</small>
     </section>
   </div>
+  <div class="ops-section-heading" id="ops-metrics"><div><h2>وضعیت پلتفرم</h2><p>خلاصه مشتریان، سفارش‌ها و صف‌های بررسی</p></div></div>
+  <div class="kpi-exec-grid ui-ops-kpis ga-ops-center-metrics" role="region" aria-label="خلاصه عملیات">
+    <article class="kpi-exec">
+      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="users" %}</span>
+      <div class="kpi-exec__body">
+        <span class="kpi-exec__label">مشتری عادی</span>
+        <span class="kpi-exec__value">{{ customer_count|format_count }}</span>
+      </div>
+    </article>
+    <article class="kpi-exec">
+      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="grid" %}</span>
+      <div class="kpi-exec__body">
+        <span class="kpi-exec__label">کل سفارش‌ها</span>
+        <span class="kpi-exec__value">{{ order_count|format_count }}</span><small class="ops-today-note">{{ today_orders|format_count }} سفارش امروز</small>
+      </div>
+    </article>
+    <article class="kpi-exec kpi-exec--focus">
+      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="clock" %}</span>
+      <div class="kpi-exec__body">
+        <span class="kpi-exec__label">کمپین در انتظار بررسی</span>
+        <span class="kpi-exec__value">{{ pending_campaigns|format_count }}</span>
+      </div>
+    </article>
+    <article class="kpi-exec">
+      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="repeat" %}</span>
+      <div class="kpi-exec__body">
+        <span class="kpi-exec__label">بازپرداخت باز</span>
+        <span class="kpi-exec__value">{{ open_refunds|format_count }}</span>
+      </div>
+    </article>
+  </div>
+
   <div class="ops-section-heading" id="ops-treasury"><div><h2>اعتبار حساب مرکزی</h2><p>موجودی دریافتی از تلگرام و نرخ تبدیل معتبر</p></div></div>
   <section class="ops-ads-treasury" aria-label="موجودی تلگرام ادز">
     <div class="ops-ads-treasury__head">
@@ -130,6 +136,7 @@
     {% endif %}
   </section>
 
+  <section class="ga-panel ops-command-events" id="ops-events"><header class="ga-panel-head"><div><h2>آخرین فعالیت‌های ثبت‌شده</h2><p>پنج رویداد آخر ممیزی، بدون نمایش محتوای محرمانه</p></div><a class="btn btn-ghost" href="{% url 'operations:audit' %}">همه رویدادها</a></header><div class="ga-panel-body">{% for event in recent_events %}<div class="ops-command-event"><div><strong>{{ event.action }}</strong><small>{{ event.entity_type|default:"—" }} · {{ event.actor.username|default:"سامانه" }}</small></div><time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|jalali_datetime }}</time></div>{% empty %}<p class="muted">هنوز رویدادی ثبت نشده است.</p>{% endfor %}</div></section>
   <div class="ops-section-heading" id="ops-services"><div><h2>مدیریت و پایش</h2><p>دسترسی سریع به ابزارها و کنترل‌های مدیریتی</p></div></div>
   <div class="ga-split ops-link-sections">
     <nav class="ga-panel" aria-label="مدیریت تبلیغات"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="layout-grid" %}</span><div><h2>مدیریت سرویس</h2><p>حساب‌ها، گزارش و نرخ‌گذاری</p></div></div></header><div class="ga-panel-body ga-link-tiles"><a class="ga-link-tile" href="{% url 'operations:funding_transfers' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="repeat" %}</span><span>تطبیق انتقال اعتبار</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:telegram_account' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="chart-no-axes-combined" %}</span><span>گزارش حساب تلگرام</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:related_accounts' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" %}</span><span>حساب‌های زیرمجموعه</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:exchange_rates' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}</span><span>نرخ گرام (تون)</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:sms' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="message-square" %}</span><span>مدیریت پیامک</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a></div></nav>

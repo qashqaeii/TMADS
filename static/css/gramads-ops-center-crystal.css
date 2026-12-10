@@ -50,3 +50,20 @@ html body.ui-final.is-app #main-content .ga-ops-crystal :is(a,button):focus-visi
 @media(max-width:350px){html body.ui-final.is-app #main-content .ga-ops-crystal .kpi-exec{flex-direction:column;align-items:start}}
 @media(prefers-reduced-motion:reduce){html body.ui-final.is-app #main-content .ga-ops-crystal *{transition:none!important;animation:none!important}}
 @media(forced-colors:active){html body.ui-final.is-app #main-content .ga-ops-crystal :is(.ops-lead,.kpi-exec,.ga-panel,.ga-ops-liabilities,.ops-ads-treasury){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}html body.ui-final.is-app #main-content .ga-ops-crystal .ga-ops-liabilities :is(strong,small,span){color:CanvasText!important}}
+
+/* Decision-first command desk: restrained surfaces, no decorative widgets. */
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-summary>*{display:grid;align-content:start;gap:6px;padding:15px;min-inline-size:0;background:#fff;border:1px solid #dbe5f0;border-radius:12px;color:#132842;text-decoration:none}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-summary span,html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-summary small{color:#435971;font-size:.76rem;line-height:1.75;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-summary strong{font-size:clamp(1.2rem,2vw,1.8rem);line-height:1.45;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-summary [data-critical]:not([data-critical="0"]){border-inline-start:3px solid #b77927}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-task[data-priority=critical]:not([data-count="0"]){border-inline-start:3px solid #b77927;padding-inline-start:8px}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-task[data-count="0"] .ga-queue-number{background:transparent;color:#64748b}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ga-ops-priorities{align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-event{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #e3eaf3;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-event:last-child{border:0}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-event>div{display:grid;gap:3px;min-inline-size:0;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-event :is(small,time),html body.ui-final.is-app #main-content .ga-ops-crystal .ops-today-note{color:#435971;font-size:.73rem}
+@media(max-width:1100px){html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){html body.ui-final.is-app #main-content .ga-ops-crystal .ga-ops-priorities{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){html body.ui-final.is-app #main-content .ga-ops-crystal .ops-command-summary>*{padding:10px}}

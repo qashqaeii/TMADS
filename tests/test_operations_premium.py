@@ -357,3 +357,26 @@ def test_crystal_governance_keeps_release_fail_closed_and_audit_private(client, 
     assert audit.context["page_obj"].paginator.count == 1
     assert "qa-private-audit-payload" not in audit.content.decode()
     assert "no-store" in audit["Cache-Control"]
+
+
+@pytest.mark.django_db
+def test_command_desk_prioritizes_unresolved_accounts_and_hides_audit_payload(client, platform_admin, customer_user, monkeypatch):
+    from apps.operations import views
+    from apps.accounts.models import CustomerProfile
+    monkeypatch.setattr(views, "_telegram_ads_treasury", lambda: {"ok": False})
+    RelatedAccountRequest.objects.create(customer=customer_user.customer_profile, title="QA",
+        consent_at=timezone.now(), status=RelatedAccountRequest.Status.UNCERTAIN)
+    CustomerProfile.objects.get_or_create(user=platform_admin)
+    AuditLog.objects.create(actor=platform_admin, action="qa.command", entity_type="campaign",
+                            new_state={"secret": "never-render-command-secret"})
+    client.force_login(platform_admin)
+    response = client.get(reverse("operations:overview"))
+    assert response.status_code == 200
+    assert response.context["critical_total"] == 1
+    assert response.context["queue_total"] == 1
+    assert response.context["queues"][0]["key"] == "account_uncertain"
+    assert response.context["customer_count"] == 1
+    html = response.content.decode()
+    assert "qa.command" in html
+    assert "never-render-command-secret" not in html
+    assert "no-store" in response["Cache-Control"]
