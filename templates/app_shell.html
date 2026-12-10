@@ -93,6 +93,7 @@
             <span class="nav-label">نرخ گرام</span>
           </a>
           <h2 class="ga-atlas-nav-label ga-atlas-ops-nav-heading">پایش و امنیت</h2>
+          <a href="{% url 'operations:security_center' %}" class="sidebar-link {% if request.resolver_match.url_name == 'security_center' %}active{% endif %}"{% if request.resolver_match.url_name == 'security_center' %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/lucide_icon.html" with name="shield-check" size="sm" %}</span><span class="nav-label">امنیت و دسترسی</span></a>
           <a href="{% url 'operations:platform_api_token' %}" class="sidebar-link {% if request.resolver_match.url_name == 'platform_api_token' %}active{% endif %}"{% if request.resolver_match.url_name == 'platform_api_token' %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="key" %}</span><span class="nav-label">اتصال API مرکزی</span></a>
           <a href="{% url 'operations:sms' %}" class="sidebar-link {% if '/ops/sms/' in request.path %}active{% endif %}"{% if '/ops/sms/' in request.path %} aria-current="page"{% endif %}><span class="nav-icon">{% include "includes/atlas_nav_glyph.html" with glyph="sms" %}</span><span class="nav-label">مدیریت پیامک</span></a>
           <a href="{% url 'operations:api_status' %}" class="sidebar-link {% if '/ops/api-status' in request.path %}active{% endif %}"{% if '/ops/api-status' in request.path %} aria-current="page"{% endif %}>

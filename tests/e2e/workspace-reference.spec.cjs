@@ -1349,3 +1349,17 @@ test('management alerts filters and responsive list',async({page})=>{
   expect(await page.locator('.ga-alert-center').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
 });
+
+test('security center filters and responsive layout',async({page})=>{
+ test.skip(!users.ops.every(Boolean),'Requires disposable operator credentials');
+ await login(page,users.ops);
+ for(const width of [320,375,768,1440]){
+  await page.setViewportSize({width,height:900});
+  expect((await page.goto('/ops/security/')).status()).toBe(200);
+  await expect(page.locator('.security-summary a')).toHaveCount(4);
+  await page.locator('#security-scope').selectOption('manager');
+  await page.locator('.security-filter button').click();
+  await expect(page.locator('#security-scope')).toHaveValue('manager');
+  expect(await page.locator('.ga-security-center').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+ }
+});

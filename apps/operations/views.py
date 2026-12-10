@@ -414,6 +414,7 @@ def audit_logs(request):
         ("refund", "بازپرداخت"),
         ("ExchangeRate", "نرخ گرام"),
         ("RelatedAccountRequest", "حساب مرتبط"),
+        ("support_ticket", "پشتیبانی"),
     ]
     allowed = {value for value, _ in entity_choices}
     if entity not in allowed:

@@ -1,0 +1,21 @@
+/* Security: quiet editorial surfaces, meaningful status only. */
+html body.ui-final.is-app #main-content .ga-security-center{min-inline-size:0;gap:14px}
+html body.ui-final.is-app #main-content .ga-security-center>*{min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-security-center .security-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #dbe5f0;background:#fff;border-radius:12px}
+html body.ui-final.is-app #main-content .ga-security-center .security-summary a{display:grid;gap:6px;padding:14px;color:#435971;text-decoration:none;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-security-center .security-summary a+a{border-inline-start:1px solid #e3eaf3}
+html body.ui-final.is-app #main-content .ga-security-center .security-summary strong{font-size:1.55rem;color:#132842}
+html body.ui-final.is-app #main-content .ga-security-center .security-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+html body.ui-final.is-app #main-content .ga-security-center .security-filter .field{flex:1 1 190px;min-inline-size:0}
+html body.ui-final.is-app #main-content .ga-security-center .security-filter :is(input,select){width:100%;min-height:44px;background:white;border:1px solid #c9d8e9;border-radius:9px}
+html body.ui-final.is-app #main-content .ga-security-center .data-table{min-width:650px}
+html body.ui-final.is-app #main-content .ga-security-center .data-table td{white-space:normal;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-security-center .security-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+html body.ui-final.is-app #main-content .ga-security-center .security-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:11px 0;border-bottom:1px solid #e3eaf3;color:#435971;font-size:.82rem}
+html body.ui-final.is-app #main-content .ga-security-center .security-line>div{display:grid;gap:4px;min-inline-size:0;overflow-wrap:anywhere}
+html body.ui-final.is-app #main-content .ga-security-center .security-line strong{color:#132842}
+html body.ui-final.is-app #main-content .ga-security-center .security-line .security-review{color:#94671d}
+html body.ui-final.is-app #main-content .ga-security-center :is(.security-note,small,time){font-size:.77rem;line-height:1.9;color:#435971}
+html body.ui-final.is-app #main-content .ga-security-center .security-pager{display:flex;justify-content:center;gap:16px;margin-top:12px}
+@media(max-width:1000px){html body.ui-final.is-app #main-content .ga-security-center .security-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){html body.ui-final.is-app #main-content .ga-security-center .security-split{grid-template-columns:minmax(0,1fr)}}
