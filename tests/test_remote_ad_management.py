@@ -145,3 +145,30 @@ def test_claim_lock_conflict_never_calls_provider(customer_user, settings, monke
         api.assert_not_called()
     op.refresh_from_db()
     assert op.status == RemoteAdOperation.Status.PENDING
+
+
+@pytest.mark.django_db(transaction=True)
+def test_remote_strict_preflight_runs_outside_claim_transaction(customer_user, settings):
+    from django.db import connection
+    from apps.telegram_ads.services import manage_ad
+    settings.TELEGRAM_ADS_WRITE_ENABLED = settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED = True
+    campaign, ad = setup_ad(customer_user)
+    op = request_operation(campaign.pk, actor=customer_user, action="edit_cpm", value="0.60")
+    manager = User.objects.create_user(username="ops-preflight-transaction", role=User.Role.ADMIN)
+    original_guard = manage_ad._guard
+    calls = []
+
+    def guard(campaign, op, *, preflight=True):
+        calls.append((preflight, connection.in_atomic_block))
+        if preflight:
+            assert not connection.in_atomic_block
+            assert RemoteAdOperation.objects.get(pk=op.pk).status == RemoteAdOperation.Status.EXECUTING
+            raise ValueError("preflight rejected")
+
+    with patch.object(manage_ad, "_guard", side_effect=guard), patch.object(manage_ad, "campaign_client") as api:
+        with pytest.raises(TelegramAdsError):
+            execute_operation(op.pk, actor=manager)
+        api.assert_not_called()
+    assert calls == [(False, True), (True, False)]
+    op.refresh_from_db()
+    assert op.status == RemoteAdOperation.Status.PENDING

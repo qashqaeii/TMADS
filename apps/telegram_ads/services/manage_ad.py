@@ -99,7 +99,7 @@ def reject_operation(operation_id, *, actor, reason):
     return op
 
 
-def _guard(campaign, op):
+def _guard(campaign, op, *, preflight=True):
     direct = bool(campaign.telegram_connection_id and campaign.telegram_connection.connection_type == "customer_owned")
     if op.action == Action.INCREASE_BUDGET and not direct:
         if not campaign.telegram_connection_id or campaign.telegram_connection.connection_type != "platform_managed":
@@ -112,14 +112,16 @@ def _guard(campaign, op):
         if campaign.customer.is_suspended:
             raise ValueError("حساب مشتری غیرفعال است.")
         if direct:
-            assert_submission_ready(campaign)
+            if preflight:
+                assert_submission_ready(campaign)
         else:
             if not AdvertisingOrder.objects.filter(
                 campaign_id=campaign.pk, customer=campaign.customer, status=AdvertisingOrder.Status.COMPLETED,
             ).exists():
                 raise ValueError("برای این عملیات، سفارش تسویه‌شده و تأیید قبلی لازم است.")
             require_recorded_approval(campaign)
-            assert_submission_ready(campaign)
+            if preflight:
+                assert_submission_ready(campaign)
 
 
 def _checked_remote(client, ad):
@@ -255,7 +257,7 @@ def execute_operation(operation_id, *, actor):
             op = RemoteAdOperation.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=operation_id)
             if op.status != Status.PENDING:
                 raise ValueError("درخواست قبلاً بررسی شده است.")
-            _guard(campaign, op)
+            _guard(campaign, op, preflight=False)
             op.status = Status.EXECUTING
             op.save(update_fields=["status", "updated_at"])
             _audit(op, actor, "claimed")
@@ -275,6 +277,9 @@ def execute_operation(operation_id, *, actor):
     try:
         ad = op.advertisement
         campaign = ad.campaign
+        # Strict preflight may resolve every target bot over the network. The claim
+        # is durable before doing that work; never hold campaign/operation locks here.
+        _guard(campaign, op)
         client = campaign_client(campaign)
         remote = _checked_remote(client, ad)
         payload = _payload(op, remote) if op.action not in (Action.INCREASE_BUDGET, Action.DECREASE_BUDGET) else None
@@ -294,6 +299,25 @@ def execute_operation(operation_id, *, actor):
                 op.save(update_fields=["status", "note", "updated_at"])
                 _audit(op, actor, "prepare_failed")
         raise TelegramAdsError("آماده‌سازی عملیات ناموفق بود؛ هیچ تغییر تبلیغی ارسال نشد.") from exc
+    try:
+        # Recheck mutable local guards immediately before attempting any write.
+        # No external validation runs inside this short transaction.
+        with transaction.atomic():
+            current_campaign = Campaign.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=campaign.pk)
+            current_op = RemoteAdOperation.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=op.pk)
+            if current_op.status != Status.EXECUTING:
+                raise ValueError("وضعیت درخواست تغییر کرده است.")
+            _guard(current_campaign, current_op, preflight=False)
+    except Exception as exc:
+        logger.exception("remote prewrite guard failed", extra={"event": "remote_prewrite_failed", "operation_id": str(operation_id), "stage": "before_write"})
+        with transaction.atomic():
+            current_op = RemoteAdOperation.objects.select_for_update().get(pk=op.pk)
+            if current_op.status == Status.EXECUTING:
+                current_op.status = Status.PENDING
+                current_op.note = "بررسی نهایی ناموفق بود؛ هیچ تغییر تبلیغی ارسال نشد."
+                current_op.save(update_fields=["status", "note", "updated_at"])
+                _audit(current_op, actor, "prepare_failed")
+        raise TelegramAdsError("بررسی نهایی ناموفق بود؛ هیچ تغییر تبلیغی ارسال نشد.") from exc
     try:
         if managed_quote is not None:
             from apps.finance.account_funding import fund_platform_managed_transfer
