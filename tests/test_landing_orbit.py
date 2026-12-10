@@ -20,7 +20,7 @@ def test_landing_art_and_sections(client):
     assert "orbit-landing" in html
     assert "landing-orbit" in html
     assert html.count("<h1") == 1
-    assert html.count("<details") == 4
+    assert html.count('<details class="faq-item faq-item--exec">') == 5
     assert reverse("accounts:register") in html
     assert reverse("public:pricing") in html
 

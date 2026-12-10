@@ -570,3 +570,9 @@ html body.ui-final .toast-stack .ui-notice__close:focus-visible{outline:2px soli
 *::-webkit-scrollbar-thumb:hover{background-color:var(--ga-scroll-hover)}
 *::-webkit-scrollbar-corner{background:transparent}
 @media(forced-colors:active){*{scrollbar-color:auto}}
+
+/* The home reference layer uses ID-free but more specific important rules.
+   Match that scope explicitly so the global frame-free contract wins. */
+html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout :is(.ga-ref-heading-icon,.ga-ref-kpi-icon,.ga-ref-insight-icon){
+ background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important
+}

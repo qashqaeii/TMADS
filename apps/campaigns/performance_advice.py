@@ -36,6 +36,10 @@ def campaign_advice(campaign, metrics):
     spent, remaining = metrics.get("spent_ton"), metrics.get("remaining_ton")
     ton = metrics.get("currency") == "TON"
     exhausted = ton and remaining == 0
+    if exhausted:
+        add("warning", "بودجه تمام شده؛ مانده گزارش‌شده صفر است",
+            "تا شروع مجدد، نتیجه این دوره رو بررسی کن؛ شارژ دوباره به معنی بهتر شدن نتیجه نیست.",
+            "اگر بعد از بررسی نتیجه تصمیم به ادامه گرفتی، مبلغ آزمایش بعدی رو در مدیریت بودجه بررسی کن.", "budget")
     if historical:
         add("info", "قبل از اجرای بعدی، نتیجه این دوره رو مرور کن",
             "توقف یا پایان تبلیغ به‌تنهایی نشون نمی‌ده که تبلیغ موفق یا ناموفق بوده.",
@@ -64,11 +68,7 @@ def campaign_advice(campaign, metrics):
             add("info", "هزینه هر کلیک رو با ارزش نتیجه مقایسه کن",
                 "میانگین هزینه هر کلیک در این دوره حدود " + format(spent / Decimal(clicks), ".4f").translate(str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")) + " گرام بوده.",
                 "قبل از افزایش اعتبار، ببین هزینه جذب مشتری با ارزش واقعی اون هماهنگه یا نه.")
-    if exhausted:
-        add("warning", "اعتبار گزارش‌شده تمام شده",
-            "مانده اعتبار صفر گزارش شده؛ شارژ دوباره به معنی بهتر شدن نتیجه نیست.",
-            "اگر بعد از بررسی نتیجه تصمیم به ادامه گرفتی، مبلغ آزمایش بعدی رو در مدیریت بودجه بررسی کن.", "budget")
-    elif (ton and isinstance(spent, Decimal) and isinstance(remaining, Decimal)
+    if (not exhausted and ton and isinstance(spent, Decimal) and isinstance(remaining, Decimal)
           and spent.is_finite() and remaining.is_finite() and spent >= 0 and remaining >= 0
           and spent + remaining > 0 and remaining / (spent + remaining) <= Decimal(".10")):
         add("warning", "مانده بودجه کم است", "حداکثر ده درصد اعتبار گزارش‌شده باقی مونده.",

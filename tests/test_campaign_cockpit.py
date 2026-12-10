@@ -29,6 +29,8 @@ def test_paused_depleted_advice_is_actionable(customer_user):
         "remaining_ton": Decimal("0"), "spent_ton": Decimal("1.36")})
     assert "بودجه تمام شده" in advice[0]["title"]
     assert "تا شروع مجدد" in advice[0]["body"]
+    assert advice[0]["target"] == "budget"
+    assert sum(item["title"].startswith("بودجه تمام شده") for item in advice) == 1
 
 
 @pytest.mark.django_db

@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Sum
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.cache import never_cache
 from apps.accounts.models import CustomerProfile
 from apps.accounts.permissions import staff_ops_required
 from apps.campaigns.models import Campaign, CampaignStatusHistory, TelegramAdvertisement, RemoteAdOperation
@@ -339,6 +340,7 @@ def exchange_rates(request):
     )
 
 
+@never_cache
 @login_required
 @staff_ops_required
 def api_status(request):
@@ -352,8 +354,8 @@ def api_status(request):
     filtered_capabilities = capabilities.filter(state=selected_state) if selected_state else capabilities
     try:
         account = TelegramAdsClient().get_account()
-    except TelegramAdsError as exc:
-        error = str(exc)
+    except TelegramAdsError:
+        error = "خواندن اطلاعات حساب تلگرام ممکن نشد. تنظیمات اتصال را بررسی کنید."
 
     last_ok = APIRequestLog.objects.filter(success=True).order_by("-created_at").first()
     last_fail = APIRequestLog.objects.filter(success=False).order_by("-created_at").first()
@@ -376,6 +378,7 @@ def api_status(request):
     )
 
 
+@never_cache
 @login_required
 @staff_ops_required
 def audit_logs(request):

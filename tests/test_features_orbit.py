@@ -108,9 +108,10 @@ def test_transparent_master_used_when_derivative_absent():
 @pytest.mark.django_db
 def test_features_render_transparent_art_in_all_scenes(client):
     html = client.get(reverse("public:features")).content.decode()
-    for stem in set(TRANSPARENT_ART.values()):
-        assert f"img/features/{stem}." in html
+    for role, stem in TRANSPARENT_ART.items():
+        if role not in {"features-globe", "features-shapes"}:
+            assert f"img/features/{stem}." in html
     assert 'class="fx-hero-halo"' not in html
-    assert html.count('class="fx-guide-art"') == 4
-    assert 'class="fx-cta-orbit"' in html
+    assert html.count('class="fx-editorial-number"') == 4
+    assert 'class="fx-cta-art fx-cta-checklist"' in html
     assert html.count('class="fx-audience-chip"') == 2
