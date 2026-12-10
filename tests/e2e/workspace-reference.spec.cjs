@@ -5,7 +5,7 @@ const users = {
 };
 const routes = {
   customer: ['/app/','/campaigns/','/accounts/telegram-connections/','/accounts/advertiser-account/','/accounts/advertiser-account/ads/','/accounts/advertiser-assets/','/finance/wallet/','/finance/invoices/','/finance/refunds/','/finance/transactions/','/finance/wallet/topup/','/app/ad-policies/','/support/','/support/new/','/accounts/profile/','/accounts/profile/sms/','/app/notifications/'],
-  ops: ['/ops/','/ops/alerts/','/ops/support/','/ops/financial-center/','/ops/business-analytics/','/ops/customers/','/ops/campaigns/','/ops/remote-operations/','/ops/related-accounts/','/ops/telegram-account/','/ops/telegram-account/credentials/','/ops/funding-transfers/','/ops/refunds/','/ops/exchange-rates/','/ops/sms/','/ops/api-status/','/ops/release-readiness/','/ops/audit/'],
+  ops: ['/ops/','/ops/security/','/ops/alerts/','/ops/support/','/ops/financial-center/','/ops/business-analytics/','/ops/customers/','/ops/campaigns/','/ops/remote-operations/','/ops/related-accounts/','/ops/telegram-account/','/ops/telegram-account/credentials/','/ops/funding-transfers/','/ops/refunds/','/ops/exchange-rates/','/ops/sms/','/ops/api-status/','/ops/release-readiness/','/ops/audit/'],
 };
 async function login(page, credentials) {
   await page.goto('/accounts/login/');

@@ -36,3 +36,17 @@ def test_security_checks_and_search_preserved(client, settings):
     assert dict(response.context["checks"])["محدودیت میزبان‌های مجاز"] is False
     assert response.context["review_count"] >= 1
     assert "scope=manager&amp;q=security_check" in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_management_access_guard_rejects_inactive_manager():
+    from django.core.exceptions import PermissionDenied
+    from django.test import RequestFactory
+    from django.http import HttpResponse
+    from apps.accounts.permissions import staff_ops_required
+
+    user = User.objects.create_user(username="inactive_ops_guard", role=User.Role.ADMIN, is_active=False)
+    request = RequestFactory().get("/ops/security/")
+    request.user = user
+    with pytest.raises(PermissionDenied):
+        staff_ops_required(lambda req: HttpResponse("ok"))(request)

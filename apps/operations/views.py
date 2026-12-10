@@ -129,7 +129,7 @@ def overview(request):
         "sms_unknown": sms_unknown,
         "wallet_liabilities": Wallet.objects.aggregate(available=Sum("available_irr"), reserved=Sum("reserved_irr")),
         "ads_treasury": treasury,
-        "recent_events": AuditLog.objects.select_related("actor").order_by("-created_at", "-pk")[:5],
+        "recent_events": AuditLog.objects.select_related("actor").defer("previous_state", "new_state").order_by("-created_at", "-pk")[:5],
     })
 
 

@@ -14,7 +14,7 @@ html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .sidebar-scroll{min-bl
 html body.ui-final.is-app.ga-ops-final-shell #main-content .page-frame{min-inline-size:0;max-inline-size:100%}
 html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium{min-inline-size:0;max-inline-size:100%;gap:16px}
 html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium>*{min-inline-size:0;max-inline-size:100%}
-html body.ui-final.is-app.ga-ops-final-shell #main-content .page-frame .ga-ops-premium :is(.dash-header,.ops-lead){background:linear-gradient(125deg,#fff,#edf4fc)!important;border:1px solid #dbe5f0!important;border-radius:16px!important;box-shadow:none!important;padding:clamp(16px,2.1vw,25px)!important;min-block-size:0}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .page-frame .ga-ops-premium :is(.dash-header,.ops-lead){background:#fff!important;border:1px solid #dbe5f0!important;border-radius:12px!important;box-shadow:none!important;padding:clamp(14px,1.8vw,22px)!important;min-block-size:0}
 html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(.dash-header__main,.dash-header__title-row,.dash-header__actions){min-inline-size:0;max-inline-size:100%;flex-wrap:wrap}
 html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium h1{color:#132842!important;overflow-wrap:anywhere;line-height:1.55!important}
 html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ga-atlas-ops-nav{display:flex;flex-wrap:wrap;gap:5px;max-inline-size:100%;min-inline-size:0;background:#fff!important;border:0!important;border-bottom:1px solid #dbe5f0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;padding:4px 0 10px}
@@ -64,3 +64,24 @@ html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-financial-center 
 html body.ui-final.is-app.ga-ops-final-shell #main-content :is(.ga-customer-center,.ga-business-center,.ga-financial-center,.ga-support-center) .ga-panel-head h2{font-size:1rem;font-weight:700}
 html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-crystal .ops-lead__actions{gap:7px;flex-wrap:wrap}
 @media(max-width:1050px){html body.ui-final.is-app.ga-ops-final-shell #main-content :is(.ga-customer-center,.ga-business-center,.ga-financial-center) :is(.customer-summary,.business-kpis,.financial-kpis,.financial-attention)>*:nth-child(3){border-inline-start:0;border-block-start:1px solid #e3eaf3}html body.ui-final.is-app.ga-ops-final-shell #main-content :is(.ga-customer-center,.ga-business-center,.ga-financial-center) :is(.customer-summary,.business-kpis,.financial-kpis,.financial-attention)>*:nth-child(4){border-block-start:1px solid #e3eaf3}}
+
+/* Management 3.0: compact editorial hierarchy, shared neutral surfaces. */
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-command-summary{gap:0;border:1px solid #dbe5f0;border-radius:12px;background:#fff}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-command-summary>*{border:0;border-radius:0;background:transparent;padding:14px}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-command-summary>*+*{border-inline-start:1px solid #e3eaf3}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-command-summary [data-critical]:not([data-critical="0"]){border-inline-start:2px solid #b77927}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-command-summary strong{font-variant-numeric:tabular-nums}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-section-heading{margin-block:4px 0}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-section-heading h2{font-size:1.04rem;line-height:1.6}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-center-jump{background:transparent!important;box-shadow:none!important;border:0!important;padding:0;gap:6px;flex-wrap:wrap}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-center-jump a{border:0!important;box-shadow:none!important;background:transparent!important;min-height:44px}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-center-jump a:hover{background:#e8f1ff!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-command-task[data-count="0"]{color:#435971}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-command-task>div{min-inline-size:0;overflow-wrap:anywhere}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .ga-system-navigation .ga-atlas-ops-nav-heading{margin-block:12px 3px;padding-block:0;line-height:1.5;color:#64748b!important}
+html body.ui-final.is-app.ga-ops-final-shell #app-sidebar .ga-system-navigation .sidebar-link{box-shadow:none!important;border-radius:8px!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(.customer-filter,.financial-filter,.security-filter,.support-search) :is(input:not([type=hidden]),select){min-height:44px;background:#fff!important}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(.customer-tabs,.financial-tabs,.alert-filters,.security-pager,.support-pager){max-inline-size:100%;flex-wrap:wrap}
+html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .table-wrap:focus-visible{outline:2px solid #1259b6;outline-offset:2px}
+@media(max-width:1100px){html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-command-summary>*:nth-child(3){border-inline-start:0}html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-command-summary>*:nth-child(n+3){border-block-start:1px solid #e3eaf3}}
+@media(max-width:560px){html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ops-command-summary>*{padding:10px}html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium :is(input:not([type=hidden]),select,textarea){font-size:16px}html body.ui-final.is-app.ga-ops-final-shell #main-content .ga-ops-premium .ga-panel-head{padding-inline:12px}}

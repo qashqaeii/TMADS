@@ -30,7 +30,7 @@ def customer_required(view_func):
 def staff_ops_required(view_func):
     @wraps(view_func)
     def _wrapped(request, *args, **kwargs):
-        if not request.user.is_authenticated or not request.user.is_platform_manager:
+        if not request.user.is_authenticated or not request.user.is_active or not request.user.is_platform_manager:
             raise PermissionDenied
         return view_func(request, *args, **kwargs)
 

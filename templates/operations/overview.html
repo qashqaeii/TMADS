@@ -7,14 +7,14 @@
 <div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-center ga-ops-crystal">
   <section class="ops-lead" aria-label="نمای عملیات پلتفرم">
     <div class="ops-lead__content">
-      <span class="ops-lead__eyebrow">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %} مدیریت پلتفرم</span>
+      
       <h1>میز کار مدیریت</h1>
       <p>اولویت‌های رسیدگی، وضعیت مالی و سلامت سرویس‌ها در یک نگاه.</p>
       <div class="ops-lead__meta"><span>امروز: {{ today|jalali_date }}</span><span>اطلاعات در زمان بارگذاری صفحه</span></div>
     </div>
     <div class="ops-lead__actions" aria-label="اقدام‌های سریع">
       <a class="btn btn-primary" href="{% url 'operations:campaigns' %}?status=pending_review">بررسی کمپین‌ها {% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
-      <a class="btn btn-ghost" href="{% url 'operations:customers' %}">مدیریت مشتریان</a><a class="btn btn-ghost" href="{% url 'operations:support_inbox' %}">صندوق پشتیبانی</a><a class="btn btn-ghost" href="{% url 'operations:alerts' %}">هشدارهای مدیریت</a>
+      <a class="btn btn-ghost" href="{% url 'operations:support_inbox' %}">صندوق پشتیبانی</a><a class="btn btn-ghost" href="{% url 'operations:alerts' %}">هشدارهای مدیریت</a>
     </div>
   </section>
   <nav class="ops-center-jump" aria-label="دسترسی سریع میز کار"><a href="#ops-priorities">صف رسیدگی</a><a href="#ops-metrics">وضعیت پلتفرم</a><a href="#ops-treasury">اعتبار مرکزی</a><a href="#ops-events">آخرین فعالیت‌ها</a><a href="#ops-services">مدیریت و پایش</a></nav>
@@ -29,10 +29,10 @@
     <section class="ga-panel"><header class="ga-panel-head"><div><h2>صف کار مدیر</h2><p>انتخاب هر ردیف، فهرست دقیق همان وضعیت را باز می‌کند.</p></div></header>
     <div class="ga-panel-body ga-ops-queue">
     {% for row in queues %}
-      <a class="ga-queue-item ops-command-task" data-task="{{ row.key }}" data-priority="{{ row.priority }}" data-count="{{ row.count }}" href="{{ row.url }}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name=row.icon %}</span><div><strong>{{ row.label }}</strong>{% if row.oldest %}<small>قدیمی‌ترین آخرین تغییر: {{ row.oldest|jalali_datetime }}</small>{% else %}<small>موردی در صف نیست</small>{% endif %}</div><strong class="ga-queue-number">{{ row.count|format_count }}</strong>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
+      <a class="ga-queue-item ops-command-task" data-task="{{ row.key }}" data-priority="{{ row.priority }}" data-count="{{ row.count }}" href="{{ row.url }}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name=row.icon %}</span><div><strong>{{ row.label }}</strong>{% if row.oldest %}<small>قدیمی‌ترین تغییر ثبت‌شده: {{ row.oldest|jalali_datetime }}</small>{% else %}<small>موردی در صف نیست</small>{% endif %}</div><strong class="ga-queue-number">{{ row.count|format_count }}</strong>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
     {% endfor %}
     </div></section>
-    <section class="ga-feature ga-ops-liabilities" aria-label="تعهدات کیف پول مشتریان">
+    <section class="ga-feature ga-ops-liabilities" aria-label="تعهدات همه کیف پول‌ها">
       <div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}</span><small>تعهدات کیف پول مشتریان</small></div>
       <div class="ops-liability-primary">
         <span class="ops-liability-label">اعتبار قابل استفاده کل (ریال)</span>
@@ -42,7 +42,7 @@
         <span>رزرو کل (ریال)</span>
         <strong><bdi>{{ wallet_liabilities.reserved|default:0|format_irr }}</bdi></strong>
       </div>
-      <a class="btn btn-ghost" href="{% url 'operations:financial_center' %}">مشاهده مرکز مالی</a><small class="ops-liability-footnote">مقادیر بر اساس اطلاعات دفتر مالی سامانه نمایش داده می‌شوند.</small>
+      <a class="btn btn-ghost" href="{% url 'operations:financial_center' %}">مشاهده مرکز مالی</a><small class="ops-liability-footnote">مانده فعلی کیف پول‌ها، شامل حساب تبلیغاتی مدیر.</small>
     </section>
   </div>
   <div class="ops-section-heading" id="ops-metrics"><div><h2>وضعیت پلتفرم</h2><p>خلاصه مشتریان، سفارش‌ها و صف‌های بررسی</p></div></div>
@@ -136,7 +136,7 @@
     {% endif %}
   </section>
 
-  <section class="ga-panel ops-command-events" id="ops-events"><header class="ga-panel-head"><div><h2>آخرین فعالیت‌های ثبت‌شده</h2><p>پنج رویداد آخر ممیزی، بدون نمایش محتوای محرمانه</p></div><a class="btn btn-ghost" href="{% url 'operations:audit' %}">همه رویدادها</a></header><div class="ga-panel-body">{% for event in recent_events %}<div class="ops-command-event"><div><strong>{{ event.action }}</strong><small>{{ event.entity_type|default:"—" }} · {{ event.actor.username|default:"سامانه" }}</small></div><time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|jalali_datetime }}</time></div>{% empty %}<p class="muted">هنوز رویدادی ثبت نشده است.</p>{% endfor %}</div></section>
+  <section class="ga-panel ops-command-events" id="ops-events"><header class="ga-panel-head"><div><h2>آخرین فعالیت‌های ثبت‌شده</h2><p>پنج رویداد آخر ممیزی، بدون نمایش محتوای محرمانه</p></div><a class="btn btn-ghost" href="{% url 'operations:audit' %}">همه رویدادها</a></header><div class="ga-panel-body">{% for event in recent_events %}<div class="ops-command-event"><div><strong>{{ event.action|audit_action_fa }}</strong><small>{{ event.entity_type|audit_entity_type_fa }} · {{ event.actor.username|default:"سامانه" }}</small></div><time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|jalali_datetime }}</time></div>{% empty %}<p class="muted">هنوز رویدادی ثبت نشده است.</p>{% endfor %}</div></section>
   <div class="ops-section-heading" id="ops-services"><div><h2>مدیریت و پایش</h2><p>دسترسی سریع به ابزارها و کنترل‌های مدیریتی</p></div></div>
   <div class="ga-split ops-link-sections">
     <nav class="ga-panel" aria-label="مدیریت تبلیغات"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="layout-grid" %}</span><div><h2>مدیریت سرویس</h2><p>حساب‌ها، گزارش و نرخ‌گذاری</p></div></div></header><div class="ga-panel-body ga-link-tiles"><a class="ga-link-tile" href="{% url 'operations:funding_transfers' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="repeat" %}</span><span>تطبیق انتقال اعتبار</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:telegram_account' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="chart-no-axes-combined" %}</span><span>گزارش حساب تلگرام</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:related_accounts' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" %}</span><span>حساب‌های زیرمجموعه</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:exchange_rates' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}</span><span>نرخ گرام (تون)</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:sms' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="message-square" %}</span><span>مدیریت پیامک</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a></div></nav>
