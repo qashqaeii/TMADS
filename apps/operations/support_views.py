@@ -37,6 +37,11 @@ def inbox(request):
                "high": Q(status__in=OPEN, priority=SupportTicket.Priority.HIGH),
                "resolved": Q(status=SupportTicket.Status.RESOLVED), "all": Q()}
     rows = rows.filter(filters[queue])
+    category=request.GET.get("category","")
+    if category not in SupportTicket.Category.values:
+        category=""
+    if category:
+        rows=rows.filter(category=category)
     query = request.GET.get("q", "").strip()[:100]
     if query:
         rows = rows.filter(Q(subject__icontains=query) | Q(customer__user__username__icontains=query)
@@ -45,6 +50,7 @@ def inbox(request):
         default=Value(1), output_field=IntegerField()))
     rows = rows.order_by("rank", "last_message_at", "created_at", "pk") if queue != "all" else rows.order_by("-updated_at", "-pk")
     return render(request, "operations/support_inbox.html", dict(summary=summary, queue=queue, query=query,
+        category=category,topics=SupportTicket.Category.choices,
         page_obj=Paginator(rows, 25).get_page(request.GET.get("page"))))
 
 @never_cache
@@ -93,6 +99,9 @@ def conversation(request, ticket_id):
     response_minutes = None
     if first_reply and first_customer and first_reply.created_at >= first_customer.created_at:
         response_minutes = int((first_reply.created_at-first_customer.created_at).total_seconds()//60)
+    from apps.support.intelligent import ticket_guide,ticket_context
+    campaign,payment=ticket_context(ticket)
     return render(request, "operations/support_conversation.html", dict(ticket=ticket, page_obj=page,
+        guide=ticket_guide(ticket),related_campaign=campaign,related_payment=payment,
         thread_messages=list(reversed(page.object_list)), priority_choices=SupportTicket.Priority.choices,
         can_reply=ticket.status in OPEN, response_minutes=response_minutes))

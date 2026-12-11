@@ -21,14 +21,18 @@
     <p class="muted">پیامی نیست.</p>
     {% endfor %}
   </div>
-  {% if ticket.status == "closed" or ticket.status == "resolved" %}
+  {% if ticket.status == "resolved" %}
+  <form method="post" class="chat-compose">{% csrf_token %}<input type="hidden" name="version" value="{{ ticket.updated_at.isoformat }}">
+    <label for="reopen-body">مشکل هنوز باقی است؟</label><textarea id="reopen-body" name="body" rows="3" maxlength="5000" required placeholder="توضیح مشکل باقی‌مانده"></textarea><button class="btn btn-primary" type="submit" name="action" value="reopen">بازگشایی همین گفتگو</button></form>
+  {% elif ticket.status == "closed" %}
   <p class="ui-conversation-closed">این گفتگو پایان یافته است. <a href="{% url 'support:create' %}">ثبت درخواست جدید</a></p>
   {% else %}
-  <form method="post" class="chat-compose">{% csrf_token %}
+  <form method="post" class="chat-compose">{% csrf_token %}<input type="hidden" name="version" value="{{ ticket.updated_at.isoformat }}">
     <div class="field"><label for="ticket-reply">پاسخ شما</label><textarea id="ticket-reply" dir="auto" aria-describedby="ticket-reply-help" name="body" rows="4" maxlength="5000" required placeholder="پیام شما…"></textarea><p class="field-help" id="ticket-reply-help">رمز عبور یا اطلاعات بانکی را در پاسخ وارد نکنید.</p></div>
-    <button class="btn btn-primary btn-sm" type="submit">ارسال پاسخ</button>
+    <button class="btn btn-primary btn-sm" name="action" value="reply" type="submit">ارسال پاسخ</button>
   </form>
+  <form method="post" class="chat-compose">{% csrf_token %}<input type="hidden" name="version" value="{{ ticket.updated_at.isoformat }}"><button type="submit" name="action" value="resolve" class="btn btn-ghost">مشکل من حل شد</button></form>
   {% endif %}
-</section><aside class="ga-panel"><header class="ga-panel-head"><h2>اطلاعات درخواست</h2></header><div class="ga-panel-body"><ul class="ga-facts"><li><span>موضوع</span><strong>{{ ticket.subject }}</strong></li><li><span>وضعیت</span><strong>{{ ticket.get_status_display }}</strong></li><li><span>ثبت درخواست</span><time datetime="{{ ticket.created_at|date:'c' }}">{{ ticket.created_at|jalali_datetime }}</time></li></ul><p class="ga-inline-note">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}<span>اطلاعات کارت بانکی و رمز عبور را ارسال نکنید.</span></p></div></aside></div>
+</section><aside class="ga-panel"><header class="ga-panel-head"><h2>اطلاعات درخواست</h2></header><div class="ga-panel-body"><ul class="ga-facts"><li><span>موضوع</span><strong>{{ ticket.subject }}</strong></li><li><span>دسته</span><strong>{{ ticket.get_category_display }}</strong></li><li><span>وضعیت</span><strong>{{ ticket.get_status_display }}</strong></li><li><span>ثبت درخواست</span><time datetime="{{ ticket.created_at|date:'c' }}">{{ ticket.created_at|jalali_datetime }}</time></li></ul>{% include "support/includes/intelligent_guide.html" %}<p class="ga-inline-note">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}<span>اطلاعات کارت بانکی و رمز عبور را ارسال نکنید.</span></p></div></aside></div>
 </div>
 {% endblock %}

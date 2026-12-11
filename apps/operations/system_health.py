@@ -136,7 +136,8 @@ def collect(*, now=None):
     recovery = payment_recovery_summary(now)
     from apps.finance.financial_recovery import summary as financial_summary
     from apps.campaigns.rejection_recovery import summary as rejection_summary
-    return {"rejection_recovery":rejection_summary(),"financial_recovery":financial_summary(),"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
+    from apps.support.intelligent import summary as support_summary
+    return {"support":support_summary(),"rejection_recovery":rejection_summary(),"financial_recovery":financial_summary(),"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
             "api": api, "ai": ai, "ai_configured": available(),
             "connection_errors": TelegramAdsConnection.objects.filter(status="error").count(),
             "wallet_flags": wallet.count(), "payment_flags": payment.count(),
@@ -219,6 +220,11 @@ def checks(state):
         add("اصلاح تبلیغات رد شده","warn" if rejection["counts"].get("uncertain") or rejection["ready_for_review"] or rejection["reason_review"] else "ok" if rejection["enabled"] else "unknown",
             "رد شده: %s | در صف: %s | نامطمئن: %s | نیازمند ارسال جداگانه: %s" %
             (rejection["declined_ads"],rejection["counts"].get("pending",0),rejection["counts"].get("uncertain",0),rejection["ready_for_review"]),"remote_operations")
+    if "support" in s:
+        support=s["support"]
+        add("پشتیبانی مشتریان","warn" if support["overdue"] or support["high"] else "ok",
+            "منتظر پاسخ: %s | بیش از ۲۴ ساعت: %s | اولویت بالا: %s" %
+            (support["waiting"],support["overdue"],support["high"]),"support_inbox")
     add("انتقال اعتبار", "warn" if any(s["funding"].values()) else "ok",
         "نامطمئن: %s | معطل: %s" % (s["funding"]["uncertain"], s["funding"]["executing_old"]), "funding_transfers")
     if "payment_recovery" in s:

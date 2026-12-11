@@ -1,0 +1,10 @@
+{% load core_filters %}
+{% if guide %}<section class="ga-panel" aria-label="راهنمای هوشمند">
+  <div class="ga-panel-body form-stack">
+    <span class="muted">راهنمای هوشمند · بر اساس اطلاعات ثبت‌شده</span>
+    <strong>{{ guide.title }}</strong><p>{{ guide.body }}</p>
+    {% if guide.observed_at %}<small class="muted">آخرین اطلاعات: {{ guide.observed_at|jalali_datetime }}</small>{% endif %}
+    {% if guide.url %}<div><a class="btn btn-ghost" href="{{ guide.url }}">{{ guide.action }}</a></div>{% endif %}
+    <small class="muted">این راهنما هیچ عملیات یا پرداختی انجام نمی‌دهد. پشتیبانی انسانی همچنان در دسترس است.</small>
+  </div>
+</section>{% endif %}

@@ -25,13 +25,13 @@
         <a class="btn btn-primary pay-main-action" href="{% url 'finance:wallet' %}">بازگشت به کیف پول {% include "includes/lucide_icon.html" with name="arrow-left" size="btn" %}</a>
         {% if invoice %}<a class="btn btn-ghost pay-wide-action" href="{% url 'finance:invoice_detail' invoice.id %}">{% include "includes/lucide_icon.html" with name="receipt" size="sm" %} مشاهده فاکتور</a>{% endif %}
       {% elif payment.status == 'failed' %}
-        <a class="btn btn-primary pay-main-action" href="{% url 'support:create' %}">{% include "includes/lucide_icon.html" with name="message-circle" size="sm" %} پیگیری از پشتیبانی</a>
+        <a class="btn btn-primary pay-main-action" href="{% url 'support:create' %}?topic=payment&amp;payment={{ payment.pk }}">{% include "includes/lucide_icon.html" with name="message-circle" size="sm" %} پیگیری از پشتیبانی</a>
         <a class="pay-secondary" href="{% url 'finance:topup' %}">بازگشت به شارژ کیف پول</a>
       {% else %}
         {% if payment.provider_reference %}<form class="pay-recheck-form" method="post" action="{% url 'finance:payment_recheck' payment.id %}" data-pay-recheck>{% csrf_token %}<button type="submit" class="btn btn-primary pay-main-action">{% include "includes/lucide_icon.html" with name="refresh-cw" size="sm" %} <span data-pay-submit-label>بررسی مجدد وضعیت</span></button></form>{% endif %}
         <a class="pay-secondary" href="{% url 'finance:wallet' %}">بازگشت به کیف پول</a>
       {% endif %}
-      {% if payment.status != 'failed' %}<a class="pay-secondary" href="{% url 'support:create' %}">نیاز به راهنمایی دارید؟</a>{% endif %}
+      {% if payment.status != 'failed' %}<a class="pay-secondary" href="{% url 'support:create' %}?topic=payment&amp;payment={{ payment.pk }}">نیاز به راهنمایی دارید؟</a>{% endif %}
     </article>
     <aside class="pay-receipt ga-panel" aria-labelledby="pay-receipt-heading">
       <div class="pay-heading"><span class="pay-heading-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="receipt" size="md" %}</span><div><h2 id="pay-receipt-heading">جزئیات تراکنش</h2><p>اطلاعات لازم برای پیگیری</p></div></div>
