@@ -157,6 +157,10 @@ def mark_ad_write_possible(operation_id, identity, transfer):
     if (not op or op.status != Status.EXECUTING
             or binding(campaign, op.advertisement) != identity):
         raise ValueError("وضعیت اجرای مالی تغییر کرده است.")
+    actor=get_user_model().objects.filter(pk=op.result_payload.get("actor_id"),is_active=True).first()
+    authorize_queued_increase(campaign,op,actor)
+    if has_financial_lock(campaign):
+        raise ValueError("وضعیت مالی کمپین تغییر کرده است.")
     metadata = op.result_payload.get("financial") or {}
     persisted = AccountFundingTransfer.objects.select_for_update().filter(operation=op).first()
     if (metadata.get("stage") != "funding_possible" or metadata.get("binding") != identity
@@ -342,7 +346,8 @@ def reconcile_waiting():
     ).order_by("updated_at").values_list("pk", flat=True)[:5])
     for pk in ids:
         try:
-            return int(reconcile_confirmed_receipt(pk))
+            if reconcile_confirmed_receipt(pk):
+                return 1
         except Exception:
             logger.warning("financial settlement evidence incomplete", extra={"operation_id": str(pk)})
     return 0

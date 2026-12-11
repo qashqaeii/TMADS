@@ -31,11 +31,18 @@ def remote_management(request, campaign_id):
         operations=RemoteAdOperation.objects.filter(advertisement__campaign=campaign)
         if budget_only:
             operations=operations.filter(action__in=("increase_budget","decrease_budget"))
+        from apps.finance.native_budget import is_direct, enabled
+        direct=is_direct(campaign)
+        currency=campaign.telegram_connection.currency if direct else "TON"
         response=render(request,
             "campaigns/includes/remote_management_content.html" if modal else "campaigns/remote_management.html",
             {"campaign":campaign,"ad":ads[0] if len(ads)==1 else None,
              "operations":operations[:30],"budget_only":budget_only,
-             "modal_error":error,"modal_success":success},
+             "modal_error":error,"modal_success":success,
+             "native_direct":direct,"native_currency":currency,
+             "native_step":"1" if currency=="XTR" else "0.01",
+             "native_increase_enabled":enabled(campaign,"increase_budget") if direct else True,
+             "native_decrease_enabled":enabled(campaign,"decrease_budget")},
             status=422 if error else 200)
         if modal:
             response["Cache-Control"]="private, no-store"
@@ -81,6 +88,8 @@ def remote_management(request, campaign_id):
             if action=="confirm_budget_proposal":
                 from apps.finance.budget_management import submit_budget_proposal
                 op = submit_budget_proposal(campaign.pk,actor=request.user,token=request.POST.get("token",""))
+                if (op.result_payload or {}).get("dispatch") == "native_budget_v1":
+                    return completed("درخواست تغییر اعتبار حساب تلگرام در صف اجرای خودکار ثبت شد؛ کیف پول ریالی تغییر نمی‌کند.")
                 if (op.result_payload or {}).get("dispatch") == "financial_v1":
                     return completed("افزایش اعتبار در صف اجرای مالی خودکار ثبت شد؛ نتیجه در تاریخچه نمایش داده می‌شود.")
                 return completed("درخواست بررسی بودجه ثبت شد؛ هیچ مبلغی کسر یا منتقل نشده است.")
@@ -137,8 +146,11 @@ def remote_operations(request):
         return redirect("operations:remote_operations")
     from django.core.paginator import Paginator
     qs=RemoteAdOperation.objects.select_related("advertisement__campaign__customer")
-    status=request.GET.get("status","pending")
-    if status in RemoteAdOperation.Status.values:
+    status=request.GET.get("status","attention")
+    if status=="attention":
+        from django.db.models import Q
+        qs=qs.filter(Q(status="uncertain") | (Q(status="pending") & (Q(result_payload__dispatch__isnull=True) | ~Q(result_payload__dispatch__in=["native_budget_v1","financial_v1","self_service_v1"]))))
+    elif status in RemoteAdOperation.Status.values:
         qs=qs.filter(status=status)
     page=Paginator(qs,30).get_page(request.GET.get("page"))
     return render(request,"operations/remote_operations.html",{"page_obj":page,"statuses":RemoteAdOperation.Status.choices,"filter_status":status})

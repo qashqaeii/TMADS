@@ -51,20 +51,26 @@ def task_settle_pending_allocations():
              soft_time_limit=660, time_limit=720)
 def task_execute_automatic_budget(operation_id):
     from apps.finance.automatic_budget import execute_queued
+    from apps.finance.native_budget import rows, execute_queued as execute_native
+    if rows().filter(pk=operation_id).exists():
+        return execute_native(operation_id)
     return execute_queued(operation_id)
 
 
 @shared_task(ignore_result=True)
 def task_dispatch_automatic_budgets():
     from apps.finance.automatic_budget import dispatch_waiting, fence_stale
+    from apps.finance import native_budget
     fence_stale()
-    return dispatch_waiting()
+    native_budget.fence_stale()
+    return dispatch_waiting()+native_budget.dispatch_waiting()
 
 
 @shared_task(ignore_result=True, soft_time_limit=100, time_limit=120)
 def task_reconcile_automatic_budgets():
     from apps.finance.automatic_budget import reconcile_waiting
-    return reconcile_waiting()
+    from apps.finance.native_budget import reconcile_waiting as reconcile_native
+    return reconcile_waiting()+reconcile_native()
 
 
 @shared_task(ignore_result=True, soft_time_limit=45, time_limit=60)

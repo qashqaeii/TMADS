@@ -158,7 +158,7 @@ def release_managed_budget_reservation(customer, op_id: int, *, amount_irr: int 
     if not reserved:
         return
     release_amount = reserved if amount_irr is None else amount_irr
-    if release_amount <= 0 or release_amount > reserved:
+    if release_amount <= 0 or release_amount > reserved or wallet.reserved_irr < release_amount:
         raise ValueError("مبلغ آزادسازی رزرو نامعتبر است.")
     wallet.reserved_irr -= release_amount
     wallet.available_irr += release_amount

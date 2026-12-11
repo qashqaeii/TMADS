@@ -21,8 +21,10 @@ def _eligible(campaign, actor):
     if len(ads)!=1:
         raise ValueError("تبلیغ متصل یکتا یافت نشد.")
     ad=ads[0]
-    if ad.remote_status_raw.get("currency") != "TON":
-        raise ValueError("ارز حساب تبلیغ هنوز تأیید نشده یا TON نیست.")
+    from apps.finance.native_budget import is_direct
+    currency=campaign.telegram_connection.currency if is_direct(campaign) else "TON"
+    if ad.remote_status_raw.get("currency") != currency:
+        raise ValueError("ارز حساب تبلیغ هنوز تأیید نشده است.")
     if ad.operations.filter(status__in=OPEN).exists():
         raise ValueError("یک درخواست باز برای این تبلیغ وجود دارد.")
     return ad
@@ -39,6 +41,14 @@ def _amount(value, *, money=False):
 
 def preview_budget(campaign, *, actor, action, value):
     ad=_eligible(campaign,actor)
+    from apps.finance import native_budget
+    if native_budget.is_direct(campaign):
+        if native_budget.enabled(campaign, action):
+            return native_budget.preview(campaign, ad, actor, action, value)
+        if action=="increase_budget" or native_budget.configured() or campaign.telegram_connection.currency!="TON":
+            raise ValueError("تغییر اعتبار مستقیم فعلاً فعال نیست.")
+    elif action=="decrease_budget" and native_budget.enabled(campaign, action):
+        return native_budget.preview(campaign,ad,actor,action,value)
     if action=="increase_budget":
         from apps.core.dates import to_persian_digits
         from apps.finance.services.money import (
@@ -76,6 +86,9 @@ def preview_budget(campaign, *, actor, action, value):
 @transaction.atomic
 def submit_budget_proposal(campaign_id, *, actor, token):
     campaign=Campaign.objects.select_for_update().get(pk=campaign_id)
+    from apps.finance import native_budget
+    if native_budget.is_native_token(token):
+        return native_budget.confirm(campaign,actor,token)
     ad=_eligible(campaign,actor)
     try:
         data=signing.loads(token,salt=SALT,max_age=300)
@@ -86,6 +99,8 @@ def submit_budget_proposal(campaign_id, *, actor, token):
     action=data.get("action")
     if action not in {"increase_budget","decrease_budget"}:
         raise ValueError("نوع درخواست معتبر نیست.")
+    if native_budget.is_direct(campaign) and (action=="increase_budget" or native_budget.configured() or campaign.telegram_connection.currency!="TON"):
+        raise ValueError("برای تغییر اعتبار حساب اختصاصی پیش‌نمایش جدید دریافت کنید.")
     if action=="increase_budget" and quote_expired(data.get("quote",{})):
         raise ValueError("اعتبار پیش‌فاکتور به پایان رسیده است.")
     fingerprint=salted_hmac(SALT,token).hexdigest()

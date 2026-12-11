@@ -112,6 +112,10 @@ def reject_operation(operation_id, *, actor, reason):
 
 def _guard(campaign, op, *, preflight=True):
     direct = bool(campaign.telegram_connection_id and campaign.telegram_connection.connection_type == "customer_owned")
+    if direct and op.action in (Action.INCREASE_BUDGET,Action.DECREASE_BUDGET):
+        from apps.finance.native_budget import configured
+        if op.action==Action.INCREASE_BUDGET or configured() or campaign.telegram_connection.currency!="TON":
+            raise ValueError("تغییر اعتبار حساب اختصاصی باید با تأیید مبلغ و ارز خود حساب ثبت شود.")
     if op.action == Action.INCREASE_BUDGET and not direct:
         if not campaign.telegram_connection_id or campaign.telegram_connection.connection_type != "platform_managed":
             raise ValueError("افزایش بودجه مدیریت‌شده فقط برای حساب تأیید‌شده پلتفرم مجاز است.")
@@ -229,6 +233,12 @@ def reconcile_operation_readonly(operation_id, *, actor):
     op = RemoteAdOperation.objects.select_related("advertisement__campaign").get(pk=operation_id)
     if op.status != Status.UNCERTAIN:
         raise ValueError("فقط عملیات نیازمند تطبیق قابل بررسی است.")
+    from apps.finance.native_budget import MARKER, reconcile
+    if (op.result_payload or {}).get("dispatch")==MARKER:
+        if reconcile(op.pk,actor=actor):
+            op.refresh_from_db()
+            return op
+        raise ValueError("رسید و وضعیت حساب هنوز قابل تطبیق نیست؛ اجرای دوباره ممنوع است.")
     # Remaining budget alone cannot establish a financial transfer or wallet settlement.
     if op.action == Action.INCREASE_BUDGET and getattr(op.advertisement.campaign.telegram_connection, "connection_type", None) != "customer_owned":
         if (op.result_payload or {}).get("dispatch") == "financial_v1":
@@ -330,7 +340,7 @@ def _execute_operation(operation_id, *, actor, customer_settings=False, customer
                 authorize_smart_pause(campaign, op)
             elif customer_budget:
                 authorize_queued_increase(campaign, op, actor)
-            elif (op.result_payload or {}).get("dispatch") in {"self_service_v1", "financial_v1"}:
+            elif (op.result_payload or {}).get("dispatch") in {"self_service_v1", "financial_v1", "native_budget_v1"}:
                 raise ValueError("درخواست در صف اجرای خودکار است.")
             if op.status != Status.PENDING:
                 raise ValueError("درخواست قبلاً بررسی شده است.")

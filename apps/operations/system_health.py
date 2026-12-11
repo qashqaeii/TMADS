@@ -77,8 +77,8 @@ def collect(*, now=None):
     hour = now-timedelta(hours=1)
     stuck = now-timedelta(minutes=30)
     ops = RemoteAdOperation.objects.aggregate(
-        queued=Count("pk", filter=Q(status="pending", result_payload__dispatch__in=["self_service_v1","financial_v1"])),
-        queued_old=Count("pk", filter=Q(status="pending", updated_at__lte=stuck, result_payload__dispatch__in=["self_service_v1","financial_v1"])),
+        queued=Count("pk", filter=Q(status="pending", result_payload__dispatch__in=["self_service_v1","financial_v1","native_budget_v1"])),
+        queued_old=Count("pk", filter=Q(status="pending", updated_at__lte=stuck, result_payload__dispatch__in=["self_service_v1","financial_v1","native_budget_v1"])),
         executing_old=Count("pk", filter=Q(status="executing", updated_at__lte=stuck)),
         uncertain=Count("pk", filter=Q(status="uncertain")),
     )
