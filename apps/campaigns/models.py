@@ -126,20 +126,14 @@ class TelegramAdvertisement(TenantOwnedModel):
     placement = models.CharField(max_length=64, blank=True)
     promotion_url = models.URLField(max_length=500, blank=True)
 
+    ad_id_guard = models.GeneratedField(expression=models.Case(models.When(~models.Q(remote_ad_id=""), then=models.F("remote_ad_id")), default=models.Value(None), output_field=models.CharField(max_length=64)), output_field=models.CharField(max_length=64), db_persist=True, null=True)
+
     class Meta:
         constraints = [
             # Legacy ads without account scope keep global uniqueness of remote_ad_id.
-            models.UniqueConstraint(
-                fields=["remote_ad_id"],
-                condition=models.Q(remote_account_id="") & ~models.Q(remote_ad_id=""),
-                name="unique_legacy_remote_ad_id_when_set",
-            ),
+            models.UniqueConstraint(fields=["remote_account_id", "ad_id_guard"], name="uq_remote_ad_binding_guard"),
             # Account-scoped uniqueness: the same remote ad id may exist on different accounts.
-            models.UniqueConstraint(
-                fields=["remote_account_id", "remote_ad_id"],
-                condition=~models.Q(remote_ad_id="") & ~models.Q(remote_account_id=""),
-                name="unique_remote_ad_per_account",
-            ),
+            
         ]
 
 
@@ -202,12 +196,12 @@ class RemoteAdOperation(TenantOwnedModel):
     result_payload = models.JSONField(default=dict)
     note = models.CharField(max_length=500, blank=True)
 
+    open_ad_guard = models.GeneratedField(expression=models.Case(models.When(status__in=["pending", "executing", "uncertain"], then=models.F("advertisement_id")), default=models.Value(None), output_field=models.UUIDField()), output_field=models.UUIDField(), db_persist=True, null=True)
+
     class Meta:
         ordering = ["-created_at"]
         constraints = [
-            models.UniqueConstraint(fields=["advertisement"],
-                condition=models.Q(status__in=["pending", "executing", "uncertain"]),
-                name="unique_open_remote_ad_operation"),
+            models.UniqueConstraint(fields=["open_ad_guard"], name="uq_open_ad_operation_guard"),
         ]
 
 

@@ -25,8 +25,13 @@ def fund_platform_managed_transfer(
     if not connection or connection.connection_type != "platform_managed":
         return None
     related = connection.related_account
-    if not related or related.remote_account_id != connection.remote_account_id:
-        raise ValueError("حساب مرتبط برای انتقال اعتبار معتبر نیست.")
+    if (connection.customer_id != campaign.customer_id
+            or not related or related.customer_id != campaign.customer_id
+            or not related.main_account_id or not related.remote_account_id
+            or related.remote_account_id != connection.remote_account_id
+            or (order and (order.customer_id != campaign.customer_id or order.campaign_id != campaign.pk))
+            or (operation and operation.advertisement.campaign_id != campaign.pk)):
+        raise ValueError("مالکیت یا شناسه مقصد انتقال اعتبار با کمپین مطابقت ندارد.")
     if not amount.is_finite() or amount <= 0:
         raise ValueError("مبلغ انتقال معتبر نیست.")
 
@@ -46,6 +51,7 @@ def fund_platform_managed_transfer(
         transfer.connection_id != connection.pk
         or transfer.amount != amount
         or transfer.currency != "TON"
+        or transfer.direction != AccountFundingTransfer.Direction.MAIN_TO_RELATED
         or transfer.idempotency_key != idempotency_key
     ):
         raise ValueError("سند انتقال اعتبار با مقصد و مبلغ مطابقت ندارد.")
@@ -77,13 +83,15 @@ def fund_platform_managed_transfer(
         if not valid:
             raise ValueError("پاسخ انتقال اعتبار کامل یا منطبق نیست.")
         # Persist the verified provider transaction id before any further network read.
-        AccountFundingTransfer.objects.filter(pk=transfer.pk, status=AccountFundingTransfer.Status.EXECUTING).update(
+        recorded = AccountFundingTransfer.objects.filter(pk=transfer.pk, status=AccountFundingTransfer.Status.EXECUTING).update(
             transaction_id=transaction_id, updated_at=timezone.now(),
             response_payload={"status": "completed", "transaction_id": transaction_id,
                               "currency": "TON", "amount": str(moved),
                               "main_account_id": related.main_account_id,
                               "related_account_id": related.remote_account_id},
         )
+        if not recorded:
+            raise ValueError("وضعیت انتقال هنگام ثبت رسید تغییر کرده است؛ تطبیق لازم است.")
         child_snapshot = campaign_account_snapshot(campaign)
         if child_snapshot["currency"] != "TON" or child_snapshot["remaining_budget"] < amount:
             raise ValueError("موجودی حساب مرتبط پس از انتقال قابل تأیید نیست.")
@@ -98,9 +106,14 @@ def fund_platform_managed_transfer(
             "related_account_id": related.remote_account_id,
         }
         transfer.confirmed_at = timezone.now()
-        transfer.save(update_fields=[
-            "status", "transaction_id", "response_payload", "confirmed_at", "updated_at",
-        ])
+        updated = AccountFundingTransfer.objects.filter(
+            pk=transfer.pk, status=AccountFundingTransfer.Status.EXECUTING,
+            transaction_id=transaction_id,
+        ).update(status=transfer.status, response_payload=transfer.response_payload,
+                 confirmed_at=transfer.confirmed_at, updated_at=timezone.now())
+        if not updated:
+            raise ValueError("وضعیت سند انتقال تغییر کرده است؛ تطبیق مستقل لازم است.")
+        transfer.refresh_from_db()
         return transfer
     except Exception as exc:
         AccountFundingTransfer.objects.filter(pk=transfer.pk, status=AccountFundingTransfer.Status.EXECUTING).update(

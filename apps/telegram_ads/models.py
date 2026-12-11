@@ -47,10 +47,11 @@ class RelatedAccountRequest(UUIDModel, TimeStampedModel):
     remote_account_id = models.CharField(max_length=256, blank=True)
     note = models.CharField(max_length=500, blank=True)
 
+    remote_binding_guard = models.GeneratedField(expression=models.Case(models.When(~models.Q(remote_account_id=""), then=models.F("remote_account_id")), default=models.Value(None), output_field=models.CharField(max_length=256)), output_field=models.CharField(max_length=256), db_persist=True, null=True)
+
     class Meta:
         ordering = ["-created_at"]
-        constraints = [models.UniqueConstraint(fields=["main_account_id","remote_account_id"],
-            condition=~models.Q(remote_account_id=""), name="unique_related_account_binding")]
+        constraints = [models.UniqueConstraint(fields=["main_account_id", "remote_binding_guard"], name="uq_related_account_binding_guard")]
 
 
 class AccountAssetOperation(UUIDModel, TimeStampedModel):
@@ -59,10 +60,11 @@ class AccountAssetOperation(UUIDModel, TimeStampedModel):
     state = models.CharField(max_length=16,default="executing")
     remote_id = models.CharField(max_length=256,blank=True)
 
+    open_account_guard = models.GeneratedField(expression=models.Case(models.When(state__in=["executing", "uncertain"], then=models.F("account_id")), default=models.Value(None), output_field=models.UUIDField()), output_field=models.UUIDField(), db_persist=True, null=True)
+
     class Meta:
         ordering = ["-created_at"]
-        constraints = [models.UniqueConstraint(fields=["account"],
-            condition=models.Q(state__in=["executing","uncertain"]),name="one_unresolved_asset_operation")]
+        constraints = [models.UniqueConstraint(fields=["open_account_guard"], name="uq_open_asset_operation_guard")]
 
 
 class TelegramAdsConnection(UUIDModel, TimeStampedModel):
@@ -102,6 +104,12 @@ class TelegramAdsConnection(UUIDModel, TimeStampedModel):
     last_checked_at = models.DateTimeField(null=True, blank=True)
     last_error = models.CharField(max_length=500, blank=True)
 
+    remote_account_guard = models.GeneratedField(expression=models.Case(models.When(~models.Q(remote_account_id=""), then=models.F("remote_account_id")), default=models.Value(None), output_field=models.CharField(max_length=256)), output_field=models.CharField(max_length=256), db_persist=True, null=True)
+
+    fingerprint_guard = models.GeneratedField(expression=models.Case(models.When(~models.Q(token_fingerprint=""), then=models.F("token_fingerprint")), default=models.Value(None), output_field=models.CharField(max_length=64)), output_field=models.CharField(max_length=64), db_persist=True, null=True)
+
+    default_customer_guard = models.GeneratedField(expression=models.Case(models.When(is_default=True, then=models.F("customer_id")), default=models.Value(None), output_field=models.UUIDField()), output_field=models.UUIDField(), db_persist=True, null=True)
+
     class Meta:
         ordering = ["-is_default", "-created_at"]
         constraints = [
@@ -109,21 +117,9 @@ class TelegramAdsConnection(UUIDModel, TimeStampedModel):
                 fields=["customer", "connection_type"],
                 name="unique_customer_telegram_connection_type",
             ),
-            models.UniqueConstraint(
-                fields=["remote_account_id"],
-                condition=~models.Q(remote_account_id=""),
-                name="unique_telegram_remote_account_binding",
-            ),
-            models.UniqueConstraint(
-                fields=["token_fingerprint"],
-                condition=~models.Q(token_fingerprint=""),
-                name="unique_telegram_token_fingerprint",
-            ),
-            models.UniqueConstraint(
-                fields=["customer"],
-                condition=models.Q(is_default=True),
-                name="unique_default_telegram_connection_per_customer",
-            ),
+            models.UniqueConstraint(fields=["remote_account_guard"], name="uq_connection_account_guard"),
+            models.UniqueConstraint(fields=["fingerprint_guard"], name="uq_connection_fingerprint_guard"),
+            models.UniqueConstraint(fields=["default_customer_guard"], name="uq_default_connection_guard"),
             models.CheckConstraint(
                 condition=(
                     models.Q(

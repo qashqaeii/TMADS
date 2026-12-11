@@ -13,13 +13,11 @@ class Notification(UUIDModel, TimeStampedModel):
     related_campaign_id = models.UUIDField(null=True, blank=True)
     event_key = models.CharField(max_length=160, blank=True, default="", db_index=True)
 
+    event_guard = models.GeneratedField(expression=models.Case(models.When(~models.Q(event_key=""), then=models.F("event_key")), default=models.Value(None), output_field=models.CharField(max_length=160)), output_field=models.CharField(max_length=160), db_persist=True, null=True)
+
     class Meta:
         ordering = ["-created_at"]
-        constraints = [models.UniqueConstraint(
-            fields=["customer", "event_key"],
-            condition=~models.Q(event_key=""),
-            name="one_notification_per_customer_event",
-        )]
+        constraints = [models.UniqueConstraint(fields=["customer", "event_guard"], name="uq_notification_event_guard")]
 
 
 class SmsContact(UUIDModel, TimeStampedModel):

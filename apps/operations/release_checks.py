@@ -42,6 +42,10 @@ def release_checks():
     supported_database = engine in ("django.db.backends.mysql", "django.db.backends.postgresql")
     add("database", "پایگاه داده MySQL یا PostgreSQL", supported_database,
         "نوع موتور پشتیبانی‌شده بررسی می‌شود؛ سلامت و بازیابی داده جداگانه نیازمند آزمون است.")
+    add("schema_integrity", "ممیزی یکتایی و مالکیت داده‌ها", False,
+        "گزارش gramads_release_audit باید پس از migration و روی پایگاه داده واقعی بررسی شود؛ وجود کد تضمین سلامت داده نیست.", pending=True)
+    add("runtime_health", "پایداری سرویس‌ها و زمان پاسخ", False,
+        "سلامت systemd، اجرای دوره‌ای، زمان پاسخ صفحات و ظرفیت صف باید در محیط تولید اندازه‌گیری و ثبت شود.", pending=True)
     add("database_backup", "پشتیبان‌گیری مستقل پایگاه داده", False,
         "وجود نسخه پشتیبان مستقل و نتیجه آزمون بازیابی باید جداگانه تأیید شود.", pending=True)
     payment = bool(

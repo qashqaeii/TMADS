@@ -344,6 +344,12 @@ def campaign_client(campaign) -> TelegramAdsClient:
         return TelegramAdsClient()
     if connection.customer_id != campaign.customer_id:
         raise PermissionDenied
+    if connection.connection_type == TelegramAdsConnection.Type.PLATFORM_MANAGED:
+        related = connection.related_account
+        if (not related or related.customer_id != campaign.customer_id
+                or not related.remote_account_id
+                or related.remote_account_id != connection.remote_account_id):
+            raise PermissionDenied
     return connection_client(connection)
 
 

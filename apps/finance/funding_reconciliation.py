@@ -15,6 +15,27 @@ def _manager(actor) -> None:
         raise PermissionDenied
 
 
+def _validate_source_owner(transfer):
+    from apps.campaigns.models import Campaign
+    connection = transfer.connection
+    related = connection.related_account
+    if (not related or related.customer_id != connection.customer_id
+            or not related.remote_account_id or related.remote_account_id != connection.remote_account_id
+            or bool(transfer.order_id) == bool(transfer.operation_id)):
+        raise ValueError("مالکیت سند انتقال نیازمند بررسی مستقل است.")
+    if transfer.order_id:
+        order = transfer.order
+        campaign = Campaign.objects.filter(pk=order.campaign_id, customer_id=order.customer_id).first()
+        if order.customer_id != connection.customer_id or not campaign:
+            raise ValueError("مالکیت سفارش انتقال با حساب مطابقت ندارد.")
+    else:
+        campaign = transfer.operation.advertisement.campaign
+        if campaign.customer_id != connection.customer_id:
+            raise ValueError("مالکیت عملیات انتقال با حساب مطابقت ندارد.")
+    if campaign.telegram_connection_id and campaign.telegram_connection_id != connection.pk:
+        raise ValueError("اتصال کمپین از زمان انتقال تغییر کرده است.")
+
+
 def _parse_status(status_payload: dict, *, transfer: AccountFundingTransfer) -> dict:
     status = str(status_payload.get("status") or "").strip().lower()
     if status not in {"completed", "failed"}:
@@ -68,6 +89,7 @@ def apply_reconciled_transfer(transfer_id, *, actor, evidence: dict) -> AccountF
     transfer = AccountFundingTransfer.objects.select_for_update(of=("self",)).get(pk=transfer_id)
     if transfer.status != AccountFundingTransfer.Status.UNCERTAIN:
         raise ValueError("فقط انتقال‌های نیازمند تطبیق قابل بررسی هستند.")
+    _validate_source_owner(transfer)
     _validate_evidence_against_transfer(transfer, evidence)
 
     if evidence["status"] == "failed" and (transfer.response_payload or {}).get("status") == "completed":
@@ -104,5 +126,6 @@ def reconcile_uncertain_funding_transfer(transfer_id, *, actor) -> AccountFundin
     transfer = AccountFundingTransfer.objects.select_related("connection").get(pk=transfer_id)
     if transfer.status != AccountFundingTransfer.Status.UNCERTAIN:
         raise ValueError("فقط انتقال‌های نیازمند تطبیق قابل بررسی هستند.")
+    _validate_source_owner(transfer)
     evidence = _parse_status(fetch_transfer_status_payload(transfer), transfer=transfer)
     return apply_reconciled_transfer(transfer_id, actor=actor, evidence=evidence)

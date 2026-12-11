@@ -43,14 +43,12 @@ class TelegramUserLink(UUIDModel, TimeStampedModel):
     revoked_at = models.DateTimeField(null=True, blank=True)
     revoked_reason = models.CharField(max_length=200, blank=True)
 
+    active_user_guard = models.GeneratedField(expression=models.Case(models.When(is_active=True, then=models.F("telegram_user_id")), default=models.Value(None), output_field=models.BigIntegerField()), output_field=models.BigIntegerField(), db_persist=True, null=True)
+
     class Meta:
         ordering = ["-linked_at"]
         constraints = [
-            models.UniqueConstraint(
-                fields=["telegram_user_id"],
-                condition=models.Q(is_active=True),
-                name="unique_active_telegram_user_link",
-            ),
+            models.UniqueConstraint(fields=["active_user_guard"], name="uq_active_bot_user_guard"),
         ]
         indexes = [
             models.Index(fields=["customer", "is_active"]),
@@ -161,11 +159,9 @@ class TelegramStaffLink(UUIDModel, TimeStampedModel):
     linked_at = models.DateTimeField(auto_now_add=True)
     last_seen_at = models.DateTimeField(null=True, blank=True)
 
+    active_staff_guard = models.GeneratedField(expression=models.Case(models.When(is_active=True, then=models.F("telegram_user_id")), default=models.Value(None), output_field=models.BigIntegerField()), output_field=models.BigIntegerField(), db_persist=True, null=True)
+
     class Meta:
         constraints = [
-            models.UniqueConstraint(
-                fields=["telegram_user_id"],
-                condition=models.Q(is_active=True),
-                name="unique_active_telegram_staff_link",
-            ),
+            models.UniqueConstraint(fields=["active_staff_guard"], name="uq_active_bot_staff_guard"),
         ]

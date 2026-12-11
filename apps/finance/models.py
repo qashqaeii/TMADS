@@ -145,10 +145,11 @@ class Payment(TenantOwnedModel):
     provider_amount_irr = models.BigIntegerField(null=True, blank=True)
     idempotency_key = models.CharField(max_length=128, unique=True)
 
+    reference_guard = models.GeneratedField(expression=models.Case(models.When(~models.Q(provider_reference=""), then=models.F("provider_reference")), default=models.Value(None), output_field=models.CharField(max_length=128)), output_field=models.CharField(max_length=128), db_persist=True, null=True)
+
     class Meta:
         ordering = ["-created_at"]
-        constraints = [models.UniqueConstraint(fields=["gateway", "provider_reference"],
-            condition=~models.Q(provider_reference=""), name="unique_payment_gateway_reference")]
+        constraints = [models.UniqueConstraint(fields=["gateway", "reference_guard"], name="uq_payment_reference_guard")]
 
 
 class PaymentVerification(UUIDModel, TimeStampedModel):
