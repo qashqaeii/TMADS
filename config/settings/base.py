@@ -153,6 +153,7 @@ GRAMADS_BOT_TOKEN = env("GRAMADS_BOT_TOKEN", default="")
 GRAMADS_BOT_WEBHOOK_SECRET = env("GRAMADS_BOT_WEBHOOK_SECRET", default="")
 
 # Explicit rollout gate and per-operation total cap (IRR, inclusive of fees and buffer).
+GRAMADS_AUTO_CANCEL_ENABLED = env.bool("GRAMADS_AUTO_CANCEL_ENABLED", default=False)
 GRAMADS_AUTO_ACCOUNT_ENABLED = env.bool("GRAMADS_AUTO_ACCOUNT_ENABLED", default=False)
 GRAMADS_AUTO_ACCOUNT_DAILY_MAX = env.int("GRAMADS_AUTO_ACCOUNT_DAILY_MAX", default=0)
 GRAMADS_AUTO_SUBMISSION_ENABLED = env.bool("GRAMADS_AUTO_SUBMISSION_ENABLED", default=False)

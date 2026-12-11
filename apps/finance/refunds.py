@@ -7,8 +7,9 @@ from apps.campaigns.models import Campaign, CampaignStatusHistory
 from apps.core.models import AuditLog
 from apps.notifications.services import notify_customer
 
-from .models import AdvertisingOrder, RefundRequest
-from .services import ensure_wallet, outstanding_order_reservation, release_reservation_for_order
+from .models import AdvertisingOrder, RefundRequest, Wallet
+from .order_cancellation import assert_unsubmitted, assert_full_reservation, close_auto_job
+from .services import release_reservation_for_order
 
 
 REFUNDABLE_CAMPAIGN_STATUSES = {
@@ -38,8 +39,11 @@ def create_refund_request(*, customer, order: AdvertisingOrder, reason: str) -> 
         raise ValueError("فقط سفارش‌های پرداخت‌شده قابل بازپرداخت هستند.")
     if campaign.status not in REFUNDABLE_CAMPAIGN_STATUSES or campaign.remote_ads.exclude(remote_ad_id="").exists():
         raise ValueError("این کمپین در وضعیت فعال/ارسال‌شده قابل بازپرداخت خودکار نیست.")
-    if outstanding_order_reservation(ensure_wallet(customer), order.id) != order.total_irr or order.total_irr <= 0:
-        raise ValueError("رزرو مالی سفارش نیازمند تطبیق است.")
+    assert_unsubmitted(campaign,order)
+    wallet=Wallet.objects.select_for_update().filter(customer=customer).first()
+    if not wallet:
+        raise ValueError("کیف پول یافت نشد.")
+    assert_full_reservation(order,wallet)
     if RefundRequest.objects.filter(order=order, status__in=[RefundRequest.Status.OPEN, RefundRequest.Status.REVIEW, RefundRequest.Status.APPROVED]).exists():
         raise ValueError("درخواست بازپرداخت باز برای این سفارش وجود دارد.")
 
@@ -62,9 +66,11 @@ def approve_refund(refund: RefundRequest, *, actor) -> RefundRequest:
     if (order.status != AdvertisingOrder.Status.PAID or campaign.status not in REFUNDABLE_CAMPAIGN_STATUSES
             or campaign.remote_ads.exclude(remote_ad_id="").exists() or refund.amount_irr != order.total_irr):
         raise ValueError("وضعیت سفارش تغییر کرده؛ بازپرداخت خودکار مجاز نیست.")
-    wallet = ensure_wallet(refund.customer)
-    if outstanding_order_reservation(wallet, order.id) != refund.amount_irr or refund.amount_irr <= 0:
-        raise ValueError("رزرو مالی این سفارش نیازمند تطبیق است.")
+    assert_unsubmitted(campaign,order)
+    wallet=Wallet.objects.select_for_update().filter(customer=refund.customer).first()
+    if not wallet:
+        raise ValueError("کیف پول یافت نشد.")
+    assert_full_reservation(order,wallet)
 
     release_reservation_for_order(
         wallet,
@@ -81,6 +87,7 @@ def approve_refund(refund: RefundRequest, *, actor) -> RefundRequest:
     previous = campaign.status
     campaign.status = Campaign.Status.CANCELLED
     campaign.save(update_fields=["status", "updated_at"])
+    close_auto_job(campaign)
     CampaignStatusHistory.objects.create(
         campaign=campaign,
         from_status=previous,

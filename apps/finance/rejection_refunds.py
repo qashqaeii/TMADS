@@ -40,6 +40,9 @@ def refund_internal_rejection(campaign_id, *, actor=None, apply=True):
         raise ValueError("سفارش لغوشده نیازمند تطبیق است.")
     if order.status != AdvertisingOrder.Status.PAID or existing:
         raise ValueError("وضعیت سفارش برای بازپرداخت خودکار معتبر نیست.")
+    from apps.finance.order_cancellation import assert_unsubmitted, assert_full_reservation
+    assert_unsubmitted(campaign,order)
+    assert_full_reservation(order,wallet)
     if AccountFundingTransfer.objects.filter(order=order).exists() or Payment.objects.filter(
         order=order, status=Payment.Status.REDIRECTED
     ).exists():
@@ -71,6 +74,8 @@ def refund_internal_rejection(campaign_id, *, actor=None, apply=True):
             reason="بازپرداخت خودکار رد داخلی کمپین")
     order.status = AdvertisingOrder.Status.CANCELLED
     order.save(update_fields=["status", "updated_at"])
+    from apps.finance.order_cancellation import close_auto_job
+    close_auto_job(campaign)
     AuditLog.objects.create(actor=actor, action="refund.internal_rejection",
         entity_type="refund", entity_id=refund.pk,
         new_state={"campaign_id": str(campaign.pk), "order_id": str(order.pk), "amount_irr": order.total_irr})

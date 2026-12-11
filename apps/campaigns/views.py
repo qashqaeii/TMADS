@@ -234,6 +234,8 @@ def campaign_detail(request, campaign_id):
     preview = campaign_preview(campaign, creative, remote_ads)
     from .smart_management import panel_context
     smart_context = panel_context(campaign)
+    from apps.finance.order_cancellation import can_cancel
+    cancellation_allowed=can_cancel(campaign,order)
     return render(
         request,
         "campaigns/detail.html",
@@ -265,6 +267,7 @@ def campaign_detail(request, campaign_id):
             "remote_ads": remote_ads,
             "last_sync": last_sync,
             "last_stats_sync": remote_ads.exclude(remote_ad_id="").order_by("-stats_synced_at").values_list("stats_synced_at", flat=True).first(),
+            "can_cancel_paid_order": cancellation_allowed,
             "can_delete_draft": can_delete_draft_campaign(campaign)[0],
             "can_hide_rejected": can_hide_rejected_campaign(campaign)[0],
             "order_exchange_rate_id": order_exchange_rate_id,

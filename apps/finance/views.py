@@ -4,7 +4,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_POST
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
@@ -253,7 +253,20 @@ def refunds_view(request):
         except ValueError as exc:
             messages.error(request, str(exc))
     from apps.campaigns.models import Campaign
+    from .models import AdvertisingOrder
+    from .order_cancellation import enabled, can_cancel, ELIGIBLE
 
+    automatic_orders=[]
+    if enabled():
+        candidates=list(AdvertisingOrder.objects.filter(customer=customer,status=AdvertisingOrder.Status.PAID,
+            campaign_id__in=Campaign.objects.filter(customer=customer,status__in=ELIGIBLE,
+                customer_hidden_at__isnull=True).values("pk")).order_by("-created_at")[:30])
+        campaigns=Campaign.objects.in_bulk([o.campaign_id for o in candidates])
+        for candidate in candidates:
+            campaign=campaigns.get(candidate.campaign_id)
+            if campaign and can_cancel(campaign,candidate):
+                automatic_orders.append({"order":candidate,"campaign":campaign})
+    immediate_ids={item["order"].pk for item in automatic_orders}
     names = {
         str(c.id): c.name or "کمپین"
         for c in Campaign.objects.filter(
@@ -263,10 +276,37 @@ def refunds_view(request):
     }
     order_choices = []
     for order in eligible:
+        if order.pk in immediate_ids:
+            continue
         title = names.get(str(order.campaign_id), str(order.campaign_id)[:8])
         order_choices.append((order.id, f"{title} — {order.total_irr // 10:,} تومان"))
     return render(
         request,
         "finance/refunds.html",
-        {"refunds": refunds, "order_choices": order_choices},
+        {"refunds": refunds, "order_choices": order_choices, "automatic_orders":automatic_orders},
     )
+
+
+@login_required
+@customer_required
+@require_POST
+def cancel_order(request, order_id):
+    from .models import AdvertisingOrder
+    from .order_cancellation import cancel_paid_order
+    from apps.campaigns.ownership import get_customer_campaign
+
+    customer=request.user.customer_profile
+    order=get_object_or_404(AdvertisingOrder,pk=order_id,customer=customer)
+    campaign=get_customer_campaign(customer,order.campaign_id)
+    destination=("campaigns:detail" if request.POST.get("return_to")=="campaign" else "finance:refunds")
+    try:
+        amount=int(request.POST.get("expected_total_irr",""))
+        cancel_paid_order(actor=request.user,campaign_id=campaign.pk,order_id=order.pk,
+            expected_total_irr=amount)
+    except (ValueError,TypeError):
+        messages.error(request,"لغو فوری انجام نشد. وضعیت سفارش یا رزرو تغییر کرده یا نیازمند بررسی است؛ در صورت نیاز با پشتیبانی تماس بگیرید.")
+    else:
+        messages.success(request,"سفارش لغو شد و مبلغ رزرو به کیف پول بازگشت.")
+    if destination=="campaigns:detail":
+        return redirect(destination,campaign_id=campaign.pk)
+    return redirect(destination)

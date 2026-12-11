@@ -1,0 +1,11 @@
+{% load core_filters l10n %}
+<form method="post" action="{% url 'finance:cancel_order' order.pk %}"
+      data-confirm-title="لغو سفارش و بازگشت اعتبار"
+      data-confirm-message="با لغو این سفارش، مبلغ {{ order.total_irr|irr_to_toman|format_irr }} تومان به کیف پول بازمی‌گردد. سفارش دیگر به تلگرام ارسال نمی‌شود."
+      data-confirm-label="لغو سفارش" data-confirm-tone="danger"
+      onsubmit="return window.tmadsConfirmReady || confirm('سفارش لغو و اعتبار رزروشده به کیف پول بازگردد؟');">
+  {% csrf_token %}
+  <input type="hidden" name="expected_total_irr" value="{{ order.total_irr|unlocalize }}">
+  <input type="hidden" name="return_to" value="{{ return_to }}">
+  <button class="btn btn-danger-soft" type="submit">{% include "includes/lucide_icon.html" with name="rotate-ccw" size="sm" %} لغو و بازگشت {{ order.total_irr|irr_to_toman|format_irr }} تومان</button>
+</form>

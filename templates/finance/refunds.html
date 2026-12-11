@@ -9,8 +9,16 @@
 <header class="gw-hero"><div class="gw-heading"><span class="gw-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="refresh-cw" size="md" %}</span><div><h1>بازپرداخت</h1><p>ثبت درخواست و پیگیری بازگشت اعتبار سفارش</p></div></div><a class="gw-primary" href="{% url 'finance:wallet' %}">{% include "includes/lucide_icon.html" with name="wallet" size="sm" %} کیف پول</a></header>
 {% include "finance/includes/atlas_finance_nav.html" %}
 <div class="ga-atlas-refund-notice" role="note"><span class="gf-notice-icon">{% include "includes/lucide_icon.html" with name="info" size="md" %}</span><div><strong>بازگشت اعتبار به کیف پول</strong><p>در صورت تأیید درخواست، اعتبار رزروشده سفارش به کیف پول بازمی‌گردد؛ این فرآیند واریز وجه به حساب بانکی نیست.</p></div></div>
+{% if automatic_orders %}
+<section class="ga-panel"><header class="ga-panel-head"><div><h2>لغو فوری سفارش</h2><p class="muted">سفارش‌های ارسال‌نشده؛ بدون انتظار برای بررسی مدیر.</p></div></header>
+<div class="ga-panel-body form-stack">
+{% for item in automatic_orders %}<article class="finance-line"><div><strong>{{ item.campaign.name|default:"کمپین" }}</strong><p class="muted">بازگشت کل رزرو به کیف پول</p></div>
+{% include "finance/includes/cancel_order_form.html" with order=item.order return_to="refunds" %}
+</article>{% endfor %}
+</div></section>
+{% endif %}
 <div class="ga-split ga-signature-refund-layout"><section class="ga-panel ga-signature-refund-form">
-  <header class="ga-panel-head"><div class="ga-panel-title"><span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="rotate-ccw" size="md" %}</span><div><h2 id="refund-form-heading">ثبت درخواست بازپرداخت</h2><p>سفارش واجد شرایط و دلیل درخواست را مشخص کنید.</p></div></div></header>
+  <header class="ga-panel-head"><div class="ga-panel-title"><span class="ui-target-symbol" aria-hidden="true">{% include "includes/lucide_icon.html" with name="rotate-ccw" size="md" %}</span><div><h2 id="refund-form-heading">ثبت درخواست بازپرداخت</h2><p>برای سفارش‌هایی که نیازمند بررسی تکمیلی هستند، سفارش و دلیل درخواست را مشخص کنید.</p></div></div></header>
   <form method="post" class="finance-form" aria-labelledby="refund-form-heading">{% csrf_token %}<div class="ga-panel-body form-stack">
     <div class="field">
       <label for="refund-order">سفارش</label>
@@ -38,7 +46,7 @@
       {% for r in refunds %}
       <tr>
         <td class="tabnums"><bdi>{{ r.amount_irr|irr_to_toman|format_irr }}</bdi></td>
-        <td><span class="status status--compact {% if r.status == 'approved' or r.status == 'paid' %}status-active{% elif r.status == 'rejected' %}status-danger{% else %}status-warn{% endif %}">{{ r.get_status_display }}</span></td>
+        <td><span class="status status--compact {% if r.status == 'approved' or r.status == 'paid' %}status-active{% elif r.status == 'rejected' %}status-danger{% else %}status-warn{% endif %}">{% if r.status == 'paid' %}بازگشت به کیف پول{% else %}{{ r.get_status_display }}{% endif %}</span></td>
         <td><time datetime="{{ r.created_at|date:'c' }}">{{ r.created_at|jalali_datetime }}</time></td>
       </tr>
       {% endfor %}
