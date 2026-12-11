@@ -156,7 +156,11 @@ GRAMADS_BOT_WEBHOOK_SECRET = env("GRAMADS_BOT_WEBHOOK_SECRET", default="")
 GRAMADS_AUTO_BUDGET_ENABLED = env.bool("GRAMADS_AUTO_BUDGET_ENABLED", default=False)
 GRAMADS_AUTO_BUDGET_MAX_IRR = env.int("GRAMADS_AUTO_BUDGET_MAX_IRR", default=0)
 
+# Phase 06.01: local monitoring only; opt-in per rule and globally.
+GRAMADS_CAMPAIGN_MONITORING_ENABLED = env.bool("GRAMADS_CAMPAIGN_MONITORING_ENABLED", default=False)
+
 CELERY_BEAT_SCHEDULE = {
+    "campaign-monitoring": {"task": "apps.campaigns.tasks.task_evaluate_campaign_monitoring", "schedule": 60.0, "options": {"expires": 55}},
     "dispatch-automatic-budgets": {"task": "apps.finance.tasks.task_dispatch_automatic_budgets", "schedule": 30.0},
     "reconcile-automatic-budgets": {"task": "apps.finance.tasks.task_reconcile_automatic_budgets", "schedule": 120.0, "options": {"expires": 110}},
     "refresh-treasury-snapshot": {"task": "apps.telegram_ads.tasks.task_refresh_treasury_snapshot", "schedule": 60.0},

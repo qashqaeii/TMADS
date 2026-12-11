@@ -209,3 +209,57 @@ class RemoteAdOperation(TenantOwnedModel):
                 condition=models.Q(status__in=["pending", "executing", "uncertain"]),
                 name="unique_open_remote_ad_operation"),
         ]
+
+
+class CampaignAutomationRule(TenantOwnedModel):
+    """Owner-configured monitoring policy; this phase has no mutation executor."""
+
+    class Kind(models.TextChoices):
+        LOW_CTR = "low_ctr", "نرخ کلیک پایین"
+        LOW_REMAINING = "low_remaining", "اعتبار باقی‌مانده کم"
+        NO_ACTIONS = "no_actions", "کلیک بدون اقدام"
+
+    class Mode(models.TextChoices):
+        MONITOR = "monitor", "نظارتی"
+
+    campaign = models.ForeignKey(Campaign, on_delete=models.CASCADE, related_name="automation_rules")
+    kind = models.CharField(max_length=24, choices=Kind.choices)
+    mode = models.CharField(max_length=16, choices=Mode.choices, default=Mode.MONITOR)
+    enabled = models.BooleanField(default=False)
+    config = models.JSONField(default=dict)
+    revision = models.PositiveIntegerField(default=1)
+    last_evaluated_at = models.DateTimeField(null=True, blank=True)
+    last_outcome = models.CharField(max_length=16, blank=True)
+    last_reason = models.CharField(max_length=64, blank=True)
+    last_evidence = models.JSONField(default=dict)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["campaign", "kind"], name="unique_campaign_automation_kind"),
+        ]
+        indexes = [
+            models.Index(fields=["enabled", "last_evaluated_at"], name="camp_auto_due_idx"),
+        ]
+
+
+class CampaignAutomationDecision(TenantOwnedModel):
+    """Historical state transition; never indicates a Telegram write."""
+
+    class Outcome(models.TextChoices):
+        MATCHED = "matched", "شرط برقرار"
+        CLEAR = "clear", "شرط برقرار نیست"
+        SKIPPED = "skipped", "بررسی انجام نشد"
+
+    rule = models.ForeignKey(CampaignAutomationRule, on_delete=models.CASCADE, related_name="decisions")
+    rule_revision = models.PositiveIntegerField()
+    outcome = models.CharField(max_length=16, choices=Outcome.choices)
+    reason = models.CharField(max_length=64)
+    recommendation = models.CharField(max_length=32, blank=True)
+    evidence = models.JSONField(default=dict)
+    config_snapshot = models.JSONField(default=dict)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
+        indexes = [
+            models.Index(fields=["rule", "-created_at"], name="camp_auto_history_idx"),
+        ]
