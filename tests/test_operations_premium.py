@@ -314,9 +314,10 @@ def test_crystal_api_health_filters_preserve_global_counts(client, platform_admi
 
     class OfflineTelegram:
         def get_account(self):
-            raise TelegramAdsError("offline")
+            pytest.fail("The health page must not contact Telegram")
 
     monkeypatch.setattr(views, "TelegramAdsClient", OfflineTelegram)
+    monkeypatch.setattr("apps.operations.treasury_cache.read_treasury", lambda: {"ok": False})
     APICapability.objects.create(feature_key="qa-supported", state=APICapability.State.SUPPORTED)
     APICapability.objects.create(feature_key="qa-unverified", state=APICapability.State.UNVERIFIED)
     url = reverse("operations:api_status")
@@ -330,7 +331,7 @@ def test_crystal_api_health_filters_preserve_global_counts(client, platform_admi
     assert all(c.state == "unverified" for c in response.context["capabilities"])
     html = response.content.decode()
     assert "ga-ops-health-crystal" in html
-    assert "دریافت اطلاعات حساب ناموفق بود" in html
+    assert "گزارش حساب در دسترس نیست" in html
     assert "no-store" in response["Cache-Control"]
     assert "offline" not in html
     assert 'data-capability-state="supported"' not in html

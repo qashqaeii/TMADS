@@ -354,3 +354,99 @@ html body.ui-final.is-app .toast-stack .toast {
     outline:1px solid Highlight;
   }
 }
+
+
+/* Phase 09: keep new monitoring/advisor surfaces in the established system.
+   Do not flatten featured cards, risk colours or financial emphasis. */
+html body.ui-final.is-app #main-content .page-frame :is(.ga-smart-panel,.ga-advisor-v2,.ga-health-summary,.ga-health-check) {
+  background:var(--ga-color-surface)!important;
+  border-color:var(--ga-finish-border)!important;
+  border-radius:var(--ga-radius-card)!important;
+  box-shadow:var(--ga-finish-shadow)!important;
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-smart-heading h2,.ga-advisor-v2-head h2,.ga-health-check h3) {
+  font-size:1rem!important;
+  font-weight:700;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-smart-option,.ga-advisor-v2-metrics>div) {
+  border-color:var(--ga-finish-border);
+  border-radius:var(--ga-radius-control);
+  min-inline-size:0;
+}
+html body.ui-final.is-app #main-content .page-frame .ga-smart-option:has(input:checked) {
+  background:var(--ga-color-brand-soft);
+  border-color:var(--ga-color-brand);
+}
+html body.ui-final.is-app #main-content .page-frame .ga-smart-option:focus-within {
+  outline:2px solid var(--ga-color-focus);
+  outline-offset:2px;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-smart-state,.ga-advisor-v2-free,.ga-health-status) {
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.5;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-smart-feedback,.ga-smart-operation,.ga-smart-suggestion,.ga-advisor-v2-action,.ga-health-summary,.ga-health-check) {
+  overflow-wrap:anywhere;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.table-wrap,.table-scroll) {
+  max-inline-size:100%;
+  min-inline-size:0;
+  overscroll-behavior-inline:contain;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.table-wrap,.table-scroll):focus-visible {
+  outline:2px solid var(--ga-color-focus);
+  outline-offset:2px;
+}
+html body.ui-final.is-app #main-content .page-frame :is(.ga-smart-panel,.ga-advisor-v2,.ga-system-health) [aria-busy="true"] {
+  cursor:progress;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-scroll {
+  scrollbar-width:thin;
+  scrollbar-color:#b8c9df transparent;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-scroll::-webkit-scrollbar {
+  display:block;
+  width:5px;
+}
+html body.ui-final.is-app [data-ga-atlas-shell] #app-sidebar .sidebar-scroll::-webkit-scrollbar-thumb {
+  background:#b8c9df;
+  border-radius:8px;
+}
+html body.ui-final.is-app dialog.ui-dialog:modal {
+  max-inline-size:calc(100vw - 24px);
+  max-block-size:calc(100vh - 24px);
+  max-block-size:calc(100dvh - 24px);
+  overscroll-behavior:contain;
+}
+@media(max-width:600px) {
+  html body.ui-final.is-app #main-content .page-frame :is(.ga-smart-panel,.ga-advisor-v2,.ga-health-summary,.ga-health-check) {
+    padding:12px!important;
+  }
+  html body.ui-final.is-app #main-content .page-frame :is(.ga-smart-option,.ga-advisor-v2-action .btn,.ga-smart-suggestion .btn) {
+    min-block-size:44px;
+  }
+  html body.ui-final.is-app dialog.ui-dialog:modal {
+    max-inline-size:calc(100vw - 16px);
+    max-block-size:calc(100dvh - 16px);
+  }
+  html body.ui-final.is-app dialog.ui-dialog :is(.ui-dialog__actions,.ga-advisor-experiment-footer) {
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  html body.ui-final.is-app dialog.ui-dialog :is(.ui-dialog__actions,.ga-advisor-experiment-footer) .btn {
+    min-block-size:44px;
+    max-inline-size:100%;
+    white-space:normal;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body.ui-final.is-app #main-content :is(.ga-smart-option,.ga-advisor-v2,.ga-health-check) {
+    transition:none!important;
+    animation:none!important;
+  }
+}

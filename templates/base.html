@@ -25,9 +25,9 @@
   <script defer src="{% static 'vendor/lucide.min.js' %}"></script>
   <script defer src="{% static 'js/lucide-mount.js' %}"></script>
   <script defer src="{% static 'js/motion.js' %}"></script>
-  <script defer src="{% static 'js/navigation.js' %}"></script>
+  <script defer src="{% static 'js/navigation.js' %}?v=2"></script>
   <script defer src="{% static 'js/ui-foundation.js' %}"></script>
-  <script defer src="{% static 'js/gramads-keyboard-tabs.js' %}"></script>
+  <script defer src="{% static 'js/gramads-keyboard-tabs.js' %}?v=2"></script>
   <script defer src="{% static 'js/ui-auth.js' %}"></script>
   <script defer src="{% static 'js/tmads-tooltips.js' %}"></script>
   {% block extra_head %}{% endblock %}
@@ -47,12 +47,12 @@
   {% block workspace_design %}{% endblock %}
   {% block final_page_styles %}{% endblock %}
   {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'css/gramads-dashboard-artwork.css' %}?v=4">{% endif %}
-  {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-finish.css' %}?v=1">{% endif %}
+  {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-finish.css' %}?v=2">{% endif %}
   {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-glass.css' %}?v=3">{% endif %}
   {# Global icon rules must be last so every page uses the same glyph-only treatment. #}
   {% if request.resolver_match.namespace == "operations" %}<link rel="stylesheet" href="{% static 'css/gramads-ops-final.css' %}?v=4">{% endif %}
   {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-switch.css' %}?v=1">{% endif %}
-  <link rel="stylesheet" href="{% static 'css/gramads-icon-system.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'css/gramads-icon-system.css' %}">
   <script defer src="{% static 'js/ga-live-panels.js' %}"></script>
 </head>
 <body class="app-body ui-final {% block body_class %}{% endblock %}">

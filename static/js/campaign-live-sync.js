@@ -4,7 +4,7 @@
   const busy = new WeakSet();
   const last = new WeakMap();
   async function poll(node) {
-    if (busy.has(node) || document.hidden || !node.isConnected ||
+    if (busy.has(node) || document.hidden || !node.isConnected || !node.getClientRects().length ||
         node.closest('[aria-busy="true"]') || node.contains(document.activeElement)) return;
     if (node.dataset.gaPollKind === "snapshot" && document.querySelector("dialog[open]")) return;
     const interval = node.dataset.gaPollKind === "history" ? 8000 : 30000;
@@ -22,7 +22,7 @@
       const doc = new DOMParser().parseFromString(await response.text(), "text/html");
       const next = doc.querySelector("[data-ga-poll-kind]");
       if (!next || next.dataset.gaPollKind !== node.dataset.gaPollKind ||
-          next.dataset.gaPollVersion === node.dataset.gaPollVersion || !node.isConnected ||
+          next.dataset.gaPollVersion === node.dataset.gaPollVersion || !node.isConnected || !node.getClientRects().length ||
           node.closest('[aria-busy="true"]') || node.contains(document.activeElement)) return;
       if (node.dataset.gaPollKind === "snapshot" && document.querySelector("dialog[open]")) return;
       const replacement = document.importNode(next, true);

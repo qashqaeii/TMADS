@@ -27,6 +27,7 @@ body.ui-final :is(
   .ui-dialog__symbol,
   .ui-icon-button,
   .auth-state-icon,
+  .ga-smart-glyph,
   [class*="__icon"],
   [class*="-icon"],
   [class*="__glyph"],
@@ -165,7 +166,9 @@ body.ui-final :is(
   .pay-heading-icon,
   .ga-notifications__symbol,
   .ga-notification-icon,
-  .ui-release-check__icon
+  .ui-release-check__icon,
+  .ga-smart-glyph,
+  .ga-advisor-v2-icon
 ) {
   display: inline-flex !important;
   align-items: center !important;

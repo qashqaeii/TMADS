@@ -5,7 +5,7 @@ const users = {
 };
 const routes = {
   customer: ['/app/','/campaigns/','/accounts/telegram-connections/','/accounts/advertiser-account/','/accounts/advertiser-account/ads/','/accounts/advertiser-assets/','/finance/wallet/','/finance/invoices/','/finance/refunds/','/finance/transactions/','/finance/wallet/topup/','/app/ad-policies/','/support/','/support/new/','/accounts/profile/','/accounts/profile/sms/','/app/notifications/'],
-  ops: ['/ops/','/ops/security/','/ops/alerts/','/ops/support/','/ops/financial-center/','/ops/business-analytics/','/ops/customers/','/ops/campaigns/','/ops/remote-operations/','/ops/related-accounts/','/ops/telegram-account/','/ops/telegram-account/credentials/','/ops/funding-transfers/','/ops/refunds/','/ops/exchange-rates/','/ops/sms/','/ops/api-status/','/ops/release-readiness/','/ops/audit/'],
+  ops: ['/ops/','/ops/security/','/ops/alerts/','/ops/support/','/ops/financial-center/','/ops/business-analytics/','/ops/customers/','/ops/campaigns/','/ops/remote-operations/','/ops/related-accounts/','/ops/telegram-account/','/ops/telegram-account/credentials/','/ops/funding-transfers/','/ops/refunds/','/ops/exchange-rates/','/ops/sms/','/ops/api-status/','/ops/system-health/','/ops/release-readiness/','/ops/audit/'],
 };
 async function login(page, credentials) {
   await page.goto('/accounts/login/');
@@ -1362,4 +1362,50 @@ test('security center filters and responsive layout',async({page})=>{
   await expect(page.locator('#security-scope')).toHaveValue('manager');
   expect(await page.locator('.ga-security-center').evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
  }
+});
+
+
+test('Phase 09: one delegated keyboard action per press, including dynamically inserted tabs', async ({page}) => {
+  await page.goto('/accounts/login/');
+  await page.evaluate(() => {
+    const list=document.createElement('div');
+    list.id='phase09-tab-fixture';list.dir='rtl';
+    list.setAttribute('role','tablist');list.setAttribute('data-ga-keyboard-tabs','');
+    for(let i=0;i<4;i++){
+      const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
+      b.textContent='Tab '+i;b.dataset.clicks='0';
+      b.addEventListener('click',()=>b.dataset.clicks=String(Number(b.dataset.clicks)+1));
+      if(i===1)b.setAttribute('aria-disabled','true');
+      if(i===3)b.hidden=true;
+      list.append(b);
+    }
+    document.body.append(list);
+  });
+  const tabs=page.locator('#phase09-tab-fixture [role="tab"]');
+  await tabs.nth(0).focus();
+  await tabs.nth(0).press('ArrowLeft');
+  await expect(tabs.nth(2)).toBeFocused();
+  await expect(tabs.nth(2)).toHaveAttribute('data-clicks','1');
+  await tabs.nth(2).press('Home');
+  await expect(tabs.nth(0)).toBeFocused();
+  await expect(tabs.nth(0)).toHaveAttribute('data-clicks','1');
+});
+
+test('Phase 09: system health is reachable from the management sidebar on mobile', async ({page}) => {
+  test.skip(!users.ops.every(Boolean),'Requires disposable local manager credentials');
+  await page.setViewportSize({width:360,height:740});
+  await login(page,users.ops);
+  await page.goto('/ops/system-health/');
+  await expect(page.locator('.ga-system-health')).toBeVisible();
+  const trigger=page.locator('[aria-controls="app-sidebar"]');
+  await trigger.click();
+  await expect(page.locator('#app-sidebar')).toHaveAttribute('aria-modal','true');
+  const link=page.locator('#app-sidebar a[href="/ops/system-health/"]');
+  await expect(link).toHaveAttribute('aria-current','page');
+  await link.scrollIntoViewIfNeeded();
+  await expect(link).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toHaveAttribute('aria-expanded','false');
+  await expect(trigger).toBeFocused();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
 });
