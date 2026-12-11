@@ -155,6 +155,11 @@ def campaign_ops(request):
             (Q(auto_submission__isnull=True) | Q(auto_submission__state__in=["manual", "closed", "uncertain"])) |
             Q(status=Campaign.Status.RECONCILIATION)
         )
+        from apps.campaigns.direct_submission import enabled as direct_enabled
+        if direct_enabled():
+            campaigns = campaigns.exclude(
+                Q(status=Campaign.Status.READY_FOR_SUBMISSION,telegram_connection__connection_type="customer_owned")
+                & (Q(direct_submission__isnull=True)|Q(direct_submission__state__in=["queued","running","retry"])))
     elif status != "all":
         campaigns = campaigns.filter(status=status)
     if query:
@@ -232,6 +237,7 @@ def campaign_review(request, campaign_id):
 
     from apps.telegram_ads.services.ad_write import dry_run_create_ad
     from apps.operations.autonomous_submission import manager_context
+    from apps.campaigns.direct_submission import panel as direct_panel
 
     preflight = None
     try:
@@ -253,6 +259,10 @@ def campaign_review(request, campaign_id):
     except ValueError as exc:
         review_block = str(exc)
     try:
+        from apps.campaigns.direct_submission import is_direct, require_legacy_lane
+        if is_direct(campaign):
+            require_legacy_lane(campaign)
+            raise ValueError("ارسال حساب اختصاصی نیازمند تأیید مشتری است.")
         require_submission_order(campaign)
         from apps.operations.review import require_recorded_approval
         require_recorded_approval(campaign)
@@ -277,6 +287,7 @@ def campaign_review(request, campaign_id):
             "submit_block": submit_block,
             "allocation_pending": bool(order and order.status == AdvertisingOrder.Status.SUBMITTING),
             **manager_context(campaign),
+            **{k:v for k,v in direct_panel(campaign).items() if k!="direct_token"},
         },
     )
 

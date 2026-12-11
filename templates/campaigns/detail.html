@@ -38,6 +38,22 @@
     <section class="ga-detail-notice" role="status"><div><strong>سفارش در انتظار بررسی تکمیلی است</strong><p class="muted">تیم عملیات شرایط سفارش را بررسی می‌کند. نیازی به ثبت یا پرداخت دوباره نیست.</p></div></section>
     {% endif %}
   {% endif %}
+  {% if direct_account and campaign.status == "ready_for_submission" or direct_account and campaign.status == "submitting" or direct_account and campaign.status == "reconciliation" %}
+  <section class="ga-panel" aria-label="ارسال مستقیم"><div class="ga-panel-body">
+    <strong>ارسال از حساب اختصاصی تلگرام</strong>
+    {% if direct_job %}<p role="status">{{ direct_job.get_state_display }} — {{ direct_reason }}</p>{% endif %}
+    {% if direct_token %}
+    <p class="muted">بودجه کل: <bdi>{{ campaign.account_budget_amount|floatformat:"-9" }} {{ campaign.budget_currency }}</bdi> · سقف روزانه: <bdi>{{ campaign.account_daily_budget_limit|floatformat:"-9" }} {{ campaign.budget_currency }}</bdi></p>
+    <p class="muted">اعتبار فقط از حساب تلگرام خودتان مصرف می‌شود. تأیید نهایی تبلیغ با تلگرام است.</p>
+    <form method="post" action="{% url 'campaigns:direct_submit' campaign.pk %}" class="form-stack">
+      {% csrf_token %}<input type="hidden" name="token" value="{{ direct_token }}">
+      <label><input type="checkbox" name="confirm_direct" value="1" required> مبلغ و ارز را بررسی کردم و با <a href="/terms/">قوانین</a> و ارسال همین تبلیغ موافقم.</label>
+      <button class="btn btn-primary" type="submit">تأیید و ارسال مستقیم به تلگرام</button>
+    </form>
+    {% elif not direct_enabled %}<p class="muted">ارسال مستقیم فعلاً فعال نیست.</p>
+    {% elif not direct_job %}<p class="muted">{{ direct_reason|default:"شرایط ارسال مستقیم برقرار نیست؛ با پشتیبانی هماهنگ کنید." }}</p>{% endif %}
+  </div></section>
+  {% endif %}
   {% if can_cancel_paid_order %}
   <section class="ga-panel" aria-label="لغو سفارش"><div class="ga-panel-body">
     <div class="ga-panel-title"><div><strong>لغو سفارش پیش از ارسال</strong><p class="muted">تا زمانی که ارسال شروع نشده باشد، تمام مبلغ رزرو به کیف پول بازمی‌گردد.</p></div></div>

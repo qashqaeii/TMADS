@@ -35,7 +35,7 @@ def _validate_targets_and_catalog(campaign, client):
     require_verified_catalog(campaign, client)
 
 
-def _claim_customer_owned_submission(campaign_id):
+def _claim_customer_owned_submission(campaign_id, *, direct_job_id=None):
     """Claim a direct customer-owned submission without creating a TMADS order."""
     from apps.policies.services.preflight import assert_submission_ready
 
@@ -43,6 +43,11 @@ def _claim_customer_owned_submission(campaign_id):
         campaign = Campaign.objects.select_for_update(of=("self",)).select_related(
             "telegram_connection", "telegram_connection__related_account",
         ).get(pk=campaign_id)
+        from apps.campaigns.direct_submission import validate_claim, require_legacy_lane
+        if direct_job_id is None:
+            require_legacy_lane(campaign)
+        else:
+            validate_claim(campaign,direct_job_id)
         if campaign.status != Campaign.Status.READY_FOR_SUBMISSION:
             raise ValueError("کمپین در وضعیت مجاز ثبت مستقیم نیست.")
         if campaign.remote_ads.exclude(remote_ad_id="").exists():
@@ -65,6 +70,9 @@ def _claim_customer_owned_submission(campaign_id):
             raise ValueError("ارز بودجه با ارز حساب متصل مطابقت ندارد.")
         assert_submission_ready(campaign)
         client = campaign_client(campaign)
+        if direct_job_id is not None:
+            from apps.operations.autonomous_submission import verify_destination
+            verify_destination(campaign,client)
         _validate_targets_and_catalog(campaign, client)
         account = campaign_account_snapshot(campaign)
         if account["currency"] != campaign.budget_currency:
@@ -73,6 +81,11 @@ def _claim_customer_owned_submission(campaign_id):
             raise ValueError(
                 f"موجودی حساب تلگرام کافی نیست؛ موجودی فعلی {account['remaining_budget']} {account['currency']} است."
             )
+        if direct_job_id is not None:
+            campaign.refresh_from_db()
+            validate_claim(campaign,direct_job_id)
+            from apps.campaigns.direct_submission import mark_write
+            mark_write(campaign,direct_job_id)
         campaign.status = Campaign.Status.SUBMITTING
         campaign.save(update_fields=["status", "updated_at"])
         CampaignStatusHistory.objects.create(
@@ -163,7 +176,7 @@ def _fund_platform_managed_account(campaign, order):
     )
 
 
-def submit_campaign_to_telegram(campaign: Campaign, *, automatic_job_id=None) -> TelegramAdvertisement:
+def submit_campaign_to_telegram(campaign: Campaign, *, automatic_job_id=None, direct_job_id=None) -> TelegramAdvertisement:
     """Submit through the account selected on the campaign, without cross-account fallback."""
     if not settings.TELEGRAM_ADS_WRITE_ENABLED or not settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED:
         raise TelegramAdsWriteDisabled("ارسال زنده غیرفعال است.")
@@ -172,9 +185,11 @@ def submit_campaign_to_telegram(campaign: Campaign, *, automatic_job_id=None) ->
     if direct:
         if automatic_job_id is not None:
             raise ValueError("حساب اختصاصی در این مسیر خودکار مجاز نیست.")
-        campaign = _claim_customer_owned_submission(campaign.pk)
+        campaign = _claim_customer_owned_submission(campaign.pk,direct_job_id=direct_job_id)
         order_id = None
     else:
+        if direct_job_id is not None:
+            raise ValueError("مسیر مستقیم فقط برای حساب اختصاصی مجاز است.")
         campaign, order_id = _claim_submission(campaign.pk, automatic_job_id=automatic_job_id)
 
     try:
@@ -186,7 +201,10 @@ def submit_campaign_to_telegram(campaign: Campaign, *, automatic_job_id=None) ->
             _fund_platform_managed_account(campaign, order)
         if automatic_job_id is not None:
             campaign = validate_write(campaign.pk, automatic_job_id)
-        execute_create_ad(campaign, mode=ExecutionMode.LIVE)
+        if direct_job_id is not None:
+            execute_create_ad(campaign, mode=ExecutionMode.LIVE, direct_job_id=direct_job_id)
+        else:
+            execute_create_ad(campaign, mode=ExecutionMode.LIVE)
         with transaction.atomic():
             current = Campaign.objects.select_for_update(of=("self",)).select_related("telegram_connection").get(pk=campaign.pk)
             ad = TelegramAdvertisement.objects.get(campaign=current)

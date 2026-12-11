@@ -97,6 +97,17 @@ def collect(*, now=None):
         uncertain=Count("pk",filter=Q(auto_state="uncertain",status="uncertain")),
         stale=Count("pk",filter=Q(auto_state__in=["queued","running","recovery"],updated_at__lt=stuck)),
     )
+    from apps.campaigns.direct_submission import enabled as direct_enabled
+    from apps.campaigns.models import DirectCampaignSubmission
+    direct=DirectCampaignSubmission.objects.aggregate(
+        queued=Count("pk",filter=Q(state="queued")),
+        running=Count("pk",filter=Q(state="running")),
+        review=Count("pk",filter=Q(state="review")),
+        uncertain=Count("pk",filter=Q(state="uncertain")),
+        stale=Count("pk",filter=Q(state__in=["queued","running"],updated_at__lt=stuck)),
+        sent=Count("pk",filter=Q(state="sent")),
+    )
+    direct["enabled"]=direct_enabled()
     funding = AccountFundingTransfer.objects.aggregate(
         uncertain=Count("pk", filter=Q(status="uncertain")),
         executing_old=Count("pk", filter=Q(status="executing", updated_at__lte=stuck)),
@@ -123,7 +134,7 @@ def collect(*, now=None):
     treasury = read_treasury()
     from apps.finance.payment_recovery import summary as payment_recovery_summary
     recovery = payment_recovery_summary(now)
-    return {"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
+    return {"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
             "api": api, "ai": ai, "ai_configured": available(),
             "connection_errors": TelegramAdsConnection.objects.filter(status="error").count(),
             "wallet_flags": wallet.count(), "payment_flags": payment.count(),
@@ -196,6 +207,11 @@ def checks(state):
         add("ایجاد خودکار حساب", "warn" if accounts["manual"] or accounts["uncertain"] or accounts["stale"] else "ok",
             "در صف: %s | پردازش: %s | اتصال: %s | بررسی انسانی: %s | نامطمئن: %s | معطل: %s" %
             (accounts["queued"],accounts["running"],accounts["recovery"],accounts["manual"],accounts["uncertain"],accounts["stale"]), "related_accounts")
+    if "direct_submission" in s:
+        direct=s["direct_submission"]
+        add("ارسال حساب اختصاصی","warn" if direct["review"] or direct["uncertain"] or direct["stale"] else "ok" if direct["enabled"] else "unknown",
+            "در صف: %s | پردازش: %s | بررسی: %s | نامطمئن: %s | ارسال‌شده: %s" %
+            (direct["queued"],direct["running"],direct["review"],direct["uncertain"],direct["sent"]),"campaigns")
     add("انتقال اعتبار", "warn" if any(s["funding"].values()) else "ok",
         "نامطمئن: %s | معطل: %s" % (s["funding"]["uncertain"], s["funding"]["executing_old"]), "funding_transfers")
     if "payment_recovery" in s:

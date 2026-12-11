@@ -64,6 +64,11 @@ def collect_alerts(now=None):
     queue("payment_recovery", "پرداخت زیبال نیازمند تطبیق", "finance", "critical",
           needs_review(), "financial_center", "?tab=payment_recovery#financial-records",
           "رسید درگاه و مبلغ را بررسی کنید؛ پرداخت تازه یا شارژ دستی تکراری انجام ندهید.")
+    from apps.campaigns.models import DirectCampaignSubmission
+    queue("direct_submission_review","ارسال مستقیم نیازمند بررسی","operations","attention",
+          DirectCampaignSubmission.objects.filter(state="review"),"campaigns","?status=attention","اعتبارسنجی یا اتصال حساب نیازمند بررسی است.")
+    queue("direct_submission_uncertain","ارسال مستقیم نامطمئن","operations","critical",
+          DirectCampaignSubmission.objects.filter(state="uncertain"),"campaigns","?status=reconciliation","ارسال دوباره انجام نشود.")
     cutoff = now-timedelta(hours=24)
     queue("campaign", "کمپین معطل بررسی", "operations", "attention",
           Campaign.objects.filter(status=Campaign.Status.PENDING_REVIEW, updated_at__lte=cutoff),

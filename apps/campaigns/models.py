@@ -296,3 +296,26 @@ class CampaignAutoSubmission(TenantOwnedModel):
 
     class Meta:
         indexes = [models.Index(fields=["state", "created_at"], name="camp_auto_submit_due_idx")]
+
+
+class DirectCampaignSubmission(TenantOwnedModel):
+    """Explicit customer authorization for one account-scoped create operation."""
+    class State(models.TextChoices):
+        QUEUED = "queued", "در صف ارسال مستقیم"
+        RUNNING = "running", "در حال بررسی و ارسال"
+        RETRY = "retry", "نیازمند اقدام مشتری"
+        REVIEW = "review", "نیازمند بررسی تکمیلی"
+        SENT = "sent", "ارسال شد"
+        UNCERTAIN = "uncertain", "نیازمند تطبیق"
+
+    campaign = models.OneToOneField(Campaign, on_delete=models.PROTECT, related_name="direct_submission")
+    acceptance_id = models.UUIDField()
+    fingerprint = models.CharField(max_length=64)
+    state = models.CharField(max_length=16, choices=State.choices, default=State.QUEUED)
+    reason = models.CharField(max_length=64, blank=True)
+    requested_at = models.DateTimeField()
+    claimed_at = models.DateTimeField(null=True, blank=True)
+    write_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["state", "requested_at"], name="direct_submit_due_idx")]

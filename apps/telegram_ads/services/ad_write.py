@@ -55,6 +55,7 @@ def execute_create_ad(
     *,
     mode: ExecutionMode = ExecutionMode.LIVE,
     idempotency_key: str | None = None,
+    direct_job_id=None,
 ) -> dict[str, Any]:
     if mode == ExecutionMode.LOCAL_DRAFT:
         return {"ok": True, "mode": mode.value, "remote": False}
@@ -73,6 +74,16 @@ def execute_create_ad(
             campaign.telegram_connection_id
             and campaign.telegram_connection.connection_type == "customer_owned"
         )
+        if direct:
+            from apps.campaigns.direct_submission import validate_write, require_legacy_lane
+            if direct_job_id is None:
+                require_legacy_lane(campaign)
+            else:
+                campaign=validate_write(campaign.pk,direct_job_id)
+            if campaign.status != Campaign.Status.SUBMITTING:
+                raise ValueError("ارسال مستقیم باید ابتدا به‌صورت پایدار ثبت شود.")
+        elif direct_job_id is not None:
+            raise ValueError("مسیر مستقیم نامعتبر است.")
         assert_submission_ready(campaign)
         order = None if direct else require_submission_order(campaign, claimed=True)
     stable_key = f"tmads-create-{campaign.id}"
@@ -107,6 +118,10 @@ def execute_create_ad(
         campaign.telegram_connection.remote_account_id
         if campaign.telegram_connection_id else ""
     )
+    if direct_job_id is not None:
+        # Verify the same client's account immediately before the create call.
+        from apps.campaigns.direct_submission import verify_live_client
+        verify_live_client(campaign,client,direct_job_id)
     try:
         result = client.create_advertisement(payload)
         APIRequestLog.objects.create(

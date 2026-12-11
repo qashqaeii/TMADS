@@ -11,3 +11,9 @@ def task_refresh_system_health():
 def task_process_autonomous_campaign():
     from apps.operations.autonomous_submission import process_next
     return process_next()
+
+
+@shared_task(ignore_result=True, soft_time_limit=300, time_limit=360)
+def task_process_direct_campaign():
+    from apps.campaigns.direct_submission import process_next
+    return process_next()

@@ -236,12 +236,14 @@ def campaign_detail(request, campaign_id):
     smart_context = panel_context(campaign)
     from apps.finance.order_cancellation import can_cancel
     cancellation_allowed=can_cancel(campaign,order)
+    from .direct_submission import panel as direct_panel
     return render(
         request,
         "campaigns/detail.html",
         {
             "campaign": campaign,
             **smart_context,
+            **direct_panel(campaign),
             "metrics": metrics,
             "can_edit_campaign": _campaign_editable(campaign),
             "destination_link": destination_link,
@@ -562,10 +564,11 @@ def campaign_wizard(request, campaign_id=None):
                                 note="آماده ثبت مستقیم از حساب تبلیغاتی مشتری؛ بدون پرداخت TMADS",
                             )
                             # Live submit remains gated by TELEGRAM_ADS_* flags and is not forced here.
-                            messages.success(
-                                request,
-                                "کمپین برای ثبت مستقیم از حساب تلگرام شما آماده شد؛ ارسال زنده فقط با مجوز جداگانه انجام می‌شود.",
-                            )
+                            from .direct_submission import enabled as direct_enabled
+                            messages.success(request,
+                                "کمپین آماده است؛ در صفحه جزئیات مبلغ و ارسال مستقیم را تأیید کنید."
+                                if direct_enabled() else
+                                "کمپین برای ثبت مستقیم آماده شد؛ ارسال زنده فقط با مجوز جداگانه انجام می‌شود.")
                             return redirect("campaigns:detail", campaign_id=campaign.id)
                         if not _handle_payment_submission(request, campaign):
                             return redirect("campaigns:wizard", campaign_id=campaign.id)
@@ -1448,3 +1451,23 @@ def campaign_live_snapshot(request, campaign_id):
     })
     response["Cache-Control"] = "private, no-store"
     return response
+
+
+@login_required
+@customer_required
+@require_POST
+def campaign_direct_submit(request,campaign_id):
+    from .direct_submission import enqueue, REASONS, S
+    campaign=get_customer_campaign(request.user.customer_profile,campaign_id)
+    if request.POST.get("confirm_direct")!="1":
+        messages.error(request,"تأیید مبلغ و شرایط ارسال الزامی است.")
+    else:
+        try:
+            job=enqueue(actor=request.user,campaign_id=campaign.pk,token=request.POST.get("token",""),request=request)
+            if job.state in {S.QUEUED,S.RUNNING}:
+                messages.success(request,"درخواست ارسال مستقیم ثبت شد؛ هنوز تأیید نهایی تلگرام انجام نشده است.")
+            else:
+                messages.info(request,"درخواست قبلی ثبت شده است؛ وضعیت آن را در همین صفحه بررسی کنید.")
+        except ValueError as exc:
+            messages.error(request,REASONS.get(str(exc),"ارسال مستقیم مجاز نیست؛ اطلاعات حساب و کمپین را بررسی کنید."))
+    return redirect("campaigns:detail",campaign_id=campaign.pk)
