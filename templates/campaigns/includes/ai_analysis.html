@@ -3,17 +3,18 @@
     <span class="tm-ai-icon" aria-hidden="true">{% include "includes/ai_icon.html" with size="md" %}</span>
     <span class="tm-ai-heading">
       <strong>مشاور هوشمند کمپین</strong>
-      <small>تحلیل اختصاصی عملکرد و پیشنهادهای قابل اجرا برای بهبود کمپین</small>
+      <small>تحلیل عمیق‌تر و پیشنهادهای اختصاصی برای بهبود کمپین</small>
     </span>
   </div>
   <div class="tm-ai-body">
     <form method="post" class="tm-ai-inline-form">
       {% csrf_token %}
       <button type="button" class="btn btn-primary tm-ai-button" data-ai-generate>
-        <span data-ai-label>تحلیل هوشمند کمپین</span>
+        <span data-ai-label>دریافت تحلیل اختصاصی</span>
         {% include "includes/ai_icon.html" with size="sm" %}
       </button>
     </form>
+    <p class="ga-advisor-cost-note">تحلیل اولیه رایگان است. درخواست تحلیل اختصاصی طبق تعرفه هوش مصنوعی از کیف پول محاسبه می‌شود؛ نتیجه کش‌شده هزینه جدید ندارد.</p>
     <p class="tm-ai-status" data-ai-status role="status"></p>
     <div class="tm-ai-results" data-ai-results hidden></div>
   </div>

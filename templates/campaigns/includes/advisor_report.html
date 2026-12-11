@@ -1,0 +1,29 @@
+{% load core_filters %}
+<section class="ga-advisor-v2" aria-labelledby="ga-advisor-v2-title">
+  <header class="ga-advisor-v2-head">
+    <span class="ga-advisor-v2-icon" aria-hidden="true">{% include "includes/lucide_icon.html" with name="sparkles" size="md" %}</span>
+    <div><h2 id="ga-advisor-v2-title">راهنمای عملکرد تبلیغ</h2><p>آنچه از آمار واقعی تلگرام می‌دانیم، بدون هزینه تحلیل.</p></div>
+    <span class="ga-advisor-v2-free">رایگان</span>
+  </header>
+  <div class="ga-advisor-v2-summary">
+    <small>{% if advisor_report.state == "historical" %}نتایج دوره گذشته{% elif advisor_report.state == "fresh" %}آخرین آمار معتبر{% else %}نیاز به آمار معتبر{% endif %}</small>
+    <h3>{{ advisor_report.summary }}</h3>
+    {% if advisor_report.opening %}<p>{{ advisor_report.opening }}</p>{% endif %}
+    {% if advisor_report.as_of %}<small>زمان دریافت آمار: {{ advisor_report.as_of|jalali_datetime }}</small>{% endif %}
+  </div>
+  {% if advisor_report.metrics %}<dl class="ga-advisor-v2-metrics">
+    {% for item in advisor_report.metrics %}<div><dt>{{ item.title }}</dt><dd>{% if item.value is not None %}{{ item.value|persian_digits }}{% if item.percent %}٪{% endif %}{% else %}—{% endif %}</dd></div>{% endfor %}
+  </dl>{% endif %}
+  <div class="ga-advisor-v2-actions">
+    <h3>گام بعدی پیشنهادی</h3>
+    {% for item in advisor_report.actions %}
+      <div class="ga-advisor-v2-action"><div><strong>{{ item.title }}</strong><p>{{ item.body }}</p></div>
+        {% if item.id == "budget_review" %}<a class="btn btn-ghost btn-sm" href="{% url 'campaigns:remote_management' campaign.pk %}?scope=budget" data-remote-modal-open="budget">بررسی بودجه</a>
+        {% elif item.id == "review_paused" %}<button type="button" class="btn btn-ghost btn-sm" @click="tab = 'overview'">وضعیت تبلیغ</button>
+        {% elif item.id == "creative_test" or item.id == "destination_review" or item.id == "policy_review" %}<button type="button" class="btn btn-ghost btn-sm" @click="tab = 'creative'">بررسی محتوا و مقصد</button>
+        {% else %}<button type="button" class="btn btn-ghost btn-sm" @click="tab = 'analytics'">مشاهده آمار</button>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  <p class="ga-advisor-v2-note">پیشنهادها تشخیص قطعی نیستند و هیچ تغییری در تبلیغ یا اعتبار ایجاد نمی‌کنند.{% if not ai_campaign_ready %} تحلیل اختصاصی فعلاً در دسترس نیست؛ همین راهنمای رایگان قابل استفاده است.{% endif %}</p>
+</section>

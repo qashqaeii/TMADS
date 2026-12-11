@@ -88,6 +88,11 @@
         if (tab) { tab.click(); tab.focus(); }
         return;
       }
+      if (!window.crypto || typeof window.crypto.randomUUID !== "function") {
+        window.alert("برای ساخت نسخه آزمایشی، اتصال امن و مرورگر به‌روز لازم است.");
+        return;
+      }
+      var requestId = window.crypto.randomUUID();
       var dialog = node("dialog", "ui-dialog ga-advisor-experiment");
       dialog.setAttribute("aria-label", "آماده‌سازی نسخه آزمایشی");
       var heading = node("h3", "", route[0]);
@@ -123,7 +128,7 @@
         steps.children[0].dataset.state = "done"; steps.children[1].dataset.state = "active";
         status.textContent = "در حال اعتبارسنجی و ذخیره نسخه آزمایشی…";
         try {
-          var data = new URLSearchParams({csrfmiddlewaretoken:csrf.value, advisor_action:item.id});
+          var data = new URLSearchParams({csrfmiddlewaretoken:csrf.value, advisor_action:item.id, advisor_request_id:requestId});
           if (proposed) data.set("proposed_text", proposed.value);
           var response = await fetch(surface.dataset.advisorDuplicateUrl, {method:"POST", body:data, credentials:"same-origin",headers:{Accept:"application/json"}});
           var result = await response.json();
@@ -135,8 +140,9 @@
           var next = node("a", "btn btn-primary", "ادامه در استودیو"); next.href = url.href;
           footer.replaceChildren(next); cancel.disabled = false; footer.append(cancel); next.focus();
         } catch (_) {
-          status.textContent = "نتیجه ثبت مشخص نیست؛ پیش از تلاش مجدد فهرست کمپین‌ها را بررسی کن.";
-          cancel.disabled = false;
+          status.textContent = "نتیجه ثبت مشخص نیست؛ می‌توانید همین درخواست را بدون ایجاد نسخه تکراری دوباره بررسی کنید.";
+          if (proposed) proposed.readOnly = true;
+          confirm.textContent = "بررسی مجدد"; confirm.disabled = cancel.disabled = false;
         }
       });
       dialog.showModal();
@@ -148,7 +154,8 @@
   function renderAnalysis(root, payload) {
     if (typeof payload.summary !== "string" || !Array.isArray(payload.actions)) return;
     var summary = node("article", "ga-unified-narrative");
-    summary.append(node("h3", "ga-report-title", "تبلیغت چطور عمل کرده؟"));
+    summary.append(node("h3", "ga-report-title", payload.summary));
+    if (payload.observation_state === "historical") summary.append(node("small", "ga-report-source", "تحلیل نتایج گذشته؛ نه عملکرد جاری تبلیغ."));
     var paragraphs = Array.isArray(payload.paragraphs) ? payload.paragraphs : [payload.summary];
     paragraphs.forEach(function (paragraph, index) {
       if (typeof paragraph === "string") summary.append(node("p", index === 0 ? "ga-report-evidence" : "tm-ai-narrative-paragraph", paragraph));
@@ -548,7 +555,7 @@
         }
       } catch (error) {
         status.textContent = controller.signal.aborted
-          ? "زمان پاسخ‌گویی تمام شد؛ دوباره تلاش کنید."
+          ? (kind === "analysis" ? "زمان پاسخ‌گویی تمام شد؛ ممکن است درخواست هنوز در سرور در جریان باشد. پیش از تلاش مجدد، وضعیت کیف پول را بررسی کنید." : "زمان پاسخ‌گویی تمام شد؛ دوباره تلاش کنید.")
           : "ارتباط با دستیار برقرار نشد. بدون دستیار ادامه دهید.";
       } finally {
         clearTimeout(timeout);

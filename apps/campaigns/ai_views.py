@@ -21,6 +21,7 @@ ERRORS = {
     "usage_unavailable": ("هزینه مصرف قابل محاسبه نبود؛ مبلغی کسر نشد.", 503),
     "billing_conflict": ("ثبت هزینه نیازمند بررسی است.", 409),
     "insufficient_data": ("برای تحلیل، باید کمپین اجرا شده باشد و آمار معتبر از تلگرام داشته باشیم.", 409),
+    "unverified_analysis": ("آمار تازه یا قابل تأیید نیست؛ تحلیل پولی انجام نشد. پس از همگام‌سازی دوباره بررسی کنید.", 409),
     "disabled": ("دستیار هوشمند فعلاً در دسترس نیست.", 503),
     "missing_input": ("یک توضیح کوتاه از محصول یا متن فعلی بنویسید تا پیشنهاد ساخته شود.", 400),
     "quota": ("سهمیه روزانه دستیار تمام شده است؛ فردا دوباره امتحان کنید.", 429),
@@ -100,6 +101,9 @@ def creative(request, campaign_id):
 @require_POST
 def analysis(request, campaign_id):
     campaign = get_customer_campaign(request.user.customer_profile, campaign_id)
+    if campaign.customer_hidden_at:
+        from django.http import Http404
+        raise Http404
     if not available():
         return fail(AiError("disabled"))
     try:

@@ -5,7 +5,7 @@
 {% block charts_head %}
 {% include "includes/charts_exec_scripts.html" %}
 {% endblock %}
-{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-budget-modal.css' %}?v=2"><link rel="stylesheet" href="{% static 'css/gramads-detail-secondary.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/campaign-smart-management.css' %}?v=1">{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/campaign-detail-polish.css' %}">{% if ai_analysis_available %}<link rel="stylesheet" href="{% static 'css/ui-ai.css' %}?v=2">{% endif %}<link rel="stylesheet" href="{% static 'css/campaign-advisor-v2.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/campaign-cockpit.css' %}"><link rel="stylesheet" href="{% static 'css/campaign-workbench.css' %}"><link rel="stylesheet" href="{% static 'css/gramads-detail-reference.css' %}?v=5"><link rel="stylesheet" href="{% static 'css/gramads-budget-modal.css' %}?v=2"><link rel="stylesheet" href="{% static 'css/gramads-detail-secondary.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/campaign-smart-management.css' %}?v=1">{% endblock %}
 {% block body_class %}{{ block.super }} ga-campaign-detail-page{% endblock %}
 {% block content %}
 {% include "includes/ga_live_boot.html" %}
@@ -216,13 +216,9 @@
       {% if smart_visible %}{% include "campaigns/includes/smart_management.html" %}{% endif %}
     </div>
     <div class="tab-panel" role="tabpanel" tabindex="0" id="campaign-panel-advisor" aria-labelledby="campaign-tab-advisor" x-show="tab === 'advisor'" x-cloak>
+      {% include "campaigns/includes/advisor_report.html" %}
       {% if ai_campaign_ready %}
         {% include "campaigns/includes/ai_analysis.html" %}
-      {% else %}
-        <section class="ga-advisor ga-advisor-unavailable" aria-label="مشاور هوشمند کمپین">
-          <h2>مشاور هوشمند کمپین</h2>
-          <p>برای دریافت تحلیل اختصاصی، آمار معتبر کمپین و دسترسی به سرویس هوش مصنوعی لازمه.</p>
-        </section>
       {% endif %}
     </div>
 
@@ -749,6 +745,6 @@
   <script defer src="{% static 'js/budget-hero-tip.js' %}"></script>
   <script defer src="{% static 'js/campaign-live-sync.js' %}?v=1"></script>
   <script defer src="{% static 'js/campaign-smart-management.js' %}?v=1"></script>
-  {% if ai_analysis_available %}<script defer src="{% static 'js/ui-ai.js' %}"></script>{% endif %}
+  {% if ai_analysis_available %}<script defer src="{% static 'js/ui-ai.js' %}?v=2"></script>{% endif %}
 </div>
 {% endblock %}

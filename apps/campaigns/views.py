@@ -224,8 +224,12 @@ def campaign_detail(request, campaign_id):
     from apps.ai.provider import available as ai_available, ui_visible as ai_ui_visible
     from apps.ai.features import analysis_eligible
     ai_ui = ai_ui_visible()
-    ai_campaign_ready = ai_available() and analysis_eligible(campaign, metrics)
-    has_linked_remote = remote_ads.exclude(remote_ad_id="").exists()
+    from .advisor_report import local_report
+    linked_count = remote_ads.exclude(remote_ad_id="").count()
+    advisor_report = local_report(campaign, metrics, linked=linked_count == 1)
+    ai_campaign_ready = (ai_available() and analysis_eligible(campaign, metrics)
+                         and advisor_report["state"] in {"fresh", "historical"})
+    has_linked_remote = linked_count > 0
     from .detail_workspace import campaign_preview
     preview = campaign_preview(campaign, creative, remote_ads)
     from .smart_management import panel_context
@@ -243,6 +247,7 @@ def campaign_detail(request, campaign_id):
             "performance_recommendations": performance_recommendations,
             "ai_analysis_available": ai_ui or ai_campaign_ready,
             "ai_campaign_ready": ai_campaign_ready,
+            "advisor_report": advisor_report,
             "detail_preview": preview,
             "ai_optimization_available": ai_ui or ai_campaign_ready,
             "has_chart": has_chart,
@@ -318,7 +323,30 @@ def campaign_duplicate(request, campaign_id):
     original = get_customer_campaign(request.user.customer_profile, campaign_id)
     advisor = request.POST.get("advisor_action", "")
     proposed = request.POST.get("proposed_text", "").strip()
+    request_key = None
     if advisor:
+        from uuid import UUID
+        from hashlib import sha256
+        from django.urls import reverse
+        original = Campaign.objects.select_for_update().get(pk=original.pk, customer=original.customer)
+        if original.customer_hidden_at:
+            raise Http404
+        try:
+            request_key = str(UUID(request.POST.get("advisor_request_id", "")))
+        except (ValueError, TypeError, AttributeError):
+            return JsonResponse({"ok": False, "message": "شناسه درخواست معتبر نیست؛ پنجره پیشنهاد را دوباره باز کنید."}, status=400)
+        signature = sha256((advisor + "\\n" + proposed).encode("utf-8")).hexdigest()
+        prior = AuditLog.objects.filter(actor=request.user, action="campaign.advisor_draft",
+            entity_type="campaign", entity_id=original.pk, new_state__request_key=request_key).first()
+        if prior:
+            if prior.new_state.get("signature") != signature:
+                return JsonResponse({"ok": False, "message": "محتوای درخواست قبلی تغییر کرده است؛ پیشنهاد را دوباره باز کنید."}, status=409)
+            existing = Campaign.objects.filter(pk=prior.new_state.get("draft_id"),
+                customer=original.customer, status=Campaign.Status.DRAFT, customer_hidden_at__isnull=True).first()
+            if existing:
+                return JsonResponse({"ok": True, "url": reverse("campaigns:wizard", args=[existing.pk]),
+                    "message": "پیش‌نویس قبلاً ذخیره شده است؛ تبلیغ اصلی تغییر نکرد."})
+            return JsonResponse({"ok": False, "message": "نسخه قبلی دیگر پیش‌نویس قابل ویرایش نیست."}, status=409)
         if advisor not in {"creative_test", "targeting_review", "delivery_review", "policy_review"}:
             return JsonResponse({"ok": False, "message": "اقدام معتبر نیست."}, status=400)
         if proposed:
@@ -372,7 +400,9 @@ def campaign_duplicate(request, campaign_id):
             cta_label=cr.cta_label,
         )
     if advisor:
-        from django.urls import reverse
+        AuditLog.objects.create(actor=request.user, action="campaign.advisor_draft",
+            entity_type="campaign", entity_id=original.pk,
+            new_state={"request_key": request_key, "signature": signature, "draft_id": str(clone.pk)})
         return JsonResponse({"ok": True, "url": reverse("campaigns:wizard", args=[clone.pk]), "message": "نسخه آزمایشی به‌صورت پیش‌نویس ذخیره شد؛ تبلیغ اصلی تغییر نکرد."})
     messages.success(request, "کمپین به‌صورت پیش‌نویس کپی شد.")
     return redirect("campaigns:wizard", campaign_id=clone.id)
