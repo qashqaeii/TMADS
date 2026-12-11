@@ -32,16 +32,19 @@ def audit(row,actor,verb):
         entity_id=row.pk,new_state={"status":row.status})
 
 @transaction.atomic
-def request_account(actor, data):
+def request_account(actor, data, *, automatic_consent=False):
     profile=getattr(actor,"customer_profile",None)
-    if not profile or profile.is_suspended:
+    if not getattr(actor, "is_authenticated", False) or not actor.is_active or not profile or profile.is_suspended:
         raise PermissionDenied
     form=RelatedAccountForm(data)
     if not form.is_valid():
         raise ValueError("اطلاعات حساب را کامل و معتبر وارد کنید.")
-    CustomerProfile.objects.select_for_update().get(pk=profile.pk)
+    profile=CustomerProfile.objects.select_for_update().get(pk=profile.pk)
+    if profile.is_suspended:
+        raise PermissionDenied
     row=RelatedAccountRequest.objects.filter(customer=profile).first()
-    if row and row.status != RelatedAccountRequest.Status.REJECTED:
+    if row and (row.status != RelatedAccountRequest.Status.REJECTED or row.auto_write_at
+                or row.main_account_id or row.remote_account_id):
         raise ValueError("برای این مشتری قبلاً درخواست ثبت شده است.")
     values=dict(form.cleaned_data)
     values.pop("consent")
@@ -49,8 +52,14 @@ def request_account(actor, data):
     row,_=RelatedAccountRequest.objects.update_or_create(customer=profile,defaults={
         "title":title,"details":values,"consent_at":timezone.now(),"status":RelatedAccountRequest.Status.PENDING,
         "note":"","main_account_id":"","remote_account_id":"",
+        "auto_state":"","auto_requested_at":None,"auto_claimed_at":None,
+        "auto_write_at":None,"auto_fingerprint":"","auto_reason":"",
+        "auto_recovery_attempts":0,"auto_recovery_at":None,
     })
     audit(row,actor,"requested")
+    if automatic_consent:
+        from apps.telegram_ads.services.auto_provisioning import enqueue
+        enqueue(row)
     return row
 
 def execute_account(row_id,actor):
@@ -60,7 +69,9 @@ def execute_account(row_id,actor):
         raise ValueError("ایجاد حساب مرتبط در وضعیت فعلی مجاز نیست.")
     with transaction.atomic():
         row=RelatedAccountRequest.objects.select_for_update().get(pk=row_id)
-        if row.status!=RelatedAccountRequest.Status.PENDING or row.customer.is_suspended:
+        if (row.status!=RelatedAccountRequest.Status.PENDING or row.customer.is_suspended
+                or not row.customer.user.is_active or row.auto_state==RelatedAccountRequest.AutoState.RUNNING
+                or row.auto_write_at):
             raise ValueError("درخواست آماده اجرا نیست.")
         client=TelegramAdsClient()
         main=client.get_account().get("account_id")
@@ -68,7 +79,10 @@ def execute_account(row_id,actor):
             raise ValueError("هویت حساب مرکزی قابل تأیید نیست.")
         row.main_account_id=main
         row.status=RelatedAccountRequest.Status.EXECUTING
-        row.save(update_fields=["main_account_id","status","updated_at"])
+        if row.auto_state:
+            row.auto_state=RelatedAccountRequest.AutoState.MANUAL
+            row.auto_reason="manager_claimed"
+        row.save(update_fields=["main_account_id","status","auto_state","auto_reason","updated_at"])
         audit(row,actor,"claimed")
     try:
         result=client.create_related_account(title=row.title,details=row.details,idempotency_key="tmads-account-"+str(row.pk))
@@ -87,6 +101,11 @@ def execute_account(row_id,actor):
             audit(row,actor,"provisioned")
         try:
             ensure_platform_managed_connection(row, actor=actor)
+            if row.auto_state == RelatedAccountRequest.AutoState.MANUAL:
+                RelatedAccountRequest.objects.filter(pk=row_id, status=RelatedAccountRequest.Status.PROVISIONED,
+                    auto_state=RelatedAccountRequest.AutoState.MANUAL, auto_write_at__isnull=True).update(
+                    auto_state=RelatedAccountRequest.AutoState.DONE, auto_reason="manager_connected",
+                    note="", updated_at=timezone.now())
         except Exception as connection_exc:
             RelatedAccountRequest.objects.filter(pk=row_id).update(
                 note="حساب تلگرام ایجاد شده؛ تأیید اتصال داخل TMADS نیازمند به‌روزرسانی است."
@@ -114,11 +133,15 @@ def reject_account(row_id, actor, note):
     if not actor.is_platform_manager:
         raise PermissionDenied
     row=RelatedAccountRequest.objects.select_for_update().get(pk=row_id)
-    if row.status!=RelatedAccountRequest.Status.PENDING or not note.strip():
+    if (row.status!=RelatedAccountRequest.Status.PENDING or not note.strip()
+            or row.auto_state==RelatedAccountRequest.AutoState.RUNNING or row.auto_write_at):
         raise ValueError("فقط درخواست در انتظار با دلیل قابل رد است.")
     row.status=RelatedAccountRequest.Status.REJECTED
     row.details={}
     row.note=note[:500]
-    row.save(update_fields=["status","details","note","updated_at"])
+    if row.auto_state:
+        row.auto_state=RelatedAccountRequest.AutoState.MANUAL
+        row.auto_reason="manager_rejected"
+    row.save(update_fields=["status","details","note","auto_state","auto_reason","updated_at"])
     audit(row,actor,"rejected")
     return row

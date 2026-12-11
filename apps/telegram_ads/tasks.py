@@ -108,3 +108,9 @@ def task_refresh_customer_stats(customer_id, campaign_id=None, force=False):
 def task_recover_remote_settings():
     from apps.telegram_ads.services.operation_recovery import recover_remote_settings
     return recover_remote_settings()
+
+
+@shared_task(ignore_result=True, soft_time_limit=180, time_limit=240)
+def task_auto_provision_account():
+    from apps.telegram_ads.services.auto_provisioning import process_next
+    return process_next()

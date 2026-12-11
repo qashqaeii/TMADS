@@ -15,7 +15,7 @@ from django.utils import timezone
 from apps.ai.models import AiRun
 from apps.campaigns.models import Campaign, CampaignAutoSubmission, RemoteAdOperation, TelegramAdvertisement
 from apps.finance.models import AccountFundingTransfer
-from apps.telegram_ads.models import APIRequestLog, TelegramAdsConnection
+from apps.telegram_ads.models import APIRequestLog, TelegramAdsConnection, RelatedAccountRequest
 from .reconciliation_queries import reconciliation_flags
 from .treasury_cache import read_treasury
 
@@ -89,6 +89,14 @@ def collect(*, now=None):
         manual=Count("pk", filter=Q(state="manual", campaign__status__in=["pending_review","ready_for_submission"])),
         uncertain=Count("pk", filter=Q(state="uncertain", campaign__status="reconciliation")),
     )
+    auto_accounts = RelatedAccountRequest.objects.aggregate(
+        queued=Count("pk",filter=Q(auto_state="queued")),
+        running=Count("pk",filter=Q(auto_state="running")),
+        recovery=Count("pk",filter=Q(auto_state="recovery")),
+        manual=Count("pk",filter=Q(auto_state="manual",status="pending")),
+        uncertain=Count("pk",filter=Q(auto_state="uncertain",status="uncertain")),
+        stale=Count("pk",filter=Q(auto_state__in=["queued","running","recovery"],updated_at__lt=stuck)),
+    )
     funding = AccountFundingTransfer.objects.aggregate(
         uncertain=Count("pk", filter=Q(status="uncertain")),
         executing_old=Count("pk", filter=Q(status="executing", updated_at__lte=stuck)),
@@ -113,7 +121,7 @@ def collect(*, now=None):
     from apps.ai.provider import available
     wallet, payment = reconciliation_flags()
     treasury = read_treasury()
-    return {"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission,
+    return {"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
             "api": api, "ai": ai, "ai_configured": available(),
             "connection_errors": TelegramAdsConnection.objects.filter(status="error").count(),
             "wallet_flags": wallet.count(), "payment_flags": payment.count(),
@@ -181,6 +189,11 @@ def checks(state):
         add("ارسال خودکار کمپین", "warn" if auto["stale"] or auto["manual"] or auto["uncertain"] else "ok",
             "در صف: %s | در حال پردازش: %s | معطل: %s | بررسی انسانی: %s | نامطمئن: %s" %
             (auto["queued"], auto["running"], auto["stale"], auto["manual"], auto["uncertain"]), "campaigns")
+    if "auto_accounts" in s:
+        accounts=s["auto_accounts"]
+        add("ایجاد خودکار حساب", "warn" if accounts["manual"] or accounts["uncertain"] or accounts["stale"] else "ok",
+            "در صف: %s | پردازش: %s | اتصال: %s | بررسی انسانی: %s | نامطمئن: %s | معطل: %s" %
+            (accounts["queued"],accounts["running"],accounts["recovery"],accounts["manual"],accounts["uncertain"],accounts["stale"]), "related_accounts")
     add("انتقال اعتبار", "warn" if any(s["funding"].values()) else "ok",
         "نامطمئن: %s | معطل: %s" % (s["funding"]["uncertain"], s["funding"]["executing_old"]), "funding_transfers")
     add("تطبیق مالی", "warn" if s["wallet_flags"] or s["payment_flags"] else "ok",

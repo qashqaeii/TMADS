@@ -9,41 +9,47 @@
   {% include "accounts/includes/atlas_account_nav.html" %}
   <div class="ga-ar-managed-grid">
     <section class="ga-feature ga-signature-managed-status" aria-label="وضعیت حساب مدیریت‌شده">
-      <div role="status"><div class="ga-ar-status-label"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}</span><small>وضعیت درخواست حساب</small></div><h2>{% if row %}{{ row.get_status_display }}{% else %}هنوز ایجاد نشده{% endif %}</h2></div>
+      <div role="status"><div class="ga-ar-status-label"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" size="md" %}</span><small>وضعیت درخواست حساب</small></div><h2>{% if row %}{% if row.auto_state == "queued" or row.auto_state == "running" or row.auto_state == "recovery" %}{{ row.get_auto_state_display }}{% elif row.status == "provisioned" and not managed_ready %}اتصال نیازمند بررسی{% else %}{{ row.get_status_display }}{% endif %}{% else %}هنوز ایجاد نشده{% endif %}</h2></div>
       {% if row %}<div class="ga-account-facts"><span>نام حساب <strong dir="auto">{{ row.title }}</strong></span>{% if row.remote_account_id %}<span>شناسه حساب <strong><bdi>{{ row.remote_account_id }}</bdi></strong></span>{% endif %}</div>{% else %}<p>برای دریافت حساب مرتبط، مشخصات کسب‌وکار خود را ثبت کنید.</p>{% endif %}
       {% if row and row.note %}<p class="ga-account-note">{{ row.note }}</p>{% endif %}
+      {% if row.auto_state == "queued" or row.auto_state == "running" or row.auto_state == "recovery" %}<p>درخواست شما در حال پردازش است؛ نیازی به ثبت دوباره نیست.</p>{% endif %}
+      {% if row.status == "pending" and row.auto_reason == "phone_unverified" and auto_enabled %}
+      {% if verified_contact %}<form method="post">{% csrf_token %}<button class="btn btn-primary" name="action" value="resume_verified" type="submit">ادامه ایجاد خودکار حساب</button></form>{% else %}<p>برای ادامه ایجاد خودکار، مالکیت شماره موبایل خود را تأیید کنید.</p><a class="btn btn-primary" href="{% url 'accounts:mobile_settings' %}">تأیید شماره موبایل</a>{% endif %}
+      {% elif row.status == "pending" and row.auto_state == "manual" %}<p>درخواست نیازمند بررسی تکمیلی است؛ نیازی به ثبت مجدد نیست.</p>{% endif %}
+      {% if managed_ready %}<a class="btn btn-primary" href="{% url 'campaigns:wizard_new' %}">ساخت کمپین</a>{% endif %}
     </section>
     <section class="ga-panel ga-ar-capabilities">
       <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="shield-check" size="md" %}</span><h2>دسترسی و قابلیت‌ها</h2></div></header>
       <div class="ga-panel-body">
-        <ul class="ga-facts"><li><span>حساب مرتبط</span>{% if row and row.status == 'provisioned' %}<span class="status status-active">فعال</span>{% else %}<span class="status status-draft">نیازمند تأیید</span>{% endif %}</li><li><span>مخاطبان و تبدیل</span>{% if row and row.status == 'provisioned' %}<a href="{% url 'accounts:advertiser_assets' %}">مشاهده</a>{% else %}<span class="muted">پس از تأیید</span>{% endif %}</li><li><span>انتقال اعتبار و مسیردهی کمپین</span><span class="status status-draft">غیرفعال</span></li></ul>
+        <ul class="ga-facts"><li><span>حساب مرتبط</span>{% if managed_ready %}<span class="status status-active">فعال</span>{% else %}<span class="status status-draft">نیازمند تأیید</span>{% endif %}</li><li><span>مخاطبان و تبدیل</span>{% if managed_ready %}<a href="{% url 'accounts:advertiser_assets' %}">مشاهده</a>{% else %}<span class="muted">پس از تأیید</span>{% endif %}</li><li><span>انتقال اعتبار و مسیردهی کمپین</span><span class="muted">طبق شرایط سفارش</span></li></ul>
       </div>
     </section>
   {% if not row or row.status == "rejected" %}
     <form method="post" class="ga-panel ga-managed-request" aria-labelledby="managed-request-title">{% csrf_token %}
+      {% if auto_enabled %}<input type="hidden" name="auto_consent" value="1">{% endif %}
       <header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" size="md" %}</span><div><h2 id="managed-request-title">مشخصات کسب‌وکار</h2><p>اطلاعات واقعی حساب را ثبت کنید.</p></div></div></header>
       <div class="ga-panel-body form-stack">
         {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
         {% for field in form %}<div class="field{% if field.widget_type == 'checkbox' %} ga-account-consent{% endif %}{% if not field.field.required %} ga-ar-optional{% endif %}{% if field.errors %} field--invalid{% endif %}">{% if field.widget_type == "checkbox" %}<label class="choice-card" for="{{ field.id_for_label }}">{{ field }}<span>{{ field.label }}</span></label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}{% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}{% if field.errors %}<div class="form-error" role="alert">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
       </div>
-      <footer class="ga-panel-foot"><small class="muted">ثبت درخواست به معنی ایجاد فوری حساب نیست.</small><button class="btn btn-primary" type="submit">{% include "includes/gramads_workspace_icon.html" with name="arrow-left" size="sm" %} ثبت درخواست</button></footer>
+      <footer class="ga-panel-foot"><small class="muted">{% if auto_enabled %}با ثبت درخواست اجازه می‌دهید پس از تأیید شماره و شرایط لازم، حساب به‌صورت خودکار در تلگرام ایجاد شود. موارد نیازمند بررسی به مدیر ارجاع می‌شوند.{% else %}ثبت درخواست به معنی ایجاد فوری حساب نیست.{% endif %}</small><button class="btn btn-primary" type="submit">{% include "includes/gramads_workspace_icon.html" with name="arrow-left" size="sm" %} ثبت درخواست</button></footer>
     </form>
     <aside class="ga-panel ga-ar-steps"><header class="ga-panel-head"><h2>از درخواست تا تأیید حساب</h2></header><div class="ga-panel-body"><ol class="ga-steps">
       <li><span>۱</span><div><strong>ثبت مشخصات</strong><p>اطلاعات کسب‌وکار برای بررسی آماده می‌شود.</p></div></li>
-      <li><span>۲</span><div><strong>بررسی درخواست</strong><p>ایجاد حساب منوط به مجوز تلگرام و بررسی اپراتور است.</p></div></li>
+      <li><span>۲</span><div><strong>بررسی درخواست</strong><p>{% if auto_enabled %}درخواست معتبر به‌صورت خودکار پردازش می‌شود.{% else %}ایجاد حساب منوط به مجوز تلگرام و بررسی اپراتور است.{% endif %}</p></div></li>
       <li><span>۳</span><div><strong>دسترسی به منابع</strong><p>پس از ایجاد حساب می‌توانید منابع اختصاصی را مشاهده کنید.</p></div></li>
     </ol></div></aside>
   </div>
   <p class="ga-inline-note">{% include "includes/gramads_workspace_icon.html" with name="info" size="sm" %}<span>اطلاعات در صورت اجرای درخواست برای تلگرام ارسال می‌شوند. ایجاد حساب به معنی فعال شدن انتقال اعتبار یا انتشار کمپین نیست.</span></p>
   {% else %}
   </div>
-    {% if row.status == "provisioned" %}
+    {% if managed_ready %}
     <section class="ga-panel"><header class="ga-panel-head"><h2>مدیریت منابع حساب</h2></header><div class="ga-panel-body ga-link-tiles">
       <a class="ga-link-tile" href="{% url 'accounts:advertiser_assets' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="users" %}</span><span>مخاطبان و رهگیری تبدیل</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
       <a class="ga-link-tile" href="{% url 'accounts:related_ads' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="megaphone" %}</span><span>تبلیغات حساب اختصاصی</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
     </div></section>
     {% endif %}
-    <p class="ga-inline-note">{% include "includes/gramads_workspace_icon.html" with name="info" %}<span>مسیردهی کمپین و انتقال اعتبار به حساب‌های مرتبط هنوز فعال نیست؛ حساب مرکزی و تبلیغات موجود بدون تغییر باقی می‌مانند.</span></p>
+    <p class="ga-inline-note">{% include "includes/gramads_workspace_icon.html" with name="info" %}<span>ایجاد حساب هیچ اعتباری منتقل نمی‌کند؛ حساب مرکزی و تبلیغات موجود بدون تغییر باقی می‌مانند.</span></p>
   {% endif %}
 </div>
 {% endblock %}

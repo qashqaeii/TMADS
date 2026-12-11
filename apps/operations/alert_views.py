@@ -40,7 +40,10 @@ def collect_alerts(now=None):
         ("remote", "عملیات تبلیغ نامطمئن", RemoteAdOperation, "remote_operations", "operations"),
         ("account", "ایجاد حساب نامطمئن", RelatedAccountRequest, "related_accounts", "operations"),
     ]:
-        queue(key, title, group, "critical", model.objects.filter(status=model.Status.UNCERTAIN),
+        qs = model.objects.filter(status=model.Status.UNCERTAIN)
+        if model is RelatedAccountRequest:
+            qs = qs.exclude(auto_state="recovery")
+        queue(key, title, group, "critical", qs,
               route, "?status=uncertain", "ابتدا نتیجه عملیات را تطبیق دهید؛ اجرای دوباره توصیه نمی‌شود.")
     queue("auto_submission_review", "پردازش سیستمی نیازمند بررسی", "operations", "attention",
           CampaignAutoSubmission.objects.filter(state="manual", campaign__status__in=["pending_review","ready_for_submission"]),
@@ -51,6 +54,12 @@ def collect_alerts(now=None):
     queue("auto_submission_stale", "پردازش سیستمی معطل", "operations", "attention",
           CampaignAutoSubmission.objects.filter(state__in=["queued","running"], updated_at__lt=now-timedelta(minutes=30)),
           "campaigns", "?status=all", "وضعیت Worker و صف پردازش را بررسی کنید.")
+    queue("auto_account_review", "درخواست حساب نیازمند بررسی", "operations", "attention",
+          RelatedAccountRequest.objects.filter(status="pending",auto_state="manual"),
+          "related_accounts", "?status=attention", "علت بررسی در پرونده درخواست ثبت شده است.")
+    queue("auto_account_stale", "پردازش خودکار حساب معطل", "operations", "attention",
+          RelatedAccountRequest.objects.filter(auto_state__in=["queued","running","recovery"], updated_at__lt=now-timedelta(minutes=30)),
+          "related_accounts", "?status=all", "وضعیت پردازش و اتصال بررسی شود؛ ایجاد مجدد ممنوع است.")
     cutoff = now-timedelta(hours=24)
     queue("campaign", "کمپین معطل بررسی", "operations", "attention",
           Campaign.objects.filter(status=Campaign.Status.PENDING_REVIEW, updated_at__lte=cutoff),

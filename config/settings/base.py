@@ -153,6 +153,8 @@ GRAMADS_BOT_TOKEN = env("GRAMADS_BOT_TOKEN", default="")
 GRAMADS_BOT_WEBHOOK_SECRET = env("GRAMADS_BOT_WEBHOOK_SECRET", default="")
 
 # Explicit rollout gate and per-operation total cap (IRR, inclusive of fees and buffer).
+GRAMADS_AUTO_ACCOUNT_ENABLED = env.bool("GRAMADS_AUTO_ACCOUNT_ENABLED", default=False)
+GRAMADS_AUTO_ACCOUNT_DAILY_MAX = env.int("GRAMADS_AUTO_ACCOUNT_DAILY_MAX", default=0)
 GRAMADS_AUTO_SUBMISSION_ENABLED = env.bool("GRAMADS_AUTO_SUBMISSION_ENABLED", default=False)
 GRAMADS_AUTO_SUBMISSION_MAX_IRR = env.int("GRAMADS_AUTO_SUBMISSION_MAX_IRR", default=0)
 GRAMADS_AUTO_SUBMISSION_DAILY_MAX_IRR = env.int("GRAMADS_AUTO_SUBMISSION_DAILY_MAX_IRR", default=0)
@@ -164,6 +166,7 @@ GRAMADS_CAMPAIGN_MONITORING_ENABLED = env.bool("GRAMADS_CAMPAIGN_MONITORING_ENAB
 GRAMADS_SMART_AUTO_PAUSE_ENABLED = env.bool("GRAMADS_SMART_AUTO_PAUSE_ENABLED", default=False)
 
 CELERY_BEAT_SCHEDULE = {
+    "auto-provision-account": {"task": "apps.telegram_ads.tasks.task_auto_provision_account", "schedule": 120.0, "options": {"expires": 110}},
     "process-autonomous-campaign": {"task": "apps.operations.tasks.task_process_autonomous_campaign", "schedule": 60.0, "options": {"expires": 55}},
     "refresh-system-health": {"task": "apps.operations.tasks.task_refresh_system_health", "schedule": 180.0, "options": {"expires": 170}},
     "campaign-monitoring": {"task": "apps.campaigns.tasks.task_evaluate_campaign_monitoring", "schedule": 60.0, "options": {"expires": 55}},

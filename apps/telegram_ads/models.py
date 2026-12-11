@@ -47,6 +47,23 @@ class RelatedAccountRequest(UUIDModel, TimeStampedModel):
     remote_account_id = models.CharField(max_length=256, blank=True)
     note = models.CharField(max_length=500, blank=True)
 
+    class AutoState(models.TextChoices):
+        QUEUED = "queued", "در صف ایجاد خودکار"
+        RUNNING = "running", "در حال پردازش"
+        MANUAL = "manual", "نیازمند بررسی مدیر"
+        RECOVERY = "recovery", "در حال بررسی اتصال"
+        DONE = "done", "اتصال تأیید شد"
+        UNCERTAIN = "uncertain", "نیازمند تطبیق"
+
+    auto_state = models.CharField(max_length=16, choices=AutoState.choices, blank=True, default="", db_index=True)
+    auto_requested_at = models.DateTimeField(null=True, blank=True)
+    auto_claimed_at = models.DateTimeField(null=True, blank=True)
+    auto_write_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    auto_fingerprint = models.CharField(max_length=64, blank=True)
+    auto_reason = models.CharField(max_length=64, blank=True)
+    auto_recovery_attempts = models.PositiveSmallIntegerField(default=0)
+    auto_recovery_at = models.DateTimeField(null=True, blank=True)
+
     remote_binding_guard = models.GeneratedField(expression=models.Case(models.When(~models.Q(remote_account_id=""), then=models.F("remote_account_id")), default=models.Value(None), output_field=models.CharField(max_length=256)), output_field=models.CharField(max_length=256), db_persist=True, null=True)
 
     class Meta:
