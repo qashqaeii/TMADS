@@ -77,6 +77,11 @@ def collect_alerts(now=None):
     from apps.finance.financial_recovery import allocation_review
     queue("allocation_review","سفارش نیازمند تطبیق تخصیص","finance","attention",allocation_review(),
           "financial_center","?tab=allocation_review#financial-records","سند تخصیص و رزرو سفارش بررسی شود.")
+    from apps.campaigns.rejection_recovery import review_candidates, ready_review
+    queue("rejection_reason_review","تبلیغ رد شده نیازمند بررسی علت","operations","attention",
+          review_candidates(),"campaigns","?status=rejected","علت دقیق یا شرایط اصلاح مستقیم نیازمند بررسی است.")
+    queue("rejection_ready_review","متن اصلاح شده؛ آماده بررسی تلگرام","operations","attention",
+          ready_review(),"remote_operations","?status=completed","وضعیت آماده بررسی را کنترل کنید؛ ارسال دوم خودکار انجام نشده است.")
     cutoff = now-timedelta(hours=24)
     queue("campaign", "کمپین معطل بررسی", "operations", "attention",
           Campaign.objects.filter(status=Campaign.Status.PENDING_REVIEW, updated_at__lte=cutoff),

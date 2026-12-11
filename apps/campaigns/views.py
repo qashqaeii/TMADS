@@ -237,6 +237,7 @@ def campaign_detail(request, campaign_id):
     from apps.finance.order_cancellation import can_cancel
     cancellation_allowed=can_cancel(campaign,order)
     from .direct_submission import panel as direct_panel
+    from .rejection_recovery import panel as rejection_panel
     return render(
         request,
         "campaigns/detail.html",
@@ -244,6 +245,7 @@ def campaign_detail(request, campaign_id):
             "campaign": campaign,
             **smart_context,
             **direct_panel(campaign),
+            **rejection_panel(campaign,actor=request.user),
             "metrics": metrics,
             "can_edit_campaign": _campaign_editable(campaign),
             "destination_link": destination_link,
@@ -1470,4 +1472,22 @@ def campaign_direct_submit(request,campaign_id):
                 messages.info(request,"درخواست قبلی ثبت شده است؛ وضعیت آن را در همین صفحه بررسی کنید.")
         except ValueError as exc:
             messages.error(request,REASONS.get(str(exc),"ارسال مستقیم مجاز نیست؛ اطلاعات حساب و کمپین را بررسی کنید."))
+    return redirect("campaigns:detail",campaign_id=campaign.pk)
+
+
+@login_required
+@customer_required
+@require_POST
+def campaign_rejection_correct(request,campaign_id):
+    from .rejection_recovery import enqueue
+    campaign=get_customer_campaign(request.user.customer_profile,campaign_id)
+    if request.POST.get("confirm_correction")!="1":
+        messages.error(request,"تأیید اصلاح و بررسی مجدد الزامی است.")
+    else:
+        try:
+            job=enqueue(campaign.pk,actor=request.user,token=request.POST.get("token",""),
+                text=request.POST.get("text",""),request=request)
+            messages.success(request,"درخواست ثبت شد؛ "+job.note)
+        except ValueError as exc:
+            messages.error(request,str(exc))
     return redirect("campaigns:detail",campaign_id=campaign.pk)

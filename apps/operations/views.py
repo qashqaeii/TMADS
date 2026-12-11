@@ -273,6 +273,7 @@ def campaign_review(request, campaign_id):
     except ValueError as exc:
         submit_block = str(exc)
 
+    from apps.campaigns.rejection_recovery import panel as rejection_panel
     return render(
         request,
         "operations/campaign_review.html",
@@ -287,6 +288,7 @@ def campaign_review(request, campaign_id):
             "submit_block": submit_block,
             "allocation_pending": bool(order and order.status == AdvertisingOrder.Status.SUBMITTING),
             **manager_context(campaign),
+            **rejection_panel(campaign),
             **{k:v for k,v in direct_panel(campaign).items() if k!="direct_token"},
         },
     )

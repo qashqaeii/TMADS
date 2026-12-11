@@ -54,13 +54,14 @@
     {% elif not direct_job %}<p class="muted">{{ direct_reason|default:"شرایط ارسال مستقیم برقرار نیست؛ با پشتیبانی هماهنگ کنید." }}</p>{% endif %}
   </div></section>
   {% endif %}
+  {% if rejection %}{% include "campaigns/includes/rejection_recovery.html" %}{% endif %}
   {% if can_cancel_paid_order %}
   <section class="ga-panel" aria-label="لغو سفارش"><div class="ga-panel-body">
     <div class="ga-panel-title"><div><strong>لغو سفارش پیش از ارسال</strong><p class="muted">تا زمانی که ارسال شروع نشده باشد، تمام مبلغ رزرو به کیف پول بازمی‌گردد.</p></div></div>
     {% include "finance/includes/cancel_order_form.html" with return_to="campaign" %}
   </div></section>
   {% endif %}
-  {% if campaign.status == "awaiting_telegram" %}
+  {% if campaign.status == "awaiting_telegram" and not rejection.ready %}
   <section class="ga-detail-notice" role="status"><span class="ga-detail-notice__icon">{% include "includes/lucide_icon.html" with name="clock" size="md" %}</span><div><strong>تبلیغ در انتظار بررسی تلگرام است</strong><p class="muted">پس از تأیید تلگرام، نمایش تبلیغ آغاز می‌شود. نیازی به پرداخت یا ارسال مجدد نیست.</p></div></section>
   {% elif campaign.status == "reconciliation" %}
   <section class="ga-panel" role="status"><div class="ga-panel-body"><strong>در حال بررسی نتیجه ارسال</strong><p class="muted">تیم عملیات نتیجه را تطبیق می‌دهد. سفارش جدید ثبت نکنید.</p></div></section>

@@ -149,7 +149,7 @@ def remote_operations(request):
     status=request.GET.get("status","attention")
     if status=="attention":
         from django.db.models import Q
-        qs=qs.filter(Q(status="uncertain") | (Q(status="pending") & (Q(result_payload__dispatch__isnull=True) | ~Q(result_payload__dispatch__in=["native_budget_v1","financial_v1","self_service_v1"]))))
+        qs=qs.filter(Q(status="uncertain") | (Q(status="pending") & (Q(result_payload__dispatch__isnull=True) | ~Q(result_payload__dispatch__in=["native_budget_v1","financial_v1","self_service_v1","rejection_recovery_v1"]))))
     elif status in RemoteAdOperation.Status.values:
         qs=qs.filter(status=status)
     page=Paginator(qs,30).get_page(request.GET.get("page"))

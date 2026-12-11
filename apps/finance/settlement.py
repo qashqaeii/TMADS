@@ -296,6 +296,9 @@ def _commit_settlement(prepared: _SettlementPrepared, *, actor) -> AdvertisingOr
         "اعتبار تبلیغاتی با تلگرام تطبیق داده شد و ذخیره موقت به کیف پول بازگشت.",
         level="success", related_campaign_id=campaign.pk,
     )
+    if campaign.status==Campaign.Status.REJECTED and previous!=campaign.status:
+        from apps.campaigns.rejection_recovery import notify_decline
+        notify_decline(campaign,ad)
     return order
 
 

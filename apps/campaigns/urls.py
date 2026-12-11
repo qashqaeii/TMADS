@@ -11,6 +11,7 @@ urlpatterns = [
     path("new/", views.campaign_wizard, name="wizard_new"),
     path("<uuid:campaign_id>/", views.campaign_detail, name="detail"),
     path("<uuid:campaign_id>/direct-submit/", views.campaign_direct_submit, name="direct_submit"),
+    path("<uuid:campaign_id>/rejection-correct/", views.campaign_rejection_correct, name="rejection_correct"),
     path("<uuid:campaign_id>/intraday/", intraday_views.campaign_intraday, name="intraday"),
     path("<uuid:campaign_id>/manage/", remote_views.remote_management, name="remote_management"),
     path("<uuid:campaign_id>/smart-management/", smart_views.smart_management, name="smart_management"),

@@ -233,6 +233,12 @@ def reconcile_operation_readonly(operation_id, *, actor):
     op = RemoteAdOperation.objects.select_related("advertisement__campaign").get(pk=operation_id)
     if op.status != Status.UNCERTAIN:
         raise ValueError("فقط عملیات نیازمند تطبیق قابل بررسی است.")
+    from apps.campaigns.rejection_recovery import MARKER as rejection_marker, reconcile as reconcile_rejection
+    if (op.result_payload or {}).get("dispatch")==rejection_marker:
+        if reconcile_rejection(op.pk,actor=actor):
+            op.refresh_from_db()
+            return op
+        raise ValueError("نتیجه اصلاح هنوز قابل تطبیق نیست؛ اجرای دوباره ممنوع است.")
     from apps.finance.native_budget import MARKER, reconcile
     if (op.result_payload or {}).get("dispatch")==MARKER:
         if reconcile(op.pk,actor=actor):
@@ -340,7 +346,7 @@ def _execute_operation(operation_id, *, actor, customer_settings=False, customer
                 authorize_smart_pause(campaign, op)
             elif customer_budget:
                 authorize_queued_increase(campaign, op, actor)
-            elif (op.result_payload or {}).get("dispatch") in {"self_service_v1", "financial_v1", "native_budget_v1"}:
+            elif (op.result_payload or {}).get("dispatch") in {"self_service_v1", "financial_v1", "native_budget_v1", "rejection_recovery_v1"}:
                 raise ValueError("درخواست در صف اجرای خودکار است.")
             if op.status != Status.PENDING:
                 raise ValueError("درخواست قبلاً بررسی شده است.")

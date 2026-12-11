@@ -162,9 +162,13 @@ def _sync_campaign_from_remote(ad: TelegramAdvertisement, *, include_target: boo
         CampaignStatusHistory.objects.create(campaign=campaign, from_status=previous,
             to_status=campaign.status, note="وضعیت دریافت‌شده از تلگرام")
         from apps.notifications.services import notify_customer
-        notify_customer(campaign.customer, "وضعیت تبلیغ تغییر کرد",
-            f"تبلیغ «{campaign.name}»: {campaign.get_status_display()}",
-            level="info", related_campaign_id=campaign.pk)
+        if campaign.status==Campaign.Status.REJECTED and item.get("status")=="declined":
+            from apps.campaigns.rejection_recovery import notify_decline
+            notify_decline(campaign,ad)
+        else:
+            notify_customer(campaign.customer, "وضعیت تبلیغ تغییر کرد",
+                f"تبلیغ «{campaign.name}»: {campaign.get_status_display()}",
+                level="info", related_campaign_id=campaign.pk)
 
     if include_target:
         target = item.get("target")

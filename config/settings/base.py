@@ -153,6 +153,7 @@ GRAMADS_BOT_TOKEN = env("GRAMADS_BOT_TOKEN", default="")
 GRAMADS_BOT_WEBHOOK_SECRET = env("GRAMADS_BOT_WEBHOOK_SECRET", default="")
 
 # Explicit rollout gate and per-operation total cap (IRR, inclusive of fees and buffer).
+GRAMADS_REJECTION_RECOVERY_ENABLED = env.bool("GRAMADS_REJECTION_RECOVERY_ENABLED", default=False)
 GRAMADS_AUTO_FINANCIAL_RECONCILIATION_ENABLED = env.bool("GRAMADS_AUTO_FINANCIAL_RECONCILIATION_ENABLED", default=False)
 GRAMADS_NATIVE_BUDGET_ENABLED = env.bool("GRAMADS_NATIVE_BUDGET_ENABLED", default=False)
 GRAMADS_AUTO_MANAGED_DECREASE_ENABLED = env.bool("GRAMADS_AUTO_MANAGED_DECREASE_ENABLED", default=False)
@@ -175,6 +176,7 @@ GRAMADS_SMART_AUTO_PAUSE_ENABLED = env.bool("GRAMADS_SMART_AUTO_PAUSE_ENABLED", 
 # ModelEntry converts this DB field to Celery publish option expires.
 CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
 CELERY_BEAT_SCHEDULE = {
+    "recover-rejected-ad-text": {"task":"apps.operations.tasks.task_recover_rejected_ad_text", "schedule":120.0, "options":{"expire_seconds":110}},
     "process-direct-campaign": {"task":"apps.operations.tasks.task_process_direct_campaign", "schedule":60.0, "options":{"expire_seconds":55}},
     "recover-pending-zibal-payments": {"task": "apps.finance.tasks.task_recover_zibal_payments", "schedule": 120.0, "options": {"expire_seconds": 110}},
     "auto-provision-account": {"task": "apps.telegram_ads.tasks.task_auto_provision_account", "schedule": 120.0, "options": {"expire_seconds": 110}},

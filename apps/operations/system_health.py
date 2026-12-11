@@ -77,8 +77,8 @@ def collect(*, now=None):
     hour = now-timedelta(hours=1)
     stuck = now-timedelta(minutes=30)
     ops = RemoteAdOperation.objects.aggregate(
-        queued=Count("pk", filter=Q(status="pending", result_payload__dispatch__in=["self_service_v1","financial_v1","native_budget_v1"])),
-        queued_old=Count("pk", filter=Q(status="pending", updated_at__lte=stuck, result_payload__dispatch__in=["self_service_v1","financial_v1","native_budget_v1"])),
+        queued=Count("pk", filter=Q(status="pending", result_payload__dispatch__in=["self_service_v1","financial_v1","native_budget_v1","rejection_recovery_v1"])),
+        queued_old=Count("pk", filter=Q(status="pending", updated_at__lte=stuck, result_payload__dispatch__in=["self_service_v1","financial_v1","native_budget_v1","rejection_recovery_v1"])),
         executing_old=Count("pk", filter=Q(status="executing", updated_at__lte=stuck)),
         uncertain=Count("pk", filter=Q(status="uncertain")),
     )
@@ -135,7 +135,8 @@ def collect(*, now=None):
     from apps.finance.payment_recovery import summary as payment_recovery_summary
     recovery = payment_recovery_summary(now)
     from apps.finance.financial_recovery import summary as financial_summary
-    return {"financial_recovery":financial_summary(),"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
+    from apps.campaigns.rejection_recovery import summary as rejection_summary
+    return {"rejection_recovery":rejection_summary(),"financial_recovery":financial_summary(),"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
             "api": api, "ai": ai, "ai_configured": available(),
             "connection_errors": TelegramAdsConnection.objects.filter(status="error").count(),
             "wallet_flags": wallet.count(), "payment_flags": payment.count(),
@@ -213,6 +214,11 @@ def checks(state):
         add("ارسال حساب اختصاصی","warn" if direct["review"] or direct["uncertain"] or direct["stale"] else "ok" if direct["enabled"] else "unknown",
             "در صف: %s | پردازش: %s | بررسی: %s | نامطمئن: %s | ارسال‌شده: %s" %
             (direct["queued"],direct["running"],direct["review"],direct["uncertain"],direct["sent"]),"campaigns")
+    if "rejection_recovery" in s:
+        rejection=s["rejection_recovery"]
+        add("اصلاح تبلیغات رد شده","warn" if rejection["counts"].get("uncertain") or rejection["ready_for_review"] or rejection["reason_review"] else "ok" if rejection["enabled"] else "unknown",
+            "رد شده: %s | در صف: %s | نامطمئن: %s | نیازمند ارسال جداگانه: %s" %
+            (rejection["declined_ads"],rejection["counts"].get("pending",0),rejection["counts"].get("uncertain",0),rejection["ready_for_review"]),"remote_operations")
     add("انتقال اعتبار", "warn" if any(s["funding"].values()) else "ok",
         "نامطمئن: %s | معطل: %s" % (s["funding"]["uncertain"], s["funding"]["executing_old"]), "funding_transfers")
     if "payment_recovery" in s:

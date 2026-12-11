@@ -1,0 +1,24 @@
+{% load core_filters %}
+<section class="ga-panel" aria-labelledby="ga-rejection-title">
+  <header class="ga-panel-head"><div><h2 id="ga-rejection-title">راهنمای رفع مشکل تبلیغ</h2><p class="muted">{{ rejection.label }}</p></div></header>
+  <div class="ga-panel-body form-stack">
+    <p>{{ rejection.hint }}</p>
+    {% if rejection.original %}<details><summary>دلیل ثبت‌شده{% if rejection.remote %} توسط تلگرام{% endif %}</summary><p dir="auto">{{ rejection.original }}</p>{% if rejection.details %}<p dir="auto">{{ rejection.details }}</p>{% endif %}</details>{% elif rejection.remote %}<p class="muted">تلگرام علت قابل خواندن ارائه نکرده است.</p>{% endif %}
+    {% if rejection.observed_at %}<small class="muted">آخرین مشاهده: {{ rejection.observed_at|jalali_datetime }}</small>{% endif %}
+    {% if rejection.financial_pending %}<p role="status">ابتدا نتیجه مالی باید تطبیق داده شود؛ سفارش یا پرداخت جدید ثبت نکنید.</p>{% endif %}
+    {% if rejection.job %}<p role="status"><strong>{{ rejection.job.get_status_display }}</strong> · {{ rejection.job.note }}</p>{% endif %}
+    {% if rejection.ready %}<a class="btn btn-primary" data-remote-modal-open="management" href="{% url 'campaigns:remote_management' campaign.pk %}">مدیریت تبلیغ</a>{% endif %}
+    {% if rejection.token %}
+    <form method="post" class="form-stack" action="{% url 'campaigns:rejection_correct' campaign.pk %}">
+      {% csrf_token %}<input type="hidden" name="token" value="{{ rejection.token }}">
+      <label for="rejection-text">متن اصلاح‌شده (حداکثر ۱۶۰ کاراکتر)</label>
+      {% if rejection.suggestion %}<p class="muted">پیشنهاد نگارشی رایگان؛ قبل از ارسال آن را بررسی کنید.</p>{% endif %}
+      <textarea id="rejection-text" name="text" rows="3" maxlength="160" required>{{ rejection.suggestion|default:rejection.text }}</textarea>
+      <p class="muted">همان تبلیغ با اعتبار موجود اصلاح می‌شود؛ پس از تأیید تلگرام ممکن است مصرف اعتبار از سر گرفته شود. هیچ بودجه تازه‌ای تخصیص نمی‌یابد.</p>
+      <label><input type="checkbox" name="confirm_correction" value="1" required> متن و ادامه بررسی همین تبلیغ را مطابق <a href="/terms/">قوانین</a> تأیید می‌کنم.</label>
+      <button class="btn btn-primary" type="submit">اصلاح متن و بررسی مجدد</button>
+    </form>
+    {% elif rejection.remote %}<p class="muted">اگر اصلاح مستقیم در دسترس نیست، علت رد و شرایط مالی را با پشتیبانی بررسی کنید.</p><a class="btn btn-ghost" href="{% url 'support:create' %}?campaign={{ campaign.pk }}">بررسی تکمیلی</a>{% endif %}
+    {% if rejection.remote %}<p class="muted">رد تلگرام به معنی بازگشت خودکار اعتبار به کیف پول نیست. سوابق مالی محفوظ است.</p>{% endif %}
+  </div>
+</section>
