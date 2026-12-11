@@ -161,6 +161,7 @@ GRAMADS_CAMPAIGN_MONITORING_ENABLED = env.bool("GRAMADS_CAMPAIGN_MONITORING_ENAB
 GRAMADS_SMART_AUTO_PAUSE_ENABLED = env.bool("GRAMADS_SMART_AUTO_PAUSE_ENABLED", default=False)
 
 CELERY_BEAT_SCHEDULE = {
+    "refresh-system-health": {"task": "apps.operations.tasks.task_refresh_system_health", "schedule": 180.0, "options": {"expires": 170}},
     "campaign-monitoring": {"task": "apps.campaigns.tasks.task_evaluate_campaign_monitoring", "schedule": 60.0, "options": {"expires": 55}},
     "dispatch-automatic-budgets": {"task": "apps.finance.tasks.task_dispatch_automatic_budgets", "schedule": 30.0},
     "reconcile-automatic-budgets": {"task": "apps.finance.tasks.task_reconcile_automatic_budgets", "schedule": 120.0, "options": {"expires": 110}},

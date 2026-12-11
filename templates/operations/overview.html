@@ -14,14 +14,14 @@
     </div>
     <div class="ops-lead__actions" aria-label="اقدام‌های سریع">
       <a class="btn btn-primary" href="{% url 'operations:campaigns' %}?status=pending_review">بررسی کمپین‌ها {% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
-      <a class="btn btn-ghost" href="{% url 'operations:support_inbox' %}">صندوق پشتیبانی</a><a class="btn btn-ghost" href="{% url 'operations:alerts' %}">هشدارهای مدیریت</a>
+      <a class="btn btn-ghost" href="{% url 'operations:support_inbox' %}">صندوق پشتیبانی</a><a class="btn btn-ghost" href="{% url 'operations:alerts' %}">هشدارهای مدیریت</a><a class="btn btn-ghost" href="{% url 'operations:system_health' %}">سلامت سیستم</a>
     </div>
   </section>
   <nav class="ops-center-jump" aria-label="دسترسی سریع میز کار"><a href="#ops-priorities">صف رسیدگی</a><a href="#ops-metrics">وضعیت پلتفرم</a><a href="#ops-treasury">اعتبار مرکزی</a><a href="#ops-events">آخرین فعالیت‌ها</a><a href="#ops-services">مدیریت و پایش</a></nav>
   <section class="ops-command-summary" aria-label="اولویت‌های امروز">
     <div><span>کارهای نیازمند رسیدگی</span><strong>{{ queue_total|format_count }}</strong><small>تعداد وظایف، نه مشتریان یکتا</small></div>
     <div data-critical="{{ critical_total }}"><span>نتایج نامطمئن مالی و عملیاتی</span><strong>{{ critical_total|format_count }}</strong><small>تطبیق قبل از اقدام مجدد</small></div>
-    <a href="{% url 'operations:api_status' %}"><span>دریافت اطلاعات حساب تلگرام</span><strong>{% if ads_treasury.ok %}موفق{% else %}ناموفق{% endif %}</strong><small>آخرین اطلاعات ذخیره‌شده</small></a>
+    <a href="{% url 'operations:api_status' %}"><span>دریافت اطلاعات حساب تلگرام</span><strong>{% if ads_treasury.ok and not ads_treasury.stale %}گزارش تازه{% elif ads_treasury.ok %}گزارش قدیمی{% else %}تأیید نشده{% endif %}</strong><small>آخرین اطلاعات ذخیره‌شده</small></a>
     <a href="{% url 'operations:sms' %}?status=unknown"><span>پیامک با نتیجه نامشخص</span><strong>{{ sms_unknown|format_count }}</strong><small>سوابق ثبت‌شده، نه تحویل قطعی</small></a>
   </section>
   <div class="ops-section-heading" id="ops-priorities"><div><h2>اولویت‌های رسیدگی</h2><p>موارد نامطمئن دارای کار باز، پیش از سایر درخواست‌ها نمایش داده می‌شوند.</p></div></div>

@@ -1,0 +1,29 @@
+{% extends "app_shell.html" %}
+{% load static core_filters %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-health-crystal.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/gramads-system-health.css' %}?v=1">{% endblock %}
+{% block container_class %}container-wide{% endblock %}
+{% block page_title %}سلامت سیستم{% endblock %}
+{% block content %}
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ga-ops-health-crystal ga-system-health">
+{% url 'operations:alerts' as alerts_url %}
+{% include "includes/dash_header.html" with page_icon="activity" eyebrow="عملیات" title="سلامت سیستم" subtitle="پایش سرویس‌ها، صف پردازش و وضعیت تطبیق مالی" action_url=alerts_url action_label="هشدارهای مدیریتی" %}
+{% include "operations/includes/atlas_ops_nav.html" with section_group="health" %}
+<section class="ga-health-summary">
+ <div><h2>{% if not health.fresh %}گزارش تازه در دسترس نیست{% elif attention %}موارد نیازمند بررسی{% elif unknown %}بخشی از وضعیت نامشخص است{% else %}در بررسی‌های فعلی موردی گزارش نشد{% endif %}</h2>
+ <p>{% if health.snapshot %}آخرین گزارش: {{ health.snapshot.collected_at|jalali_datetime }}{% else %}هنوز گزارشی ثبت نشده است.{% endif %} · {% if health.heartbeat %}آخرین اجرای دوره‌ای: {{ health.heartbeat|jalali_datetime }}{% else %}اجرای دوره‌ای ثبت نشده{% endif %}</p>
+ <small>این گزارش فقط وضعیت مشاهده‌شده را نشان می‌دهد؛ سلامت کامل سرویس‌ها را تضمین نمی‌کند.</small></div>
+ <a href="{% url 'operations:system_health' %}" class="btn btn-ghost">بازخوانی گزارش</a>
+</section>
+<section class="ga-health-grid" aria-label="وضعیت اجزای سیستم">
+ {% for item in checks %}
+ <article class="ga-health-check"><div class="ga-health-check-head"><h3>{{ item.label }}</h3><span class="ga-health-status ga-health-status--{{ item.status }}">{% if item.status == "ok" %}بدون هشدار مشاهده‌شده{% elif item.status == "warn" %}نیازمند بررسی{% else %}تأیید نشده{% endif %}</span></div><p>{{ item.detail|persian_digits }}</p>{% if item.route %}<a href="{% url 'operations:'|add:item.route %}">بررسی جزئیات</a>{% endif %}</article>
+ {% endfor %}
+</section>
+<section class="ga-panel ga-health-latency"><header class="ga-panel-head"><div><h2>درخواست‌های کند و خطاهای وب</h2><p class="muted">رخدادهای ثبت‌شده در یک ساعت اخیر از فایل تشخیصی خصوصی؛ فقط درخواست‌های حداقل دو ثانیه یا خطای سرور.</p></div></header>
+{% if health.fresh and health.snapshot.http.available %}
+{% if health.snapshot.http.truncated %}<p class="muted">فقط بخش انتهایی فایل بررسی شده است؛ شمارش ممکن است ناقص باشد.</p>{% endif %}
+<div class="table-wrap"><table class="data-table"><thead><tr><th>مسیر داخلی</th><th>کند</th><th>خطای سرور</th><th>بیشترین زمان ثبت‌شده (ms)</th></tr></thead><tbody>{% for row in health.snapshot.http.routes %}<tr><td><bdi>{{ row.route }}</bdi></td><td>{{ row.slow|format_count }}</td><td>{{ row.errors|format_count }}</td><td>{{ row.max_ms|format_count }}</td></tr>{% empty %}<tr><td colspan="4">در بخش بررسی‌شده رخدادی ثبت نشده است.</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="muted">داده تشخیصی تازه در دسترس نیست.</p>{% endif %}
+<p class="muted">این جدول میانگین یا صدک زمان پاسخ همه درخواست‌ها نیست. هیچ متن درخواست، توکن، پیام خطا یا اطلاعات مشتری نمایش داده نمی‌شود.</p></section>
+</div>
+{% endblock %}

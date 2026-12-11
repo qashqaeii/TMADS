@@ -379,10 +379,14 @@ def api_status(request):
     if selected_state not in APICapability.State.values:
         selected_state = ""
     filtered_capabilities = capabilities.filter(state=selected_state) if selected_state else capabilities
-    try:
-        account = TelegramAdsClient().get_account()
-    except TelegramAdsError:
-        error = "خواندن اطلاعات حساب تلگرام ممکن نشد. تنظیمات اتصال را بررسی کنید."
+    from apps.operations.treasury_cache import read_treasury
+    snapshot = read_treasury()
+    if snapshot.get("ok"):
+        account = {"title": snapshot.get("title"), "account_id": snapshot.get("account_id"),
+                   "currency": snapshot.get("currency"), "remaining_budget": snapshot.get("remaining"),
+                   "spent_budget": snapshot.get("spent"), "ads_budget": snapshot.get("ads_budget")}
+    else:
+        error = "گزارش معتبر حساب مرکزی هنوز در کش موجود نیست؛ اجرای وظایف دوره‌ای را بررسی کنید."
 
     last_ok = APIRequestLog.objects.filter(success=True).order_by("-created_at").first()
     last_fail = APIRequestLog.objects.filter(success=False).order_by("-created_at").first()
@@ -392,6 +396,8 @@ def api_status(request):
         "operations/api_status.html",
         {
             "account": account,
+            "account_snapshot_at": snapshot.get("fetched_at"),
+            "account_snapshot_stale": bool(snapshot.get("stale")),
             "error": error,
             "last_ok": last_ok,
             "last_fail": last_fail,

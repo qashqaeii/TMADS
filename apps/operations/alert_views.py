@@ -72,6 +72,24 @@ def collect_alerts(now=None):
         if not rate or not rate.is_fresh:
             add("rate", "نرخ معتبر قیمت‌گذاری در داده محلی موجود نیست", "services", "attention", 1,
                 "exchange_rates", note="نرخ دستی فعال یا نرخ تازه ذخیره‌شده یافت نشد؛ وضعیت منبع نرخ را بررسی کنید.")
+    from .system_health import read
+    health = read(now=now)
+    if not health["fresh"]:
+        add("system_health_unknown", "گزارش تازه سلامت سیستم موجود نیست", "services", "attention", 1,
+            "system_health", note="اجرای دوره‌ای، کش و صف پردازش را بررسی کنید؛ این وضعیت به‌تنهایی نشانه قطعی خرابی نیست.")
+    else:
+        snapshot = health["snapshot"]
+        for key, title, count, route, query, note in (
+            ("remote_stuck", "عملیات تبلیغ معطل", snapshot["ops"]["queued_old"]+snapshot["ops"]["executing_old"],
+             "system_health", "", "حداقل ۳۰ دقیقه بدون تغییر؛ پیش از اقدام مجدد وضعیت را بررسی کنید."),
+            ("funding_stuck", "انتقال اعتبار معطل", snapshot["funding"]["executing_old"],
+             "funding_transfers", "?status=executing", "حداقل ۳۰ دقیقه در حال اجرا؛ ارسال مجدد انجام ندهید."),
+            ("sync_old", "جزئیات تبلیغات فعال قدیمی", snapshot["sync"]["detail_stale"],
+             "system_health", "", "جزئیات تبلیغات فعال بیش از ۱۵ دقیقه قدیمی یا فاقد زمان تأیید است."),
+            ("ai_provider", "خطای اخیر سرویس هوش مصنوعی", snapshot["ai"]["provider_failed"],
+             "system_health", "", "خطاهای سرویس در یک ساعت گزارش؛ بدون درخواست آزمایشی پولی."),
+        ):
+            add(key, title, "services", "attention", count, route, query, note, snapshot["collected_at"])
     return sorted(rows, key=lambda row: (row["severity"] != "critical", row["group"], row["key"]))
 
 

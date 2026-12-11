@@ -1,0 +1,178 @@
+"""Bounded, read-only operational snapshot. No provider calls or financial writes."""
+import logging
+import os
+import re
+import stat
+from collections import Counter
+from datetime import timedelta, datetime
+from pathlib import Path
+
+from django.conf import settings
+from django.core.cache import cache
+from django.db.models import Count, Q
+from django.utils import timezone
+
+from apps.ai.models import AiRun
+from apps.campaigns.models import Campaign, RemoteAdOperation, TelegramAdvertisement
+from apps.finance.models import AccountFundingTransfer
+from apps.telegram_ads.models import APIRequestLog, TelegramAdsConnection
+from .reconciliation_queries import reconciliation_flags
+from .treasury_cache import read_treasury
+
+logger = logging.getLogger("gramads.diagnostics")
+KEY = "ops:system-health:v1"
+HEARTBEAT = "ops:system-health:heartbeat:v1"
+MAX_AGE = timedelta(minutes=10)
+TTL = 3600
+LOG_BYTES = 256 * 1024
+ROUTE = re.compile(r"^[a-zA-Z0-9_:-]{1,100}$")
+LINE = re.compile(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) (?:WARNING|ERROR|CRITICAL) gramads\.diagnostics event=(slow_request|http_error) ")
+PROVIDER_ERRORS = ("provider_unavailable", "provider_auth", "rate_limited")
+
+
+def request_log_summary(path=None, *, now=None):
+    """Read a capped tail from the private diagnostic log; return only aggregates."""
+    now = now or timezone.now()
+    path = Path(path or settings.LOG_DIR / "django.log")
+    rows = {}
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as stream:
+            info = os.fstat(stream.fileno())
+            if not stat.S_ISREG(info.st_mode):
+                return {"available": False, "routes": [], "truncated": False}
+            start = max(0, info.st_size - LOG_BYTES)
+            stream.seek(start)
+            raw = stream.read(LOG_BYTES)
+        if start:
+            raw = raw.partition(b"\n")[2]
+        for line in raw.decode("utf-8", errors="replace").splitlines():
+            match = LINE.match(line)
+            if not match:
+                continue
+            # logging.Formatter uses the process local timezone, matching fromtimestamp.
+            stamp = datetime.strptime(match[1], "%Y-%m-%d %H:%M:%S").timestamp()
+            if not now.timestamp()-3600 <= stamp <= now.timestamp()+5:
+                continue
+            route = re.search(r"(?:^| )route=([^ ]+)", line)
+            duration = re.search(r"(?:^| )duration_ms=(\d{1,9})(?: |$)", line)
+            if not route or not ROUTE.fullmatch(route[1]) or not duration:
+                continue
+            name = route[1]
+            if name not in rows and len(rows) >= 100:
+                continue
+            row = rows.setdefault(name, {"route": name, "slow": 0, "errors": 0, "max_ms": 0})
+            ms = int(duration[1])
+            row["slow"] += int(ms >= 2000)
+            row["errors"] += int(match[2] == "http_error")
+            row["max_ms"] = max(row["max_ms"], ms)
+        return {"available": True, "routes": sorted(rows.values(), key=lambda r: (-r["errors"], -r["max_ms"]))[:10],
+                "truncated": bool(start)}
+    except (OSError, ValueError, OverflowError):
+        return {"available": False, "routes": [], "truncated": False}
+
+
+def collect(*, now=None):
+    now = now or timezone.now()
+    hour = now-timedelta(hours=1)
+    stuck = now-timedelta(minutes=30)
+    ops = RemoteAdOperation.objects.aggregate(
+        queued=Count("pk", filter=Q(status="pending", result_payload__dispatch__in=["self_service_v1","financial_v1"])),
+        queued_old=Count("pk", filter=Q(status="pending", updated_at__lte=stuck, result_payload__dispatch__in=["self_service_v1","financial_v1"])),
+        executing_old=Count("pk", filter=Q(status="executing", updated_at__lte=stuck)),
+        uncertain=Count("pk", filter=Q(status="uncertain")),
+    )
+    funding = AccountFundingTransfer.objects.aggregate(
+        uncertain=Count("pk", filter=Q(status="uncertain")),
+        executing_old=Count("pk", filter=Q(status="executing", updated_at__lte=stuck)),
+    )
+    linked = TelegramAdvertisement.objects.exclude(remote_ad_id="").filter(
+        campaign__status=Campaign.Status.ACTIVE, campaign__customer_hidden_at__isnull=True)
+    sync = linked.aggregate(
+        total=Count("pk"),
+        detail_stale=Count("pk", filter=Q(detail_synced_at__isnull=True) | Q(detail_synced_at__lt=now-timedelta(minutes=15)) | Q(detail_synced_at__gt=now)),
+        stats_stale=Count("pk", filter=Q(stats_synced_at__isnull=True) | Q(stats_synced_at__lt=now-timedelta(hours=2)) | Q(stats_synced_at__gt=now)),
+    )
+    api = APIRequestLog.objects.filter(created_at__gte=hour).aggregate(
+        ok=Count("pk", filter=Q(success=True)), failed=Count("pk", filter=Q(success=False)))
+    ai = AiRun.objects.filter(created_at__gte=hour).aggregate(
+        ok=Count("pk", filter=Q(state="ok")),
+        provider_failed=Count("pk", filter=Q(state="failed", error__in=PROVIDER_ERRORS)),
+        other_failed=Count("pk", filter=Q(state="failed") & ~Q(error__in=PROVIDER_ERRORS)),
+        pending_old=Count("pk", filter=Q(state="pending", created_at__lt=now-timedelta(minutes=2))),
+    )
+    # Pending older than an hour also matter.
+    ai["pending_old"] = AiRun.objects.filter(state="pending", created_at__lt=now-timedelta(minutes=2)).count()
+    from apps.ai.provider import available
+    wallet, payment = reconciliation_flags()
+    treasury = read_treasury()
+    return {"collected_at": now, "ops": ops, "funding": funding, "sync": sync,
+            "api": api, "ai": ai, "ai_configured": available(),
+            "connection_errors": TelegramAdsConnection.objects.filter(status="error").count(),
+            "wallet_flags": wallet.count(), "payment_flags": payment.count(),
+            "treasury_at": treasury.get("fetched_at") if treasury.get("ok") else None,
+            "treasury_stale": not treasury.get("ok") or bool(treasury.get("stale")),
+            "http": request_log_summary(now=now)}
+
+
+def refresh():
+    """A completed heartbeat proves scheduled delivery and cache access, not all services."""
+    now = timezone.now()
+    try:
+        cache.set(HEARTBEAT, now, timeout=TTL)
+        snapshot = collect(now=now)
+        cache.set(KEY, snapshot, timeout=TTL)
+        if any((snapshot["ops"]["uncertain"], snapshot["ops"]["executing_old"],
+                snapshot["ops"]["queued_old"], snapshot["funding"]["uncertain"],
+                snapshot["funding"]["executing_old"], snapshot["wallet_flags"], snapshot["payment_flags"])):
+            # Existing private diagnostics capture the event; no customer alerts or automatic repairs.
+            logger.warning("health issues detected", extra={"event": "system_health_attention"})
+        return True
+    except Exception:
+        logger.exception("health snapshot failed", extra={"event": "system_health_snapshot_failed"})
+        return False
+
+
+def read(*, now=None):
+    now = now or timezone.now()
+    def fresh(stamp):
+        return bool(stamp and timedelta(0) <= now-stamp <= MAX_AGE)
+    try:
+        snapshot = cache.get(KEY)
+        heartbeat = cache.get(HEARTBEAT)
+        return {"snapshot": snapshot if isinstance(snapshot, dict) else None,
+                "fresh": isinstance(snapshot, dict) and fresh(snapshot.get("collected_at")),
+                "heartbeat": heartbeat, "heartbeat_fresh": fresh(heartbeat), "cache_ok": True}
+    except Exception:
+        return {"snapshot": None, "fresh": False, "heartbeat": None, "heartbeat_fresh": False, "cache_ok": False}
+
+
+def checks(state):
+    """Build human-readable statuses; unknown/stale never looks healthy."""
+    s = state["snapshot"]
+    result = []
+    def add(label, status, detail, route=None):
+        result.append({"label": label, "status": status, "detail": detail, "route": route})
+    add("Redis (کش)", "ok" if state["cache_ok"] else "unknown",
+        "خواندن کش موفق بود." if state["cache_ok"] else "خواندن کش ممکن نبود.")
+    add("صف Celery و زمان‌بندی", "ok" if state["heartbeat_fresh"] else "unknown",
+        "اجرای اخیر وظیفه دوره‌ای ثبت شد." if state["heartbeat_fresh"] else "اجرای تازه ثبت نشده؛ وضعیت Beat، Worker و Broker را بررسی کنید.")
+    if not state["fresh"]:
+        add("گزارش پایگاه داده", "unknown", "گزارش تازه موجود نیست؛ نتیجه آخرین بررسی را سلامت فعلی تلقی نکنید.")
+        return result
+    add("پایگاه داده", "ok", "پرس‌وجوهای گزارش محلی موفق بودند.")
+    add("حساب مرکزی تلگرام", "unknown" if s["treasury_stale"] else "ok",
+        "موجودی تازه ثبت نشده." if s["treasury_stale"] else "آخرین گزارش حساب مرکزی تازه است.", "api_status")
+    add("ارتباطات تلگرام در یک ساعت", "warn" if s["api"]["failed"] or s["connection_errors"] else "ok" if s["api"]["ok"] else "unknown",
+        "موفق: %s | ناموفق: %s | اتصال نیازمند بررسی: %s" % (s["api"]["ok"], s["api"]["failed"], s["connection_errors"]), "api_status")
+    add("هوش مصنوعی", "warn" if s["ai"]["provider_failed"] else "ok" if s["ai_configured"] and s["ai"]["ok"] else "unknown",
+        "موفق: %s | خطای سرویس: %s | سایر خطاها: %s | درخواست معطل: %s" % (s["ai"]["ok"], s["ai"]["provider_failed"], s["ai"]["other_failed"], s["ai"]["pending_old"]))
+    add("صف عملیات تبلیغات", "warn" if s["ops"]["uncertain"] or s["ops"]["executing_old"] or s["ops"]["queued_old"] else "ok",
+        "در صف: %s | معطل در صف: %s | اجرای معطل: %s | نامطمئن: %s" % (s["ops"]["queued"], s["ops"]["queued_old"], s["ops"]["executing_old"], s["ops"]["uncertain"]), "remote_operations")
+    add("انتقال اعتبار", "warn" if any(s["funding"].values()) else "ok",
+        "نامطمئن: %s | معطل: %s" % (s["funding"]["uncertain"], s["funding"]["executing_old"]), "funding_transfers")
+    add("تطبیق مالی", "warn" if s["wallet_flags"] or s["payment_flags"] else "ok",
+        "کیف پول نیازمند بررسی: %s | پرداخت بدون سند منطبق: %s" % (s["wallet_flags"], s["payment_flags"]), "financial_center")
+    add("همگام‌سازی تبلیغات فعال", "warn" if s["sync"]["detail_stale"] or s["sync"]["stats_stale"] else "ok" if s["sync"]["total"] else "unknown",
+        "تبلیغ متصل: %s | جزئیات قدیمی: %s | آمار قدیمی: %s" % (s["sync"]["total"], s["sync"]["detail_stale"], s["sync"]["stats_stale"]), "campaigns")
+    return result
