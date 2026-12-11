@@ -3,23 +3,28 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
+from django.views.decorators.cache import never_cache
 
 from apps.accounts.permissions import staff_ops_required
 from apps.finance.funding_reconciliation import reconcile_uncertain_funding_transfer
 from apps.finance.models import AccountFundingTransfer
 
 
+@never_cache
 @login_required
 @staff_ops_required
 @require_http_methods(["GET", "POST"])
 def funding_transfers_ops(request):
-    status = (request.GET.get("status") or AccountFundingTransfer.Status.UNCERTAIN).strip()
-    if status != "all" and status not in AccountFundingTransfer.Status.values:
-        status = AccountFundingTransfer.Status.UNCERTAIN
+    from apps.finance.financial_recovery import transfer_review
+    status = (request.GET.get("status") or "attention").strip()
+    if status not in {"all","attention"} and status not in AccountFundingTransfer.Status.values:
+        status = "attention"
     qs = AccountFundingTransfer.objects.select_related(
         "connection__customer", "order", "operation__advertisement__campaign",
     ).order_by("-updated_at", "-created_at")
-    if status != "all":
+    if status=="attention":
+        qs=qs.filter(pk__in=transfer_review().values("pk"))
+    elif status != "all":
         qs = qs.filter(status=status)
     page_obj = Paginator(qs, 25).get_page(request.GET.get("page"))
 

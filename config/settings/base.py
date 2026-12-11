@@ -153,6 +153,7 @@ GRAMADS_BOT_TOKEN = env("GRAMADS_BOT_TOKEN", default="")
 GRAMADS_BOT_WEBHOOK_SECRET = env("GRAMADS_BOT_WEBHOOK_SECRET", default="")
 
 # Explicit rollout gate and per-operation total cap (IRR, inclusive of fees and buffer).
+GRAMADS_AUTO_FINANCIAL_RECONCILIATION_ENABLED = env.bool("GRAMADS_AUTO_FINANCIAL_RECONCILIATION_ENABLED", default=False)
 GRAMADS_NATIVE_BUDGET_ENABLED = env.bool("GRAMADS_NATIVE_BUDGET_ENABLED", default=False)
 GRAMADS_AUTO_MANAGED_DECREASE_ENABLED = env.bool("GRAMADS_AUTO_MANAGED_DECREASE_ENABLED", default=False)
 GRAMADS_DIRECT_SELF_SERVICE_ENABLED = env.bool("GRAMADS_DIRECT_SELF_SERVICE_ENABLED", default=False)
@@ -203,6 +204,12 @@ CELERY_BEAT_SCHEDULE = {
     "settle-pending-allocations": {
         "task": "apps.finance.tasks.task_settle_pending_allocations",
         "schedule": 300.0,
+        "options": {"expire_seconds": 290},
+    },
+    "reconcile-funding-transfers": {
+        "task": "apps.finance.tasks.task_reconcile_funding_transfers",
+        "schedule": 180.0,
+        "options": {"expire_seconds": 170},
     },
     "sync-remote-ads-list-periodic": {
         "task": "apps.telegram_ads.tasks.task_sync_remote_ads",

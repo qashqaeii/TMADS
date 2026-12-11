@@ -118,8 +118,18 @@ def reserve_managed_budget_increase(customer, op_id: int, total_irr: int) -> Non
 @transaction.atomic
 def settle_managed_budget_increase(customer, op_id: int, quote: ManagedBudgetQuote) -> None:
     wallet = Wallet.objects.select_for_update().get(pk=ensure_wallet(customer).pk)
-    if outstanding_budget_reservation(wallet, op_id) != quote.total:
+    entries=list(WalletLedgerEntry.objects.filter(idempotency_key__startswith=f"budget-{op_id}-")[:2])
+    if (outstanding_budget_reservation(wallet, op_id) != quote.total
+            or len(entries)!=1 or entries[0].wallet_id!=wallet.pk
+            or entries[0].entry_type!=WalletLedgerEntry.EntryType.RESERVATION
+            or entries[0].idempotency_key!=_reserve_key(op_id)
+            or entries[0].amount_irr!=quote.total or entries[0].related_order_id is not None
+            or wallet.reserved_irr<quote.total):
         raise ValueError("رزرو عملیات بودجه کامل نیست.")
+    latest=wallet.ledger_entries.order_by("-created_at","-pk").first()
+    if (not latest or wallet.available_irr<0 or
+            (latest.balance_after_available,latest.balance_after_reserved)!=(wallet.available_irr,wallet.reserved_irr)):
+        raise ValueError("مانده کیف پول با آخرین سند منطبق نیست.")
     _consume(
         wallet, op_id, quote.cost,
         WalletLedgerEntry.EntryType.CREDIT_ALLOCATION,

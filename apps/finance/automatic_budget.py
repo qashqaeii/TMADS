@@ -142,6 +142,7 @@ def _transfer_valid(op, identity, transfer):
                 and transfer.status == AccountFundingTransfer.Status.COMPLETED
                 and transfer.currency == "TON" and transfer.amount == amount
                 and bool(transfer.transaction_id)
+                and not AccountFundingTransfer.objects.exclude(pk=transfer.pk).filter(transaction_id=transfer.transaction_id).exists()
                 and evidence.get("status") == "completed" and evidence.get("currency") == "TON"
                 and evidence.get("transaction_id") == transfer.transaction_id
                 and evidence.get("main_account_id") == identity["main_id"]

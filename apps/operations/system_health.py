@@ -134,7 +134,8 @@ def collect(*, now=None):
     treasury = read_treasury()
     from apps.finance.payment_recovery import summary as payment_recovery_summary
     recovery = payment_recovery_summary(now)
-    return {"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
+    from apps.finance.financial_recovery import summary as financial_summary
+    return {"financial_recovery":financial_summary(),"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
             "api": api, "ai": ai, "ai_configured": available(),
             "connection_errors": TelegramAdsConnection.objects.filter(status="error").count(),
             "wallet_flags": wallet.count(), "payment_flags": payment.count(),
@@ -219,6 +220,11 @@ def checks(state):
         add("بازیابی پرداخت زیبال", "warn" if recovery["review"] or recovery["stale_claims"] else "ok" if recovery["enabled"] else "unknown",
             "%s | آماده استعلام: %s | بررسی مدیر: %s | بازیابی‌شده: %s" %
             ("فعال" if recovery["enabled"] else "غیرفعال",recovery["due"],recovery["review"],recovery["recovered"]), "financial_center")
+    if "financial_recovery" in s:
+        finance=s["financial_recovery"]
+        add("تطبیق خودکار انتقال و سفارش","warn" if finance["transfer_review"] or finance["allocation_review"] else "ok" if finance["enabled"] else "unknown",
+            "انتقال آماده: %s | انتقال نیازمند بررسی: %s | سفارش نیازمند بررسی: %s | رزرو آزادشده: %s" %
+            (finance["transfer_due"],finance["transfer_review"],finance["allocation_review"],finance["reserves_released"]),"financial_center")
     add("تطبیق مالی", "warn" if s["wallet_flags"] or s["payment_flags"] else "ok",
         "کیف پول نیازمند بررسی: %s | پرداخت بدون سند منطبق: %s" % (s["wallet_flags"], s["payment_flags"]), "financial_center")
     add("همگام‌سازی تبلیغات فعال", "warn" if s["sync"]["detail_stale"] or s["sync"]["stats_stale"] else "ok" if s["sync"]["total"] else "unknown",

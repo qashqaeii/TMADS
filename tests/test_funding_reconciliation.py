@@ -31,14 +31,14 @@ def test_reconcile_uncertain_funding_transfer(customer_user):
         remaining_budget=0,
         is_default=True,
     )
-    campaign = Campaign.objects.create(customer=customer_user.customer_profile, name="Funded")
+    campaign = Campaign.objects.create(customer=customer_user.customer_profile, name="Funded", telegram_connection=connection)
     order = AdvertisingOrder.objects.create(
         customer=customer_user.customer_profile,
         campaign_id=campaign.pk,
         status=AdvertisingOrder.Status.SUBMITTING,
         advertising_budget_irr=1_000_000,
         total_irr=1_050_000,
-        ton_allocation=Decimal("0.5"),
+        ton_allocation=Decimal("1.5"),
     )
     transfer = AccountFundingTransfer.objects.create(
         order=order,
@@ -51,16 +51,12 @@ def test_reconcile_uncertain_funding_transfer(customer_user):
         transaction_id="tx-1",
     )
     manager = User.objects.create_user(username="fund-recon", role=User.Role.ADMIN)
-    with patch("apps.finance.funding_reconciliation.TelegramAdsClient") as client:
+    with patch("apps.finance.financial_recovery.TelegramAdsClient") as client:
+        client.return_value.get_account.return_value={"account_id":"main-1","currency":"TON"}
         client.return_value.get_account_transaction_status.return_value = {
-            "status": "completed",
-            "transaction_id": "tx-1",
-            "amount": "1.5",
-            "currency": "TON",
+            "status": "completed", "transaction_id": "tx-1", "amount": "1.5", "currency": "TON",
+            "main_account_id":"main-1","related_account_id":"child-9",
         }
-        with patch(
-            "apps.finance.funding_reconciliation.fetch_transfer_status_payload",
-            return_value=client.return_value.get_account_transaction_status.return_value,
-        ):
-            result = reconcile_uncertain_funding_transfer(transfer.pk, actor=manager)
+        result = reconcile_uncertain_funding_transfer(transfer.pk, actor=manager)
     assert result.status == AccountFundingTransfer.Status.COMPLETED
+    assert result.response_payload["related_account_id"]=="child-9"

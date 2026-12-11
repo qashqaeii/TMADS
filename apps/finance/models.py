@@ -105,6 +105,9 @@ class AdvertisingOrder(TenantOwnedModel):
     campaign_id = models.UUIDField(db_index=True)
     status = models.CharField(max_length=32, choices=Status.choices, default=Status.DRAFT)
     quote_expires_at = models.DateTimeField(null=True, blank=True)
+    reconcile_attempts = models.PositiveSmallIntegerField(default=0)
+    reconcile_next_at = models.DateTimeField(null=True, blank=True)
+    reconcile_reason = models.CharField(max_length=40, blank=True, default="")
 
     advertising_budget_irr = models.BigIntegerField(default=0)
     service_fee_irr = models.BigIntegerField(default=0)
@@ -114,6 +117,7 @@ class AdvertisingOrder(TenantOwnedModel):
 
     class Meta:
         ordering = ["-created_at"]
+        indexes = [models.Index(fields=["status","reconcile_next_at"], name="order_reconcile_due_idx")]
 
 
 class PriceQuote(UUIDModel, TimeStampedModel):
@@ -238,9 +242,13 @@ class AccountFundingTransfer(UUIDModel, TimeStampedModel):
     response_payload = models.JSONField(default=dict, blank=True)
     error_code = models.CharField(max_length=120, blank=True)
     confirmed_at = models.DateTimeField(null=True, blank=True)
+    reconcile_attempts = models.PositiveSmallIntegerField(default=0)
+    reconcile_next_at = models.DateTimeField(null=True, blank=True)
+    reconcile_reason = models.CharField(max_length=40, blank=True, default="")
 
     class Meta:
         ordering = ["-created_at"]
+        indexes = [models.Index(fields=["status","reconcile_next_at"], name="funding_reconcile_due_idx")]
         constraints = [
             models.CheckConstraint(
                 condition=(

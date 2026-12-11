@@ -95,10 +95,8 @@ def _account_identity(connection):
 
 def _load_settlement_context(campaign_id) -> tuple[Campaign, AdvertisingOrder, object, _SettlementPrepared]:
     campaign = Campaign.objects.select_related("telegram_connection", "customer").get(pk=campaign_id)
-    orders = list(
-        AdvertisingOrder.objects.filter(campaign_id=campaign.pk, customer=campaign.customer)[:2]
-    )
-    if len(orders) != 1:
+    orders = list(AdvertisingOrder.objects.filter(campaign_id=campaign.pk)[:2])
+    if len(orders) != 1 or orders[0].customer_id != campaign.customer_id:
         raise ValueError("سفارش یکتا یافت نشد.")
     order = orders[0]
     if order.status == AdvertisingOrder.Status.COMPLETED:
@@ -141,10 +139,14 @@ def _load_settlement_context(campaign_id) -> tuple[Campaign, AdvertisingOrder, o
 
     connection = getattr(campaign, "telegram_connection", None)
     if connection:
+        if connection.customer_id != campaign.customer_id or connection.connection_type != "platform_managed":
+            raise ValueError("مالکیت یا نوع حساب مالی معتبر نیست.")
         if ad.remote_account_id and ad.remote_account_id != connection.remote_account_id:
             raise ValueError("شناسه حساب تبلیغ با حساب انتخاب‌شده کمپین مطابقت ندارد.")
         if not ad.remote_account_id:
             raise ValueError("شناسه حساب تبلیغ ثبت نشده است.")
+        from apps.finance.financial_recovery import assert_order_funding
+        assert_order_funding(campaign,order)
 
     return campaign, order, ad, _SettlementPrepared(
         campaign_id=campaign.pk,
@@ -173,6 +175,11 @@ def _load_settlement_context(campaign_id) -> tuple[Campaign, AdvertisingOrder, o
 
 def _fetch_settlement_evidence(campaign, order, ad, claim, prepared: _SettlementPrepared) -> _SettlementPrepared:
     client = campaign_client(campaign)
+    if prepared.connection_id:
+        account=client.get_account()
+        if (not isinstance(account,dict) or str(account.get("account_id"))!=prepared.ad_account_id
+                or account.get("currency")!="TON"):
+            raise ValueError("هویت حساب برای تسویه تأیید نشد.")
     remote = client.get_ad(ad.remote_ad_id)
     if str(remote.get("ad_id")) != ad.remote_ad_id or remote.get("promote_url") != campaign.destination:
         raise ValueError("هویت تبلیغ با سند ایجاد آن یکسان نیست.")
@@ -189,10 +196,8 @@ def _fetch_settlement_evidence(campaign, order, ad, claim, prepared: _Settlement
 @transaction.atomic
 def _commit_settlement(prepared: _SettlementPrepared, *, actor) -> AdvertisingOrder:
     campaign = Campaign.objects.select_for_update().get(pk=prepared.campaign_id)
-    orders = list(
-        AdvertisingOrder.objects.select_for_update().filter(pk=prepared.order_id, customer=campaign.customer, campaign_id=campaign.pk)[:2]
-    )
-    if len(orders) != 1:
+    orders = list(AdvertisingOrder.objects.select_for_update().filter(campaign_id=campaign.pk)[:2])
+    if len(orders) != 1 or orders[0].pk!=prepared.order_id or orders[0].customer_id!=campaign.customer_id:
         raise ValueError("سفارش یکتا یافت نشد.")
     order = orders[0]
     if order.status == AdvertisingOrder.Status.COMPLETED:
@@ -203,7 +208,8 @@ def _commit_settlement(prepared: _SettlementPrepared, *, actor) -> AdvertisingOr
         ).exists():
             return order
         raise ValueError("سفارش تکمیل‌شده فاقد سند تسویه است.")
-    if order.status != AdvertisingOrder.Status.SUBMITTING:
+    if order.status != AdvertisingOrder.Status.SUBMITTING or campaign.status not in {
+            Campaign.Status.AWAITING_TELEGRAM,Campaign.Status.RECONCILIATION}:
         raise ValueError("سفارش در وضعیت قابل تسویه نیست.")
     if (order.total_irr != prepared.order_total_irr
             or order.ton_allocation != prepared.ton_allocation
@@ -219,6 +225,8 @@ def _commit_settlement(prepared: _SettlementPrepared, *, actor) -> AdvertisingOr
         connection = TelegramAdsConnection.objects.select_for_update().get(pk=prepared.connection_id)
         if _account_identity(connection) != prepared.account_identity:
             raise ValueError("هویت حساب از زمان تأیید تغییر کرده است.")
+        from apps.finance.financial_recovery import assert_order_funding
+        assert_order_funding(campaign,order,lock=True)
     quote = PriceQuote.objects.select_for_update().filter(order=order).first()
     if (not quote or quote.pk != prepared.quote_id
             or quote.locked_total_irr != prepared.order_total_irr
@@ -252,8 +260,8 @@ def _commit_settlement(prepared: _SettlementPrepared, *, actor) -> AdvertisingOr
         raise ValueError("شناسه تبلیغ برای تسویه منطبق نیست.")
 
     wallet = Wallet.objects.select_for_update().get(pk=ensure_wallet(campaign.customer).pk)
-    if outstanding_order_reservation(wallet, order.pk) != prepared.order_total_irr or wallet.reserved_irr < prepared.order_total_irr:
-        raise ValueError("رزرو اختصاصی سفارش کامل نیست.")
+    from apps.finance.order_cancellation import assert_full_reservation
+    assert_full_reservation(order,wallet)
 
     _consume(wallet, order, prepared.cost, WalletLedgerEntry.EntryType.CREDIT_ALLOCATION, "allocation",
              "تخصیص تأییدشده اعتبار تلگرام (نه مصرف نمایش)")

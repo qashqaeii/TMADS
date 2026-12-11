@@ -22,29 +22,16 @@ def refresh_ton_exchange_rate(self):
         raise
 
 
-@shared_task
+@shared_task(ignore_result=True, soft_time_limit=180, time_limit=240)
 def task_settle_pending_allocations():
-    """Reconcile only linked orders using the existing evidence-based settlement."""
-    from apps.campaigns.models import Campaign
-    from apps.finance.models import AdvertisingOrder
-    from apps.finance.settlement import settle_confirmed_allocation
+    from apps.finance.financial_recovery import settle_next
+    return settle_next()
 
-    candidates = Campaign.objects.filter(
-        status=Campaign.Status.AWAITING_TELEGRAM,
-        pk__in=AdvertisingOrder.objects.filter(
-            status=AdvertisingOrder.Status.SUBMITTING,
-        ).values("campaign_id"),
-    ).exclude(remote_ads__remote_ad_id="").distinct().order_by("updated_at", "pk")
-    result = {"settled": 0, "deferred": 0}
-    for campaign_id in candidates.values_list("pk", flat=True).iterator():
-        try:
-            settle_confirmed_allocation(campaign_id, actor=None)
-            result["settled"] += 1
-        except Exception as exc:
-            result["deferred"] += 1
-            logger.warning("Allocation settlement deferred campaign=%s error=%s",
-                           campaign_id, type(exc).__name__)
-    return result
+
+@shared_task(ignore_result=True, soft_time_limit=120, time_limit=150)
+def task_reconcile_funding_transfers():
+    from apps.finance.financial_recovery import reconcile_next
+    return reconcile_next()
 
 
 @shared_task(ignore_result=True, acks_late=True, reject_on_worker_lost=True,

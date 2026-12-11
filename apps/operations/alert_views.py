@@ -41,6 +41,11 @@ def collect_alerts(now=None):
         ("account", "ایجاد حساب نامطمئن", RelatedAccountRequest, "related_accounts", "operations"),
     ]:
         qs = model.objects.filter(status=model.Status.UNCERTAIN)
+        if model is AccountFundingTransfer:
+            from apps.finance.financial_recovery import transfer_review
+            queue(key,title,group,"critical",transfer_review(),route,"?status=attention",
+                "نتیجه انتقال یا رزرو نیازمند بررسی است؛ اجرای مجدد ممنوع.")
+            continue
         if model is RelatedAccountRequest:
             qs = qs.exclude(auto_state="recovery")
         queue(key, title, group, "critical", qs,
@@ -69,6 +74,9 @@ def collect_alerts(now=None):
           DirectCampaignSubmission.objects.filter(state="review"),"campaigns","?status=attention","اعتبارسنجی یا اتصال حساب نیازمند بررسی است.")
     queue("direct_submission_uncertain","ارسال مستقیم نامطمئن","operations","critical",
           DirectCampaignSubmission.objects.filter(state="uncertain"),"campaigns","?status=reconciliation","ارسال دوباره انجام نشود.")
+    from apps.finance.financial_recovery import allocation_review
+    queue("allocation_review","سفارش نیازمند تطبیق تخصیص","finance","attention",allocation_review(),
+          "financial_center","?tab=allocation_review#financial-records","سند تخصیص و رزرو سفارش بررسی شود.")
     cutoff = now-timedelta(hours=24)
     queue("campaign", "کمپین معطل بررسی", "operations", "attention",
           Campaign.objects.filter(status=Campaign.Status.PENDING_REVIEW, updated_at__lte=cutoff),

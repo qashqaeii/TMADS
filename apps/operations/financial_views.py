@@ -49,7 +49,7 @@ def financial_center(request):
     from .reconciliation_queries import reconciliation_flags
     flagged_wallets, flagged_payments = reconciliation_flags()
     tab = request.GET.get("tab", "ledger")
-    if tab not in {"ledger", "payments", "wallet_flags", "payment_flags", "payment_recovery"}:
+    if tab not in {"ledger", "payments", "wallet_flags", "payment_flags", "payment_recovery","allocation_review"}:
         tab = "ledger"
     query = request.GET.get("q", "").strip()[:100]
     kind = request.GET.get("kind", "")
@@ -70,6 +70,11 @@ def financial_center(request):
         rows = needs_review().select_related("customer__user").order_by("-updated_at","-pk")
         if query:
             rows = rows.filter(Q(customer__user__username__icontains=query) | Q(customer__display_name__icontains=query))
+    elif tab == "allocation_review":
+        from apps.finance.financial_recovery import allocation_review
+        rows=allocation_review().select_related("customer__user").order_by("-updated_at","-pk")
+        if query:
+            rows=rows.filter(Q(customer__user__username__icontains=query)|Q(customer__display_name__icontains=query))
     elif tab == "wallet_flags":
         rows = flagged_wallets
         if query:
@@ -80,6 +85,8 @@ def financial_center(request):
             rows = rows.filter(Q(customer__user__username__icontains=query) | Q(customer__display_name__icontains=query))
     from apps.finance.payment_recovery import summary, REASON_LABELS
     recovery = summary()
+    from apps.finance.financial_recovery import summary as financial_summary
+    financial_recovery=financial_summary()
     page_obj = Paginator(rows, 25).get_page(request.GET.get("page"))
     if tab == "payment_recovery":
         for row in page_obj:
@@ -95,5 +102,5 @@ def financial_center(request):
         "refund_count": refund_queue.count(), "refund_amount": _total(refund_queue),
         "funding_count": funding.count(), "wallet_flags": flagged_wallets.count(), "payment_flags": flagged_payments.count(),
         "treasury": treasury, "tab": tab, "query": query, "kind": kind, "kind_choices": kinds.choices,
-        "page_obj": page_obj, "payment_recovery":recovery,
+        "page_obj": page_obj, "payment_recovery":recovery,"financial_recovery":financial_recovery,
     })

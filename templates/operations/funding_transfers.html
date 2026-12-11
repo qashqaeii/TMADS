@@ -9,7 +9,7 @@
 {% include "operations/includes/atlas_ops_nav.html" with section_group="finance" %}
 <div class="ops-context-strip">
   <div><strong>{{ page_obj.paginator.count|format_count }} انتقال</strong><span>در فیلتر فعلی</span></div>
-  <nav class="ops-funding-shortcuts" aria-label="صف‌های انتقال"><a href="?status=uncertain" {% if filter_status == "uncertain" %}aria-current="page"{% endif %}>نیازمند تطبیق</a><a href="?status=completed" {% if filter_status == "completed" %}aria-current="page"{% endif %}>تأییدشده</a><a href="?status=all" {% if filter_status == "all" %}aria-current="page"{% endif %}>همه انتقال‌ها</a></nav>
+  <nav class="ops-funding-shortcuts" aria-label="صف‌های انتقال"><a href="?status=attention" {% if filter_status == "attention" %}aria-current="page"{% endif %}>نیازمند اقدام من</a><a href="?status=uncertain" {% if filter_status == "uncertain" %}aria-current="page"{% endif %}>نیازمند تطبیق</a><a href="?status=completed" {% if filter_status == "completed" %}aria-current="page"{% endif %}>تأییدشده</a><a href="?status=all" {% if filter_status == "all" %}aria-current="page"{% endif %}>همه انتقال‌ها</a></nav>
 </div>
 <section class="ops-funding-overview" aria-label="خلاصه تطبیق"><div><span>کل انتقال‌های نیازمند تطبیق</span><strong>{{ uncertain_count|format_count }}</strong></div><p>{% include "includes/gramads_workspace_icon.html" with name="shield-check" %} استعلام فقط وضعیت را از تلگرام می‌خواند. نتیجه معتبر در سامانه ثبت می‌شود؛ انتقال دوباره انجام نمی‌شود.</p></section>
 <section class="filter-exec-shell ga-ops-table-filter" aria-label="فیلتر انتقال">
@@ -18,6 +18,7 @@
       <div class="filter-exec__field">
         <label class="filter-exec__label" for="fund-status">وضعیت</label>
         <select id="fund-status" class="filter-exec__control" name="status">
+          <option value="attention" {% if filter_status == 'attention' %}selected{% endif %}>نیازمند اقدام من</option>
           <option value="uncertain" {% if filter_status == 'uncertain' %}selected{% endif %}>نیازمند تطبیق</option>
           <option value="executing" {% if filter_status == 'executing' %}selected{% endif %}>در حال اجرا</option>
           <option value="completed" {% if filter_status == 'completed' %}selected{% endif %}>تأیید‌شده</option>
@@ -38,7 +39,7 @@
       <tr data-transfer-status="{{ t.status }}">
         <td>{{ t.connection.customer }}</td>
         <td dir="ltr"><bdi class="ops-funding-amount">{{ t.amount }} {{ t.currency }}</bdi></td>
-        <td><span class="status {% if t.status == 'completed' %}status-active{% elif t.status == 'uncertain' %}status-warn{% elif t.status == 'failed' %}status-danger{% else %}status-info{% endif %}">{{ t.get_status_display }}</span></td>
+        <td><span class="status {% if t.status == 'completed' %}status-active{% elif t.status == 'uncertain' %}status-warn{% elif t.status == 'failed' %}status-danger{% else %}status-info{% endif %}">{{ t.get_status_display }}</span>{% if t.reconcile_attempts %}<small class="ops-funding-direction">{{ t.reconcile_attempts|format_count }} تلاش تطبیق</small>{% endif %}{% if t.reconcile_reason == "failed_review" %}<small class="ops-funding-direction">رزرو نیازمند بررسی مستقل</small>{% elif t.reconcile_reason == "released" %}<small class="ops-funding-direction">رزرو آزاد شد</small>{% elif t.reconcile_reason == "exhausted" %}<small class="ops-funding-direction">تلاش خودکار پایان یافت</small>{% endif %}</td>
         <td class="tabnums"><bdi>{{ t.transaction_id|default:"—" }}</bdi></td>
         <td>{% if t.order_id %}سفارش{% elif t.operation_id %}عملیات بودجه{% else %}—{% endif %}<small class="ops-funding-direction">{{ t.get_direction_display }}</small></td><td><time datetime="{{ t.updated_at|date:'c' }}">{{ t.updated_at|jalali_datetime }}</time>{% if t.confirmed_at %}<small class="ops-funding-direction">تأیید: {{ t.confirmed_at|jalali_datetime }}</small>{% endif %}</td>
         <td>
