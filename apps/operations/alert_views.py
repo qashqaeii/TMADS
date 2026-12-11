@@ -8,7 +8,7 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 from apps.accounts.permissions import staff_ops_required
-from apps.campaigns.models import Campaign, RemoteAdOperation
+from apps.campaigns.models import Campaign, CampaignAutoSubmission, RemoteAdOperation
 from apps.finance.models import AccountFundingTransfer, RefundRequest
 from apps.finance.services.ton_exchange_rate import get_cached_snapshot, resolve_manual_snapshot
 from apps.notifications.models import SmsOutbox
@@ -42,6 +42,15 @@ def collect_alerts(now=None):
     ]:
         queue(key, title, group, "critical", model.objects.filter(status=model.Status.UNCERTAIN),
               route, "?status=uncertain", "ابتدا نتیجه عملیات را تطبیق دهید؛ اجرای دوباره توصیه نمی‌شود.")
+    queue("auto_submission_review", "پردازش سیستمی نیازمند بررسی", "operations", "attention",
+          CampaignAutoSubmission.objects.filter(state="manual", campaign__status__in=["pending_review","ready_for_submission"]),
+          "campaigns", "?status=attention", "علت توقف در پرونده کمپین ثبت شده است.")
+    queue("auto_submission_uncertain", "ارسال خودکار نیازمند تطبیق", "operations", "critical",
+          CampaignAutoSubmission.objects.filter(state="uncertain", campaign__status="reconciliation"),
+          "campaigns", "?status=reconciliation", "ارسال مجدد ممنوع تا تطبیق.")
+    queue("auto_submission_stale", "پردازش سیستمی معطل", "operations", "attention",
+          CampaignAutoSubmission.objects.filter(state__in=["queued","running"], updated_at__lt=now-timedelta(minutes=30)),
+          "campaigns", "?status=all", "وضعیت Worker و صف پردازش را بررسی کنید.")
     cutoff = now-timedelta(hours=24)
     queue("campaign", "کمپین معطل بررسی", "operations", "attention",
           Campaign.objects.filter(status=Campaign.Status.PENDING_REVIEW, updated_at__lte=cutoff),

@@ -5,3 +5,9 @@ from celery import shared_task
 def task_refresh_system_health():
     from apps.operations.system_health import refresh
     return refresh()
+
+
+@shared_task(ignore_result=True, soft_time_limit=660, time_limit=720)
+def task_process_autonomous_campaign():
+    from apps.operations.autonomous_submission import process_next
+    return process_next()

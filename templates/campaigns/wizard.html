@@ -590,6 +590,7 @@
             <article class="studio-final__pay"><strong>حساب تبلیغاتی اختصاصی</strong><p>ثبت از حساب تلگرام شما انجام می‌شود و نیازی به پرداخت از کیف پول گرام‌ادز نیست.</p></article>
             {% elif quote_ready %}
             <input type="hidden" name="quote_nonce" value="{{ quote.payload.quote_nonce }}">
+            {% if auto_submission_available %}<input type="hidden" name="auto_submit_consent" value="1">{% endif %}
             <article class="studio-final__pay" aria-label="مبلغ نهایی">
               <header class="studio-final__pay-head">
                 <strong>{% include "includes/lucide_icon.html" with name="coins" size="sm" %} مبلغ پرداخت</strong>
@@ -662,7 +663,7 @@
 
       <footer class="studio-footer">
         <p class="studio-footer__hint">
-          {% if step == 5 %}{% if is_customer_owned %}کمپین برای ثبت از حساب اختصاصی شما آماده می‌شود.{% else %}با پرداخت، کمپین ذخیره و برای بررسی مدیریت ارسال می‌شود. انتشار تبلیغ به تأیید تلگرام بستگی دارد.{% endif %}
+          {% if step == 5 %}{% if is_customer_owned %}کمپین برای ثبت از حساب اختصاصی شما آماده می‌شود.{% else %}{% if auto_submission_available %}با پرداخت، اجازه می‌دهید در صورت احراز شرایط، تبلیغ بدون تأیید جداگانه مدیر به تلگرام ارسال شود. موارد نیازمند بررسی به مدیر ارجاع می‌شوند. انتشار نهایی به تأیید تلگرام بستگی دارد.{% else %}با پرداخت، کمپین ذخیره و برای بررسی مدیریت ارسال می‌شود. انتشار تبلیغ به تأیید تلگرام بستگی دارد.{% endif %}{% endif %}
           {% else %}پیش‌نویس ذخیره می‌شود و می‌توانید بعداً ادامه دهید.{% endif %}
         </p>
         <div class="hero-actions studio-actions-bar">

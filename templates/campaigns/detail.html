@@ -31,6 +31,13 @@
     </div>
   </header>
 
+  {% if campaign.status == "pending_review" or campaign.status == "ready_for_submission" or campaign.status == "submitting" %}
+    {% if campaign.auto_submission.state == "queued" or campaign.auto_submission.state == "running" %}
+    <section class="ga-detail-notice" role="status"><span class="ga-detail-notice__icon">{% include "includes/lucide_icon.html" with name="clock" size="md" %}</span><div><strong>سفارش در حال پردازش خودکار است</strong><p class="muted">در صورت تأیید شرایط، تبلیغ بدون نیاز به اقدام شما به تلگرام ارسال می‌شود. نیازی به پرداخت مجدد نیست.</p></div></section>
+    {% elif campaign.auto_submission.state == "manual" %}
+    <section class="ga-detail-notice" role="status"><div><strong>سفارش در انتظار بررسی تکمیلی است</strong><p class="muted">تیم عملیات شرایط سفارش را بررسی می‌کند. نیازی به ثبت یا پرداخت دوباره نیست.</p></div></section>
+    {% endif %}
+  {% endif %}
   {% if campaign.status == "awaiting_telegram" %}
   <section class="ga-detail-notice" role="status"><span class="ga-detail-notice__icon">{% include "includes/lucide_icon.html" with name="clock" size="md" %}</span><div><strong>تبلیغ در انتظار بررسی تلگرام است</strong><p class="muted">پس از تأیید تلگرام، نمایش تبلیغ آغاز می‌شود. نیازی به پرداخت یا ارسال مجدد نیست.</p></div></section>
   {% elif campaign.status == "reconciliation" %}

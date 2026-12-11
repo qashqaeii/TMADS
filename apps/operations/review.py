@@ -40,12 +40,18 @@ def accepted_current_terms(campaign):
     ).exists()
 
 
-def require_recorded_approval(campaign):
+def require_recorded_approval(campaign, *, human_only=False):
     if not accepted_current_terms(campaign):
         raise ValueError("پذیرش نسخه فعلی قوانین توسط مشتری ثبت نشده است.")
     review = campaign.ops_policy_reviews.select_related("evaluation").first()
-    if not review or review.decision != "approve" or review.policy_version_code != get_active_policy_version().code:
-        raise ValueError("تأیید مستند اپراتور برای نسخه فعلی سیاست ثبت نشده است.")
+    if review:
+        if review.decision == "approve" and review.policy_version_code == get_active_policy_version().code:
+            return
+    elif not human_only:
+        from apps.operations.autonomous_submission import has_system_approval
+        if has_system_approval(campaign):
+            return
+    raise ValueError("تأیید مستند برای نسخه فعلی سیاست ثبت نشده است.")
 
 
 @transaction.atomic

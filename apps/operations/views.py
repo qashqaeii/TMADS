@@ -144,12 +144,18 @@ def campaign_ops(request):
     from django.core.paginator import Paginator
     from django.db.models import Q
 
-    status = request.GET.get("status", Campaign.Status.PENDING_REVIEW)
-    if status not in Campaign.Status.values and status != "all":
-        status = Campaign.Status.PENDING_REVIEW
+    status = request.GET.get("status", "attention")
+    if status not in Campaign.Status.values and status not in {"all", "attention"}:
+        status = "attention"
     query = request.GET.get("q", "").strip()[:100]
-    campaigns = Campaign.objects.select_related("customer", "customer__user").order_by("-updated_at", "-id")
-    if status != "all":
+    campaigns = Campaign.objects.select_related("customer", "customer__user", "auto_submission").order_by("-updated_at", "-id")
+    if status == "attention":
+        campaigns = campaigns.filter(
+            Q(status__in=[Campaign.Status.PENDING_REVIEW, Campaign.Status.READY_FOR_SUBMISSION]) &
+            (Q(auto_submission__isnull=True) | Q(auto_submission__state__in=["manual", "closed", "uncertain"])) |
+            Q(status=Campaign.Status.RECONCILIATION)
+        )
+    elif status != "all":
         campaigns = campaigns.filter(status=status)
     if query:
         campaigns = campaigns.filter(
@@ -225,6 +231,7 @@ def campaign_review(request, campaign_id):
         return redirect("operations:campaign_review", campaign_id=campaign.id)
 
     from apps.telegram_ads.services.ad_write import dry_run_create_ad
+    from apps.operations.autonomous_submission import manager_context
 
     preflight = None
     try:
@@ -269,6 +276,7 @@ def campaign_review(request, campaign_id):
             "review_block": review_block,
             "submit_block": submit_block,
             "allocation_pending": bool(order and order.status == AdvertisingOrder.Status.SUBMITTING),
+            **manager_context(campaign),
         },
     )
 

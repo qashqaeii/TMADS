@@ -84,7 +84,7 @@ def _claim_customer_owned_submission(campaign_id):
         return campaign
 
 
-def _claim_submission(campaign_id):
+def _claim_submission(campaign_id, *, automatic_job_id=None):
     """Claim a platform-managed or legacy wallet-funded submission."""
     from apps.policies.services.preflight import assert_submission_ready
 
@@ -94,9 +94,16 @@ def _claim_submission(campaign_id):
         ).get(pk=campaign_id)
         order = require_submission_order(campaign, lock=True)
         from apps.operations.review import require_recorded_approval
-        require_recorded_approval(campaign)
+        from apps.operations.autonomous_submission import validate_claim, require_manual_lane, verify_destination
+        if automatic_job_id is None:
+            require_manual_lane(campaign)
+            require_recorded_approval(campaign, human_only=True)
+        else:
+            validate_claim(campaign, order, automatic_job_id)
         assert_submission_ready(campaign)
         client = campaign_client(campaign)
+        if automatic_job_id is not None:
+            verify_destination(campaign, client)
         _validate_targets_and_catalog(campaign, client)
 
         if campaign.telegram_connection_id:
@@ -132,6 +139,8 @@ def _claim_submission(campaign_id):
             except (InvalidOperation, TypeError, KeyError):
                 raise ValueError("موجودی حساب مرکزی قابل تأیید نیست.") from None
 
+        if automatic_job_id is not None:
+            validate_claim(campaign, order, automatic_job_id)
         campaign.status = Campaign.Status.SUBMITTING
         campaign.save(update_fields=["status", "updated_at"])
         order.status = AdvertisingOrder.Status.SUBMITTING
@@ -154,22 +163,29 @@ def _fund_platform_managed_account(campaign, order):
     )
 
 
-def submit_campaign_to_telegram(campaign: Campaign) -> TelegramAdvertisement:
+def submit_campaign_to_telegram(campaign: Campaign, *, automatic_job_id=None) -> TelegramAdvertisement:
     """Submit through the account selected on the campaign, without cross-account fallback."""
     if not settings.TELEGRAM_ADS_WRITE_ENABLED or not settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED:
         raise TelegramAdsWriteDisabled("ارسال زنده غیرفعال است.")
 
     direct = _is_customer_owned(campaign)
     if direct:
+        if automatic_job_id is not None:
+            raise ValueError("حساب اختصاصی در این مسیر خودکار مجاز نیست.")
         campaign = _claim_customer_owned_submission(campaign.pk)
         order_id = None
     else:
-        campaign, order_id = _claim_submission(campaign.pk)
+        campaign, order_id = _claim_submission(campaign.pk, automatic_job_id=automatic_job_id)
 
     try:
+        if automatic_job_id is not None:
+            from apps.operations.autonomous_submission import validate_write
+            campaign = validate_write(campaign.pk, automatic_job_id)
         if order_id:
             order = AdvertisingOrder.objects.get(pk=order_id)
             _fund_platform_managed_account(campaign, order)
+        if automatic_job_id is not None:
+            campaign = validate_write(campaign.pk, automatic_job_id)
         execute_create_ad(campaign, mode=ExecutionMode.LIVE)
         with transaction.atomic():
             current = Campaign.objects.select_for_update(of=("self",)).select_related("telegram_connection").get(pk=campaign.pk)

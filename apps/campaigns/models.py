@@ -270,3 +270,29 @@ class CampaignSmartManagement(TenantOwnedModel):
     revision = models.PositiveIntegerField(default=1)
     consent = models.JSONField(default=dict)
     auto_operation_id = models.UUIDField(null=True, blank=True)
+
+
+class CampaignAutoSubmission(TenantOwnedModel):
+    """Durable system-review job for a newly paid campaign; never impersonates staff."""
+    class State(models.TextChoices):
+        QUEUED = "queued", "در صف بررسی خودکار"
+        RUNNING = "running", "در حال بررسی و ارسال"
+        MANUAL = "manual", "نیازمند بررسی مدیر"
+        SENT = "sent", "ارسال به تلگرام ثبت شد"
+        UNCERTAIN = "uncertain", "نیازمند تطبیق"
+        CLOSED = "closed", "خارج از صف خودکار"
+
+    campaign = models.OneToOneField(Campaign, on_delete=models.CASCADE, related_name="auto_submission")
+    order_id = models.UUIDField()
+    acceptance_id = models.UUIDField()
+    fingerprint = models.CharField(max_length=64)
+    state = models.CharField(max_length=16, choices=State.choices, default=State.QUEUED)
+    reason = models.CharField(max_length=64, blank=True)
+    evaluation_id = models.UUIDField(null=True, blank=True)
+    policy_version_code = models.CharField(max_length=64, blank=True)
+    approved_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    approved_total_irr = models.BigIntegerField(default=0)
+    claimed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["state", "created_at"], name="camp_auto_submit_due_idx")]

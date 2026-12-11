@@ -27,6 +27,7 @@
   </header>
 {% include "operations/includes/atlas_ops_nav.html" with section_group="decisions" %}
 
+  {% if auto_job %}<section class="ga-panel" aria-label="پردازش سیستمی"><div class="ga-panel-body"><strong>{{ auto_job.get_state_display }}</strong><p class="muted">{{ auto_job_reason }}</p>{% if auto_job.approved_at %}<small>تأیید سیستمی: {{ auto_job.approved_at|jalali_datetime }} · نسخه سیاست {{ auto_job.policy_version_code }}</small>{% endif %}{% if auto_job.state == "running" %}<p class="muted">ارسال دستی تا پایان پردازش مجاز نیست.</p>{% endif %}</div></section>{% endif %}
   <section class="ops-review-journey" aria-label="وضعیت بررسی و ارسال">
     <div class="ops-review-stage {% if remote_ads %}ops-review-stage--ready{% elif review_block %}ops-review-stage--blocked{% else %}ops-review-stage--ready{% endif %}">
       <span class="ops-review-stage__icon" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="clipboard-check" %}</span>

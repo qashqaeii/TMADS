@@ -7,7 +7,7 @@
 <div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-workspace ga-ops-campaign-list ga-ops-campaign-crystal">
 {% include "includes/dash_header.html" with page_icon="megaphone" eyebrow="عملیات" title="بررسی کمپین" subtitle="کمپین‌ها را پیدا کنید، وضعیت سفارش را بررسی کنید و وارد پرونده تصمیم‌گیری شوید." %}
 {% include "operations/includes/atlas_ops_nav.html" with section_group="decisions" %}
-<div class="ops-context-strip"><div><strong>{{ total_results|format_count }} کمپین</strong><span>در محدوده فیلتر فعلی</span></div><nav class="ops-campaign-shortcuts" aria-label="صف‌های پرکاربرد"><a href="{% url 'operations:campaigns' %}?status=pending_review{% if query %}&amp;q={{ query|urlencode }}{% endif %}" {% if filter_status == 'pending_review' %}aria-current="page"{% endif %}>در انتظار بررسی</a><a href="{% url 'operations:campaigns' %}?status=all{% if query %}&amp;q={{ query|urlencode }}{% endif %}" {% if not filter_status %}aria-current="page"{% endif %}>همه کمپین‌ها</a></nav></div>
+<div class="ops-context-strip"><div><strong>{{ total_results|format_count }} کمپین</strong><span>در محدوده فیلتر فعلی</span></div><nav class="ops-campaign-shortcuts" aria-label="صف‌های پرکاربرد"><a href="{% url 'operations:campaigns' %}?status=attention{% if query %}&amp;q={{ query|urlencode }}{% endif %}" {% if filter_status == 'attention' %}aria-current="page"{% endif %}>نیازمند اقدام من</a><a href="{% url 'operations:campaigns' %}?status=pending_review{% if query %}&amp;q={{ query|urlencode }}{% endif %}" {% if filter_status == 'pending_review' %}aria-current="page"{% endif %}>در انتظار بررسی</a><a href="{% url 'operations:campaigns' %}?status=all{% if query %}&amp;q={{ query|urlencode }}{% endif %}" {% if not filter_status %}aria-current="page"{% endif %}>همه کمپین‌ها</a></nav></div>
 
 <article class="ga-panel ga-data-panel ga-ops-table"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="megaphone" %}</span><div><h2>صف کمپین‌ها</h2><p>آخرین تغییرات ابتدا نمایش داده می‌شوند.</p></div></div></header><section class="filter-exec-shell ga-ops-table-filter" aria-label="فیلتر کمپین‌ها">
   <form method="get" class="filter-exec ops-filter-bar">
@@ -15,7 +15,7 @@
       <div class="filter-exec__field">
         <label class="filter-exec__label" for="ops-campaign-status">وضعیت صف</label>
         <select id="ops-campaign-status" class="filter-exec__control" name="status">
-          <option value="all" {% if filter_status == 'all' or not filter_status %}selected{% endif %}>همه</option>
+          <option value="attention" {% if filter_status == 'attention' %}selected{% endif %}>نیازمند اقدام من</option><option value="all" {% if filter_status == 'all' or not filter_status %}selected{% endif %}>همه</option>
           {% for value,label in status_choices %}<option value="{{ value }}" {% if filter_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
         </select>
       </div>
@@ -34,7 +34,7 @@
         <tr{% if c.status == 'pending_review' %} class="ops-campaign-pending"{% endif %}>
           <td><div class="ga-row-identity"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="megaphone" %}</span><strong>{{ c.name|default:"—" }}</strong></div></td>
           <td class="ops-campaign-customer">{{ c.customer }}</td>
-          <td><span class="status {{ c.status|campaign_status_class }}">{{ c.get_status_display }}</span></td><td class="ops-date"><time datetime="{{ c.updated_at|date:'c' }}">{{ c.updated_at|jalali_datetime }}</time></td>
+          <td><span class="status {{ c.status|campaign_status_class }}">{{ c.get_status_display }}</span>{% if c.auto_submission %}<small class="muted" style="display:block">{{ c.auto_submission.get_state_display }}</small>{% endif %}</td><td class="ops-date"><time datetime="{{ c.updated_at|date:'c' }}">{{ c.updated_at|jalali_datetime }}</time></td>
           <td><a class="btn btn-ghost btn-sm" href="{% url 'operations:campaign_review' c.id %}">مشاهده و بررسی {% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a></td>
         </tr>
       {% empty %}

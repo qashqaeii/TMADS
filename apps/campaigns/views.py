@@ -567,7 +567,10 @@ def campaign_wizard(request, campaign_id=None):
                         if not _handle_payment_submission(request, campaign):
                             return redirect("campaigns:wizard", campaign_id=campaign.id)
                         campaign.refresh_from_db()
-                        CampaignPolicyPreflight.record_acceptance(
+                        from apps.operations.autonomous_submission import AUTO_CONSENT_TEXT, enabled as auto_submission_enabled
+                        if auto_submission_enabled() and request.POST.get("auto_submit_consent") == "1":
+                            acceptance += " " + AUTO_CONSENT_TEXT
+                        accepted = CampaignPolicyPreflight.record_acceptance(
                             campaign,
                             request=request,
                             acceptance_text=acceptance,
@@ -576,6 +579,8 @@ def campaign_wizard(request, campaign_id=None):
                             strict=True,
                             context="post_payment",
                         )
+                        from apps.operations.autonomous_submission import enqueue_paid
+                        enqueue_paid(campaign, accepted)
                         return redirect("campaigns:detail", campaign_id=campaign.id)
             elif step < max_step and action == "next":
                 campaign.wizard_step = step + 1
@@ -717,6 +722,8 @@ def campaign_wizard(request, campaign_id=None):
     }
     from apps.ai.provider import ui_visible as ai_ui_visible
     from apps.policies.services.destination_rules import destination_confirmation_kind
+    from apps.operations.autonomous_submission import enabled as auto_submission_enabled
+    ctx["auto_submission_available"] = auto_submission_enabled() and not is_customer_owned
     ctx["is_customer_owned"] = is_customer_owned
     ctx["destination_confirmation_kind"] = destination_confirmation_kind(campaign)
     ctx["ai_available"] = ai_ui_visible()
