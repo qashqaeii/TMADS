@@ -141,7 +141,7 @@ def test_setup_beat_uses_config_and_preserves_disabled(settings):
     from apps.operations.integrity_checks import periodic_task_flags
     settings.CELERY_BEAT_SCHEDULE = {
         "test-periodic": {"task": "apps.operations.tasks.task_refresh_system_health",
-                          "schedule": 180.0, "options": {"expires": 170}},
+                          "schedule": 180.0, "options": {"expire_seconds": 170}},
     }
     call_command("setup_beat", "--dry-run")
     assert not PeriodicTask.objects.filter(name="test-periodic").exists()
@@ -155,3 +155,46 @@ def test_setup_beat_uses_config_and_preserves_disabled(settings):
     row.refresh_from_db()
     assert not row.enabled
     assert periodic_task_flags()["disabled"] == ["test-periodic"]
+
+
+@pytest.mark.django_db
+def test_database_scheduler_import_keeps_expiry_and_audit_clean(settings):
+    from celery import Celery
+    from django.core.management import call_command
+    from django_celery_beat.models import PeriodicTask
+    from django_celery_beat.schedulers import ModelEntry
+    from apps.operations.integrity_checks import periodic_task_flags
+
+    # Exercise the same importer as DatabaseScheduler.update_from_dict on startup.
+    entries = dict(settings.CELERY_BEAT_SCHEDULE)
+    assert any(item.get("options", {}).get("expire_seconds") for item in entries.values())
+    call_command("setup_beat")
+    app = Celery("gramads-test-beat", broker="memory://")
+    try:
+        for name, item in entries.items():
+            entry = ModelEntry.from_entry(name, app=app, **item)
+            row = PeriodicTask.objects.get(name=name)
+            expected = item.get("options", {}).get("expire_seconds")
+            assert row.expire_seconds == expected
+            assert entry.options.get("expires") == expected
+        assert not any(periodic_task_flags().values())
+        name = next(n for n, item in entries.items() if item.get("options", {}).get("expire_seconds"))
+        PeriodicTask.objects.filter(name=name).update(expire_seconds=None)
+        assert name in periodic_task_flags()["schedule_drift"]
+        call_command("setup_beat")
+        assert not any(periodic_task_flags().values())
+    finally:
+        app.close()
+
+
+@pytest.mark.django_db
+def test_setup_beat_rejects_legacy_expiry_spelling(settings):
+    from django.core.management import call_command, CommandError
+    from django_celery_beat.models import PeriodicTask
+    settings.CELERY_BEAT_SCHEDULE = {
+        "legacy-expiry": {"task": "apps.operations.tasks.task_refresh_system_health",
+                          "schedule": 180.0, "options": {"expires": 170}},
+    }
+    with pytest.raises(CommandError):
+        call_command("setup_beat")
+    assert not PeriodicTask.objects.filter(name="legacy-expiry").exists()

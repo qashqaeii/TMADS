@@ -30,3 +30,13 @@ After scheduled tasks have run, execute `bash deploy/check-release.sh https://gr
 - Actual latency evidence, device QA, and provider tests verified by authorized operator.
 - Verify real payment/refund and Telegram operations only with explicit limited test authorization. No automatic gate activation.
 - Until evidence is collected, release remains NOT CERTIFIED.
+
+
+### DatabaseScheduler expiry contract
+The project uses django-celery-beat DatabaseScheduler. In CELERY_BEAT_SCHEDULE
+use options.expire_seconds (not options.expires): ModelEntry imports the former
+into the database and publishes it to Celery as expires. The old spelling was
+silently lost when Beat reimported its settings at startup. setup_beat validates
+the canonical spelling and the release audit compares the actual stored expiry;
+do not suppress drift warnings. Run setup_beat, restart Beat, then rerun the audit.
+No dependency upgrade or service unit change is required.

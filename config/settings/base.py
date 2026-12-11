@@ -167,14 +167,17 @@ GRAMADS_AUTO_BUDGET_MAX_IRR = env.int("GRAMADS_AUTO_BUDGET_MAX_IRR", default=0)
 GRAMADS_CAMPAIGN_MONITORING_ENABLED = env.bool("GRAMADS_CAMPAIGN_MONITORING_ENABLED", default=True)
 GRAMADS_SMART_AUTO_PAUSE_ENABLED = env.bool("GRAMADS_SMART_AUTO_PAUSE_ENABLED", default=False)
 
+# DatabaseScheduler imports these entries at startup and expects expire_seconds.
+# ModelEntry converts this DB field to Celery publish option expires.
+CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
 CELERY_BEAT_SCHEDULE = {
-    "recover-pending-zibal-payments": {"task": "apps.finance.tasks.task_recover_zibal_payments", "schedule": 120.0, "options": {"expires": 110}},
-    "auto-provision-account": {"task": "apps.telegram_ads.tasks.task_auto_provision_account", "schedule": 120.0, "options": {"expires": 110}},
-    "process-autonomous-campaign": {"task": "apps.operations.tasks.task_process_autonomous_campaign", "schedule": 60.0, "options": {"expires": 55}},
-    "refresh-system-health": {"task": "apps.operations.tasks.task_refresh_system_health", "schedule": 180.0, "options": {"expires": 170}},
-    "campaign-monitoring": {"task": "apps.campaigns.tasks.task_evaluate_campaign_monitoring", "schedule": 60.0, "options": {"expires": 55}},
+    "recover-pending-zibal-payments": {"task": "apps.finance.tasks.task_recover_zibal_payments", "schedule": 120.0, "options": {"expire_seconds": 110}},
+    "auto-provision-account": {"task": "apps.telegram_ads.tasks.task_auto_provision_account", "schedule": 120.0, "options": {"expire_seconds": 110}},
+    "process-autonomous-campaign": {"task": "apps.operations.tasks.task_process_autonomous_campaign", "schedule": 60.0, "options": {"expire_seconds": 55}},
+    "refresh-system-health": {"task": "apps.operations.tasks.task_refresh_system_health", "schedule": 180.0, "options": {"expire_seconds": 170}},
+    "campaign-monitoring": {"task": "apps.campaigns.tasks.task_evaluate_campaign_monitoring", "schedule": 60.0, "options": {"expire_seconds": 55}},
     "dispatch-automatic-budgets": {"task": "apps.finance.tasks.task_dispatch_automatic_budgets", "schedule": 30.0},
-    "reconcile-automatic-budgets": {"task": "apps.finance.tasks.task_reconcile_automatic_budgets", "schedule": 120.0, "options": {"expires": 110}},
+    "reconcile-automatic-budgets": {"task": "apps.finance.tasks.task_reconcile_automatic_budgets", "schedule": 120.0, "options": {"expire_seconds": 110}},
     "refresh-treasury-snapshot": {"task": "apps.telegram_ads.tasks.task_refresh_treasury_snapshot", "schedule": 60.0},
     "dispatch-waiting-remote-settings": {"task": "apps.telegram_ads.tasks.task_dispatch_waiting_remote_settings", "schedule": 30.0},
     "recover-remote-settings": {"task": "apps.telegram_ads.tasks.task_recover_remote_settings", "schedule": 120.0},
@@ -187,7 +190,7 @@ CELERY_BEAT_SCHEDULE = {
     "sync-active-ad-stats-hourly": {
         "task": "apps.telegram_ads.tasks.task_sync_active_ad_stats",
         "schedule": 120.0,
-        "options": {"expires": 110},
+        "options": {"expire_seconds": 110},
     },
     "budget-alerts-hourly": {
         "task": "apps.telegram_ads.tasks.task_emit_budget_alerts",
@@ -200,7 +203,7 @@ CELERY_BEAT_SCHEDULE = {
     "sync-remote-ads-list-periodic": {
         "task": "apps.telegram_ads.tasks.task_sync_remote_ads",
         "schedule": 60.0,
-        "options": {"expires": 55},
+        "options": {"expire_seconds": 55},
     },
     "refresh-ton-exchange-rate": {
         "task": "apps.finance.tasks.refresh_ton_exchange_rate",

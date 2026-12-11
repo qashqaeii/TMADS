@@ -3,6 +3,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django_celery_beat.models import IntervalSchedule, PeriodicTask
+from apps.core.beat_config import expiry_seconds
 
 
 class Command(BaseCommand):
@@ -18,12 +19,16 @@ class Command(BaseCommand):
             seconds = item.get("schedule")
             opts = item.get("options", {})
             if (not isinstance(seconds, (int, float)) or seconds <= 0 or int(seconds) != seconds
-                    or set(opts) - {"expires"} or set(item) - {"task", "schedule", "options"}):
-                raise CommandError("Unsupported schedule type; use the configured Celery scheduler: " + name)
+                    or set(opts) - {"expire_seconds"} or set(item) - {"task", "schedule", "options"}):
+                raise CommandError("Unsupported DatabaseScheduler configuration: " + name)
+            try:
+                expiry_seconds(item)
+            except ValueError as exc:
+                raise CommandError(f"{name}: {exc}") from exc
         for name, item in entries.items():
             seconds = int(item["schedule"])
-            expires = item.get("options", {}).get("expires")
-            self.stdout.write(f"{name}: {seconds}s")
+            expires = expiry_seconds(item)
+            self.stdout.write(f"{name}: {seconds}s | expiry={expires if expires is not None else 'none'}")
             if options["dry_run"]:
                 continue
             interval, _ = IntervalSchedule.objects.get_or_create(every=seconds, period=IntervalSchedule.SECONDS)

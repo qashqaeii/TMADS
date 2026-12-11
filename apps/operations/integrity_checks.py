@@ -83,6 +83,7 @@ def periodic_task_flags(using="default"):
     """Detect missing, disabled or duplicated known scheduled tasks."""
     from django.conf import settings
     from django_celery_beat.models import PeriodicTask
+    from apps.core.beat_config import expiry_seconds
     rows = PeriodicTask.objects.using(using)
     missing, duplicate, disabled, drift = [], [], [], []
     for name, config in settings.CELERY_BEAT_SCHEDULE.items():
@@ -94,11 +95,16 @@ def periodic_task_flags(using="default"):
             if not row.enabled:
                 disabled.append(name)
             expected = config.get("schedule")
-            expires = config.get("options", {}).get("expires")
-            if (isinstance(expected, (int, float)) and
-                    (not row.interval or row.interval.period != "seconds"
-                     or row.interval.every != expected or row.expire_seconds != expires)):
+            try:
+                expires = expiry_seconds(config)
+            except ValueError:
                 drift.append(name)
+            else:
+                if (not isinstance(expected, (int, float)) or not row.interval
+                        or row.interval.period != "seconds" or row.interval.every != expected
+                        or row.expire_seconds != expires or row.expires is not None
+                        or row.crontab_id or row.solar_id or row.clocked_id):
+                    drift.append(name)
         if rows.filter(task=task, enabled=True).count() > 1:
             duplicate.append(name)
     return {"missing": missing, "disabled": disabled, "duplicate": duplicate, "schedule_drift": drift}
