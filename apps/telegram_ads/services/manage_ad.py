@@ -326,6 +326,8 @@ def _execute_operation(operation_id, *, actor, customer_settings=False, customer
             op = RemoteAdOperation.objects.select_for_update(nowait=connection.features.has_select_for_update_nowait).get(pk=operation_id)
             if customer_settings:
                 _authorize_customer_settings(campaign, op, actor)
+                from apps.campaigns.smart_management import authorize_smart_pause
+                authorize_smart_pause(campaign, op)
             elif customer_budget:
                 authorize_queued_increase(campaign, op, actor)
             elif (op.result_payload or {}).get("dispatch") in {"self_service_v1", "financial_v1"}:
@@ -401,6 +403,8 @@ def _execute_operation(operation_id, *, actor, customer_settings=False, customer
                 raise ValueError("وضعیت درخواست تغییر کرده است.")
             if customer_settings:
                 _authorize_customer_settings(current_campaign, current_op, actor)
+                from apps.campaigns.smart_management import authorize_smart_pause
+                authorize_smart_pause(current_campaign, current_op, remote=remote)
             _guard(current_campaign, current_op, preflight=False)
             if customer_budget:
                 from apps.finance.automatic_budget import binding

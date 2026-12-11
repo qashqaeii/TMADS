@@ -228,11 +228,14 @@ def campaign_detail(request, campaign_id):
     has_linked_remote = remote_ads.exclude(remote_ad_id="").exists()
     from .detail_workspace import campaign_preview
     preview = campaign_preview(campaign, creative, remote_ads)
+    from .smart_management import panel_context
+    smart_context = panel_context(campaign)
     return render(
         request,
         "campaigns/detail.html",
         {
             "campaign": campaign,
+            **smart_context,
             "metrics": metrics,
             "can_edit_campaign": _campaign_editable(campaign),
             "destination_link": destination_link,

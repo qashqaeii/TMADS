@@ -199,11 +199,16 @@ def evaluate_rule(rule_id, *, now=None):
             reason=result.reason, recommendation=result.recommendation,
             evidence=result.evidence, config_snapshot=rule.config,
         )
+        from apps.campaigns.smart_management import on_rule_transition
+        on_rule_transition(campaign, rule, result)
     rule.last_evaluated_at = now
     rule.last_outcome = result.outcome
     rule.last_reason = result.reason
     rule.last_evidence = result.evidence
     rule.save(update_fields=["last_evaluated_at", "last_outcome", "last_reason", "last_evidence", "updated_at"])
+    if result.outcome != Outcome.SKIPPED:
+        from apps.campaigns.smart_management import consider_pause
+        consider_pause(campaign, rule, now=now)
     return result
 
 

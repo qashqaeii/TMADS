@@ -1,0 +1,29 @@
+{% load core_filters %}
+<section class="ga-smart-panel" id="smart-management" data-smart-panel data-url="{% url 'campaigns:smart_management' campaign.pk %}" aria-labelledby="smart-management-title">
+  <header class="ga-smart-head">
+    <span class="ga-smart-glyph" aria-hidden="true">{% include "includes/lucide_icon.html" with name="sparkles" size="md" %}</span>
+    <div class="ga-smart-heading"><h2 id="smart-management-title">مدیریت هوشمند تبلیغ</h2><p>مراقب عملکرد و اعتبار تبلیغ شما هستیم.</p></div>
+    <span class="ga-smart-state">{% if not smart_enabled %}موقتاً غیرفعال{% elif smart_mode == "off" %}خاموش{% elif smart_mode == "auto" %}خودکار{% else %}نظارتی{% endif %}</span>
+  </header>
+  <form action="{% url 'campaigns:smart_management' campaign.pk %}" method="post" data-smart-form>
+    {% csrf_token %}
+    <fieldset class="ga-smart-options"><legend class="sr-only">حالت مدیریت تبلیغ</legend>
+      <label class="ga-smart-option"><input type="radio" name="mode" value="off" {% if smart_mode == "off" %}checked{% endif %}><span><strong>خاموش</strong><small>مدیریت تبلیغ با خود شماست.</small></span></label>
+      <label class="ga-smart-option"><input type="radio" name="mode" value="suggest" {% if smart_mode == "suggest" %}checked{% endif %} {% if not smart_enabled or not smart_eligible %}disabled{% endif %}><span><strong>پیشنهاد هوشمند</strong><small>بررسی بازدهی، مانده اعتبار و پیشنهاد بهبود؛ بدون تغییر تبلیغ.</small></span></label>
+      <label class="ga-smart-option"><input type="radio" name="mode" value="auto" {% if smart_mode == "auto" %}checked{% endif %} {% if not smart_auto_available %}disabled{% endif %}><span><strong>مدیریت خودکار</strong><small>با اجازه شما، یک بار پس از ۱۰۰ کلیک جدید نسبت به آخرین آمار معتبر، بدون اقدام ثبت‌شده، توقف تبلیغ بررسی و در صورت تأیید اجرا می‌شود.</small></span></label>
+    </fieldset>
+    <div class="ga-smart-footer"><p>{% if not smart_auto_available %}توقف خودکار فعلاً در دسترس نیست. {% endif %}بودجه کل و کیف پول توسط این بخش تغییر نمی‌کنند. خاموش کردن، درخواست‌های ارسال‌نشده را لغو می‌کند.</p><button class="btn btn-primary btn-sm" type="submit">ذخیره تنظیمات</button></div>
+  </form>
+  <div class="ga-smart-feedback" role="status" aria-live="polite">{% if smart_error %}<p class="ga-smart-error">{{ smart_error }}</p>{% elif smart_success %}<p>{{ smart_success }}</p>{% endif %}</div>
+  {% if smart_mode != "off" and smart_enabled %}
+    <div class="ga-smart-results">
+      {% if smart_last %}<small class="ga-smart-time">آخرین بررسی: {{ smart_last|jalali_datetime }}</small>{% endif %}
+      {% for item in smart_suggestions %}
+        <div class="ga-smart-suggestion"><div><strong>{{ item.title }}</strong><p>{{ item.body }}</p></div>{% if item.budget %}<a class="btn btn-ghost btn-sm" href="{% url 'campaigns:remote_management' campaign.pk %}?scope=budget" data-remote-modal-open="budget">بررسی بودجه</a>{% else %}<button class="btn btn-ghost btn-sm" type="button" data-smart-advisor>مشاور هوشمند</button>{% endif %}</div>
+      {% empty %}
+        <p class="ga-smart-muted">{% if smart_checked %}در اطلاعات قابل بررسی، هشداری برای نمایش وجود ندارد.{% else %}هنوز اطلاعات کافی و تازه برای پیشنهاد در دسترس نیست.{% endif %}</p>
+      {% endfor %}
+      {% if smart_operation %}<div class="ga-smart-operation"><strong>توقف هوشمند: {{ smart_operation.get_status_display }}</strong><p>{{ smart_operation.note }}</p><a class="btn btn-ghost btn-sm" href="{% url 'campaigns:remote_management' campaign.pk %}" data-remote-modal-open="management">تاریخچه عملیات</a></div>{% endif %}
+    </div>
+  {% endif %}
+</section>

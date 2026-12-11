@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views, remote_views, intraday_views, ai_views
+from . import views, remote_views, intraday_views, ai_views, smart_views
 
 app_name = "campaigns"
 
@@ -12,6 +12,7 @@ urlpatterns = [
     path("<uuid:campaign_id>/", views.campaign_detail, name="detail"),
     path("<uuid:campaign_id>/intraday/", intraday_views.campaign_intraday, name="intraday"),
     path("<uuid:campaign_id>/manage/", remote_views.remote_management, name="remote_management"),
+    path("<uuid:campaign_id>/smart-management/", smart_views.smart_management, name="smart_management"),
     path("<uuid:campaign_id>/live-snapshot/", views.campaign_live_snapshot, name="live_snapshot"),
     path("<uuid:campaign_id>/alerts/budget/", views.campaign_budget_alert_settings, name="budget_alert_settings"),
     path("<uuid:campaign_id>/ai/plan/", ai_views.plan, name="ai_plan"),

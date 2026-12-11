@@ -157,7 +157,8 @@ GRAMADS_AUTO_BUDGET_ENABLED = env.bool("GRAMADS_AUTO_BUDGET_ENABLED", default=Fa
 GRAMADS_AUTO_BUDGET_MAX_IRR = env.int("GRAMADS_AUTO_BUDGET_MAX_IRR", default=0)
 
 # Phase 06.01: local monitoring only; opt-in per rule and globally.
-GRAMADS_CAMPAIGN_MONITORING_ENABLED = env.bool("GRAMADS_CAMPAIGN_MONITORING_ENABLED", default=False)
+GRAMADS_CAMPAIGN_MONITORING_ENABLED = env.bool("GRAMADS_CAMPAIGN_MONITORING_ENABLED", default=True)
+GRAMADS_SMART_AUTO_PAUSE_ENABLED = env.bool("GRAMADS_SMART_AUTO_PAUSE_ENABLED", default=False)
 
 CELERY_BEAT_SCHEDULE = {
     "campaign-monitoring": {"task": "apps.campaigns.tasks.task_evaluate_campaign_monitoring", "schedule": 60.0, "options": {"expires": 55}},

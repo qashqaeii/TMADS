@@ -263,3 +263,16 @@ class CampaignAutomationDecision(TenantOwnedModel):
         indexes = [
             models.Index(fields=["rule", "-created_at"], name="camp_auto_history_idx"),
         ]
+
+
+class CampaignSmartManagement(TenantOwnedModel):
+    class Mode(models.TextChoices):
+        OFF = "off", "خاموش"
+        SUGGEST = "suggest", "پیشنهاد هوشمند"
+        AUTO = "auto", "مدیریت خودکار"
+
+    campaign = models.OneToOneField(Campaign, on_delete=models.CASCADE, related_name="smart_management")
+    mode = models.CharField(max_length=16, choices=Mode.choices, default=Mode.OFF)
+    revision = models.PositiveIntegerField(default=1)
+    consent = models.JSONField(default=dict)
+    auto_operation_id = models.UUIDField(null=True, blank=True)
