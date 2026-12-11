@@ -13,8 +13,7 @@ from apps.accounts.permissions import customer_required
 from apps.public.seo import public_origin
 from .gateways import get_payment_gateway
 from .gateways.zibal import START, track_id
-from .models import Payment, PaymentVerification
-from .services import complete_topup_payment
+from .models import Payment
 
 
 def callback_url(request, payment_id):
@@ -85,53 +84,11 @@ def payment_start(request, payment_id):
     })
 
 
-def verify_zibal(payment_id, *, expected_track):
-    """Verify Zibal outside a long-held row lock; finalize under a short atomic section."""
-    with transaction.atomic():
-        payment = Payment.objects.select_for_update().filter(
-            pk=payment_id, gateway="zibal", order__isnull=True
-        ).first()
-        if not payment or not expected_track or payment.provider_reference != expected_track:
-            return
-        if payment.status != Payment.Status.REDIRECTED or payment.provider_amount_irr != payment.amount_irr:
-            return
-        latest = payment.verifications.order_by("-created_at").first()
-        if latest and (timezone.now() - latest.created_at).total_seconds() < 10:
-            return
-        amount_irr = payment.amount_irr
-
-    result = get_payment_gateway("zibal").verify_payment(
-        provider_reference=expected_track, amount_irr=amount_irr
-    )
-    audit = result.raw or {}
-    matches = (
-        result.success
-        and result.provider_reference == expected_track
-        and type(audit.get("paid_amount_irr")) is int
-        and audit.get("paid_amount_irr") == amount_irr
-        and bool(audit.get("bank_reference"))
-    )
-
-    with transaction.atomic():
-        payment = Payment.objects.select_for_update().filter(
-            pk=payment_id, gateway="zibal", order__isnull=True
-        ).first()
-        if not payment or payment.status != Payment.Status.REDIRECTED:
-            return
-        PaymentVerification.objects.create(
-            payment=payment,
-            success=bool(matches),
-            raw_payload={
-                "code": audit.get("code"),
-                "paid_amount_irr": audit.get("paid_amount_irr"),
-                "bank_reference": audit.get("bank_reference", ""),
-                "error": audit.get("error", ""),
-            },
-        )
-        if matches:
-            complete_topup_payment(payment, deposit_description="شارژ کیف پول (زیبال)")
-    # A definitive unpaid result is not proof of cancellation forever. Keep the
-    # original attempt available for safe rechecking; do not encourage a new charge.
+def verify_zibal(payment_id, *, expected_track, automatic=False):
+    """One verification path for callback, customer recheck, operator and Worker."""
+    from .payment_recovery import verify
+    return verify(payment_id, expected_track=expected_track, automatic=automatic,
+                  gateway_factory=get_payment_gateway)
 
 
 @never_cache
@@ -156,7 +113,13 @@ def payment_result(request, payment_id):
     receipt = payment.verifications.filter(success=True).order_by("-created_at").first()
     latest = payment.verifications.order_by("-created_at").first()
     invoice = payment.invoices.first() if payment.status == Payment.Status.VERIFIED else None
+    from .payment_recovery import enabled, review_required, MAX_AGE, MAX_ATTEMPTS
+    automatic_pending = (enabled() and payment.status == Payment.Status.REDIRECTED
+        and payment.created_at >= timezone.now()-MAX_AGE and payment.recovery_attempts < MAX_ATTEMPTS
+        and payment.recovery_reason not in review_required)
     return render(request, "finance/payment_result.html", {
+        "automatic_pending": automatic_pending,
+        "recovery_review": payment.status == Payment.Status.REDIRECTED and payment.recovery_reason in review_required,
         "payment": payment, "invoice": invoice,
         "last_checked_at": latest.created_at if latest else None,
         "last_unpaid": bool(latest and latest.raw_payload.get("code") == 202),

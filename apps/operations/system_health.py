@@ -121,7 +121,9 @@ def collect(*, now=None):
     from apps.ai.provider import available
     wallet, payment = reconciliation_flags()
     treasury = read_treasury()
-    return {"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
+    from apps.finance.payment_recovery import summary as payment_recovery_summary
+    recovery = payment_recovery_summary(now)
+    return {"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
             "api": api, "ai": ai, "ai_configured": available(),
             "connection_errors": TelegramAdsConnection.objects.filter(status="error").count(),
             "wallet_flags": wallet.count(), "payment_flags": payment.count(),
@@ -196,6 +198,11 @@ def checks(state):
             (accounts["queued"],accounts["running"],accounts["recovery"],accounts["manual"],accounts["uncertain"],accounts["stale"]), "related_accounts")
     add("انتقال اعتبار", "warn" if any(s["funding"].values()) else "ok",
         "نامطمئن: %s | معطل: %s" % (s["funding"]["uncertain"], s["funding"]["executing_old"]), "funding_transfers")
+    if "payment_recovery" in s:
+        recovery=s["payment_recovery"]
+        add("بازیابی پرداخت زیبال", "warn" if recovery["review"] or recovery["stale_claims"] else "ok" if recovery["enabled"] else "unknown",
+            "%s | آماده استعلام: %s | بررسی مدیر: %s | بازیابی‌شده: %s" %
+            ("فعال" if recovery["enabled"] else "غیرفعال",recovery["due"],recovery["review"],recovery["recovered"]), "financial_center")
     add("تطبیق مالی", "warn" if s["wallet_flags"] or s["payment_flags"] else "ok",
         "کیف پول نیازمند بررسی: %s | پرداخت بدون سند منطبق: %s" % (s["wallet_flags"], s["payment_flags"]), "financial_center")
     add("همگام‌سازی تبلیغات فعال", "warn" if s["sync"]["detail_stale"] or s["sync"]["stats_stale"] else "ok" if s["sync"]["total"] else "unknown",

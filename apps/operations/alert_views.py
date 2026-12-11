@@ -60,6 +60,10 @@ def collect_alerts(now=None):
     queue("auto_account_stale", "پردازش خودکار حساب معطل", "operations", "attention",
           RelatedAccountRequest.objects.filter(auto_state__in=["queued","running","recovery"], updated_at__lt=now-timedelta(minutes=30)),
           "related_accounts", "?status=all", "وضعیت پردازش و اتصال بررسی شود؛ ایجاد مجدد ممنوع است.")
+    from apps.finance.payment_recovery import needs_review
+    queue("payment_recovery", "پرداخت زیبال نیازمند تطبیق", "finance", "critical",
+          needs_review(), "financial_center", "?tab=payment_recovery#financial-records",
+          "رسید درگاه و مبلغ را بررسی کنید؛ پرداخت تازه یا شارژ دستی تکراری انجام ندهید.")
     cutoff = now-timedelta(hours=24)
     queue("campaign", "کمپین معطل بررسی", "operations", "attention",
           Campaign.objects.filter(status=Campaign.Status.PENDING_REVIEW, updated_at__lte=cutoff),

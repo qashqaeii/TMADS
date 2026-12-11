@@ -153,6 +153,7 @@ GRAMADS_BOT_TOKEN = env("GRAMADS_BOT_TOKEN", default="")
 GRAMADS_BOT_WEBHOOK_SECRET = env("GRAMADS_BOT_WEBHOOK_SECRET", default="")
 
 # Explicit rollout gate and per-operation total cap (IRR, inclusive of fees and buffer).
+GRAMADS_PAYMENT_RECOVERY_ENABLED = env.bool("GRAMADS_PAYMENT_RECOVERY_ENABLED", default=False)
 GRAMADS_AUTO_CANCEL_ENABLED = env.bool("GRAMADS_AUTO_CANCEL_ENABLED", default=False)
 GRAMADS_AUTO_ACCOUNT_ENABLED = env.bool("GRAMADS_AUTO_ACCOUNT_ENABLED", default=False)
 GRAMADS_AUTO_ACCOUNT_DAILY_MAX = env.int("GRAMADS_AUTO_ACCOUNT_DAILY_MAX", default=0)
@@ -167,6 +168,7 @@ GRAMADS_CAMPAIGN_MONITORING_ENABLED = env.bool("GRAMADS_CAMPAIGN_MONITORING_ENAB
 GRAMADS_SMART_AUTO_PAUSE_ENABLED = env.bool("GRAMADS_SMART_AUTO_PAUSE_ENABLED", default=False)
 
 CELERY_BEAT_SCHEDULE = {
+    "recover-pending-zibal-payments": {"task": "apps.finance.tasks.task_recover_zibal_payments", "schedule": 120.0, "options": {"expires": 110}},
     "auto-provision-account": {"task": "apps.telegram_ads.tasks.task_auto_provision_account", "schedule": 120.0, "options": {"expires": 110}},
     "process-autonomous-campaign": {"task": "apps.operations.tasks.task_process_autonomous_campaign", "schedule": 60.0, "options": {"expires": 55}},
     "refresh-system-health": {"task": "apps.operations.tasks.task_refresh_system_health", "schedule": 180.0, "options": {"expires": 170}},

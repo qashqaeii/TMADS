@@ -19,6 +19,7 @@
         <div class="pay-status-visual" aria-hidden="true"><span class="pay-orb">{% include "includes/lucide_icon.html" with name="clock" size="md" %}</span></div>
         <p class="pay-kicker">نیازمند بررسی</p><h2 id="payment-outcome">در انتظار تأیید پرداخت</h2><p>{% if last_unpaid %}در آخرین استعلام، پرداخت تأیید نشده است.{% else %}پرداخت ممکن است انجام نشده باشد یا هنوز تأیید نشده باشد.{% endif %} اگر مبلغی کسر شده، دوباره پرداخت نکنید؛ وضعیت همین درخواست را بررسی کنید.</p>
       {% endif %}
+      {% if automatic_pending %}<p class="pay-note" role="status">این پرداخت به‌صورت دوره‌ای بررسی می‌شود. حتی اگر از صفحه خارج شوید، پس از تأیید معتبر، کیف پول شارژ خواهد شد.</p>{% elif recovery_review %}<p class="pay-note" role="status">این پرداخت نیازمند بررسی تکمیلی است. کد پیگیری را نگه دارید و پرداخت تازه انجام ندهید.</p>{% endif %}
       <div class="pay-amount"><small>{% if payment.status == 'verified' %}اعتبار اضافه‌شده{% else %}مبلغ درخواست{% endif %}</small><strong><bdi>{{ payment.amount_irr|irr_to_toman|format_irr }}</bdi> <small>تومان</small></strong></div>
       {% if payment.status == 'verified' %}
         <a class="btn btn-primary pay-main-action" href="{% url 'finance:wallet' %}">بازگشت به کیف پول {% include "includes/lucide_icon.html" with name="arrow-left" size="btn" %}</a>

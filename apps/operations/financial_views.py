@@ -49,7 +49,7 @@ def financial_center(request):
     from .reconciliation_queries import reconciliation_flags
     flagged_wallets, flagged_payments = reconciliation_flags()
     tab = request.GET.get("tab", "ledger")
-    if tab not in {"ledger", "payments", "wallet_flags", "payment_flags"}:
+    if tab not in {"ledger", "payments", "wallet_flags", "payment_flags", "payment_recovery"}:
         tab = "ledger"
     query = request.GET.get("q", "").strip()[:100]
     kind = request.GET.get("kind", "")
@@ -65,6 +65,11 @@ def financial_center(request):
         rows = Payment.objects.filter(created_at__gte=lower, created_at__lt=upper).select_related("customer__user").order_by("-created_at", "-pk")
         if query:
             rows = rows.filter(Q(customer__user__username__icontains=query) | Q(customer__display_name__icontains=query))
+    elif tab == "payment_recovery":
+        from apps.finance.payment_recovery import needs_review
+        rows = needs_review().select_related("customer__user").order_by("-updated_at","-pk")
+        if query:
+            rows = rows.filter(Q(customer__user__username__icontains=query) | Q(customer__display_name__icontains=query))
     elif tab == "wallet_flags":
         rows = flagged_wallets
         if query:
@@ -73,6 +78,12 @@ def financial_center(request):
         rows = flagged_payments
         if query:
             rows = rows.filter(Q(customer__user__username__icontains=query) | Q(customer__display_name__icontains=query))
+    from apps.finance.payment_recovery import summary, REASON_LABELS
+    recovery = summary()
+    page_obj = Paginator(rows, 25).get_page(request.GET.get("page"))
+    if tab == "payment_recovery":
+        for row in page_obj:
+            row.recovery_label=REASON_LABELS.get(row.recovery_reason,"وضعیت بررسی نیازمند تطبیق است")
     treasury = _telegram_ads_treasury()
     return render(request, "operations/financial_center.html", {
         "days": days, "periods": (7,30,90), "start": start, "last": today-timedelta(days=1),
@@ -84,5 +95,5 @@ def financial_center(request):
         "refund_count": refund_queue.count(), "refund_amount": _total(refund_queue),
         "funding_count": funding.count(), "wallet_flags": flagged_wallets.count(), "payment_flags": flagged_payments.count(),
         "treasury": treasury, "tab": tab, "query": query, "kind": kind, "kind_choices": kinds.choices,
-        "page_obj": Paginator(rows, 25).get_page(request.GET.get("page")),
+        "page_obj": page_obj, "payment_recovery":recovery,
     })

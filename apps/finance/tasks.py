@@ -65,3 +65,9 @@ def task_dispatch_automatic_budgets():
 def task_reconcile_automatic_budgets():
     from apps.finance.automatic_budget import reconcile_waiting
     return reconcile_waiting()
+
+
+@shared_task(ignore_result=True, soft_time_limit=45, time_limit=60)
+def task_recover_zibal_payments():
+    from apps.finance.payment_recovery import process_next
+    return process_next()
