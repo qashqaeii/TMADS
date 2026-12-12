@@ -79,3 +79,11 @@ At operator request, GitHub Actions failure status is not the remediation target
 See docs/isolated_quality_validation.md for the offline regression workflow.
 QA-07 and QA-08 test source contracts are strengthened; execution remains to
 be verified independently. QA-06 and financial rollout blockers remain open.
+
+## Phase 13.4 financial/security stress preparation
+
+See docs/financial_security_stress.md. Strict topup amount parsing and sandbox
+callback ownership strengthened. Added actual MySQL concurrent session tests
+and offline funding fault injection; not executed in this authoring session.
+QA-04 and QA-05 remain rollout blockers pending independent MySQL execution
+and provider consistency / crash-boundary tests. No gates enabled.

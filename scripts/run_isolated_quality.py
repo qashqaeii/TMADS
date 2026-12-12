@@ -18,6 +18,7 @@ FOCUS = (
     "tests/test_direct_submission.py",
     "tests/test_order_cancellation.py",
     "tests/test_payment_integrity.py",
+    "tests/test_financial_stress.py",
     "tests/test_payment_recovery.py",
     "tests/test_payment_gateway_contract.py",
     "tests/test_automatic_budget.py",

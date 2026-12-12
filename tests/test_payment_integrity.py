@@ -113,3 +113,39 @@ def test_zarinpal_mismatched_reference_not_successful_receipt(customer_profile):
         verify_zarinpal_topup(payment.pk, expected_authority="original")
     assert PaymentVerification.objects.get(payment=payment).success is False
     assert ensure_wallet(customer_profile).available_irr == 0
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("۵۰٬۰۰۰", 50000), ("50,000", 50000), ("٥٠٠٠٠", 50000),
+    (" 50 000 ", 50000), ("۱٬۲۳۴٬۵۶۷", 1234567),
+    ("-50000", 0), ("+50000", 0), ("12.5", 0), ("1e6", 0),
+    ("50,00", 0), ("1,234٬567", 0), ("۵۰ هزار", 0), ("９９", 0),
+    ("9"*40, 0), ("", 0),
+])
+def test_amount_parser_never_reinterprets_invalid_amount(raw, expected):
+    from apps.finance.views import _parse_toman_amount
+    assert _parse_toman_amount(raw) == expected
+
+
+@pytest.mark.django_db
+def test_fake_callback_cannot_verify_another_customers_payment(client, customer_user, settings):
+    from apps.accounts.models import User
+    from apps.finance.models import WalletLedgerEntry
+    settings.APP_ENV = "LOCAL"
+    settings.PAYMENT_FAKE_ENABLED = True
+    owner = User.objects.create_user(username="stress-owner", role=User.Role.CUSTOMER)
+    payment = Payment.objects.create(customer=owner.customer_profile, amount_irr=50000,
+        gateway="fake", provider_reference="fake-stress", status=Payment.Status.REDIRECTED,
+        idempotency_key="stress-fake-owner")
+    url = reverse("finance:topup_callback", args=[payment.pk])
+    client.force_login(customer_user)
+    assert client.get(url).status_code == 404
+    payment.refresh_from_db()
+    assert payment.status == Payment.Status.REDIRECTED
+    assert ensure_wallet(owner.customer_profile).available_irr == 0
+    client.force_login(owner)
+    assert client.get(url).status_code in (302, 303)
+    assert client.get(url).status_code in (302, 303)
+    assert ensure_wallet(owner.customer_profile).available_irr == 50000
+    assert WalletLedgerEntry.objects.filter(idempotency_key="payment-stress-fake-owner").count() == 1
+    assert Invoice.objects.filter(payment=payment).count() == 1

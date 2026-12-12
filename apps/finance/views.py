@@ -1,3 +1,4 @@
+import re
 import uuid
 
 from django.conf import settings
@@ -41,13 +42,17 @@ def _parse_toman_amount(raw) -> int:
     """Accept ASCII/Persian digits and thousand separators from the top-up UI."""
     text = str(raw or "").strip()
     translated = text.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789"))
-    digits = "".join(ch for ch in translated if ch.isdigit())
-    if not digits:
+    # Only a whole, positive amount or consistently grouped thousands.
+    # Do not silently turn "-50000", "12.5" or "1e6" into other amounts.
+    if re.fullmatch(r"[0-9]+", translated):
+        digits = translated
+    elif re.fullmatch(r"[0-9]{1,3}(?P<separator>[,٬ \u00a0\u202f])[0-9]{3}(?:(?P=separator)[0-9]{3})*", translated):
+        digits = re.sub(r"[,٬ \u00a0\u202f]", "", translated)
+    else:
         return 0
-    try:
-        return int(digits)
-    except ValueError:
+    if len(digits) > 19:
         return 0
+    return int(digits)
 
 
 @login_required
@@ -190,9 +195,15 @@ def topup_callback(request, payment_id):
         # Fake top-up remains an authenticated operator/customer action.
         if not request.user.is_authenticated:
             return redirect("accounts:login")
+        profile = getattr(request.user, "customer_profile", None)
+        if profile is None or profile.is_suspended or not request.user.is_active:
+            return _topup_return_url(request)
         with transaction.atomic():
-            locked = Payment.objects.select_for_update().filter(pk=payment.pk).first()
-            if locked and verify_fake_payment(locked):
+            locked = get_object_or_404(
+                Payment.objects.select_for_update(), pk=payment.pk,
+                customer=profile, gateway="fake", order__isnull=True,
+            )
+            if locked.status == Payment.Status.REDIRECTED and verify_fake_payment(locked):
                 messages.success(request, "پرداخت آزمایشی با موفقیت تأیید شد و کیف پول شارژ شد.")
             else:
                 messages.error(request, "پرداخت آزمایشی مجاز نیست.")
