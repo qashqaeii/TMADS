@@ -174,7 +174,9 @@ def _task_status(name, interval, row, marker, now):
         status = "late"
     else:
         status = finish.get("status", "unknown")
-    return {"status": status, "last_start_age": elapsed, "last_finish_age": ended,
+    return {"status": status, "interval_seconds": int(interval),
+            "unobserved_warning_after_seconds": max(900, int(interval) + 300),
+            "last_start_age": elapsed, "last_finish_age": ended,
             "last_success_age": success, "last_outcome": finish.get("status"),
             "schedule_enabled": bool(row and row["enabled"]),
             "last_dispatch_age": age_seconds(row.get("last_run_at"), now) if row else None}
@@ -229,7 +231,8 @@ def _incidents(report):
         status = task["status"]
         if status in ("stuck", "late", "failed", "retry"):
             add("task:" + label, "critical" if status == "stuck" else "attention")
-        elif status == "unobserved" and task["last_dispatch_age"] is not None and task["last_dispatch_age"] > 900:
+        elif (status == "unobserved" and task["last_dispatch_age"] is not None
+              and task["last_dispatch_age"] > task["unobserved_warning_after_seconds"]):
             add("task:" + label)
     session = report["web_session"]
     if session["status"] in ("stale", "missing", "invalid_file") and report["tasks"].get(

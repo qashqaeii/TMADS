@@ -223,3 +223,19 @@ def test_maintenance_periodic_inventory():
     assert row.task == m.MAINTENANCE_TASK
     assert row.interval.every == 180
     assert row.expire_seconds == 170
+
+
+@pytest.mark.parametrize("interval,age,expected", [
+    (3600, 1172, False), (3600, 3900, False), (3600, 3901, True),
+    (60, 899, False), (60, 901, True), (300, 901, True),
+])
+def test_unobserved_incident_respects_task_interval(interval, age, expected):
+    now = timezone.now()
+    row = {"enabled": True, "last_run_at": now-timedelta(seconds=age)}
+    task = m._task_status("test.task", interval, row, {}, now)
+    report = ready_report(now)
+    report.update(disk={"free_percent": 60, "free_mib": 4096},
+                  tasks={"budget-alerts-hourly": task})
+    incidents = m._incidents(report)
+    assert ("task:budget-alerts-hourly" in {i["key"] for i in incidents}) is expected
+    assert task["status"] == "unobserved"

@@ -22,8 +22,8 @@ def read_treasury():
         key = _key()
         value = cache.get(key) if key else None
         if isinstance(value, dict) and value.get("ok") and value.get("fetched_at"):
-            age = max(0, (timezone.now() - value["fetched_at"]).total_seconds())
-            if age <= RETENTION:
+            age = (timezone.now() - value["fetched_at"]).total_seconds()
+            if 0 <= age <= RETENTION:
                 return {**value, "stale": age > MAX_AGE}
     except Exception:
         logger.warning("treasury snapshot unavailable")

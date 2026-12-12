@@ -71,3 +71,45 @@ def test_zarinpal_callback_verifies_without_browser_session(client, customer_use
     payment.refresh_from_db()
     assert payment.status == Payment.Status.VERIFIED
 
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("field,value", [
+    ("amount_irr", 90000), ("provider_amount_irr", 90000),
+    ("provider_reference", "changed-authority"), ("idempotency_key", "changed-key"),
+])
+def test_zarinpal_receipt_cannot_credit_changed_binding(customer_profile, field, value):
+    from apps.finance.views import verify_zarinpal_topup
+    from apps.finance.gateways.base import GatewayResult
+    from apps.finance.models import PaymentVerification
+    payment = Payment.objects.create(customer=customer_profile, gateway="zarinpal",
+        amount_irr=50000, provider_amount_irr=50000, provider_reference="original",
+        idempotency_key="original-key", status=Payment.Status.REDIRECTED)
+
+    def verify(**kwargs):
+        Payment.objects.filter(pk=payment.pk).update(**{field: value})
+        return GatewayResult(True, "original", {"response":{"data":{"code":100}}})
+
+    with patch("apps.finance.views.get_payment_gateway") as gateway:
+        gateway.return_value.verify_payment.side_effect = verify
+        verify_zarinpal_topup(payment.pk, expected_authority="original")
+    payment.refresh_from_db()
+    assert payment.status == Payment.Status.REDIRECTED
+    assert ensure_wallet(customer_profile).available_irr == 0
+    assert not Invoice.objects.filter(payment=payment).exists()
+    assert not PaymentVerification.objects.filter(payment=payment, success=True).exists()
+
+
+@pytest.mark.django_db
+def test_zarinpal_mismatched_reference_not_successful_receipt(customer_profile):
+    from apps.finance.views import verify_zarinpal_topup
+    from apps.finance.gateways.base import GatewayResult
+    from apps.finance.models import PaymentVerification
+    payment = Payment.objects.create(customer=customer_profile, gateway="zarinpal",
+        amount_irr=50000, provider_amount_irr=50000, provider_reference="original",
+        idempotency_key="wrong-receipt", status=Payment.Status.REDIRECTED)
+    with patch("apps.finance.views.get_payment_gateway") as gateway:
+        gateway.return_value.verify_payment.return_value = GatewayResult(True, "other")
+        verify_zarinpal_topup(payment.pk, expected_authority="original")
+    assert PaymentVerification.objects.get(payment=payment).success is False
+    assert ensure_wallet(customer_profile).available_irr == 0

@@ -140,24 +140,34 @@ def verify_zarinpal_topup(payment_id, *, expected_authority: str) -> None:
             return
         amount_irr = payment.provider_amount_irr
         provider_reference = payment.provider_reference
+        customer_id = payment.customer_id
+        idempotency_key = payment.idempotency_key
 
     gateway = get_payment_gateway("zarinpal")
     result = gateway.verify_payment(provider_reference=provider_reference, amount_irr=amount_irr)
 
     with transaction.atomic():
         payment = Payment.objects.select_for_update().filter(pk=payment_id, gateway="zarinpal").first()
-        if not payment or payment.status != Payment.Status.REDIRECTED:
+        if (not payment or payment.status != Payment.Status.REDIRECTED
+                or payment.order_id is not None
+                or payment.provider_reference != provider_reference
+                or payment.provider_amount_irr != amount_irr
+                or payment.amount_irr != amount_irr
+                or payment.customer_id != customer_id
+                or payment.idempotency_key != idempotency_key):
+            # Never apply a receipt to a different payment binding after network I/O.
             return
+        verified = bool(result.success and result.provider_reference == provider_reference)
         PaymentVerification.objects.create(
             payment=payment,
-            success=result.success,
+            success=verified,
             raw_payload={
                 "provider_reference_matched": result.provider_reference == payment.provider_reference,
                 "amount_irr": payment.provider_amount_irr,
                 "code": ((result.raw or {}).get("response") or {}).get("data", {}).get("code"),
             },
         )
-        if result.success and result.provider_reference == payment.provider_reference:
+        if verified:
             complete_topup_payment(payment)
 
 
