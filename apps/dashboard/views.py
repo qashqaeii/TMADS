@@ -5,7 +5,6 @@ from django.shortcuts import render
 from django.views.decorators.http import require_GET
 
 from apps.accounts.permissions import customer_required
-from apps.campaigns.live_data import customer_has_linked_ads
 from apps.campaigns.metrics import aggregate_portfolio_kpis, build_campaign_list_rows, optimize_campaign_list_queryset
 from apps.campaigns.models import Campaign, CampaignStatusHistory
 from apps.finance.services import ensure_wallet
@@ -16,8 +15,11 @@ from apps.notifications.models import Notification
 @customer_required
 def home(request):
     customer = request.user.customer_profile
-    campaigns = optimize_campaign_list_queryset(Campaign.objects.filter(customer=customer, customer_hidden_at__isnull=True))
-    portfolio_rows = build_campaign_list_rows(campaigns)
+    campaigns = optimize_campaign_list_queryset(
+        Campaign.objects.filter(customer=customer, customer_hidden_at__isnull=True),
+        include_creatives=False,
+    )
+    portfolio_rows = build_campaign_list_rows(campaigns, include_sparkline=False)
     portfolio = aggregate_portfolio_kpis(portfolio_rows)
     active_count = portfolio["active_count"]
 
@@ -39,13 +41,13 @@ def home(request):
 
     chart = portfolio_timeseries(customer, days=30, campaign_ids=[r.campaign.pk for r in portfolio_rows])
     has_chart = bool(chart.get("dates"))
-    has_linked_ads = customer_has_linked_ads(customer)
+    has_linked_ads = bool(portfolio["linked_count"])
 
     ton_rate_display = None
     try:
-        from apps.finance.services.ton_exchange_rate import get_ui_rate_snapshot
+        from apps.core.context_processors import request_ui_rate
 
-        ton_rate_display = get_ui_rate_snapshot()
+        ton_rate_display = request_ui_rate(request)
     except Exception:
         pass
 
@@ -82,9 +84,9 @@ def live_gram_rate(request):
     """HTML fragment: fresh Gram/TON rate chip for live UI panels."""
     ton_rate_display = None
     try:
-        from apps.finance.services.ton_exchange_rate import get_ui_rate_snapshot
+        from apps.core.context_processors import request_ui_rate
 
-        ton_rate_display = get_ui_rate_snapshot()
+        ton_rate_display = request_ui_rate(request)
     except Exception:
         ton_rate_display = None
     return render(

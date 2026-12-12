@@ -1,6 +1,17 @@
 from django.conf import settings
 
 
+def request_ui_rate(request):
+    """Memoize only the display rate within this request, including missing data."""
+    if not hasattr(request, "_gramads_ui_rate"):
+        try:
+            from apps.finance.services.ton_exchange_rate import get_ui_rate_snapshot
+            request._gramads_ui_rate = get_ui_rate_snapshot()
+        except Exception:
+            request._gramads_ui_rate = None
+    return request._gramads_ui_rate
+
+
 def site_settings(request):
     unread = 0
     profile = getattr(request, "customer_profile", None)
@@ -18,11 +29,7 @@ def site_settings(request):
 
     header_gram_rate = None
     if getattr(getattr(request, "user", None), "is_authenticated", False):
-        try:
-            from apps.finance.services.ton_exchange_rate import get_ui_rate_snapshot
-            header_gram_rate = get_ui_rate_snapshot()
-        except Exception:
-            pass  # Keep the workspace usable if the rate provider is unavailable.
+        header_gram_rate = request_ui_rate(request)
 
     return {
         "header_gram_rate": header_gram_rate,

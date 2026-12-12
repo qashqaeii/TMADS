@@ -7,7 +7,7 @@ from datetime import timedelta
 from decimal import Decimal, InvalidOperation
 
 from django.conf import settings
-from django.db.models import Count, Min, Sum
+from django.db.models import Count, Min, Q, Sum
 from django.urls import reverse
 from django.utils import timezone
 
@@ -51,8 +51,8 @@ def _sort(rows):
         r["since"].timestamp() if r["since"] else 0, r["key"]))
 
 
-def exceptions(now, treasury, maintenance, support):
-    alerts = collect_alerts(now)
+def exceptions(now, treasury, maintenance, support, *, health=None):
+    alerts = collect_alerts(now, exclude=COVERED, health=health, maintenance=maintenance)
     rows = [r for r in alerts if r["key"] not in COVERED]
     campaigns = campaign_attention(Campaign.objects.all())
     accounts = account_attention(RelatedAccountRequest.objects.all())
@@ -198,7 +198,7 @@ def context(group="", *, now=None):
     maintenance = read_maintenance(now=now)
     treasury = treasury_context(treasury_summary())
     support = support_summary()
-    rows = exceptions(now, treasury, maintenance, support)
+    rows = exceptions(now, treasury, maintenance, support, health=health)
     groups = [dict(key=key, label=label, count=sum(1 for row in rows if not key or row["group"] == key))
               for key, label in GROUPS]
     selected = [r for r in rows if not group or r["group"] == group]
@@ -206,6 +206,7 @@ def context(group="", *, now=None):
     active = Campaign.objects.filter(status=Campaign.Status.ACTIVE).count()
     today = timezone.localdate(now)
     orders = AdvertisingOrder.objects.filter(customer__user__role="customer", customer__user__is_superuser=False)
+    order_counts = orders.aggregate(total=Count("pk"), today=Count("pk", filter=Q(created_at__date=today)))
     balances = Wallet.objects.aggregate(available=Sum("available_irr"), reserved=Sum("reserved_irr"))
     motors = engines()
     return dict(today=today, checked_at=now, group=group, groups=groups, exceptions=selected,
@@ -214,7 +215,7 @@ def context(group="", *, now=None):
                 configured_count=sum(m["status"] == "configured" for m in motors),
                 gated_count=sum(m["status"] != "monitor" for m in motors),
                 customer_count=CustomerProfile.objects.filter(user__role="customer", user__is_superuser=False).count(),
-                today_orders=orders.filter(created_at__date=today).count(), order_count=orders.count(),
+                today_orders=order_counts['today'], order_count=order_counts['total'],
                 active_campaigns=active, wallet_liabilities=balances,
                 recent_events=AuditLog.objects.select_related("actor").only(
                     "action", "entity_type", "created_at", "actor__username").order_by("-created_at", "-pk")[:5])

@@ -17,16 +17,18 @@ from apps.telegram_ads.models import RelatedAccountRequest, APIRequestLog
 from .reconciliation_queries import reconciliation_flags
 
 
-def collect_alerts(now=None):
+def collect_alerts(now=None, *, exclude=(), health=None, maintenance=None):
     now = now or timezone.now()
     rows = []
 
     def add(key, title, group, severity, count, route, query="", note="", since=None):
-        if count:
+        if count and key not in exclude:
             rows.append(dict(key=key, title=title, group=group, severity=severity, count=count,
                              url=reverse("operations:"+route)+query, note=note, since=since))
 
     def queue(key, title, group, severity, qs, route, query, note):
+        if key in exclude:
+            return
         result = qs.aggregate(count=Count("pk"), oldest=Min("updated_at"))
         add(key, title, group, severity, result["count"], route, query, note, result["oldest"])
 
@@ -94,7 +96,7 @@ def collect_alerts(now=None):
     overdue = SupportTicket.objects.filter(status__in=[SupportTicket.Status.OPEN, SupportTicket.Status.IN_PROGRESS]).annotate(
         last_staff=Subquery(latest.values("is_staff")[:1]), last_message_at=Subquery(latest.values("created_at")[:1])
     ).filter(last_staff=False, last_message_at__lte=cutoff)
-    add("support", "تیکت منتظر پاسخ بیش از ۲۴ ساعت", "support", "attention", overdue.count(),
+    add("support", "تیکت منتظر پاسخ بیش از ۲۴ ساعت", "support", "attention", 0 if "support" in exclude else overdue.count(),
         "support_inbox", "?queue=overdue", "به گفتگوهای منتظر پاسخ رسیدگی کنید.")
     queue("sms", "پیامک با نتیجه نامشخص", "services", "attention",
           SmsOutbox.objects.filter(status=SmsOutbox.Status.UNKNOWN), "sms", "?status=unknown",
@@ -113,7 +115,8 @@ def collect_alerts(now=None):
             add("rate", "نرخ معتبر قیمت‌گذاری در داده محلی موجود نیست", "services", "attention", 1,
                 "exchange_rates", note="نرخ دستی فعال یا نرخ تازه ذخیره‌شده یافت نشد؛ وضعیت منبع نرخ را بررسی کنید.")
     from .system_health import read
-    health = read(now=now)
+    if health is None:
+        health = read(now=now)
     if not health["fresh"]:
         add("system_health_unknown", "گزارش تازه سلامت سیستم موجود نیست", "services", "attention", 1,
             "system_health", note="اجرای دوره‌ای، کش و صف پردازش را بررسی کنید؛ این وضعیت به‌تنهایی نشانه قطعی خرابی نیست.")
@@ -131,7 +134,8 @@ def collect_alerts(now=None):
         ):
             add(key, title, "services", "attention", count, route, query, note, snapshot["collected_at"])
     from .maintenance import read as read_maintenance
-    maintenance = read_maintenance(now=now)
+    if maintenance is None:
+        maintenance = read_maintenance(now=now)
     if maintenance.get("fresh"):
         critical = sum(item["severity"] == "critical" for item in maintenance.get("incidents", []))
         attention = len(maintenance.get("incidents", [])) - critical

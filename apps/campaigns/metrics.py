@@ -124,22 +124,25 @@ class CampaignListRow:
     sparkline_max: int
 
 
-def build_campaign_list_rows(campaigns: QuerySet[Campaign]) -> list[CampaignListRow]:
+def build_campaign_list_rows(campaigns: QuerySet[Campaign], *, include_sparkline=True) -> list[CampaignListRow]:
     from collections import defaultdict
     from apps.campaigns.analytics import _period_metrics_from_snapshot
     campaigns = list(campaigns)
     by_campaign = defaultdict(dict)
-    snapshots = CampaignStatisticsSnapshot.objects.filter(advertisement__campaign_id__in=[c.pk for c in campaigns]).order_by("advertisement__campaign_id", "-snapshot_date").values("advertisement__campaign_id", "snapshot_date", "impressions", "raw")
-    for item in snapshots.iterator():
-        days = by_campaign[item["advertisement__campaign_id"]]
-        date = item["snapshot_date"]
-        if date not in days and len(days) >= 7:
-            continue
-        days[date] = days.get(date, 0) + _period_metrics_from_snapshot(item)[0]
+    if include_sparkline and campaigns:
+        snapshots = CampaignStatisticsSnapshot.objects.filter(advertisement__campaign_id__in=[c.pk for c in campaigns]).order_by("advertisement__campaign_id", "-snapshot_date").values("advertisement__campaign_id", "snapshot_date", "impressions", "raw")
+        for item in snapshots.iterator():
+            days = by_campaign[item["advertisement__campaign_id"]]
+            date = item["snapshot_date"]
+            if date not in days and len(days) >= 7:
+                continue
+            days[date] = days.get(date, 0) + _period_metrics_from_snapshot(item)[0]
     rows: list[CampaignListRow] = []
     for campaign in campaigns:
-        m = lifetime_metrics_for_campaign(campaign)
         ad = latest_linked_ad(campaign)
+        m = lifetime_metrics_for_advertisement(ad)
+        if ad is None and campaign.cpm_bid is not None:
+            m = replace(m, cpm=campaign.cpm_bid)
         days = by_campaign[campaign.pk]
         spark = [days[date] for date in sorted(days)]
         rows.append(
@@ -209,12 +212,12 @@ def sort_campaign_rows(rows: list[CampaignListRow], sort_key: str) -> list[Campa
     return sorted(rows, key=lambda r: r.campaign.created_at, reverse=True)
 
 
-def optimize_campaign_list_queryset(qs: QuerySet[Campaign]) -> QuerySet[Campaign]:
-    return qs.prefetch_related(
+def optimize_campaign_list_queryset(qs: QuerySet[Campaign], *, include_creatives=True) -> QuerySet[Campaign]:
+    qs = qs.prefetch_related(
         Prefetch(
             "remote_ads",
             queryset=TelegramAdvertisement.objects.exclude(remote_ad_id="").order_by("-updated_at"),
             to_attr="_linked_ads",
         ),
-        "creatives",
     )
+    return qs.prefetch_related("creatives") if include_creatives else qs

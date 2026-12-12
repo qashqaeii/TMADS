@@ -35,13 +35,17 @@ def ads_needing_live_refresh(
     max_age_seconds: int | None = None,
 ) -> list[TelegramAdvertisement]:
     max_age = LIVE_STATS_MAX_AGE_SECONDS if max_age_seconds is None else max_age_seconds
-    cutoff = timezone.now() - timedelta(seconds=max_age)
-    stale: list[TelegramAdvertisement] = []
-    for ad in _ads_queryset(customer, campaign):
-        if (ad.detail_synced_at is None or ad.detail_synced_at < cutoff
-                or ad.stats_synced_at is None or ad.stats_synced_at < timezone.now() - timedelta(hours=1)):
-            stale.append(ad)
-    return stale
+    return _stale_ads(_ads_queryset(customer, campaign), max_age)
+
+
+def _stale_ads(ads, max_age):
+    now = timezone.now()
+    cutoff = now - timedelta(seconds=max_age)
+    stats_cutoff = now - timedelta(hours=1)
+    return [ad for ad in ads if (
+        ad.detail_synced_at is None or ad.detail_synced_at < cutoff
+        or ad.stats_synced_at is None or ad.stats_synced_at < stats_cutoff
+    )]
 
 
 def customer_has_linked_ads(customer: CustomerProfile, *, campaign: Campaign | None = None) -> bool:
@@ -90,7 +94,7 @@ def refresh_customer_live_stats(
         }
 
     if not force:
-        stale = ads_needing_live_refresh(customer, campaign=campaign)
+        stale = _stale_ads(ads, LIVE_STATS_MAX_AGE_SECONDS)
         if not stale:
             cache.set(fresh_key, 1, timeout=LIVE_STATS_FRESH_MARK_SECONDS)
             return {

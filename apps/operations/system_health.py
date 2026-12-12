@@ -35,6 +35,7 @@ def request_log_summary(path=None, *, now=None):
     now = now or timezone.now()
     path = Path(path or settings.LOG_DIR / "django.log")
     rows = {}
+    samples = {}
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
         with os.fdopen(fd, "rb") as stream:
@@ -48,10 +49,12 @@ def request_log_summary(path=None, *, now=None):
             raw = raw.partition(b"\n")[2]
         for line in raw.decode("utf-8", errors="replace").splitlines():
             match = LINE.match(line)
-            if not match:
+            sample = re.match(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) INFO gramads\.performance event=http_sample ", line)
+            if not match and not sample:
                 continue
+            stamp_match = match or sample
             # logging.Formatter uses the process local timezone, matching fromtimestamp.
-            stamp = datetime.strptime(match[1], "%Y-%m-%d %H:%M:%S").timestamp()
+            stamp = datetime.strptime(stamp_match[1], "%Y-%m-%d %H:%M:%S").timestamp()
             if not now.timestamp()-3600 <= stamp <= now.timestamp()+5:
                 continue
             route = re.search(r"(?:^| )route=([^ ]+)", line)
@@ -59,6 +62,10 @@ def request_log_summary(path=None, *, now=None):
             if not route or not ROUTE.fullmatch(route[1]) or not duration:
                 continue
             name = route[1]
+            if sample:
+                if name in samples or len(samples) < 100:
+                    samples.setdefault(name, []).append(int(duration[1]))
+                continue
             if name not in rows and len(rows) >= 100:
                 continue
             row = rows.setdefault(name, {"route": name, "slow": 0, "errors": 0, "max_ms": 0})
@@ -66,7 +73,15 @@ def request_log_summary(path=None, *, now=None):
             row["slow"] += int(ms >= 2000)
             row["errors"] += int(match[2] == "http_error")
             row["max_ms"] = max(row["max_ms"], ms)
+        latency = []
+        for route, values in samples.items():
+            values.sort()
+            n = len(values)
+            latency.append({"route": route, "samples": n, "p50_ms": values[(n-1)//2],
+                            "p95_ms": values[(95*n+99)//100-1] if n >= 20 else None,
+                            "max_ms": values[-1]})
         return {"available": True, "routes": sorted(rows.values(), key=lambda r: (-r["errors"], -r["max_ms"]))[:10],
+                "sampled_routes": sorted(latency, key=lambda r: (-r["max_ms"], r["route"]))[:20],
                 "truncated": bool(start)}
     except (OSError, ValueError, OverflowError):
         return {"available": False, "routes": [], "truncated": False}

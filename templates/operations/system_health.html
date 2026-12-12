@@ -41,5 +41,10 @@
 <div class="table-wrap"><table class="data-table"><thead><tr><th>مسیر داخلی</th><th>کند</th><th>خطای سرور</th><th>بیشترین زمان ثبت‌شده (ms)</th></tr></thead><tbody>{% for row in health.snapshot.http.routes %}<tr><td><bdi>{{ row.route }}</bdi></td><td>{{ row.slow|format_count }}</td><td>{{ row.errors|format_count }}</td><td>{{ row.max_ms|format_count }}</td></tr>{% empty %}<tr><td colspan="4">در بخش بررسی‌شده رخدادی ثبت نشده است.</td></tr>{% endfor %}</tbody></table></div>
 {% else %}<p class="muted">داده تشخیصی تازه در دسترس نیست.</p>{% endif %}
 <p class="muted">این جدول میانگین یا صدک زمان پاسخ همه درخواست‌ها نیست. هیچ متن درخواست، توکن، پیام خطا یا اطلاعات مشتری نمایش داده نمی‌شود.</p></section>
+<section class="ga-panel ga-health-latency"><header class="ga-panel-head"><div><h2>نمونه‌های زمان پاسخ موفق</h2><p class="muted">نمونه‌گیری یک‌دهم درخواست‌های GET موفق؛ زمان پردازش Django، نه زمان دانلود یا مرورگر. صدک ۹۵ پس از حداقل ۲۰ نمونه.</p></div></header>
+{% if health.fresh and health.snapshot.http.available %}
+{% if health.snapshot.http.truncated %}<p class="muted">فقط انتهای فایل بررسی شده است.</p>{% endif %}
+<div class="table-wrap"><table class="data-table"><thead><tr><th>مسیر</th><th>نمونه</th><th>P50 (ms)</th><th>P95 (ms)</th><th>حداکثر (ms)</th></tr></thead><tbody>{% for row in health.snapshot.http.sampled_routes %}<tr><td><bdi>{{ row.route }}</bdi></td><td>{{ row.samples|format_count }}</td><td>{{ row.p50_ms|format_count }}</td><td>{% if row.p95_ms != None %}{{ row.p95_ms|format_count }}{% else %}—{% endif %}</td><td>{{ row.max_ms|format_count }}</td></tr>{% empty %}<tr><td colspan="5">هنوز نمونه‌ای در گزارش موجود نیست.</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="muted">گزارش تازه در دسترس نیست.</p>{% endif %}</section>
 </div>
 {% endblock %}
