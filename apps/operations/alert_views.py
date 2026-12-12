@@ -130,6 +130,17 @@ def collect_alerts(now=None):
              "system_health", "", "خطاهای سرویس در یک ساعت گزارش؛ بدون درخواست آزمایشی پولی."),
         ):
             add(key, title, "services", "attention", count, route, query, note, snapshot["collected_at"])
+    from .maintenance import read as read_maintenance
+    maintenance = read_maintenance(now=now)
+    if maintenance.get("fresh"):
+        critical = sum(item["severity"] == "critical" for item in maintenance.get("incidents", []))
+        attention = len(maintenance.get("incidents", [])) - critical
+        add("maintenance_critical", "اختلال زیرساخت یا نگهداری نیازمند اقدام", "services", "critical",
+            critical, "system_health", note="جزئیات گزارش نگهداری را بررسی کنید؛ هیچ عملیات مالی تکرار نشده است.",
+            since=maintenance.get("collected_at"))
+        add("maintenance_attention", "هشدارهای نگهداری خودکار", "services", "attention",
+            attention, "system_health", note="وظایف، صف، سشن و وضعیت سرویس‌ها نیازمند بررسی هستند.",
+            since=maintenance.get("collected_at"))
     return sorted(rows, key=lambda row: (row["severity"] != "critical", row["group"], row["key"]))
 
 

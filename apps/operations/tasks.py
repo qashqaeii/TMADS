@@ -23,3 +23,9 @@ def task_process_direct_campaign():
 def task_recover_rejected_ad_text():
     from apps.campaigns.rejection_recovery import process_next
     return process_next()
+
+
+@shared_task(ignore_result=True, soft_time_limit=45, time_limit=60)
+def task_autonomous_maintenance():
+    from apps.operations.maintenance import run
+    return run()

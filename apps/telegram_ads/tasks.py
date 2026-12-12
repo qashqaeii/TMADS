@@ -25,7 +25,7 @@ def task_sync_active_ad_stats():
     return run_due_sync("stats")
 
 
-@shared_task(ignore_result=True)
+@shared_task(ignore_result=True, soft_time_limit=60, time_limit=75)
 def task_refresh_web_discovery_session():
     from apps.telegram_ads.services.telegram_ads_web import TelegramAdsWebClient, WebDiscoveryUnavailable
 
@@ -35,6 +35,7 @@ def task_refresh_web_discovery_session():
         logger.warning("Telegram Ads web session refresh unavailable: %s", exc)
         raise
     logger.info("Telegram Ads web session refreshed")
+    return True
 
 
 @shared_task(ignore_result=True, acks_late=True, reject_on_worker_lost=True,
@@ -82,7 +83,7 @@ def task_dispatch_waiting_remote_settings():
     return dispatch_waiting()
 
 
-@shared_task(ignore_result=True)
+@shared_task(ignore_result=True, soft_time_limit=35, time_limit=45)
 def task_refresh_treasury_snapshot():
     from apps.operations.treasury_cache import refresh_treasury
     return refresh_treasury()

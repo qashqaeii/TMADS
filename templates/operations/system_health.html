@@ -19,6 +19,22 @@
  <article class="ga-health-check"><div class="ga-health-check-head"><h3>{{ item.label }}</h3><span class="ga-health-status ga-health-status--{{ item.status }}">{% if item.status == "ok" %}بدون هشدار مشاهده‌شده{% elif item.status == "warn" %}نیازمند بررسی{% else %}تأیید نشده{% endif %}</span></div><p>{{ item.detail|persian_digits }}</p>{% if item.route %}<a href="{% url 'operations:'|add:item.route %}">بررسی جزئیات</a>{% endif %}</article>
  {% endfor %}
 </section>
+<section class="ga-panel ga-health-latency">
+<header class="ga-panel-head"><div><h2>نگهداری خودکار</h2><p class="muted">پایش زیرساخت و اجرای وظایف، بدون تکرار عملیات مالی.</p></div></header>
+{% if maintenance.fresh %}
+<p>آخرین بررسی: {{ maintenance.collected_at|jalali_datetime }} · {% if maintenance.enabled %}بازیابی محدود فعال{% else %}فقط پایش{% endif %}</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>مؤلفه</th><th>وضعیت</th></tr></thead><tbody>
+<tr><td>پایگاه داده</td><td>{% if maintenance.database_ok %}پاسخ‌گو{% else %}ناموفق{% endif %}</td></tr>
+<tr><td>Broker Redis</td><td>{% if maintenance.broker.reachable %}پاسخ‌گو{% else %}تأیید نشده{% endif %}</td></tr>
+<tr><td>وظایف آماده در صف پیش‌فرض</td><td>{{ maintenance.broker.ready|default_if_none:"—"|persian_digits }}</td></tr>
+<tr><td>فضای آزاد دیسک (درصد)</td><td>{{ maintenance.disk.free_percent|default_if_none:"—"|persian_digits }}</td></tr>
+<tr><td>فایل سشن تلگرام</td><td>{% if maintenance.web_session.status == "recent_file" %}فایل تازه (احراز هویت جداگانه بررسی می‌شود){% elif maintenance.web_session.status == "stale" %}قدیمی{% elif maintenance.web_session.status == "missing" %}یافت نشد{% else %}نیازمند بررسی{% endif %}</td></tr>
+</tbody></table></div>
+{% if maintenance.incidents %}<h3>رخدادهای باز</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>شناسه تشخیصی</th><th>اولویت</th></tr></thead><tbody>{% for incident in maintenance.incidents %}<tr><td><bdi>{{ incident.key }}</bdi></td><td>{% if incident.severity == "critical" %}بحرانی{% else %}نیازمند بررسی{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<details><summary>جزئیات وظایف دوره‌ای</summary><div class="table-wrap"><table class="data-table"><thead><tr><th>وظیفه</th><th>وضعیت</th><th>فاصله از آخرین اجرا (ثانیه)</th></tr></thead><tbody>{% for name, task in maintenance.tasks.items %}<tr><td><bdi>{{ name }}</bdi></td><td>{{ task.status }}</td><td>{{ task.last_finish_age|default_if_none:"—"|persian_digits }}</td></tr>{% endfor %}</tbody></table></div></details>
+{% else %}<p class="muted">گزارش تازه نگهداری موجود نیست؛ Worker، Beat و کش را بررسی کنید.</p>{% endif %}
+<p class="muted">تعداد صف فقط پیام‌های آماده را نشان می‌دهد، نه وظایف رزروشده یا در حال اجرا.</p>
+</section>
 <section class="ga-panel ga-health-latency"><header class="ga-panel-head"><div><h2>درخواست‌های کند و خطاهای وب</h2><p class="muted">رخدادهای ثبت‌شده در یک ساعت اخیر از فایل تشخیصی خصوصی؛ فقط درخواست‌های حداقل دو ثانیه یا خطای سرور.</p></div></header>
 {% if health.fresh and health.snapshot.http.available %}
 {% if health.snapshot.http.truncated %}<p class="muted">فقط بخش انتهایی فایل بررسی شده است؛ شمارش ممکن است ناقص باشد.</p>{% endif %}

@@ -1,0 +1,25 @@
+[Unit]
+Description=GramAds independent read-only maintenance probe
+After=network.target
+
+[Service]
+Type=oneshot
+User=gramads
+Group=gramads
+Slice=gramads.slice
+WorkingDirectory=/srv/gramads
+Environment=DJANGO_SETTINGS_MODULE=config.settings.production
+Environment=APP_ENV=PRODUCTION
+Environment=PYTHONDONTWRITEBYTECODE=1
+ProtectHome=tmpfs
+BindReadOnlyPaths=/root/GramAds:/srv/gramads
+ProtectSystem=strict
+# Django opens its existing diagnostic log on startup.
+BindPaths=/root/GramAds/logs:/srv/gramads/logs
+ReadWritePaths=/srv/gramads/logs
+PrivateTmp=true
+NoNewPrivileges=true
+UMask=0077
+TimeoutStartSec=45
+MemoryMax=192M
+ExecStart=/srv/gramads/.venv/bin/python manage.py maintenance_status --probe --strict

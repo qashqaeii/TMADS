@@ -138,7 +138,8 @@ def collect(*, now=None):
     from apps.campaigns.rejection_recovery import summary as rejection_summary
     from apps.support.intelligent import summary as support_summary
     from apps.finance.treasury_protection import summary as treasury_protection_summary
-    return {"treasury_protection": treasury_protection_summary(), "support":support_summary(),"rejection_recovery":rejection_summary(),"financial_recovery":financial_summary(),"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
+    from .maintenance import read as maintenance_read
+    return {"maintenance": maintenance_read(now=now), "treasury_protection": treasury_protection_summary(), "support":support_summary(),"rejection_recovery":rejection_summary(),"financial_recovery":financial_summary(),"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
             "api": api, "ai": ai, "ai_configured": available(),
             "connection_errors": TelegramAdsConnection.objects.filter(status="error").count(),
             "wallet_flags": wallet.count(), "payment_flags": payment.count(),
@@ -195,6 +196,15 @@ def checks(state):
     add("پایگاه داده", "ok", "پرس‌وجوهای گزارش محلی موفق بودند.")
     add("حساب مرکزی تلگرام", "unknown" if s["treasury_stale"] else "ok",
         "موجودی تازه ثبت نشده." if s["treasury_stale"] else "آخرین گزارش حساب مرکزی تازه است.", "api_status")
+    maintenance = s.get("maintenance")
+    if maintenance:
+        fresh_maintenance = maintenance.get("fresh") and maintenance.get("status") != "unknown"
+        detail = "گزارش نگهداری تازه در دسترس نیست."
+        if maintenance.get("fresh"):
+            detail = "رخدادهای باز: %s | بازیابی محدود: %s" % (
+                len(maintenance.get("incidents", [])), "فعال" if maintenance.get("enabled") else "فقط پایش")
+        add("نگهداری خودکار", "warn" if fresh_maintenance and maintenance.get("incidents") else
+            "ok" if fresh_maintenance else "unknown", detail, "alerts")
     protection = s.get("treasury_protection")
     if protection:
         reason_labels = {

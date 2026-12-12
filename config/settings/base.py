@@ -153,6 +153,8 @@ GRAMADS_BOT_TOKEN = env("GRAMADS_BOT_TOKEN", default="")
 GRAMADS_BOT_WEBHOOK_SECRET = env("GRAMADS_BOT_WEBHOOK_SECRET", default="")
 
 # Explicit rollout gate and per-operation total cap (IRR, inclusive of fees and buffer).
+GRAMADS_AUTONOMOUS_MAINTENANCE_ENABLED = env.bool("GRAMADS_AUTONOMOUS_MAINTENANCE_ENABLED", default=False)
+GRAMADS_MAINTENANCE_SESSION_CLEANUP_ENABLED = env.bool("GRAMADS_MAINTENANCE_SESSION_CLEANUP_ENABLED", default=False)
 GRAMADS_TREASURY_PROTECTION_ENABLED = env.bool("GRAMADS_TREASURY_PROTECTION_ENABLED", default=False)
 GRAMADS_TREASURY_MIN_RESERVE_TON = env.str("GRAMADS_TREASURY_MIN_RESERVE_TON", default="0.5")
 GRAMADS_TREASURY_RESERVE_PERCENT = env.str("GRAMADS_TREASURY_RESERVE_PERCENT", default="5")
@@ -180,6 +182,7 @@ GRAMADS_SMART_AUTO_PAUSE_ENABLED = env.bool("GRAMADS_SMART_AUTO_PAUSE_ENABLED", 
 # ModelEntry converts this DB field to Celery publish option expires.
 CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
 CELERY_BEAT_SCHEDULE = {
+    "autonomous-maintenance": {"task": "apps.operations.tasks.task_autonomous_maintenance", "schedule": 180.0, "options": {"expire_seconds": 170}},
     "recover-rejected-ad-text": {"task":"apps.operations.tasks.task_recover_rejected_ad_text", "schedule":120.0, "options":{"expire_seconds":110}},
     "process-direct-campaign": {"task":"apps.operations.tasks.task_process_direct_campaign", "schedule":60.0, "options":{"expire_seconds":55}},
     "recover-pending-zibal-payments": {"task": "apps.finance.tasks.task_recover_zibal_payments", "schedule": 120.0, "options": {"expire_seconds": 110}},
@@ -189,12 +192,13 @@ CELERY_BEAT_SCHEDULE = {
     "campaign-monitoring": {"task": "apps.campaigns.tasks.task_evaluate_campaign_monitoring", "schedule": 60.0, "options": {"expire_seconds": 55}},
     "dispatch-automatic-budgets": {"task": "apps.finance.tasks.task_dispatch_automatic_budgets", "schedule": 30.0},
     "reconcile-automatic-budgets": {"task": "apps.finance.tasks.task_reconcile_automatic_budgets", "schedule": 120.0, "options": {"expire_seconds": 110}},
-    "refresh-treasury-snapshot": {"task": "apps.telegram_ads.tasks.task_refresh_treasury_snapshot", "schedule": 60.0},
+    "refresh-treasury-snapshot": {"task": "apps.telegram_ads.tasks.task_refresh_treasury_snapshot", "schedule": 60.0, "options": {"expire_seconds": 55}},
     "dispatch-waiting-remote-settings": {"task": "apps.telegram_ads.tasks.task_dispatch_waiting_remote_settings", "schedule": 30.0},
     "recover-remote-settings": {"task": "apps.telegram_ads.tasks.task_recover_remote_settings", "schedule": 120.0},
     "refresh-telegram-ads-web-session": {
         "task": "apps.telegram_ads.tasks.task_refresh_web_discovery_session",
         "schedule": 300.0,
+        "options": {"expire_seconds": 290},
     },
     "dispatch-transactional-sms": {"task": "apps.notifications.tasks.dispatch_sms", "schedule": 60.0},
     "flush-telegram-outbox": {"task": "apps.telegram_bot.tasks.flush_telegram_outbox", "schedule": 30.0},
