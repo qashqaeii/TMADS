@@ -148,8 +148,8 @@ def remote_operations(request):
     qs=RemoteAdOperation.objects.select_related("advertisement__campaign__customer")
     status=request.GET.get("status","attention")
     if status=="attention":
-        from django.db.models import Q
-        qs=qs.filter(Q(status="uncertain") | (Q(status="pending") & (Q(result_payload__dispatch__isnull=True) | ~Q(result_payload__dispatch__in=["native_budget_v1","financial_v1","self_service_v1","rejection_recovery_v1"]))))
+        from apps.operations.exception_queries import remote_attention
+        qs = remote_attention(qs)
     elif status in RemoteAdOperation.Status.values:
         qs=qs.filter(status=status)
     page=Paginator(qs,30).get_page(request.GET.get("page"))

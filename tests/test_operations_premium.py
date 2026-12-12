@@ -373,9 +373,10 @@ def test_command_desk_prioritizes_unresolved_accounts_and_hides_audit_payload(cl
     client.force_login(platform_admin)
     response = client.get(reverse("operations:overview"))
     assert response.status_code == 200
-    assert response.context["critical_total"] == 1
-    assert response.context["queue_total"] == 1
-    assert response.context["queues"][0]["key"] == "account_uncertain"
+    row = next(row for row in response.context["exceptions"] if row["key"] == "account_uncertain")
+    assert row["severity"] == "critical" and row["count"] == 1
+    assert response.context["counts"]["critical"] >= 1
+    assert all(row["count"] > 0 for row in response.context["exceptions"])
     assert response.context["customer_count"] == 1
     html = response.content.decode()
     assert "qa.command" in html

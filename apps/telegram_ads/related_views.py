@@ -65,12 +65,8 @@ def ops_related_accounts(request):
     query=request.GET.get("q","").strip()[:100]
     rows=RelatedAccountRequest.objects.select_related("customer","customer__user")
     if status=="attention":
-        rows=rows.filter(
-            (Q(status="pending") & ~Q(auto_state__in=["queued","running"])) |
-            (Q(status="uncertain") & ~Q(auto_state="recovery")) |
-            (Q(status="provisioned") & (Q(telegram_connection__isnull=True) |
-             Q(telegram_connection__status="error")))
-        )
+        from apps.operations.exception_queries import account_attention
+        rows = account_attention(rows)
     elif status!="all":
         rows=rows.filter(status=status)
     if query:

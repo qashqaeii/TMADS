@@ -1,147 +1,33 @@
 {% extends "app_shell.html" %}
-{% load static core_filters ton_display %}
-{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-ops-center-crystal.css' %}?v=2">{% endblock %}
-{% block page_title %}مرکز عملیات{% endblock %}
+{% load static core_filters %}
+{% block final_page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/gramads-command-center.css' %}?v=1">{% endblock %}
+{% block page_title %}میز کار مدیریت{% endblock %}
 {% block container_class %}container-wide{% endblock %}
 {% block content %}
-<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-ops-center ga-ops-crystal">
-  <section class="ops-lead" aria-label="نمای عملیات پلتفرم">
-    <div class="ops-lead__content">
-      
-      <h1>میز کار مدیریت</h1>
-      <p>اولویت‌های رسیدگی، وضعیت مالی و سلامت سرویس‌ها در یک نگاه.</p>
-      <div class="ops-lead__meta"><span>امروز: {{ today|jalali_date }}</span><span>اطلاعات در زمان بارگذاری صفحه</span></div>
-    </div>
-    <div class="ops-lead__actions" aria-label="اقدام‌های سریع">
-      <a class="btn btn-primary" href="{% url 'operations:campaigns' %}?status=pending_review">بررسی کمپین‌ها {% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
-      <a class="btn btn-ghost" href="{% url 'operations:support_inbox' %}">صندوق پشتیبانی</a><a class="btn btn-ghost" href="{% url 'operations:alerts' %}">هشدارهای مدیریت</a><a class="btn btn-ghost" href="{% url 'operations:system_health' %}">سلامت سیستم</a>
-    </div>
-  </section>
-  <nav class="ops-center-jump" aria-label="دسترسی سریع میز کار"><a href="#ops-priorities">صف رسیدگی</a><a href="#ops-metrics">وضعیت پلتفرم</a><a href="#ops-treasury">اعتبار مرکزی</a><a href="#ops-events">آخرین فعالیت‌ها</a><a href="#ops-services">مدیریت و پایش</a></nav>
-  <section class="ops-command-summary" aria-label="اولویت‌های امروز">
-    <div><span>کارهای نیازمند رسیدگی</span><strong>{{ queue_total|format_count }}</strong><small>تعداد وظایف، نه مشتریان یکتا</small></div>
-    <div data-critical="{{ critical_total }}"><span>نتایج نامطمئن مالی و عملیاتی</span><strong>{{ critical_total|format_count }}</strong><small>تطبیق قبل از اقدام مجدد</small></div>
-    <a href="{% url 'operations:api_status' %}"><span>دریافت اطلاعات حساب تلگرام</span><strong>{% if ads_treasury.ok and not ads_treasury.stale %}گزارش تازه{% elif ads_treasury.ok %}گزارش قدیمی{% else %}تأیید نشده{% endif %}</strong><small>آخرین اطلاعات ذخیره‌شده</small></a>
-    <a href="{% url 'operations:sms' %}?status=unknown"><span>پیامک با نتیجه نامشخص</span><strong>{{ sms_unknown|format_count }}</strong><small>سوابق ثبت‌شده، نه تحویل قطعی</small></a>
-  </section>
-  <div class="ops-section-heading" id="ops-priorities"><div><h2>اولویت‌های رسیدگی</h2><p>موارد نامطمئن دارای کار باز، پیش از سایر درخواست‌ها نمایش داده می‌شوند.</p></div></div>
-  <div class="ga-split ga-ops-priorities">
-    <section class="ga-panel"><header class="ga-panel-head"><div><h2>صف کار مدیر</h2><p>انتخاب هر ردیف، فهرست دقیق همان وضعیت را باز می‌کند.</p></div></header>
-    <div class="ga-panel-body ga-ops-queue">
-    {% for row in queues %}
-      <a class="ga-queue-item ops-command-task" data-task="{{ row.key }}" data-priority="{{ row.priority }}" data-count="{{ row.count }}" href="{{ row.url }}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name=row.icon %}</span><div><strong>{{ row.label }}</strong>{% if row.oldest %}<small>قدیمی‌ترین تغییر ثبت‌شده: {{ row.oldest|jalali_datetime }}</small>{% else %}<small>موردی در صف نیست</small>{% endif %}</div><strong class="ga-queue-number">{{ row.count|format_count }}</strong>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a>
-    {% endfor %}
-    </div></section>
-    <section class="ga-feature ga-ops-liabilities" aria-label="تعهدات همه کیف پول‌ها">
-      <div class="ga-feature-head"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}</span><small>تعهدات کیف پول مشتریان</small></div>
-      <div class="ops-liability-primary">
-        <span class="ops-liability-label">اعتبار قابل استفاده کل (ریال)</span>
-        <strong class="ga-amount"><bdi>{{ wallet_liabilities.available|default:0|format_irr }}</bdi></strong>
-      </div>
-      <div class="ops-liability-reserve">
-        <span>رزرو کل (ریال)</span>
-        <strong><bdi>{{ wallet_liabilities.reserved|default:0|format_irr }}</bdi></strong>
-      </div>
-      <a class="btn btn-ghost" href="{% url 'operations:financial_center' %}">مشاهده مرکز مالی</a><small class="ops-liability-footnote">مانده فعلی کیف پول‌ها، شامل حساب تبلیغاتی مدیر.</small>
-    </section>
-  </div>
-  <div class="ops-section-heading" id="ops-metrics"><div><h2>وضعیت پلتفرم</h2><p>خلاصه مشتریان، سفارش‌ها و صف‌های بررسی</p></div></div>
-  <div class="kpi-exec-grid ui-ops-kpis ga-ops-center-metrics" role="region" aria-label="خلاصه عملیات">
-    <article class="kpi-exec">
-      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="users" %}</span>
-      <div class="kpi-exec__body">
-        <span class="kpi-exec__label">مشتری عادی</span>
-        <span class="kpi-exec__value">{{ customer_count|format_count }}</span>
-      </div>
-    </article>
-    <article class="kpi-exec">
-      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="grid" %}</span>
-      <div class="kpi-exec__body">
-        <span class="kpi-exec__label">کل سفارش‌ها</span>
-        <span class="kpi-exec__value">{{ order_count|format_count }}</span><small class="ops-today-note">{{ today_orders|format_count }} سفارش امروز</small>
-      </div>
-    </article>
-    <article class="kpi-exec kpi-exec--focus">
-      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="clock" %}</span>
-      <div class="kpi-exec__body">
-        <span class="kpi-exec__label">کمپین در انتظار بررسی</span>
-        <span class="kpi-exec__value">{{ pending_campaigns|format_count }}</span>
-      </div>
-    </article>
-    <article class="kpi-exec">
-      <span class="kpi-exec__icon">{% include "includes/kpi_icon.html" with name="repeat" %}</span>
-      <div class="kpi-exec__body">
-        <span class="kpi-exec__label">بازپرداخت باز</span>
-        <span class="kpi-exec__value">{{ open_refunds|format_count }}</span>
-      </div>
-    </article>
-  </div>
-
-  <div class="ops-section-heading" id="ops-treasury"><div><h2>اعتبار حساب مرکزی</h2><p>موجودی دریافتی از تلگرام و نرخ تبدیل معتبر</p></div></div>
-  <section class="ops-ads-treasury" aria-label="موجودی تلگرام ادز">
-    <div class="ops-ads-treasury__head">
-      <div class="ops-ads-treasury__title">
-        <span class="ga-symbol" aria-hidden="true">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}</span>
-        <div>
-          <h2>موجودی تلگرام ادز</h2>
-          <p>{% if ads_treasury.ok %}{% if ads_treasury.title %}{{ ads_treasury.title }}{% else %}حساب مرکزی{% endif %}{% if ads_treasury.currency %} · {{ ads_treasury.currency|currency_label_fa }}{% endif %}{% else %}حساب مرکزی تبلیغات{% endif %}</p>
-        </div>
-      </div>
-      <div class="ops-ads-treasury__links">
-        <a href="{% url 'operations:api_status' %}">وضعیت اتصال</a>
-        <a href="{% url 'operations:exchange_rates' %}">نرخ گرام</a>
-      </div>
-    </div>
-    {% if ads_treasury.ok %}
-    <p class="muted">آخرین دریافت: {{ ads_treasury.fetched_at|jalali_datetime }}{% if ads_treasury.stale %} · اطلاعات قدیمی؛ در انتظار به‌روزرسانی{% endif %}</p>
-    <div class="ops-ads-treasury__grid">
-      <div class="ops-ads-treasury__primary">
-        <span class="ops-ads-treasury__label">باقی‌مانده قابل استفاده</span>
-        <strong class="ops-ads-treasury__ton">
-          {% if ads_treasury.currency == 'TON' %}
-            {% ton_amount ads_treasury.remaining hint=False %}
-            <span class="ops-ads-treasury__unit">تون</span>
-          {% else %}
-            <bdi class="tabnums">{{ ads_treasury.remaining|default_if_none:"—" }}</bdi>
-            <span class="ops-ads-treasury__unit">{{ ads_treasury.currency|currency_label_fa }}</span>
-          {% endif %}
-        </strong>
-        {% if ads_treasury.remaining_toman is not None %}
-        <strong class="ops-ads-treasury__toman tabnums">≈ {{ ads_treasury.remaining_toman|format_irr }} تومان</strong>
-        {% if ads_treasury.rate_hint %}<small class="ops-ads-treasury__hint">{{ ads_treasury.rate_hint }}{% if ads_treasury.irr_per_ton %} · هر تون ≈ {{ ads_treasury.irr_per_ton|irr_to_toman|format_count }} تومان{% endif %}</small>{% endif %}
-        {% elif ads_treasury.currency == 'TON' %}
-        <small class="ops-ads-treasury__hint">معادل تومانی به‌خاطر نبود نرخ معتبر نمایش داده نشد.</small>
-        {% endif %}
-      </div>
-      <div class="ops-ads-treasury__metrics">
-        <div class="ops-ads-treasury__metric">
-          <span>مصرف‌شده</span>
-          <strong>
-            {% if ads_treasury.currency == 'TON' %}{% ton_amount ads_treasury.spent hint=False %} تون{% else %}<bdi>{{ ads_treasury.spent|default_if_none:"—" }}</bdi>{% endif %}
-          </strong>
-          {% if ads_treasury.spent_toman is not None %}<small class="tabnums">≈ {{ ads_treasury.spent_toman|format_irr }} تومان</small>{% endif %}
-        </div>
-        <div class="ops-ads-treasury__metric">
-          <span>بودجه تبلیغات</span>
-          <strong>
-            {% if ads_treasury.currency == 'TON' %}{% ton_amount ads_treasury.ads_budget hint=False %} تون{% else %}<bdi>{{ ads_treasury.ads_budget|default_if_none:"—" }}</bdi>{% endif %}
-          </strong>
-        </div>
-      </div>
-    </div>
-    {% else %}
-    <div class="ops-ads-treasury__empty" role="status">
-      <strong>موجودی در دسترس نیست</strong>
-      <p>{{ ads_treasury.error|default:"برای نمایش موجودی، اتصال تلگرام ادز را بررسی کنید." }}</p>
-    </div>
-    {% endif %}
-  </section>
-
-  <section class="ga-panel ops-command-events" id="ops-events"><header class="ga-panel-head"><div><h2>آخرین فعالیت‌های ثبت‌شده</h2><p>پنج رویداد آخر ممیزی، بدون نمایش محتوای محرمانه</p></div><a class="btn btn-ghost" href="{% url 'operations:audit' %}">همه رویدادها</a></header><div class="ga-panel-body">{% for event in recent_events %}<div class="ops-command-event"><div><strong>{{ event.action|audit_action_fa }}</strong><small>{{ event.entity_type|audit_entity_type_fa }} · {{ event.actor.username|default:"سامانه" }}</small></div><time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|jalali_datetime }}</time></div>{% empty %}<p class="muted">هنوز رویدادی ثبت نشده است.</p>{% endfor %}</div></section>
-  <div class="ops-section-heading" id="ops-services"><div><h2>مدیریت و پایش</h2><p>دسترسی سریع به ابزارها و کنترل‌های مدیریتی</p></div></div>
-  <div class="ga-split ops-link-sections">
-    <nav class="ga-panel" aria-label="مدیریت تبلیغات"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="layout-grid" %}</span><div><h2>مدیریت سرویس</h2><p>حساب‌ها، گزارش و نرخ‌گذاری</p></div></div></header><div class="ga-panel-body ga-link-tiles"><a class="ga-link-tile" href="{% url 'operations:funding_transfers' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="repeat" %}</span><span>تطبیق انتقال اعتبار</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:telegram_account' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="chart-no-axes-combined" %}</span><span>گزارش حساب تلگرام</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:related_accounts' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="building-2" %}</span><span>حساب‌های زیرمجموعه</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:exchange_rates' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="wallet" %}</span><span>نرخ گرام (تون)</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:sms' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="message-square" %}</span><span>مدیریت پیامک</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a></div></nav>
-    <nav class="ga-panel" aria-label="پایش پلتفرم"><header class="ga-panel-head"><div class="ga-panel-title"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}</span><div><h2>سلامت و امنیت</h2><p>کنترل آمادگی و قابلیت‌ها</p></div></div></header><div class="ga-panel-body ga-link-tiles"><a class="ga-link-tile" href="{% url 'operations:api_status' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="activity" %}</span><span>وضعیت اتصال تلگرام</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:release_readiness' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}</span><span>آمادگی انتشار</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a><a class="ga-link-tile" href="{% url 'operations:audit' %}"><span class="ga-symbol">{% include "includes/gramads_workspace_icon.html" with name="file-text" %}</span><span>لاگ ممیزی</span>{% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a></div></nav>
-  </div>
+<div class="app-stack operations-page ui-ops ga-atlas-ops ga-ops-premium ga-command-center" dir="rtl" data-command-center>
+<header class="cc-hero"><div><span class="cc-eyebrow">مرکز فرماندهی گرام‌ادز · {{ today|jalali_date }}</span><h1>میز کار مدیریت</h1><p>آنچه به تصمیم شما نیاز دارد؛ نه تمام کارهایی که سیستم انجام می‌دهد.</p><small>آخرین بررسی: {{ checked_at|jalali_datetime }}</small></div><a class="cc-button cc-primary" href="{% url 'operations:overview' %}{% if group %}?group={{ group }}{% endif %}">بازخوانی گزارش</a></header>
+<section class="cc-kpis" aria-label="خلاصه موارد نیازمند بررسی">
+<a class="cc-kpi{% if counts.critical %} cc-critical-kpi{% endif %}" href="#cc-exceptions"><span>گروه‌های بحرانی</span><strong>{{ counts.critical|format_count }}</strong><small>تطبیق و کنترل ریسک</small></a>
+<a class="cc-kpi" href="#cc-exceptions"><span>گروه‌های هشدار</span><strong>{{ counts.attention|format_count }}</strong><small>بررسی به‌موقع</small></a>
+<a class="cc-kpi" href="#cc-exceptions"><span>گروه‌های رسیدگی</span><strong>{{ counts.review|format_count }}</strong><small>تصمیم انسانی و تأیید اجرا</small></a>
+<a class="cc-kpi" href="#cc-engines"><span>گیت‌های اجرایی مجاز</span><strong>{{ configured_count|format_count }} <small>از {{ gated_count|format_count }}</small></strong><small>تنظیمات، نه تضمین اجرا</small></a>
+</section>
+<section class="cc-panel" id="cc-exceptions"><header class="cc-head"><div><span class="cc-eyebrow">اولویت امروز</span><h2>مرکز استثناها</h2><p>ابتدا بحرانی، سپس هشدار و رسیدگی؛ موارد قدیمی‌تر در هر سطح بالاتر هستند.</p></div><a class="cc-button" href="{% url 'operations:alerts' %}">همه هشدارها</a></header>
+<nav class="cc-filters" aria-label="فیلتر استثناها">{% for filter in groups %}<a href="{% url 'operations:overview' %}{% if filter.key %}?group={{ filter.key }}{% endif %}#cc-exceptions" {% if filter.key == group %}aria-current="page"{% endif %}>{{ filter.label }} <span>{{ filter.count|format_count }}</span></a>{% endfor %}</nav>
+{% for item in exceptions %}<article class="cc-exception" data-exception="{{ item.key }}" data-severity="{{ item.severity }}"><span class="cc-state cc-{{ item.severity }}">{% if item.severity == "critical" %}بحرانی{% elif item.severity == "attention" %}هشدار{% else %}رسیدگی{% endif %}</span><div class="cc-copy"><h3>{{ item.title }}</h3><p>{{ item.note }}</p>{% if item.since %}<small>قدیمی‌ترین زمان ثبت‌شده: {{ item.since|jalali_datetime }}</small>{% endif %}</div><strong class="cc-count">{{ item.count|format_count }}</strong><a class="cc-button cc-resolution" href="{{ item.url }}" aria-label="بررسی {{ item.title }}">بررسی {% include "includes/gramads_workspace_icon.html" with name="chevron-left" %}</a></article>
+{% empty %}<div class="cc-empty" role="status"><span class="cc-empty-icon">{% include "includes/gramads_workspace_icon.html" with name="shield-check" %}</span><h3>{% if group %}در این گروه مورد باز گزارش نشده است{% else %}مورد نیازمند رسیدگی گزارش نشده است{% endif %}</h3><p>این نتیجه بر اساس داده‌های موجود است؛ تازگی گزارش زیرساخت را جداگانه بررسی کنید.</p></div>{% endfor %}
+<p class="cc-foot">شمارش‌ها بر اساس دسته‌های رسیدگی هستند؛ یک پرونده ممکن است در چند دسته ظاهر شود. عدد هر ردیف تعداد همان دسته است، نه تعداد مشتریان یکتا.</p></section>
+<div class="cc-two">
+<section class="cc-panel ops-ads-treasury" id="cc-treasury"><header class="cc-head"><div><span class="cc-eyebrow">حساب مرکزی</span><h2>موجودی تلگرام ادز</h2></div><span class="cc-state cc-{{ treasury.status }}">{% if treasury.status == "healthy" %}پوشش کافی{% elif treasury.status == "blocked" %}ریسک مالی{% elif treasury.status == "caution" %}ظرفیت محدود{% else %}تأیید نشده{% endif %}</span></header>
+<p class="cc-foot">{{ treasury.reason_label }}</p><div class="cc-balance"><span>موجودی تازه خزانه</span><strong><bdi>{{ treasury.balance_ton|default_if_none:"—"|default:"—"|persian_digits }}</bdi> <small>گرام</small></strong></div>
+{% if treasury.bars %}<div class="cc-bar" aria-label="ترکیب موجودی خزانه">{% for part in treasury.bars %}<span class="cc-bar-{{ part.key }}" style="width:{{ part.width|stringformat:'d' }}%"></span>{% endfor %}</div><div class="cc-legend">{% for part in treasury.bars %}<div><i class="cc-bar-{{ part.key }}"></i><span>{{ part.label }}</span><strong><bdi>{{ part.value|persian_digits }}</bdi></strong></div>{% endfor %}</div>{% endif %}
+<div class="cc-facts"><div><span>کسری (گرام)</span><strong>{{ treasury.shortfall_ton|default_if_none:"—"|default:"—"|persian_digits }}</strong></div><div><span>نرخ بازار (تومان / گرام)</span><strong>{% if treasury.market_rate_fresh %}{{ treasury.market_irr_per_ton|irr_to_toman|format_count }}{% else %}—{% endif %}</strong></div><div><span>حفاظت اجرایی</span><strong>{% if treasury.enabled %}فعال{% else %}فقط پایش{% endif %}</strong></div></div>
+<footer class="cc-links"><a href="{% url 'operations:api_status' %}">حساب مرکزی</a><a href="{% url 'operations:exchange_rates' %}">نرخ گرام</a><a href="{% url 'operations:financial_center' %}">مرکز مالی</a></footer></section>
+<section class="cc-panel" id="cc-health"><header class="cc-head"><div><span class="cc-eyebrow">زیرساخت</span><h2>سلامت و تازگی گزارش</h2></div><a class="cc-button" href="{% url 'operations:system_health' %}">جزئیات</a></header>
+<div class="cc-health"><div><span>کش</span><strong>{% if health.cache_ok %}پاسخ‌گو{% else %}تأیید نشده{% endif %}</strong></div><div><span>اجرای دوره‌ای</span><strong>{% if health.heartbeat_fresh %}به‌روز{% else %}تأیید نشده{% endif %}</strong></div><div><span>گزارش سلامت سیستم</span><strong>{% if health.fresh %}تازه{% else %}در دسترس نیست{% endif %}</strong></div><div><span>موتور نگهداری</span><strong>{% if not maintenance.fresh %}گزارش تازه ندارد{% elif maintenance.status == "healthy" %}بدون هشدار مشاهده‌شده{% elif maintenance.status == "unknown" %}در انتظار تأیید اجرا{% else %}نیازمند بررسی{% endif %}</strong></div><div><span>وظایف آماده صف پیش‌فرض</span><strong>{% if maintenance.fresh %}{{ maintenance.broker.ready|default_if_none:"—"|persian_digits }}{% else %}—{% endif %}</strong></div><div><span>فضای آزاد دیسک</span><strong>{% if maintenance.fresh and maintenance.disk.free_percent != None %}{{ maintenance.disk.free_percent|persian_digits }}٪{% else %}—{% endif %}</strong></div></div><p class="cc-foot">گزارش قدیمی سلامت فعلی نیست. اجرای وظیفه نیز به معنی موفقیت تجاری عملیات نیست.</p></section></div>
+<section class="cc-panel" id="cc-engines"><header class="cc-head"><div><span class="cc-eyebrow">آمادگی عملیاتی</span><h2>موتورهای خودکار</h2><p>وضعیت گیت‌ها و پیش‌شرط‌های تنظیماتی؛ فعال‌سازی فقط از مسیر استقرار کنترل‌شده.</p></div><a class="cc-button" href="{% url 'operations:release_readiness' %}">آمادگی انتشار</a></header><div class="cc-engines">{% for engine in engines %}<a class="cc-engine" href="{{ engine.url }}" data-engine="{{ engine.number }}" data-state="{{ engine.status }}"><small><bdi>{{ engine.number }}</bdi></small><span>{{ engine.title }}</span><span class="cc-state cc-{{ engine.status }}">{% if engine.status == "configured" %}مجاز در تنظیمات{% elif engine.status == "blocked" %}پیش‌شرط ناقص{% elif engine.status == "monitor" %}دسته‌بندی محلی{% else %}غیرفعال{% endif %}</span></a>{% endfor %}</div></section>
+<section class="cc-panel" id="cc-business"><header class="cc-head"><div><span class="cc-eyebrow">نمای کسب‌وکار</span><h2>خلاصه پلتفرم</h2></div><a class="cc-button" href="{% url 'operations:business_analytics' %}">تحلیل کسب‌وکار</a></header><div class="cc-business"><a href="{% url 'operations:customers' %}"><span>مشتریان عادی</span><strong>{{ customer_count|format_count }}</strong></a><a href="{% url 'operations:campaigns' %}?status=active"><span>کمپین فعال</span><strong>{{ active_campaigns|format_count }}</strong></a><a href="{% url 'operations:business_analytics' %}"><span>سفارش مشتریان امروز</span><strong>{{ today_orders|format_count }}</strong><small>کل سفارش‌ها: {{ order_count|format_count }}</small></a><a href="{% url 'operations:financial_center' %}"><span>اعتبار قابل استفاده کیف پول‌ها (تومان)</span><strong>{{ wallet_liabilities.available|default:0|irr_to_toman|format_count }}</strong><small>رزرو: {{ wallet_liabilities.reserved|default:0|irr_to_toman|format_count }} تومان</small></a></div><p class="cc-foot">مانده کیف پول‌ها شامل حساب مدیر نیز هست؛ معادل درآمد یا سود نیست.</p></section>
+<section class="cc-panel" id="cc-events"><header class="cc-head"><div><span class="cc-eyebrow">ردپای عملیات</span><h2>آخرین فعالیت‌ها</h2></div><a class="cc-button" href="{% url 'operations:audit' %}">لاگ ممیزی</a></header><div class="cc-events">{% for event in recent_events %}<article><div><strong>{{ event.action|audit_action_fa }}</strong><small>{{ event.entity_type|audit_entity_type_fa }} · {{ event.actor.username|default:"سامانه" }}</small></div><time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|jalali_datetime }}</time></article>{% empty %}<p class="cc-foot">هنوز رویدادی ثبت نشده است.</p>{% endfor %}</div></section>
+<nav class="cc-links" aria-label="ابزارهای مدیریت"><a href="{% url 'operations:telegram_account' %}">گزارش حساب تلگرام</a><a href="{% url 'operations:funding_transfers' %}">انتقال اعتبار</a><a href="{% url 'operations:support_inbox' %}">پشتیبانی</a><a href="{% url 'operations:security_center' %}">امنیت</a><a href="{% url 'operations:sms' %}">پیامک</a></nav>
 </div>
 {% endblock %}

@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET
 from apps.accounts.models import CustomerProfile
 from apps.accounts.permissions import staff_ops_required
 from apps.campaigns.models import Campaign, CampaignStatusHistory, TelegramAdvertisement, RemoteAdOperation
@@ -90,52 +91,10 @@ def _telegram_ads_treasury():
 @never_cache
 @login_required
 @staff_ops_required
+@require_GET
 def overview(request):
-    from django.db.models import Count, Min
-    from django.urls import reverse
-    from apps.telegram_ads.models import RelatedAccountRequest
-    from apps.notifications.models import SmsOutbox
-
-    # Each queue is counted separately: a case can have more than one task.
-    specs = [
-        ("funding", "انتقال اعتبار نامطمئن", AccountFundingTransfer, AccountFundingTransfer.Status.UNCERTAIN, "funding_transfers", "critical", "repeat"),
-        ("remote_uncertain", "عملیات تبلیغ نامطمئن", RemoteAdOperation, RemoteAdOperation.Status.UNCERTAIN, "remote_operations", "critical", "alert-triangle"),
-        ("account_uncertain", "ایجاد حساب نامطمئن", RelatedAccountRequest, RelatedAccountRequest.Status.UNCERTAIN, "related_accounts", "critical", "building-2"),
-        ("campaign", "کمپین در انتظار بررسی", Campaign, Campaign.Status.PENDING_REVIEW, "campaigns", "review", "megaphone"),
-        ("refund_open", "بازپرداخت باز", RefundRequest, RefundRequest.Status.OPEN, "refunds", "review", "wallet"),
-        ("refund_review", "بازپرداخت در حال بررسی", RefundRequest, RefundRequest.Status.REVIEW, "refunds", "review", "wallet"),
-        ("remote", "درخواست تغییر تبلیغ", RemoteAdOperation, RemoteAdOperation.Status.PENDING, "remote_operations", "review", "settings"),
-        ("account", "درخواست ایجاد حساب", RelatedAccountRequest, RelatedAccountRequest.Status.PENDING, "related_accounts", "review", "building-2"),
-    ]
-    queues = []
-    counts = {}
-    for key, label, model, status, route, priority, icon in specs:
-        result = model.objects.filter(status=status).aggregate(count=Count("pk"), oldest=Min("updated_at"))
-        counts[key] = result["count"]
-        queues.append(dict(key=key, label=label, priority=priority, icon=icon,
-                           count=result["count"], oldest=result["oldest"],
-                           url=reverse("operations:" + route) + "?status=" + status))
-    queues.sort(key=lambda row: (not bool(row["count"]), row["priority"] != "critical"))
-    today = timezone.localdate()
-    treasury = _telegram_ads_treasury()
-    sms_unknown = SmsOutbox.objects.filter(status=SmsOutbox.Status.UNKNOWN).count()
-    return render(request, "operations/overview.html", {
-        "today": today,
-        "customer_count": CustomerProfile.objects.filter(user__role="customer", user__is_superuser=False).count(),
-        "order_count": AdvertisingOrder.objects.count(),
-        "today_orders": AdvertisingOrder.objects.filter(created_at__date=today).count(),
-        "pending_campaigns": counts["campaign"],
-        "remote_pending": counts["remote"],
-        "open_refunds": counts["refund_open"] + counts["refund_review"],
-        "uncertain_funding": counts["funding"],
-        "queues": queues,
-        "queue_total": sum(counts.values()),
-        "critical_total": sum(row["count"] for row in queues if row["priority"] == "critical"),
-        "sms_unknown": sms_unknown,
-        "wallet_liabilities": Wallet.objects.aggregate(available=Sum("available_irr"), reserved=Sum("reserved_irr")),
-        "ads_treasury": treasury,
-        "recent_events": AuditLog.objects.select_related("actor").defer("previous_state", "new_state").order_by("-created_at", "-pk")[:5],
-    })
+    from .command_center import context
+    return render(request, "operations/overview.html", context(request.GET.get("group", "")))
 
 
 @login_required
@@ -150,16 +109,8 @@ def campaign_ops(request):
     query = request.GET.get("q", "").strip()[:100]
     campaigns = Campaign.objects.select_related("customer", "customer__user", "auto_submission").order_by("-updated_at", "-id")
     if status == "attention":
-        campaigns = campaigns.filter(
-            Q(status__in=[Campaign.Status.PENDING_REVIEW, Campaign.Status.READY_FOR_SUBMISSION]) &
-            (Q(auto_submission__isnull=True) | Q(auto_submission__state__in=["manual", "closed", "uncertain"])) |
-            Q(status=Campaign.Status.RECONCILIATION)
-        )
-        from apps.campaigns.direct_submission import enabled as direct_enabled
-        if direct_enabled():
-            campaigns = campaigns.exclude(
-                Q(status=Campaign.Status.READY_FOR_SUBMISSION,telegram_connection__connection_type="customer_owned")
-                & (Q(direct_submission__isnull=True)|Q(direct_submission__state__in=["queued","running","retry"])))
+        from .exception_queries import campaign_attention
+        campaigns = campaign_attention(campaigns)
     elif status != "all":
         campaigns = campaigns.filter(status=status)
     if query:
