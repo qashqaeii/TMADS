@@ -20,3 +20,17 @@ The responsive route sweep covers all requested customer and operator sections a
 ```powershell
 npx playwright test --project=workspace
 ```
+
+## Phase 13.3 independent responsive audit
+
+On an isolated LOCAL server with both disposable user roles configured, run:
+
+    npx playwright test --project=responsive-audit
+
+This project checks 37 customer/manager routes at 320, 375, 768, 900, 901,
+1440 pixels, documents and content overflow (with per-route offending element
+metadata), current command center KPI geometry, drawer keyboard focus and ARIA
+state, confirmation cancellation, and reduced motion. It requires credentials
+rather than silently skipping these checks. No real money/ads or destructive
+form submission. It does not replace manual review of populated pages,
+actual devices or the original browser suite. Do not point it at Production.

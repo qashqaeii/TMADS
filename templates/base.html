@@ -25,7 +25,7 @@
   <script defer src="{% static 'vendor/lucide.min.js' %}"></script>
   <script defer src="{% static 'js/lucide-mount.js' %}"></script>
   <script defer src="{% static 'js/motion.js' %}"></script>
-  <script defer src="{% static 'js/navigation.js' %}?v=2"></script>
+  <script defer src="{% static 'js/navigation.js' %}?v=3"></script>
   <script defer src="{% static 'js/ui-foundation.js' %}"></script>
   <script defer src="{% static 'js/gramads-keyboard-tabs.js' %}?v=2"></script>
   <script defer src="{% static 'js/ui-auth.js' %}"></script>
@@ -52,6 +52,7 @@
   {# Global icon rules must be last so every page uses the same glyph-only treatment. #}
   {% if request.resolver_match.namespace == "operations" %}<link rel="stylesheet" href="{% static 'css/gramads-ops-final.css' %}?v=4">{% endif %}
   {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'css/gramads-workspace-switch.css' %}?v=1">{% endif %}
+  {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'css/gramads-responsive-audit.css' %}">{% endif %}
   <link rel="stylesheet" href="{% static 'css/gramads-icon-system.css' %}">
   <script defer src="{% static 'js/ga-live-panels.js' %}"></script>
 </head>

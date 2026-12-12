@@ -1,0 +1,108 @@
+/* Phase 13.3: shared authenticated workspace reflow.
+   Keep document overflow observable: constrain offending components, not body.
+   The existing global icon reset remains last in the cascade. */
+html body.ui-final.is-app [data-ga-atlas-shell] > .app-main,
+html body.ui-final.is-app [data-ga-atlas-shell] > .app-main > #main-content {
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+html body.ui-final.is-app #main-content .page-frame,
+html body.ui-final.is-app #main-content .page-frame > * {
+  min-inline-size:0;
+}
+html body.ui-final.is-app #main-content .page-frame :is(
+  .ga-panel-body,.ga-panel-head,.ga-ref-card-head,.ga-ref-card,
+  .ga-ref-wallet-body,.ga-ref-wallet-balance,.ga-ref-chart-body,
+  .form-stack,.field,.filter-exec__grid,.campaigns-filter__field,
+  .campaigns-table__tools,.campaign-detail__metric,.ga-health-check,.cc-copy
+) {min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .page-frame :is(
+  .ga-ref-table-wrap,.ga-signature-table-region,.table-scroll,.table-wrap,.campaign-table-desktop
+) {
+  min-inline-size:0!important;
+  max-inline-size:100%;
+  overflow-x:auto!important;
+  overscroll-behavior-inline:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#a8bdd2 transparent;
+}
+html body.ui-final.is-app #main-content .page-frame :is(
+  .ga-ref-table-wrap,.ga-signature-table-region,.table-scroll,.table-wrap
+):focus-visible {outline-offset:-2px!important}
+html body.ui-final.is-app #main-content :is(.ga-ref-kpi-value,.ga-ref-wallet-balance bdi,.cc-kpi>strong,.cc-business strong,.cc-legend strong,.cc-health strong) {
+  min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;white-space:normal!important;
+}
+/* Dashboard and management grids respond to usable workspace width, including
+   desktop with a fixed sidebar. No horizontal viewport clipping. */
+html body.ui-final.is-app #main-content .ga-command-center {container:ga-command-center / inline-size}
+html body.ui-final.is-app #main-content .ga-command-center :is(.cc-panel,.cc-two,.cc-business,.cc-kpis,.cc-engines) > * {min-inline-size:0;max-inline-size:100%}
+html body.ui-final.is-app #main-content .ga-command-center .cc-button {max-inline-size:100%;white-space:normal;text-align:center}
+@container ga-command-center (max-width:850px) {
+  html body.ui-final.is-app #main-content .ga-command-center :is(.cc-kpis,.cc-business) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.ui-final.is-app #main-content .ga-command-center :is(.cc-two,.cc-engines) {grid-template-columns:minmax(0,1fr)}
+}
+@container ga-command-center (max-width:500px) {
+  html body.ui-final.is-app #main-content .ga-command-center .cc-exception {grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  html body.ui-final.is-app #main-content .ga-command-center .cc-exception .cc-state {grid-column:1;grid-row:1}
+  html body.ui-final.is-app #main-content .ga-command-center .cc-exception .cc-count {grid-column:2;grid-row:1}
+  html body.ui-final.is-app #main-content .ga-command-center .cc-exception .cc-copy {grid-column:1/-1;grid-row:2}
+  html body.ui-final.is-app #main-content .ga-command-center .cc-exception .cc-resolution {grid-column:1/-1;grid-row:3;justify-self:stretch}
+  html body.ui-final.is-app #main-content .ga-command-center .cc-facts {grid-template-columns:minmax(0,1fr)}
+  html body.ui-final.is-app #main-content .ga-command-center .cc-health>div {flex-wrap:wrap}
+  html body.ui-final.is-app #main-content .ga-command-center .cc-health strong {text-align:start}
+  html body.ui-final.is-app #main-content .ga-command-center .cc-engine {grid-template-columns:26px minmax(0,1fr)}
+  html body.ui-final.is-app #main-content .ga-command-center .cc-engine .cc-state {grid-column:2}
+}
+@container (max-width:400px) {
+  html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-wallet-balance bdi {white-space:normal!important}
+  html body.ui-final.is-app.ga-reference-dashboard #main-content .ga-ref-layout .ga-ref-wallet-actions {flex-wrap:wrap}
+}
+@media(max-width:600px) {
+  html body.ui-final.is-app [data-ga-atlas-shell] .topbar__cluster {min-inline-size:0;max-inline-size:100%}
+  html body.ui-final.is-app [data-ga-atlas-shell] .topbar__cluster--end {flex-wrap:wrap}
+  html body.ui-final.is-app [data-ga-atlas-shell] .topbar-account-menu {max-inline-size:calc(100vw - 24px);max-block-size:min(70dvh,480px);overflow-y:auto;overscroll-behavior:contain}
+  html body.ui-final.is-app #main-content .page-frame :is(.field,.filter-exec__grid,.campaigns-filter__field) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=file]),select,textarea) {min-inline-size:0;max-inline-size:100%;font-size:16px!important}
+  html body.ui-final.is-app #main-content .page-frame :is(.dash-header__actions,.campaigns-table__tools,.ga-panel-foot,.ops-filter-actions) {flex-wrap:wrap}
+  html body.ui-final.is-app #main-content .page-frame :is(.dash-header__actions,.ga-panel-foot,.ops-filter-actions) .btn {max-inline-size:100%;white-space:normal;min-block-size:44px}
+}
+/* Keep native dialogs within the usable viewport; the long budget body must
+   remain scrollable, rather than hiding the scrollbar or cutting off actions. */
+html body.ui-final.is-app dialog:modal {box-sizing:border-box;max-inline-size:calc(100vw - 16px);max-block-size:calc(100vh - 16px);max-block-size:calc(100dvh - 16px);overscroll-behavior:contain}
+html body.ui-final.is-app #campaign-remote-dialog.ga-budget-premium .remote-modal-body {
+  min-block-size:0;overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:#a8bdd2 transparent;
+}
+html body.ui-final.is-app #campaign-remote-dialog.ga-budget-premium .remote-modal-body::-webkit-scrollbar {display:block;width:5px}
+html body.ui-final.is-app #campaign-remote-dialog.ga-budget-premium .remote-modal-body::-webkit-scrollbar-thumb {background:#a8bdd2;border-radius:6px}
+@media(max-width:600px) {
+  html body.ui-final.is-app #campaign-remote-dialog.ga-budget-premium .remote-modal-close {min-inline-size:44px;min-block-size:44px!important}
+  html body.ui-final.is-app #campaign-remote-dialog.ga-budget-premium .ga-budget-fragment :is(input[type=number],button[type=submit]) {min-block-size:44px!important}
+  html body.ui-final.is-app #campaign-remote-dialog.ga-budget-premium .ga-budget-fragment input[type=number] {font-size:16px!important}
+  html body.ui-final.is-app dialog.ui-dialog .ui-dialog__actions {flex-wrap:wrap}
+  html body.ui-final.is-app dialog.ui-dialog .ui-dialog__actions>.btn {min-block-size:44px;white-space:normal;max-inline-size:100%}
+}
+/* No expensive backdrop filters on workspace containers: they create fixed
+   positioning containing blocks and break action menus. Preserve art itself. */
+html body.ui-final.is-app [data-ga-atlas-shell] > .app-main,
+html body.ui-final.is-app [data-ga-atlas-shell] > .app-main > #main-content,
+html body.ui-final.is-app #main-content .page-frame :is(.ga-panel,.ga-ref-card,.cc-panel,.table-card,.campaigns-table-board) {
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  html:has(body.is-app),html body.is-app {scroll-behavior:auto!important}
+  html body.ui-final.is-app :is([data-ga-atlas-shell],dialog,.toast-stack,.ga-live-overlay),
+  html body.ui-final.is-app :is([data-ga-atlas-shell],dialog,.toast-stack,.ga-live-overlay) *,
+  html body.ui-final.is-app :is([data-ga-atlas-shell],dialog,.toast-stack,.ga-live-overlay) *::before,
+  html body.ui-final.is-app :is([data-ga-atlas-shell],dialog,.toast-stack,.ga-live-overlay) *::after {
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important;
+  }
+}
+@media(max-width:900px),(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  html body.ui-final.is-app dialog::backdrop,
+  html body.ui-final.is-app [data-ga-atlas-shell] :is(.topbar,.topbar-account-menu,.row-actions__menu,.exec-menu__panel) {
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+}
+@media(forced-colors:active) {
+  html body.ui-final.is-app #main-content .ga-command-center :is(.cc-panel,.cc-kpi,.cc-state,.cc-button) {border:1px solid CanvasText;background:Canvas;color:CanvasText}
+}

@@ -23,10 +23,20 @@
       if (field.querySelector('.form-error')) input.setAttribute('aria-invalid', 'true');
     });
 
-    document.querySelectorAll('.table-scroll, .table-wrap').forEach(function (region) {
-      if (!region.hasAttribute('tabindex')) region.tabIndex = 0;
-      if (!region.hasAttribute('role')) region.setAttribute('role','region');
-      if (!region.hasAttribute('aria-label') && !region.hasAttribute('aria-labelledby')) region.setAttribute('aria-label','جدول اطلاعات؛ پیمایش افقی');
+    function prepareTables(root) {
+      var selector = '.table-scroll, .table-wrap, .ga-signature-table-region, .ga-ref-table-wrap';
+      var regions = Array.from(root.querySelectorAll(selector));
+      if (root.matches && root.matches(selector)) regions.unshift(root);
+      regions.forEach(function (region) {
+        if (!region.querySelector('table')) return;
+        if (!region.hasAttribute('tabindex')) region.tabIndex = 0;
+        if (!region.hasAttribute('role')) region.setAttribute('role','region');
+        if (!region.hasAttribute('aria-label') && !region.hasAttribute('aria-labelledby')) region.setAttribute('aria-label','جدول اطلاعات؛ پیمایش افقی');
+      });
+    }
+    prepareTables(document);
+    document.addEventListener('htmx:afterSettle', function (event) {
+      if (event.target && event.target.querySelectorAll) prepareTables(event.target);
     });
 
     function disclosurePanel(menu) {
@@ -123,7 +133,7 @@
       });
     }, true);
     document.querySelectorAll('[data-mobile-drawer]').forEach(function (drawer) {
-      var trigger = document.querySelector('[aria-controls="' + drawer.id + '"]');
+      var triggers = Array.from(document.querySelectorAll('[aria-controls="' + drawer.id + '"]'));
       var close = drawer.querySelector('.sidebar-close, .public-nav-sheet__close');
       var originalRole = drawer.getAttribute('role');
       var originalModal = drawer.getAttribute('aria-modal');
@@ -142,7 +152,7 @@
           if (originalRole === null) drawer.removeAttribute('role'); else drawer.setAttribute('role', originalRole);
           if (originalModal === null) drawer.removeAttribute('aria-modal'); else drawer.setAttribute('aria-modal', originalModal);
         }
-        if (trigger) trigger.setAttribute('aria-expanded', String(next));
+        triggers.forEach(function (button) { button.setAttribute('aria-expanded', String(next)); });
         if (drawer.id === 'app-sidebar') document.documentElement.classList.toggle('app-nav-open', next);
         if (next === active) return;
         active = next;
@@ -150,12 +160,12 @@
           previousFocus = document.activeElement;
           inertStates = Array.from(background).map(function (node) { return [node, node.inert]; });
           inertStates.forEach(function (pair) { pair[0].inert = true; });
-          requestAnimationFrame(function () { if (active && close) close.focus(); });
+          requestAnimationFrame(function () { if (active && close) close.focus({preventScroll:true}); });
         } else {
           inertStates.forEach(function (pair) { pair[0].inert = pair[1]; });
           inertStates = [];
-          var restore = previousFocus && previousFocus.isConnected && previousFocus.getClientRects().length && !previousFocus.closest('[inert]') ? previousFocus : trigger;
-          if (restore && mobile.matches) restore.focus();
+          var restore = previousFocus && previousFocus.isConnected && previousFocus.getClientRects().length && !previousFocus.closest('[inert]') ? previousFocus : triggers.find(function (button) { return button.getClientRects().length && !button.closest('[inert]'); });
+          if (restore && mobile.matches) restore.focus({preventScroll:true});
           previousFocus = null;
         }
       }
@@ -174,7 +184,7 @@
       });
       sync();
       // Existing Alpine handlers remain the sole source of open/closed state.
-      if (trigger) trigger.setAttribute('aria-expanded', active ? 'true' : 'false');
+      triggers.forEach(function (button) { button.setAttribute('aria-expanded', String(active)); });
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

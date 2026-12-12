@@ -13,5 +13,6 @@ module.exports = defineConfig({
     { name: 'tablet', testMatch: 'polish.spec.cjs', use: { viewport: { width: 768, height: 1024 } } },
     { name: 'desktop', testMatch: 'polish.spec.cjs', use: { viewport: { width: 1440, height: 900 } } },
     { name: 'workspace', testMatch: 'workspace-reference.spec.cjs', use: { viewport: { width: 1440, height: 900 } } },
+    { name: 'responsive-audit', testMatch: 'responsive-audit.spec.cjs', use: { viewport: { width: 1440, height: 900 } } },
   ],
 });
