@@ -72,3 +72,10 @@ No activation, migration, new API or financial retry is introduced by this audit
 CI for the audit commit must pass its new regressions; historical failures
 remain blockers. Recheck maintenance_status --probe after deploy; cached report
 may reflect the prior version until the next cycle. No manual task replay needed.
+
+## Phase 13.2 independent validation decision
+
+At operator request, GitHub Actions failure status is not the remediation target.
+See docs/isolated_quality_validation.md for the offline regression workflow.
+QA-07 and QA-08 test source contracts are strengthened; execution remains to
+be verified independently. QA-06 and financial rollout blockers remain open.

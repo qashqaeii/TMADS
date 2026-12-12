@@ -226,11 +226,10 @@ def test_customer_owned_submission_never_creates_tmads_order_or_wallet(customer_
         ad_settings={"remote_initial_status": "on_hold", "is_paused": True},
     )
 
-    def claim(campaign_id):
-        Campaign.objects.filter(pk=campaign_id).update(status=Campaign.Status.SUBMITTING)
-        return Campaign.objects.get(pk=campaign_id)
+    settings.GRAMADS_DIRECT_SELF_SERVICE_ENABLED = False
 
     def create_remote_ad(current, *, mode):
+        assert current.status == Campaign.Status.SUBMITTING
         return TelegramAdvertisement.objects.create(
             campaign=current,
             remote_ad_id="987654321",
@@ -238,11 +237,20 @@ def test_customer_owned_submission_never_creates_tmads_order_or_wallet(customer_
             remote_status="on_hold",
         )
 
+    # Exercise the real transactional claim and finalization. Only independent
+    # policy/catalog prerequisites and provider I/O are replaced in this test.
     with (
-        patch("apps.telegram_ads.services.submission._claim_customer_owned_submission", side_effect=claim),
-        patch("apps.telegram_ads.services.submission.execute_create_ad", side_effect=create_remote_ad),
+        patch("apps.policies.services.preflight.assert_submission_ready"),
+        patch("apps.telegram_ads.services.submission.campaign_client"),
+        patch("apps.telegram_ads.services.submission._validate_targets_and_catalog"),
+        patch("apps.telegram_ads.services.submission.campaign_account_snapshot",
+              return_value={"currency": "EUR", "remaining_budget": Decimal("100")}),
+        patch("apps.telegram_ads.services.submission.execute_create_ad", side_effect=create_remote_ad) as remote,
     ):
         result = submit_campaign_to_telegram(campaign)
+        with pytest.raises(ValueError):
+            submit_campaign_to_telegram(campaign)
+        remote.assert_called_once()
 
     assert result.remote_ad_id == "987654321"
     assert result.remote_account_id == "customer-owned-77"

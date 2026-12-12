@@ -99,20 +99,33 @@ def test_webhook_queues_and_processes(customer_user, customer_profile, bot_setti
         "callback_query": {
             "id": "cb1",
             "from": {"id": 77},
-            "message": {"message_id": 12, "chat": {"id": 77}},
+            "message": {"message_id": 12, "chat": {"id": 77, "type": "private"}},
             "data": "go:c:wallet",
         },
     }
-    response = client.post(
-        reverse("telegram_bot:webhook"),
-        data=json.dumps(payload),
-        content_type="application/json",
-        HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN="test-webhook-secret",
-    )
-    assert response.status_code == 200
-    log = TelegramUpdateLog.objects.get(update_id=555)
-    process_telegram_update(str(log.pk))
-    assert log.status == TelegramUpdateLog.Status.DONE
+    bot, sent = mock_bot
+    url = reverse("telegram_bot:webhook")
+    headers = {"HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN": "test-webhook-secret"}
+    with patch("apps.telegram_bot.webhook.process_telegram_update.delay") as enqueue:
+        response = client.post(url, data=json.dumps(payload), content_type="application/json", **headers)
+        assert response.status_code == 200
+        log = TelegramUpdateLog.objects.get(update_id=555)
+        assert log.status == TelegramUpdateLog.Status.QUEUED
+        enqueue.assert_called_once_with(str(log.pk))
+        process_telegram_update(str(log.pk))
+        log.refresh_from_db()
+        assert log.status == TelegramUpdateLog.Status.DONE
+        assert log.processed_at is not None and log.payload == {}
+        assert callback_is_processed("cb1")
+        assert "کیف پول" in sent.get("text", "")
+        bot.edit_message_text.assert_called_once()
+        # Duplicate delivery of a completed update must not enqueue or render.
+        duplicate = client.post(url, data=json.dumps(payload), content_type="application/json", **headers)
+        assert duplicate.status_code == 200
+        enqueue.assert_called_once_with(str(log.pk))
+        process_telegram_update(str(log.pk))
+        bot.edit_message_text.assert_called_once()
+        assert TelegramUpdateLog.objects.filter(update_id=555).count() == 1
 
 
 @pytest.mark.django_db
