@@ -152,6 +152,9 @@ def _claim_submission(campaign_id, *, automatic_job_id=None):
             except (InvalidOperation, TypeError, KeyError):
                 raise ValueError("موجودی حساب مرکزی قابل تأیید نیست.") from None
 
+        if not campaign.telegram_connection_id:
+            from apps.finance.treasury_protection import require_capacity
+            require_capacity(order.ton_allocation, order_id=order.pk, campaign_id=campaign.pk, client=client)
         if automatic_job_id is not None:
             validate_claim(campaign, order, automatic_job_id)
         campaign.status = Campaign.Status.SUBMITTING
@@ -177,6 +180,15 @@ def _fund_platform_managed_account(campaign, order):
 
 
 def submit_campaign_to_telegram(campaign: Campaign, *, automatic_job_id=None, direct_job_id=None) -> TelegramAdvertisement:
+    """Serialize legacy central claims before their pre-write state becomes ambiguous."""
+    from apps.finance.treasury_protection import central_lock, enabled
+    if enabled() and not campaign.telegram_connection_id:
+        with central_lock():
+            return _submit_campaign(campaign, automatic_job_id=automatic_job_id, direct_job_id=direct_job_id)
+    return _submit_campaign(campaign, automatic_job_id=automatic_job_id, direct_job_id=direct_job_id)
+
+
+def _submit_campaign(campaign: Campaign, *, automatic_job_id=None, direct_job_id=None) -> TelegramAdvertisement:
     """Submit through the account selected on the campaign, without cross-account fallback."""
     if not settings.TELEGRAM_ADS_WRITE_ENABLED or not settings.TELEGRAM_ADS_PAID_SUBMISSION_ENABLED:
         raise TelegramAdsWriteDisabled("ارسال زنده غیرفعال است.")

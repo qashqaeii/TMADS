@@ -137,7 +137,8 @@ def collect(*, now=None):
     from apps.finance.financial_recovery import summary as financial_summary
     from apps.campaigns.rejection_recovery import summary as rejection_summary
     from apps.support.intelligent import summary as support_summary
-    return {"support":support_summary(),"rejection_recovery":rejection_summary(),"financial_recovery":financial_summary(),"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
+    from apps.finance.treasury_protection import summary as treasury_protection_summary
+    return {"treasury_protection": treasury_protection_summary(), "support":support_summary(),"rejection_recovery":rejection_summary(),"financial_recovery":financial_summary(),"direct_submission":direct,"payment_recovery":recovery,"collected_at": now, "ops": ops, "funding": funding, "sync": sync, "auto_submission": auto_submission, "auto_accounts":auto_accounts,
             "api": api, "ai": ai, "ai_configured": available(),
             "connection_errors": TelegramAdsConnection.objects.filter(status="error").count(),
             "wallet_flags": wallet.count(), "payment_flags": payment.count(),
@@ -194,6 +195,28 @@ def checks(state):
     add("پایگاه داده", "ok", "پرس‌وجوهای گزارش محلی موفق بودند.")
     add("حساب مرکزی تلگرام", "unknown" if s["treasury_stale"] else "ok",
         "موجودی تازه ثبت نشده." if s["treasury_stale"] else "آخرین گزارش حساب مرکزی تازه است.", "api_status")
+    protection = s.get("treasury_protection")
+    if protection:
+        reason_labels = {
+            "balance_unavailable": "موجودی معتبر و تازه در دسترس نیست.",
+            "account_mismatch": "ارز یا هویت حساب مرکزی نیازمند بررسی است.",
+            "invalid_commitments": "تعهدات مالی نامعتبر نیازمند بررسی هستند.",
+            "unresolved_debit": "انتقال یا تخصیص نامطمئن نیازمند تطبیق است.",
+            "coverage_shortfall": "پوشش موجودی برای تعهدات و ذخیره کافی نیست.",
+            "low_headroom": "ظرفیت آزاد خزانه محدود است.",
+            "covered": "موجودی فعلی تعهدات ثبت‌شده و ذخیره احتیاطی را پوشش می‌دهد.",
+            "exposure_unavailable": "محاسبه تعهدات در دسترس نیست.",
+        }
+        treasury_state = protection.get("status")
+        detail = reason_labels.get(protection.get("reason"), "وضعیت خزانه نامشخص است.")
+        if protection.get("free_ton") is not None:
+            detail += " ظرفیت آزاد: %s TON." % protection["free_ton"]
+        detail += " کنترل اجرایی: " + ("فعال" if protection.get("enabled") else "فقط پایش")
+        if not protection.get("market_rate_fresh"):
+            detail += " نرخ تازه بازار در دسترس نیست."
+        add("حفاظت خزانه", "warn" if treasury_state in ("blocked", "caution") or
+            (treasury_state == "healthy" and not protection.get("market_rate_fresh")) else
+            "ok" if treasury_state == "healthy" else "unknown", detail, "api_status")
     add("ارتباطات تلگرام در یک ساعت", "warn" if s["api"]["failed"] or s["connection_errors"] else "ok" if s["api"]["ok"] else "unknown",
         "موفق: %s | ناموفق: %s | اتصال نیازمند بررسی: %s" % (s["api"]["ok"], s["api"]["failed"], s["connection_errors"]), "api_status")
     add("هوش مصنوعی", "warn" if s["ai"]["provider_failed"] else "ok" if s["ai_configured"] and s["ai"]["ok"] else "unknown",

@@ -36,6 +36,38 @@ def fund_platform_managed_transfer(
         raise ValueError("مبلغ انتقال معتبر نیست.")
 
     lookup = {"order": order} if order else {"operation": operation}
+    from apps.finance.treasury_protection import central_debit_guard, enabled
+    if enabled():
+        existing = AccountFundingTransfer.objects.filter(**lookup).first()
+        if existing is not None:
+            return _existing_transfer(existing, connection, amount, idempotency_key)
+    quote_coverage = None
+    if operation is not None and enabled():
+        from apps.finance.managed_budget_increase import parse_managed_increase_quote
+        quote = parse_managed_increase_quote(operation.request_payload or {})
+        quote_coverage = quote.cost + quote.buffer
+    with central_debit_guard(
+        amount, expected_account_id=related.main_account_id,
+        order_id=order.pk if order else None, operation_id=operation.pk if operation else None,
+        campaign_id=campaign.pk, quote_coverage_irr=quote_coverage,
+    ):
+        return _execute_transfer(campaign, connection, related, lookup, amount, idempotency_key)
+
+
+def _existing_transfer(transfer, connection, amount, idempotency_key):
+    if (transfer.connection_id != connection.pk or transfer.amount != amount
+            or transfer.currency != "TON"
+            or transfer.direction != AccountFundingTransfer.Direction.MAIN_TO_RELATED
+            or transfer.idempotency_key != idempotency_key):
+        raise ValueError("سند انتقال اعتبار با مقصد و مبلغ مطابقت ندارد.")
+    if transfer.status == AccountFundingTransfer.Status.COMPLETED:
+        return transfer
+    if transfer.status == AccountFundingTransfer.Status.FAILED:
+        raise ValueError("انتقال اعتبار قبلی ناموفق بوده است؛ بررسی مالی لازم است.")
+    raise ValueError("انتقال اعتبار قبلی نیازمند تطبیق است؛ اجرای مجدد ممنوع است.")
+
+
+def _execute_transfer(campaign, connection, related, lookup, amount, idempotency_key):
     transfer, created = AccountFundingTransfer.objects.get_or_create(
         **lookup,
         defaults={

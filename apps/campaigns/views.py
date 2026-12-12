@@ -25,6 +25,7 @@ from apps.core.models import AuditLog
 from apps.finance.models import AdvertisingOrder, PriceQuote
 from apps.finance.invoice import issue_invoice_for_order
 from apps.finance.services import calculate_quote_totals, ensure_wallet, reserve_for_order
+from apps.finance.treasury_protection import checkout_lock
 from apps.finance.exceptions import PricingError
 from apps.finance.services.ton_equiv import resolve_ton_display_rate
 from apps.notifications.services import notify_customer
@@ -417,6 +418,7 @@ def campaign_duplicate(request, campaign_id):
 
 @login_required
 @customer_required
+@checkout_lock
 @transaction.atomic
 def campaign_wizard(request, campaign_id=None):
     customer = request.user.customer_profile
@@ -993,6 +995,23 @@ def _handle_payment_submission(request, campaign: Campaign) -> bool:
         messages.error(request, "مبلغ پیش‌فاکتور تغییر کرده؛ صفحه را تازه و دوباره بررسی کنید.")
         return False
 
+    from apps.finance.treasury_protection import (
+        enabled as treasury_enabled, expected_account, require_capacity, require_quote_coverage,
+        TreasuryBlocked,
+    )
+    if treasury_enabled():
+        try:
+            require_quote_coverage(
+                order.ton_allocation,
+                int(quote.payload["advertising_budget_irr"]) + int(quote.payload.get("risk_buffer_irr", 0)),
+                order_id=order.pk,
+            )
+            require_capacity(order.ton_allocation, order_id=order.pk, campaign_id=campaign.pk,
+                             expected_account_id=expected_account(campaign))
+        except (TreasuryBlocked, KeyError, TypeError, ValueError) as exc:
+            messages.error(request, str(exc) if isinstance(exc, TreasuryBlocked)
+                           else "پیش‌فاکتور برای بررسی خزانه معتبر نیست.")
+            return False
     wallet = ensure_wallet(campaign.customer)
     try:
         reserve_for_order(

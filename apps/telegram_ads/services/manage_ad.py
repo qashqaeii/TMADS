@@ -318,6 +318,19 @@ def _authorize_customer_settings(campaign, op, actor):
 
 
 def _execute_operation(operation_id, *, actor, customer_settings=False, customer_budget=False):
+    from apps.finance.treasury_protection import central_lock, enabled
+    if enabled():
+        candidate = RemoteAdOperation.objects.select_related("advertisement__campaign").get(pk=operation_id)
+        if (candidate.action == Action.INCREASE_BUDGET
+                and not candidate.advertisement.campaign.telegram_connection_id):
+            with central_lock():
+                return _execute_operation_inner(operation_id, actor=actor, customer_settings=customer_settings,
+                                                customer_budget=customer_budget)
+    return _execute_operation_inner(operation_id, actor=actor, customer_settings=customer_settings,
+                                    customer_budget=customer_budget)
+
+
+def _execute_operation_inner(operation_id, *, actor, customer_settings=False, customer_budget=False):
     """Claim before I/O; once a write is attempted, ambiguity blocks retries."""
     stub = RemoteAdOperation.objects.select_related("advertisement__campaign__telegram_connection").get(
         pk=operation_id,
@@ -378,6 +391,13 @@ def _execute_operation(operation_id, *, actor, customer_settings=False, customer
         # Strict preflight may resolve every target bot over the network. The claim
         # is durable before doing that work; never hold campaign/operation locks here.
         _guard(campaign, op)
+        if managed_quote is not None:
+            from apps.finance.treasury_protection import require_quote_coverage
+            require_quote_coverage(managed_quote.ton, managed_quote.cost + managed_quote.buffer,
+                                   operation_id=op.pk)
+            if not campaign.telegram_connection_id:
+                from apps.finance.treasury_protection import require_capacity
+                require_capacity(managed_quote.ton, operation_id=op.pk, campaign_id=campaign.pk)
         recovery_binding = None
         if customer_settings and (op.result_payload or {}).get("dispatch") == "self_service_v1":
             from .operation_recovery import account_binding
@@ -476,7 +496,15 @@ def _execute_operation(operation_id, *, actor, customer_settings=False, customer
                 from apps.finance.automatic_budget import mark_ad_write_possible
                 mark_ad_write_possible(op.pk, recovery_binding, transfer)
         if op.action in (Action.INCREASE_BUDGET, Action.DECREASE_BUDGET):
-            budget_response = _budget_api_call(client, op, ad)
+            if managed_quote is not None and not campaign.telegram_connection_id:
+                from apps.finance.treasury_protection import central_debit_guard
+                with central_debit_guard(
+                    managed_quote.ton, operation_id=op.pk, campaign_id=campaign.pk,
+                    client=client, quote_coverage_irr=managed_quote.cost + managed_quote.buffer,
+                ):
+                    budget_response = _budget_api_call(client, op, ad)
+            else:
+                budget_response = _budget_api_call(client, op, ad)
             if customer_budget:
                 from apps.finance.automatic_budget import record_ad_receipt
                 record_ad_receipt(op.pk, recovery_binding, budget_response)

@@ -123,7 +123,13 @@ def execute_create_ad(
         from apps.campaigns.direct_submission import verify_live_client
         verify_live_client(campaign,client,direct_job_id)
     try:
-        result = client.create_advertisement(payload)
+        if order is not None and not campaign.telegram_connection_id:
+            from apps.finance.treasury_protection import central_debit_guard
+            with central_debit_guard(order.ton_allocation, order_id=order.pk,
+                                     campaign_id=campaign.pk, client=client):
+                result = client.create_advertisement(payload)
+        else:
+            result = client.create_advertisement(payload)
         APIRequestLog.objects.create(
             operation="create_ad",
             success=True,
